@@ -1,12 +1,12 @@
 schema_version = 1
 basis = "fuel-maintenance.toml"
-revision = "B3-draft"
-date = "2026-10-15"
+revision = "C-working"
+date = "2026-12-26"
 title = "WISTR fuel maintenance"
 status = "PRELIMINARY - FOR REVIEW"
 representative_sector = 1
 sector_count = 6
-sheet_count = 3
+sheet_count = 4
 notation_reference = "https://www.isa.org/standards-and-publications/isa-standards/isa5-1"
 
 [equipment]
@@ -29,8 +29,14 @@ core_valve = "XV-FM-C{index:02d}"
 storage_valve = "XV-FM-S{index:02d}"
 level_sensor = "LT-FM-{index:02d}"
 pressure_sensor = "PT-FM-{index:02d}"
-gas_sensor = "GD-FM-{index:02d}"
+high_point_sensor = "US-FM-{index:02d}"
 transfer_line = "F-FM-{index:02d}"
+
+[high_point_ultrasonic]
+location = "Transfer-line high point"
+indications = ["Flow", "Liquid presence"]
+flow_note = "Proposed ultrasonic flow rate and direction. Zero flow alone does not establish liquid absence."
+presence_note = "Same sensor. Indicate liquid present, absent or unknown. Signal loss means unknown. This is a local indication only."
 
 [[pairs]]
 label = "R1/R2"
@@ -103,3 +109,79 @@ compressor = "K-FM-03"
 controller = "PDC-FM-03"
 pressure_sensor = "PT-FM-95"
 surge_sensor = "PT-FM-96"
+
+# These describe intent. The four physical positions remain in the owner basis.
+[operating_modes.maintain_operation]
+name = "Maintain Operation"
+objective = "Keep the intended fuel inventory in the core and all maintenance tanks empty."
+addition_rule = "Routine additions are permitted only in Add Fuel mode."
+entry_from = "fill_core"
+line_assumption = "Proposed unfrozen transfer path."
+evidence = "All 18 compartments must be empty. The proposed transfer path remains unfrozen."
+confirmation = "Sensor thresholds unspecified"
+
+[operating_modes.maintain_storage]
+name = "Maintain Storage"
+objective = "Retain transferred fuel in storage."
+entry_from = "empty_core"
+line_assumption = "Gas clearing and pressure equalization between core and storage."
+confirmation = "Retention unverified"
+
+[operating_modes.maintain_storage.protection]
+gas_spaces = ["Core gas space", "Storage gas space"]
+high_point_source = "Core gas via the fuel transfer line"
+primary = "Anti-siphon"
+
+[operating_modes.fill_core]
+name = "Fill Core"
+basis = "fill_fuel"
+objective = "Return stored fuel to the core after maintenance."
+
+[operating_modes.empty_core]
+name = "Empty Core"
+basis = "remove_fuel"
+objective = "Transfer fuel from the core to storage."
+
+[operating_modes.add_fuel]
+name = "Add Fuel"
+basis = "add_small_fuel_r6"
+objective = "Meter a routine addition through R5/R6 storage."
+note = "The distribution to R6 within the pair remains open."
+
+[operating_modes.remove_fuel]
+name = "Remove Fuel"
+basis = "remove_measured_fuel_r1_r2"
+objective = "Meter a withdrawal from the R1/R2 core fuel line."
+note = "The quantity and the remaining steps are open."
+
+[control_review]
+maintain = "Internal port connections are unspecified. Position 2 alone does not confirm fuel location."
+equalization = "Maintain Storage assumes core gas reaches the high point. The ultrasonic sensor cannot confirm a sustained gas break."
+transfer_completion = "Completion criterion pending review."
+storage_vent = "Operator selection only"
+empty_indication = "Valid LT reading below the empty threshold. Threshold, low-level accuracy and allowable residual inventory remain under review."
+
+[[control_review.questions]]
+topic = "US/LT transfer completion"
+question = "For Fill Core, Empty Core and Add Fuel, the proposed indication combines high-point flow and liquid presence (US) with the level trend in the same circuit's storage compartment (LT)."
+status = "Acceptance criteria pending review. No automatic action assigned."
+
+[[control_review.questions]]
+topic = "Backflow detection"
+question = "Maintain Storage only. An ultrasonic reading of flow toward the core (US) together with a falling level in the same circuit's maintenance tank compartment (LT) indicates possible backflow."
+status = "Proposed indication only. No automatic action specified."
+
+[[control_review.questions]]
+topic = "Shared equipment"
+question = "Each gas unit serves two sectors. Assess the effect on both if that unit fails or a selector position cannot be confirmed."
+status = "Failure response open"
+
+[[control_review.questions]]
+topic = "Empty Core / emergency use"
+question = "For each circuit, the Empty Core proposal compares a sustained gas indication at the high point (US) with the receiving compartment level expected for the transferred inventory (LT)."
+status = "Gas identification unverified. No confirmation of completion or shutdown."
+
+[[control_review.questions]]
+topic = "Empty Core / review limits"
+question = "US signal loss means unknown. Missing or conflicting readings are inconclusive. An unfrozen path alone does not establish removal time or availability. Storage cooling and sustained shutdown remain to be assessed."
+status = "Proposed only. No safety credit."
