@@ -62,3 +62,13 @@ Checks: 15 P&ID workflow tests and eight shared-view tests pass. Updated sheets 
 ## B-working / counterSG hydraulic update — 14 October 2026
 
 D-063 adopts revised SG tube geometry and checked pump/pressure results. Shared equipment duty and circulation-sheet labels update; line topology, operating states and high-level relief concepts are unchanged. Generator casing and 2 MW motor envelopes are retained.
+
+## C-working / control and protection functions — D-082
+
+26 December 2026. Sheet 7 links monitoring, gas pressure control, inventory transfer and protection references to the six existing sheets. It lists each state once, with its purpose and the direction or status of P-401. No new sensors, protective actions or operating positions were selected.
+
+The prior shared source hashes referred to worksheets from before the [Hurmet display change](../../../calculations/hurmet-display-check.md) in `e3dd104`. We compared each of the six working sheets with its previously pinned version at 15-digit display precision. All 213 results matched in name, units and value within the documented tolerances. Only their six source hashes changed in the shared model. The old six-sheet PDF, SVGs and registers rebuilt byte-for-byte after the hash update. Revision C updates the footers and adds Sheet 7. The published snapshot remains unchanged.
+
+## D-working / coolant gas return — D-083
+
+26 December 2026. Sheet 3 adds G-403 and B-404. Sheets 6 and 7 identify the separate return and clean supply. The former Off-gas Treatment Building is now the Gas Management and Treatment Building. No change to the seven operating states. Treatment and recovery equipment remain open.

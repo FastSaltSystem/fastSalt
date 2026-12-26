@@ -2,11 +2,27 @@
 
 **Public drawing:** [15 October review snapshot](../../../results/2026-10-15/README.md#coolant). Links into `outputs/` below refer to local builds and are not hosted on GitHub.
 
-**Nitrogen update, 14 October 2026 — D-068:** Sheet 6 adds the shared exterior nitrogen header and independent branches to off-gas treatment, fuel refining/recycling and coolant preparation. N-603 enters the makeup side of B-401; returning coolant gas is separate from clean nitrogen supply. Exterior branch isolation and regulation/backflow-protection functions remain provisional hardware reservations. [Current PDF](outputs/current/WISTR-coolant-PID.pdf), [nitrogen sheet SVG](outputs/current/FS-CS-006.svg), and [3D draft guide](../../../../fastSaltModels/docs/coolant-pid-3d.md). Current coverage is 90 tags; the 79-tag count below records the preceding D-067 draft.
+## Coolant gas return
+
+**Revision D-working, 26 December 2026.** [Sheet 3](outputs/current/FS-CS-003.svg) shows G-403 in purple from B-401 in coolant preparation to B-404 in the Gas Management and Treatment Building. G-400 still carries coolant gas in either direction. [Sheet 6](outputs/current/FS-CS-006.svg) shows the separate clean nitrogen supply. [Sheet 7](outputs/current/FS-CS-007.svg) identifies each connection.
+
+B-404 marks the end of the modeled return. Treatment equipment, recovery, line sizing and insulation remain open. Fuel off-gas, absorber discharge and emergency relief have separate paths. See the [seven-sheet PDF](outputs/current/WISTR-coolant-PID.pdf), [D-083](../../../decisions/index.md#d-083--coolant-gas-return) and [Blender review](../../../../fastSaltModels/docs/coolant-pid-3d.md#coolant-gas-return). The model now covers 92 tags.
+
+## Control and protection functions
+
+**Revision C, 26 December 2026.** [Sheet 7](outputs/current/FS-CS-007.svg) groups the 26 instruments by coolant leg, gas collection vessel, storage tank and transfer line. It ties each of the seven operating states on [Sheet 4](outputs/current/FS-CS-004.svg) to its purpose. Revision C retained the existing piping and registers.
+
+Gas pressure control at B-401 and salt inventory adjustment by P-401 serve different purposes. Expansion and draining use the same equipment positions. Their objectives differ. Sheet 7 distinguishes the relief connections on coolant Sheet 5 from the proposed [absorber trip functions](../absorber-system/README.md#control-and-protection-functions). Transfer triggers, trip inputs, setpoints and interlocks remain open.
+
+The `[control_review]` table stores the purpose of each state and the protection references. The renderer reads the names and P-401 entries from `[operating_states]` and checks the instrument and relief tags against the same model used by Sheets 1–6. See [D-082](../../../decisions/index.md#d-082--coolant-control-and-protection-sheet).
+
+## Earlier revisions
+
+**Nitrogen update, 14 October 2026 — D-068:** Sheet 6 adds the shared exterior nitrogen header and independent branches to off-gas treatment, fuel refining/recycling and coolant preparation. N-603 enters the makeup side of B-401; returning coolant gas is separate from clean nitrogen supply. Exterior branch isolation and regulation/backflow-protection functions remain provisional hardware reservations. [Current PDF](outputs/current/WISTR-coolant-PID.pdf), [nitrogen sheet SVG](outputs/current/FS-CS-006.svg), and [3D draft guide](../../../../fastSaltModels/docs/coolant-pid-3d.md). The D-068 draft covered 90 tags; the 79-tag count below records the preceding D-067 draft.
 
 **3D update, 14 October 2026 — D-067:** [Current coverage audit and Blender views](../../../../fastSaltModels/docs/coolant-pid-3d.md) now represent all 79 tagged items, including coolant-gas vessels/header/valves and measurement reservations. This supersedes the historical “Blender pending” notes below. Relief destinations remain explicitly unresolved interface stubs. The lowered transfer route has its common tee beneath TK-401; full gravity drainage is not established. P&ID topology and operating-state definitions are unchanged.
 
-Working revision B, 14 October 2026 (original Revision A preserved). This is a discussion drawing based on the current coolant arrangement, with proposed measurement and isolation locations added for review. It is not an issued piping specification or an operating procedure.
+Revision B, 14 October 2026 (original Revision A preserved). This is a discussion drawing based on the current coolant arrangement, with proposed measurement and isolation locations added for review. It is not an issued piping specification or an operating procedure.
 
 ## Preserved Revision A drawing package
 

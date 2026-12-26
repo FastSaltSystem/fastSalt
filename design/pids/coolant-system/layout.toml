@@ -1126,7 +1126,7 @@ style = {anchor = "middle"}
 [[sheets]]
 number = 3
 title = "Coolant gas collection and pressure control"
-subtitle = "One common pressure-control station at preparation; coolant gas is separate from fuel off-gas treatment."
+subtitle = "G-400 carries gas in either direction. G-403 carries coolant gas from preparation to a dedicated receiving point."
 
 [sheets.ports]
 "SG-101.gas_top" = [190, 225]
@@ -1145,6 +1145,8 @@ subtitle = "One common pressure-control station at preparation; coolant gas is s
 "H-401.tank" = [750, 630]
 "H-401.preparation" = [750, 340]
 "B-401.coolant_gas" = [900, 340]
+"B-401.gas_return" = [1030, 430]
+"B-404.coolant_return" = [1030, 526]
 
 [[sheets.elements]]
 kind = "rect"
@@ -1504,7 +1506,7 @@ style = {fill = "#edf3f6"}
 
 [[sheets.elements]]
 kind = "text"
-args = [915, 279, "B / COOLANT PREPARATION", 12]
+args = [915, 279, "B-401 / COOLANT PREPARATION", 12]
 style = {weight = true}
 
 [[sheets.elements]]
@@ -1514,7 +1516,7 @@ style = {}
 
 [[sheets.elements]]
 kind = "text"
-args = [915, 330, "Controlled gas makeup + return", 11]
+args = [915, 330, "N-603 supplies nitrogen (sheet 6)", 11]
 style = {}
 
 [[sheets.elements]]
@@ -1524,53 +1526,56 @@ style = {}
 
 [[sheets.elements]]
 kind = "text"
-args = [915, 384, "Tank transfer mode: TBD", 11]
+args = [915, 384, "Tank transfer settings TBD", 11]
 style = {}
 
 [[sheets.elements]]
 kind = "text"
-args = [915, 410, "Functional block; internals unresolved", 11]
+args = [915, 410, "Separate outlet to gas treatment", 11]
 style = {}
 
 [[sheets.elements]]
-kind = "text"
-args = [790, 470, "AC-101/102/103: nominal vessels;", 10]
-style = {}
+kind = "route"
+line = "G-403"
+segment = 0
+args = [[[1030, 430], [1030, 526]], "#8A376F", 2.8]
+
+[[sheets.elements]]
+kind = "arrow"
+line = "G-403"
+args = [1030, 500, "down", "#8A376F"]
 
 [[sheets.elements]]
 kind = "text"
-args = [790, 488, "numeric volume not yet selected.", 10]
-style = {}
+args = [1045, 469, "G-403", 13, "#8A376F", true]
 
 [[sheets.elements]]
 kind = "text"
-args = [790, 520, "Gas valves isolate the header only.", 10]
-style = {}
+args = [1045, 488, "Coolant gas return", 11, "#8A376F"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [900, 526, 265, 122, "#fbf3f8", "#8A376F"]
 
 [[sheets.elements]]
 kind = "text"
-args = [790, 538, "SG-to-vessel salt connection stays open.", 10]
-style = {}
+args = [914, 549, "B-404 / COOLANT RETURN", 12, "#8A376F", true]
 
 [[sheets.elements]]
 kind = "text"
-args = [790, 574, "Expansion transfers use P-401 / TK-401.", 10]
-style = {}
+args = [914, 573, "${boundaries.B-404.name}", 12, "#173345", true]
 
 [[sheets.elements]]
 kind = "text"
-args = [790, 592, "Valve and pump states: sheet 4.", 10]
-style = {}
+args = [914, 599, "Dedicated receiving point", 11]
 
 [[sheets.elements]]
 kind = "text"
-args = [790, 630, "G-401 removed: G-400 / H-401 / G-402", 10]
-style = {}
+args = [914, 623, "Treatment and recovery TBD", 11]
 
 [[sheets.elements]]
 kind = "text"
-args = [790, 648, "provide the preparation-to-tank gas path.", 10]
-style = {}
+args = [45, 688, "Gas valves isolate the header. Each steam generator stays connected to its gas vessel. See sheet 4 for valve and pump states.", 12]
 
 [[sheets.elements]]
 kind = "rect"
@@ -1584,21 +1589,13 @@ style = {weight = true}
 
 [[sheets.elements]]
 kind = "text"
-args = [60, 752, "TK-401 normally nearly empty; P-401 adjusts SG vessel levels. Pressure band and transfer triggers remain unresolved.", 11]
+args = [60, 752, "P-401 adjusts SG vessel levels. Vessel sizing, pressure band and transfer triggers remain open. TK-401 normally has room for expansion.", 11]
 style = {}
 
 [[sheets.elements]]
 kind = "text"
-args = [60, 771, "Relief return to TK-401 is a proposal; existing closed transfer valves prevent crediting that path for relief.", 11]
+args = [60, 771, "G-403 stays separate from nitrogen supply, fuel off-gas and absorber discharge. Emergency relief uses the dedicated paths on sheet 5.", 11]
 style = {}
-
-[[sheets.elements]]
-kind = "text"
-args = [790, 687, "Clean N2 makeup: N-603, sheet 6.", 11]
-
-[[sheets.elements]]
-kind = "text"
-args = [790, 706, "Return stays separate from N2 supply.", 11]
 
 [[sheets]]
 number = 4
@@ -2335,15 +2332,15 @@ args = [370, 525, 220, 120, "#edf3f6"]
 
 [[sheets.elements]]
 kind = "text"
-args = [382, 550, "B-602 / OFF-GAS AREA", 12]
+args = [382, 550, "B-602 / GAS MANAGEMENT", 12]
 
 [[sheets.elements]]
 kind = "text"
-args = [382, 575, "Existing gas distribution", 12]
+args = [382, 575, "AND TREATMENT BUILDING", 12]
 
 [[sheets.elements]]
 kind = "text"
-args = [382, 600, "Room/process users TBD", 12]
+args = [382, 600, "Clean nitrogen distribution", 12]
 
 [[sheets.elements]]
 kind = "circle"
@@ -2398,7 +2395,7 @@ args = [652, 575, "New nitrogen interface", 12]
 
 [[sheets.elements]]
 kind = "text"
-args = [652, 600, "Room/process users TBD", 12]
+args = [652, 600, "Clean nitrogen distribution", 12]
 
 [[sheets.elements]]
 kind = "circle"
@@ -2453,7 +2450,7 @@ args = [922, 575, "Makeup side of station", 12]
 
 [[sheets.elements]]
 kind = "text"
-args = [922, 600, "G-400 / H-401: sheet 3", 12]
+args = [922, 600, "G-403 return on sheet 3", 12]
 
 [[sheets.elements]]
 kind = "line"
@@ -2469,7 +2466,7 @@ args = [45, 475, "Separate room entries", 11]
 
 [[sheets.elements]]
 kind = "text"
-args = [45, 685, "Clean supply only. Returning coolant gas and fuel off-gas do not enter H-601.", 14]
+args = [45, 685, "Clean nitrogen only. G-403 returns coolant gas to B-404 on sheet 3, separate from H-601 and B-602.", 14]
 
 [[sheets.elements]]
 kind = "text"
@@ -2478,3 +2475,19 @@ args = [45, 711, "Branch blocks show required functions, not selected regulators
 [[sheets.elements]]
 kind = "text"
 args = [45, 737, "Detailed gas demand, return handling, controls, pressure protection and penetration seals remain unresolved.", 12]
+
+[[sheets]]
+number = 7
+title = "Coolant control and protection functions"
+subtitle = "Expansion and draining use the same pump and valve positions. The transfer purpose distinguishes the two operating states."
+ports = {}
+
+[[sheets.elements]]
+kind = "control_review"
+args = []
+monitor_y = 145
+control_y = 346
+protection_y = 674
+monitor_widths = [130, 113, 205, 225, 220, 227]
+state_widths = [263, 245, 612]
+state_order = ["normal", "expansion", "contraction", "drain", "refill", "tank_empty", "gas_sweep"]

@@ -602,3 +602,15 @@ With 1 bar(g) at SG tops, suction is **2.246 bar(g)**, discharge **3.823 bar(g)*
 The revised inventory is approximately **452.3 m³**, including **55.1 m³ in all three SG tube banks**. At 890 K, the fixed cold-fill charge requires 478.7 m³, or 526.5 m³ including 10% inventory allowance. The already-selected 8.2 × 16 m storage reservation provides 622.1 m³ working acceptance under existing allowances, leaving 95.6 m³. Tank placement remains pending; the smaller saved Blender tank remains a historical layout envelope.
 
 The shared TOML, P&ID and resolved graphics duty metadata use the checked revision. Existing 2 MW motor reservations and physical equipment/pipe envelopes are retained. Actual SG contact conductance, hydraulic extensions, local coefficients, roughness and pump curves/NPSH remain provisional. No protection setpoints, relief capacity or SG-failure assessment are established. Older Generator sizing and Brayton worksheets remain explicitly historical cases.
+
+## Coolant gas return — D-083
+
+[Sheet 3](pids/coolant-system/README.md#coolant-gas-return) and [Blender scene 15](../../fastSaltModels/docs/coolant-pid-3d.md#coolant-gas-return) use the following connections.
+
+| Line | Connection | Service |
+| --- | --- | --- |
+| N-603 | H-601 → B-401 | Clean nitrogen makeup to coolant preparation |
+| G-400 | H-401 ↔ B-401 | Bidirectional coolant gas connection |
+| G-403 | B-401 → B-404 | Dedicated coolant gas return to the Gas Management and Treatment Building |
+
+B-602 remains the building's clean nitrogen distribution point. B-404 identifies a separate receiving point. The model ends there.

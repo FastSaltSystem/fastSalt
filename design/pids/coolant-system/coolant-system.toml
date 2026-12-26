@@ -8,8 +8,8 @@ model = "../../engineering/coolant-system.toml"
 [document]
 id = "FS-CS"
 title = "WISTR coolant system"
-revision = "B-working"
-date = "14 October 2026"
+revision = "D-working"
+date = "26 December 2026"
 status = "Preliminary - for discussion"
 
 [equipment]
@@ -87,7 +87,7 @@ unresolved_fields = ["volume_m3"]
 
 [boundaries.B-401]
 name = "Coolant salt preparation"
-ports = ["salt_transfer", "coolant_gas", "nitrogen_makeup"]
+ports = ["salt_transfer", "coolant_gas", "nitrogen_makeup", "gas_return"]
 coolant_gas_function = "Common pressure-control station: controlled gas makeup and return; hardware and receiving arrangements unresolved"
 
 [lines]
@@ -705,7 +705,7 @@ name = "Existing nitrogen storage and vaporizer"
 ports = ["gas_supply"]
 
 [boundaries.B-602]
-name = "Off-gas area nitrogen distribution"
+name = "Gas Management and Treatment Building nitrogen distribution"
 ports = ["nitrogen_makeup"]
 
 [boundaries.B-603]
@@ -717,9 +717,24 @@ status = "accepted_for_concept"
 supply = "B-601.gas_supply"
 header = "H-601"
 layout = "Existing outdoor tank/vaporizer; exterior wall rack below low-building roof edges; separate accessible branches into three rooms"
-separation = "Clean nitrogen supply only. Coolant G-400 / H-401 is a separate bidirectional process-gas network; its return does not join H-601. Fuel off-gas remains separate."
+separation = "Clean nitrogen supply only. Coolant G-400 / H-401 is a separate bidirectional process-gas network; G-403 takes return gas to B-404 separately from H-601. Fuel off-gas remains separate."
 branch_function = "Independent exterior isolation, pressure regulation and prevention of process-gas backflow; functional reservations, internal hardware unresolved"
 unresolved_fields = ["flow_demand", "supply_pressure", "branch_pressures", "regulator_selection", "backflow_protection_arrangement", "failure_response", "supports_and_penetration_seals"]
+
+[boundaries.B-404]
+name = "Gas Management and Treatment Building"
+ports = ["coolant_return"]
+status = "Dedicated coolant return interface. Receiving equipment and treatment remain open."
+
+[lines.G-403]
+from = "B-401.gas_return"
+to = "B-404.coolant_return"
+via = []
+flow_direction = "from_to"
+service = "Coolant cover gas return to gas management and treatment"
+sheet = 3
+status = "Dedicated return. Separate from clean nitrogen, fuel off-gas, absorber discharge and emergency relief."
+unresolved_fields = ["bore_mm", "od_mm", "wall_mm", "radial_insulation_mm", "temperature_C", "heated"]
 
 [lines.N-600]
 from = "B-601.gas_supply"
@@ -736,7 +751,7 @@ from = "H-601.offgas"
 to = "B-602.nitrogen_makeup"
 via = []
 flow_direction = "from_to"
-service = "Clean nitrogen to off-gas area"
+service = "Clean nitrogen to Gas Management and Treatment Building"
 sheet = 6
 status = "Owner-selected exterior supply concept; dimensions and pressure unresolved"
 unresolved_fields = ["bore_mm", "od_mm", "wall_mm", "radial_insulation_mm", "temperature_C", "heated"]
@@ -778,3 +793,21 @@ line = "N-603"
 purpose = "Independent exterior nitrogen branch isolation; valve type, actuation and fail position unresolved"
 status = "accepted_for_concept"
 sheet = 6
+
+# Sheet 7 describes existing functions. Sheet 4 owns pump and valve positions.
+[control_review]
+absorber_reference = "FS-AS-005"
+absorber_interface = "Each absorber chamber has a proposed trip switch. Coolant trip inputs, setpoints and interlocks remain open."
+relief_interface = "Each steam generator has a dedicated high-level relief concept. B-501 marks the receiving interface."
+open_items = "Disc sizing, discharge handling and inventory retention remain open. The design takes no relief credit for P-401."
+pressure = "B-401 controls pressure via G-400. N-603 supplies nitrogen. G-403 carries return gas to B-404."
+inventory = "P-401 moves salt between the circuit and TK-401 to adjust levels in the three gas collection vessels."
+
+[control_review.purpose]
+normal = "Keep storage space available between transfers."
+expansion = "Accommodate an increase in coolant volume."
+contraction = "Replace inventory as the coolant contracts."
+drain = "Move the reactor and steam generator inventory into storage."
+refill = "Restore inventory to the reactor and steam generators."
+tank_empty = "Move stored salt to coolant preparation."
+gas_sweep = "Clear residual salt from the tank return line after emptying."

@@ -6,7 +6,7 @@
 
 Each SG has a top gas-collection vessel AC-101–103, with a continuously open salt/gas connection L-101G–103G. Its gas branch G-101–103 and valve V-101G–103G connect to H-401. Closing a gas valve does not isolate its vessel from the SG. Pressure and salt-level indications are included for each vessel; measurement methods remain unselected.
 
-A single functional pressure-control station at coolant preparation supplies and receives gas through G-400. It is intended to hold the common SG bias-pressure band. Makeup and return hardware, receiving arrangements, pressure band, mode transitions and independent overpressure protection are not yet designed. This is the coolant gas system, separate from fuel off-gas treatment.
+A single functional pressure-control station at coolant preparation supplies and receives gas through G-400. It is intended to hold the common SG bias-pressure band. N-603 supplies makeup nitrogen. G-403 takes returning gas from B-401 to B-404 in the Gas Management and Treatment Building ([D-083](../../../decisions/index.md#d-083--coolant-gas-return)). The receiving equipment, pressure band, mode transitions and independent overpressure protection remain open. This is the coolant gas system, separate from fuel off-gas treatment.
 
 G-401 is removed. TK-401 uses G-402 / V-402G for both gas admission and return through H-401 / G-400. During tank emptying and gas sweep the three SG gas valves are closed. Tank pressurization settings are not assumed equal to the normal SG bias pressure.
 

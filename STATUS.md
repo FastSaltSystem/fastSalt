@@ -1,5 +1,13 @@
 # Project status and next work
 
+## Coolant gas return — 26 December 2026
+
+[Coolant P&ID Sheet 3](design/pids/coolant-system/README.md#coolant-gas-return) and [Blender scene 15](../fastSaltModels/docs/coolant-pid-3d.md#coolant-gas-return) now show G-403 from coolant preparation to a dedicated receiving point in the Gas Management and Treatment Building. [D-083](decisions/index.md#d-083--coolant-gas-return) leaves treatment and recovery open.
+
+## Coolant control and protection — 26 December 2026
+
+[Coolant P&ID Sheet 7](design/pids/coolant-system/README.md#control-and-protection-functions) groups the instruments, explains the seven operating states and references the coolant relief and absorber trip drawings. [D-082](decisions/index.md#d-082--coolant-control-and-protection-sheet) retains the existing control assumptions and records the worksheet source review.
+
 ## Absorber control and protection — 26 December 2026
 
 [Revision E of the absorber P&ID](design/pids/absorber-system/README.md#control-and-protection-functions) shows one proposed high-temperature trip per chamber on sheet 1. Sheet 5 lists all twelve switch and valve pairs, the supervisory commands and the proposed response to loss of valve power. See [D-081](decisions/index.md#d-081--absorber-temperature-switches-and-control-functions).
