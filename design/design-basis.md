@@ -491,3 +491,19 @@ With 1 bar(g) at SG tops, suction is **2.246 bar(g)**, discharge **3.823 bar(g)*
 The revised inventory is approximately **452.3 m³**, including **55.1 m³ in all three SG tube banks**. At 890 K, the fixed cold-fill charge requires 478.7 m³, or 526.5 m³ including 10% inventory allowance. The already-selected 8.2 × 16 m storage reservation provides 622.1 m³ working acceptance under existing allowances, leaving 95.6 m³. Tank placement remains pending; the smaller saved Blender tank remains a historical layout envelope.
 
 The shared TOML, P&ID and resolved graphics duty metadata use the checked revision. Existing 2 MW motor reservations and physical equipment/pipe envelopes are retained. Actual SG contact conductance, hydraulic extensions, local coefficients, roughness and pump curves/NPSH remain provisional. No protection setpoints, relief capacity or SG-failure assessment are established. Older Generator sizing and Brayton worksheets remain explicitly historical cases.
+
+## Absorber reservoir location — D-078, 26 December 2026
+
+For the [Revision B absorber review](pids/absorber-system/README.md), the twelve salt reservoirs in the hot plenum replace the earlier external layout. The catwalk still carries the gas modules. Each reservoir body occupies a 0.680 m diameter by 0.890 m high envelope between Z = −3.00 and −2.11 m. Only the two 25 mm OD process gas lines per circuit pass through the spider. Each 50 mm OD salt line stays inside the vessel and turns upward at the chamber underside. These low points are intentional. See [the geometry basis](engineering/absorber-system.toml) and [D-078](../decisions/index.md#d-078--hot-plenum-absorber-reservoirs-and-bottom-connections).
+
+## Individual maintenance connections — D-079, 26 December 2026
+
+Revision C adds one maintenance line per chamber through each spider plug alongside the gas tubes. Each line ends at its own external valve and capped connection. The [Blender model](../fastSaltModels/docs/plenum-reservoirs.md#individual-maintenance-ports) uses a 25 mm OD placeholder and provisional inner A and outer B tag locations. The Hurmet capacity screen remains on Revision B.
+
+## Reservoir maintenance connections — D-080, 26 December 2026
+
+[Revision D](pids/absorber-system/README.md) supersedes the maintenance line location in D-079. Each L-M line starts at a dedicated reservoir bottom socket and passes through the spider plug to the same individual valve and capped port. Each 50 mm transfer line retains its own reservoir socket and chamber-bottom connection. The [Blender variant](../../fastSaltModels/docs/plenum-reservoirs.md#individual-maintenance-ports) retains the provisional 25 mm maintenance tube OD and A/B assignment.
+
+## Absorber control functions — D-081, 26 December 2026
+
+[Revision E](pids/absorber-system/README.md#control-and-protection-functions) records one proposed high-temperature switch per chamber. Sheet 5 lists which gas-routing valve each switch would de-energize. Inject is the intended position on loss of valve power. The drawing establishes tag assignments only. Sensor locations, setpoints and protection performance remain open.

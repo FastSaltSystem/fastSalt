@@ -1182,6 +1182,28 @@ Preserve selected existing P&ID PDFs, SVG sheets, registers and checks in `fastS
 
 No new engineering analysis, geometry, university-paper redistribution or license selection is introduced. Hurmet worksheets remain editable sources; their interactive local HTML views are not claimed to work on GitHub. See the [public results index](../results/README.md).
 
+## D-078 — Hot-plenum absorber reservoirs and bottom connections
+
+26 December 2026. The project owner accepted the [bottom-feed layout in fastSaltModels b5812b2](https://github.com/FastSaltSystem/fastSaltModels/blob/b5812b2/docs/plenum-reservoirs.md). This replaces the external reservoir location and continuous descent preference of D-037 for the absorber review. The twelve gas modules stay on the catwalk. Twelve reservoirs sit inside the vessel beneath the spider. The gas pairs cross the spider and the salt lines remain inside. The final turns into the chamber undersides intentionally leave low points below the core.
+
+[Revision B](../design/pids/absorber-system/README.md) retains the D-070 chamber charges and D-071 gas services. The [Hurmet screen](../calculations/reactor/Absorber%20capacity%20and%20gas%20modules%20-%20Hurmet.md) now uses the measured reservoir elevations and bounding cylinders. The computed combined gas volumes exceed the existing lower cylinder in each case. Module packaging and the thermal assumptions remain open. No new timing result or equipment sizing decision follows from this geometry change.
+
+## D-079 — Individual absorber salt maintenance connections
+
+26 December 2026. The owner selected separate fill and drain access for major maintenance because the expected quantities are small and servicing is infrequent. [Absorber P&ID Revision C](../design/pids/absorber-system/README.md) adds one bidirectional line per chamber through its spider plug to an external isolation valve and an individual connection port. The twelve ports have no common salt manifold.
+
+This changes the gas-only plug depiction in D-078 for the P&ID. The original reservoir line stays inside the vessel. Normally closed is a drawing assumption. The Blender variant and the Hurmet inventory still reflect Revision B.
+
+D-080 supersedes the chamber-bottom location for maintenance.
+
+## D-080 — Reservoir maintenance connections
+
+26 December 2026. The owner requested separate maintenance connections on the twelve hot-plenum reservoir bottoms in the [P&ID](../design/pids/absorber-system/README.md) and [Blender model](../../fastSaltModels/docs/plenum-reservoirs.md#individual-maintenance-ports). Each L-M line retains its individual external isolation valve and capped port through the same spider plug. The existing 50 mm lines still connect the reservoirs to the chamber undersides. Revision D removes the extra maintenance sockets at the chambers and their passages in the fixed supports. The capacity screen and operating states are unchanged. Complete drainage remains unverified.
+
+## D-081 — Absorber temperature switches and control functions
+
+26 December 2026. The owner requested a high-temperature switch for each absorber chamber and a separate control and protection sheet. [Absorber P&ID Revision E](../design/pids/absorber-system/README.md#control-and-protection-functions) shows the proposed switch interrupting power to its corresponding gas-routing valve, with Inject as the intended de-energized position. Sheet 5 distinguishes this trip from supervisory commands and lists the twelve assignments. Reservoir temperature transmitters remain separate. Sensor placement, trip settings, control implementation and verification of response and independence remain open. This revision leaves the piping, capacity calculations and 3D model unchanged.
+
 ## Proposals not yet adopted
 
 - Extending the D-052 resolved assembly definition to additional plant systems and qualified analysis adapters.
