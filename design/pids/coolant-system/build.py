@@ -128,8 +128,22 @@ def validate(model, layout):
         require(len(paths)==1, f'{sg}: needs exactly one dedicated relief path')
         tags=[tag for tag,l in model['lines'].items() if l['from']==sg+'.relief_high']
         require(sum(d['line']==tags[0] for d in model['relief_devices'].values())==1, f'{sg}: needs one relief device')
+    # Shared building, separate process and clean-supply ports.
+    for tag,source,target,direction in (
+        ('G-403','B-401.gas_return','B-404.coolant_return','from_to'),
+        ('G-400','H-401.preparation','B-401.coolant_gas','bidirectional'),
+        ('N-603','H-601.coolant','B-401.nitrogen_makeup','from_to')):
+        item=model['lines'].get(tag,{})
+        require((item.get('from'),item.get('to'),item.get('flow_direction'))==
+                (source,target,direction) and not item.get('via'), f'{tag}: gas interface mismatch')
+    for end in ('B-401.gas_return','B-404.coolant_return'):
+        require([k for k,v in model['lines'].items() if end in (v['from'],v['to'])]==['G-403'],
+                f'{end}: shared coolant return port')
     ctx = context(model); seen_inst=[];seen_valves=[];seen_relief=[];seen_routes=[]
-    allowed = {'rect','text','line','circle','arrow','valve','instrument','pump','route','rupture_disc'}
+    review_sheets = [s['number'] for s in layout['sheets'] for e in s['elements']
+                     if e['kind']=='control_review']
+    require(review_sheets==[7], 'Sheet 7: expected one control and protection review')
+    allowed = {'control_review','rect','text','line','circle','arrow','valve','instrument','pump','route','rupture_disc'}
     require([s['number'] for s in layout['sheets']] == list(range(1,len(layout['sheets'])+1)), 'Sheet numbers must be consecutive from 1')
     for sheet in layout['sheets']:
         anchors = sheet['ports']
@@ -148,6 +162,8 @@ def validate(model, layout):
             require(e['kind'] in allowed, f'Unknown layout element: {e["kind"]}')
             expand(e, ctx)  # All dynamic labels must resolve before any files are written.
             kind=e['kind'];tag=e.get('tag')
+            if kind=='control_review':
+                control_rows(model,e)
             if kind in ('instrument','valve','rupture_disc'):
                 group={'instrument':'instruments','valve':'valves','rupture_disc':'relief_devices'}[kind]
                 require(tag in model[group], f'Unknown {kind}: {tag}')
@@ -246,6 +262,87 @@ def write_registers(model, output):
             'gas_top_pressure_bar_g','suction_pressure_bar_g','discharge_pressure_bar_g','bottom_pressure_bar_g']
     register(output,'equipment.csv',fields,[{'tag':tag,**{k:item.get(k,'') for k in fields[1:]}} for tag,item in model['equipment'].items()])
 
+def control_rows(model, layout):
+    """Reference existing tags without adding instruments or assigning trip logic."""
+    def tags(group, *names):
+        for name in names:
+            if name not in model[group]:
+                raise ModelError(f'Sheet 7: unknown {group} reference {name}')
+        return '  /  '.join(names)
+
+    review = model['control_review']
+    states = model['operating_states']
+    order = layout['state_order']
+    if len(order) != len(states) or set(order) != set(states) or set(order) != set(review['purpose']):
+        raise ModelError('Sheet 7: each operating state needs exactly one purpose and row')
+    if any(not text.strip() for text in review['purpose'].values()):
+        raise ModelError('Sheet 7: missing operating purpose')
+    monitoring = []
+    for i in (101, 102, 103):
+        monitoring.append([
+            tags('equipment', f'P-{i}'),
+            tags('instruments', f'FT-{i}'),
+            tags('instruments', f'TT-{i}H', f'TT-{i}C'),
+            tags('instruments', f'PT-{i}S', f'PT-{i}D'),
+            tags('equipment', f'AC-{i}'),
+            tags('instruments', f'PT-{i}G', f'LT-{i}G')])
+    storage = tags('instruments', 'LT-401', 'PT-402', 'TT-402')
+    transfer = tags('instruments', 'TT-401', 'PT-401D')
+    discs = tags('relief_devices', *model['high_level_relief']['devices'])
+    if set(model['high_level_relief']['devices']) != set(model['relief_devices']):
+        raise ModelError('Sheet 7: relief references disagree with sheet 5')
+    purposes = [[states[k]['name'], states[k]['pump_P401'].capitalize(),
+                 review['purpose'][k]] for k in order]
+    return monitoring, storage, transfer, purposes, discs
+
+
+def draw_control_review(d, model, layout):
+    monitoring, storage, transfer, purposes, discs = control_rows(model, layout)
+    review = model['control_review']
+
+    def heading(y, name, pages, color):
+        d.rect(40,y-14,6,17,color,color)
+        d.text(57,y,name,16,color,True)
+        d.text(1160,y,pages,12,color,True,'end')
+
+    def table(y, widths, labels, rows, height):
+        for i,row in enumerate([labels]+rows):
+            x=40
+            for width,text in zip(widths,row,strict=True):
+                fill = '#e5edf2' if i==0 else ('#f4f7f9' if i%2 else 'white')
+                d.rect(x,y,width,height,fill,'#cbd8df')
+                d.text(x+10,y+height/2+4,text,12,INK,i==0)
+                x+=width
+            y+=height
+
+    y=layout['monitor_y']
+    heading(y,'Monitoring','Sheets 1, 2 and 3',INK)
+    table(y+14,layout['monitor_widths'],
+          ['Leg pump','Flow','Hot / cold temperature','Suction / discharge pressure',
+           'Gas collection vessel','Gas pressure / salt level'],monitoring,28)
+    d.text(40,y+150,'Storage tank TK-401',13,INK,True)
+    d.text(197,y+150,storage+'   (level, pressure, temperature)',12)
+    d.text(648,y+150,'Transfer lines',13,INK,True)
+    d.text(760,y+150,transfer+'   (temperature, storage-side pressure)',12)
+
+    y=layout['control_y']
+    heading(y,'Control','Sheets 2, 3, 4 and 6',COLD)
+    for dy,title,key in [(25,'Gas pressure','pressure'),(46,'Salt inventory','inventory')]:
+        d.text(40,y+dy,title,13,COLD,True)
+        d.text(176,y+dy,review[key],13)
+    table(y+60,layout['state_widths'],['Operating state (sheet 4)','P-401 direction or status','Purpose'],purposes,25)
+    d.text(40,y+283,'Sheet 4 lists valve positions. Transfer triggers, automatic commands and level targets remain open.',12,MUTED)
+
+    y=layout['protection_y']
+    heading(y,'Protection','Coolant sheet 5   /   Absorber sheet 5',HOT)
+    d.text(40,y+26,'High-level relief',13,HOT,True)
+    d.text(240,y+26,discs,13,INK,True)
+    d.text(40,y+49,review['relief_interface'],13)
+    d.text(40,y+70,review['open_items'],13)
+    d.text(40,y+103,review['absorber_reference'],13,HOT,True)
+    d.text(157,y+103,review['absorber_interface'],13)
+
+
 def render(model, layout, output):
     global PDF, OUTPUT, DOC, W, H, SHEET_COUNT
     SHEET_COUNT=len(layout['sheets'])
@@ -258,7 +355,9 @@ def render(model, layout, output):
         d=Drawing(sheet['number'],expand(sheet['title'],ctx),expand(sheet['subtitle'],ctx))
         for raw in sheet['elements']:
             e=expand(raw,ctx);kind=e['kind'];a=e['args'];style=e.get('style',{})
-            if kind=='instrument':
+            if kind=='control_review':
+                draw_control_review(d,model,e)
+            elif kind=='instrument':
                 tag=e['tag'];kind_code,number=tag.split('-',1)
                 d.inst(a[0],a[1],kind_code,number,a[2],a[3],color=PROP if model['instruments'][tag]['status']=='proposed' else INK,**style)
             elif kind=='valve':d.valve(*a,e['tag'],color=PROP if model['valves'][e['tag']]['status']=='proposed' else INK,**style)

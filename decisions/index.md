@@ -1204,6 +1204,14 @@ D-080 supersedes the chamber-bottom location for maintenance.
 
 26 December 2026. The owner requested a high-temperature switch for each absorber chamber and a separate control and protection sheet. [Absorber P&ID Revision E](../design/pids/absorber-system/README.md#control-and-protection-functions) shows the proposed switch interrupting power to its corresponding gas-routing valve, with Inject as the intended de-energized position. Sheet 5 distinguishes this trip from supervisory commands and lists the twelve assignments. Reservoir temperature transmitters remain separate. Sensor placement, trip settings, control implementation and verification of response and independence remain open. This revision leaves the piping, capacity calculations and 3D model unchanged.
 
+## D-082 — Coolant control and protection sheet
+
+26 December 2026. The owner requested a companion to absorber Sheet 5. [Coolant Sheet 7](../design/pids/coolant-system/README.md#control-and-protection-functions) groups monitoring, control and protection functions and explains why similar equipment states serve different purposes. Sheet 4 remains the source drawing for pump and valve positions. The absorber reference assigns no coolant signal to a trip. The [revision record](../design/pids/coolant-system/REVISIONS.md#c-working--control-and-protection-functions--d-082) documents the review of six reformatted worksheets and their refreshed hashes. Adopted engineering values, physical routes and instrument tags remain unchanged.
+
+## D-083 — Coolant gas return
+
+26 December 2026. The owner requested a return from coolant preparation and renamed the Off-gas Treatment Building the **Gas Management and Treatment Building**. [P&ID Revision D](../design/pids/coolant-system/README.md#coolant-gas-return) and the [site model](../../fastSaltModels/docs/coolant-pid-3d.md#coolant-gas-return) show G-403 from B-401 to B-404. The new receiving point belongs to the coolant system. It shares a building with other gas services but has no modeled connection to nitrogen distribution, fuel off-gas, absorber discharge or emergency relief. The exterior route is a layout assumption. Treatment and recovery equipment remain open.
+
 ## Proposals not yet adopted
 
 - Extending the D-052 resolved assembly definition to additional plant systems and qualified analysis adapters.

@@ -8,6 +8,47 @@ class ModelWorkflowTests(unittest.TestCase):
         self.model=build.load(build.ROOT/'coolant-system.toml')
         self.layout=build.load(build.ROOT/'layout.toml')
 
+    def test_return_cannot_join_clean_nitrogen(self):
+        self.model['lines']['G-403']['to']='B-602.nitrogen_makeup'
+        with self.assertRaisesRegex(build.ModelError,'G-403: gas interface'):
+            build.validate(self.model,self.layout)
+
+    def test_return_is_outgoing_and_process_header_stays_bidirectional(self):
+        for tag,direction in [('G-403','bidirectional'),('G-400','from_to')]:
+            model=copy.deepcopy(self.model)
+            model['lines'][tag]['flow_direction']=direction
+            with self.assertRaisesRegex(build.ModelError,tag):
+                build.validate(model,self.layout)
+
+    def test_control_review_uses_existing_measurements_and_pump_states(self):
+        self.model['operating_states']['expansion']['pump_P401']='test direction'
+        build.validate(self.model,self.layout)
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)
+            build.render(self.model,self.layout,out)
+            svg=(out/'FS-CS-007.svg').read_text()
+            self.assertIn('Test direction',svg)
+            for tag in self.model['instruments']:
+                self.assertIn(tag,svg)
+            for tag in self.model['relief_devices']:
+                self.assertIn(tag,svg)
+            self.assertIn('FS-AS-005',svg)
+
+    def test_missing_state_purpose_rejected(self):
+        del self.model['control_review']['purpose']['gas_sweep']
+        with self.assertRaisesRegex(build.ModelError,'exactly one purpose'):
+            build.validate(self.model,self.layout)
+
+    def test_duplicate_review_state_rejected(self):
+        self.layout['sheets'][6]['elements'][0]['state_order'].append('normal')
+        with self.assertRaisesRegex(build.ModelError,'exactly one purpose'):
+            build.validate(self.model,self.layout)
+
+    def test_missing_control_review_rejected(self):
+        self.layout['sheets'].pop()
+        with self.assertRaisesRegex(build.ModelError,'control and protection review'):
+            build.validate(self.model,self.layout)
+
     def test_temperature_edit_reaches_drawing_and_register(self):
         self.model['lines']['L-101']['temperature_C']=610
         build.validate(self.model,self.layout)
