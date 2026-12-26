@@ -1,5 +1,21 @@
 # Project status and next work
 
+## Absorber control and protection — 26 December 2026
+
+[Revision E of the absorber P&ID](design/pids/absorber-system/README.md#control-and-protection-functions) shows one proposed high-temperature trip per chamber on sheet 1. Sheet 5 lists all twelve switch and valve pairs, the supervisory commands and the proposed response to loss of valve power. See [D-081](decisions/index.md#d-081--absorber-temperature-switches-and-control-functions).
+
+## Reservoir maintenance connections — 26 December 2026
+
+D-080 moves all twelve maintenance lines to the bottoms of the hot-plenum reservoirs. See [absorber P&ID Revision D](design/pids/absorber-system/README.md) and [Blender scenes 13 and 14](../fastSaltModels/docs/plenum-reservoirs.md#individual-maintenance-ports). The 50 mm lines still connect to the chamber bottoms. The capacity worksheet excludes maintenance line inventory.
+
+## Absorber salt maintenance connections — 26 December 2026
+
+D-079 adds twelve individual chamber-bottom lines through the spider plugs to external valves and fill/drain ports in [absorber P&ID Revision C](design/pids/absorber-system/README.md). These connections are for major maintenance. D-080 supersedes the chamber-bottom maintenance connections. The capacity worksheet still uses Revision B.
+
+## Absorber reservoir relocation — 26 December 2026
+
+D-078 updates the [absorber P&ID and Hurmet worksheet](design/pids/absorber-system/README.md) to match the Blender bottom-feed variant. The twelve reservoirs are inside the hot plenum. Their gas modules remain on the catwalk. The revised capacity screen exceeds the lower module cylinder in all four cases. Module fit remains open. The October review snapshot is unchanged.
+
 ## Hurmet units and compact display — 20 October 2026
 
 The 29 working Hurmet worksheets now use explicit dimensional quantities, readable pressure units, an early `format = "h3"` cell and `%%` result display. Generators and numerical checkers preserve this convention. High-precision before/after comparisons and the existing worksheet checks confirm unchanged numerical results after unit conversion. Archived revisions and published study snapshots remain unchanged. See the [display check](calculations/hurmet-display-check.md).
