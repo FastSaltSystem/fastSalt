@@ -2,7 +2,31 @@
 
 **Public drawing:** [15 October review snapshot](../../../results/2026-10-15/README.md#coolant). Links into `outputs/` below refer to local builds and are not hosted on GitHub.
 
-## Coolant gas return
+## Six steam generators in three circuits
+
+**Revision E-working, 28 December 2026.** Open the [seven-sheet PDF](outputs/current/WISTR-coolant-PID.pdf) or [circulation sheet](outputs/current/FS-CS-001.svg). The [gallery study](../../../calculations/steam-generator/gallery-reflow.md) supplies the pump estimates. See [D-087](../../../decisions/index.md#d-087--paired-steam-generator-gallery).
+
+| Blender units | Reactor ports | Pump | Hot / cold headers | Generators |
+| --- | --- | --- | --- | --- |
+| A1, A2 | H1, C1 | P-101 | H-101, H-201 | SG-101A, SG-101B |
+| B1, B2 | H2, C2 | P-102 | H-102, H-202 | SG-102A, SG-102B |
+| C1, C2 | H3, C3 | P-103 | H-103, H-203 | SG-103A, SG-103B |
+
+Each pair shares a 1,425 mm hot header and a 1,425 mm cold header. The twelve 1,000 mm branches carry suffixes A and B. Both cold branches join before the pump suction. The 250 MWth per generator is an equal allocation of the 500 MWth circuit target. Pump loads use the normal steam case. Local gauge pressures and inventory from the compact layout need a separate review.
+
+Each generator retains its own top gas vessel, isolation valve, level and pressure indication on Sheet 3 and dedicated relief path on Sheet 5. The six gas valves follow the same position in each existing mode on Sheet 4. Sheet 7 lists both vessels per pump. FT-101 through FT-103 measure total flow per pair. The six cold salt outlet transmitters (TT-101AC, TT-101BC and their counterparts for circuits 102 and 103) measure temperature upstream of the return headers. TT-101C through TT-103C still measure mixed return temperatures at pump discharge. Sheet 7 groups the two outlet measurements by pump. A temperature difference alone does not quantify flow sharing. Individual branch balancing, isolation and relief destinations remain open. Steam and feedwater arrows mark the boundary with the power cycle.
+
+The default build uses [coolant-gallery.toml](coolant-gallery.toml) and [gallery-layout.toml](gallery-layout.toml). The latter reuses Sheets 2 and 6 from the compact layout. For a comparison against an existing Blender export, run the following from this directory.
+
+```sh
+python3 build.py --check --gallery-routes ../../../../fastSaltModels/outputs/sg-gallery-branches/routes.json
+```
+
+To rebuild the earlier compact layout separately, run `python3 build.py --model coolant-system.toml --layout layout.toml --output outputs/compact`. This preserves the earlier view used by the original installation and inventory tools.
+
+## Previous revisions
+
+### Coolant gas return
 
 **Revision D-working, 26 December 2026.** [Sheet 3](outputs/current/FS-CS-003.svg) shows G-403 in purple from B-401 in coolant preparation to B-404 in the Gas Management and Treatment Building. G-400 still carries coolant gas in either direction. [Sheet 6](outputs/current/FS-CS-006.svg) shows the separate clean nitrogen supply. [Sheet 7](outputs/current/FS-CS-007.svg) identifies each connection.
 
@@ -37,13 +61,13 @@ The PDF and SVGs are deliberate review snapshots retained with their source. Tem
 
 ## Working source and draft history
 
-The current P&ID view source is [coolant-system.toml](coolant-system.toml). It imports main circulation equipment, connections and quantities from the [shared engineering model](../../engineering/README.md). Storage/transfer, instrumentation and valve proposals remain local. The independent [layout.toml](layout.toml) holds page coordinates, routes, label positions and explanatory captions. [build.py](build.py) validates both files and generates the PDF, SVGs and CSV registers. Markdown remains the explanation and review record. No engineering arrangement changed during this migration.
+The gallery P&ID view source is [coolant-gallery.toml](coolant-gallery.toml). It imports main circulation equipment, connections and quantities from the [shared engineering model](../../engineering/README.md). Storage/transfer, instrumentation and valve proposals remain local. The independent [gallery-layout.toml](gallery-layout.toml) holds page coordinates, routes, label positions and explanatory captions. [build.py](build.py) validates both files and generates the PDF, SVGs and CSV registers. Markdown remains the explanation and review record. No engineering arrangement changed during this migration.
 
 | Edit | File |
 | --- | --- |
 | Main circulation equipment, ports, connections, case inputs and dimensions | `../../engineering/coolant-system.toml` |
-| Storage/transfer, measurement intent, proposal status and shared item sheet assignments | `coolant-system.toml` |
-| Symbol locations, route points, drawing captions and label placement | `layout.toml` |
+| Storage/transfer, measurement intent, proposal status and shared item sheet assignments | `coolant-gallery.toml` |
+| Symbol locations, route points, drawing captions and label placement | `gallery-layout.toml` |
 | Reasons, assumptions, open decisions and reviewer notes | `README.md` |
 | Milestone history | `REVISIONS.md` |
 | Rendering or validation behavior | `build.py` |
@@ -57,7 +81,7 @@ heated = true
 unresolved_fields = ["bore_mm", "wall_mm", "temperature_C"]
 ```
 
-An assigned field cannot also appear in `unresolved_fields`; the loader rejects that conflict. This convention is specific to our model, not a TOML language feature. An endpoint such as `SG-101.salt_outlet` identifies equipment and its declared port. A line's `via = ["P-101"]` means the route enters the pump suction and leaves its discharge. This is connectivity, not a hydraulic solver. No Hurmet calculation has been translated or replaced.
+An assigned field cannot also appear in `unresolved_fields`; the loader rejects that conflict. This convention is specific to our model, not a TOML language feature. An endpoint such as `SG-101A.salt_outlet` identifies equipment and its declared port. A line's `via = ["P-101"]` means the route enters the pump suction and leaves its discharge. This is connectivity, not a hydraulic solver. No Hurmet calculation has been translated or replaced.
 
 Instrument `on` fields reference a line or equipment item; their descriptive `location` and `purpose` remain reviewable text. Valve and instrument status is `proposed` or `accepted_for_concept`. Neither means installed or qualified. Proposal symbols are amber; accepted concept symbols use the normal drawing color.
 
@@ -77,7 +101,7 @@ python3 -m venv .venv
 
 Run these commands from this directory. Builds default to `outputs/current/`, already excluded by the repository's `outputs/` ignore rule. Each build includes a manifest with hashes of its model, layout, renderer, shared engineering model/adapter and referenced worksheets. Use `--model`, `--layout` and `--output` for a separate experiment; `--check` validates without writing anything. The root output directory is rejected to protect the existing Revision A files.
 
-Validation rejects duplicate TOML tables/keys, unknown equipment ports, missing required line fields, inconsistent bore/wall/OD values, omitted instruments or valves, and coolant routes or taps that disagree with the model. Eleven regression checks exercise those editing risks and confirm that an edited temperature reaches both the SVG and CSV.
+Validation rejects duplicate TOML tables/keys, unknown equipment ports, missing required line fields, inconsistent bore/wall/OD values, omitted instruments or valves, and coolant routes or taps that disagree with the model. Regression checks exercise those editing risks and confirm that an edited temperature reaches both the SVG and CSV.
 
 ### Review milestones
 
@@ -86,7 +110,7 @@ Validation rejects duplicate TOML tables/keys, unknown equipment ports, missing 
 3. When a draft is ready to preserve, set its revision/date in the model and create a new `revisions/rev-B/` (or subsequent revision) directory. Keep copies of the view and shared model TOML, shared loader, layout TOML, renderer, requirements, review notes, calculation revisions/recoverable references, reference manifest and generated drawings/registers together. Never overwrite an earlier named revision.
 4. Record the revision and change summary in `REVISIONS.md`, then commit the reviewed source and deliberate snapshot together when requested.
 
-The existing Revision A deliverables remain at the package root for stable links. Their original renderer and a hash manifest are retained in `revisions/rev-A/`. The current source is labeled **B-working** to distinguish a regenerable working draft from that preserved package. The earlier YAML model, layout, renderer and dependencies are archived in [the YAML source snapshot](revisions/yaml-source-2026-10-13/README.md). The working renderer now uses TOML only. No engineering values or drawing contents changed, and no commit was made by this format migration.
+The existing Revision A deliverables remain at the package root for stable links. Their original renderer and a hash manifest are retained in `revisions/rev-A/`. The current source is labeled **E-working** to distinguish a regenerable working draft from that preserved package. The earlier YAML model, layout, renderer and dependencies are archived in [the YAML source snapshot](revisions/yaml-source-2026-10-13/README.md). The working renderer now uses TOML only. No engineering values or drawing contents changed, and no commit was made by this format migration.
 
 ## How to read the drawing
 
@@ -94,13 +118,17 @@ Solid lines are established process connections. Red identifies hot circulating 
 
 Instrument letters are defined in the sheet legend. The public [ISA5.1 scope and purpose](https://www.isa.org/standards-and-publications/isa-standards/isa-standards-committees/isa5-1) provides background on consistent instrument identification. This drawing uses simplified project notation and does not claim compliance with the full standard. It assigns no control loops, interlocks, alarm/trip settings, safety classification, actuator selection or valve fail positions.
 
-The reactor rectangle is a functional boundary. Alternating hot and cold ports down its right edge do not represent nozzle elevations. H1-H3 connect to the shared internal hot plenum; C1-C3 connect to the shared downcomer. There is no external common salt header. The internal route is downcomer, bottom plenum, bottom reflector/core coolant tubes/top reflector, hot plenum. Fuel is separate from this coolant.
+The reactor rectangle is a functional boundary. Alternating hot and cold ports down its right edge do not represent nozzle elevations. H1-H3 connect to the shared internal hot plenum; C1-C3 connect to the shared downcomer. Each external salt header serves just one pair. The internal route is downcomer, bottom plenum, bottom reflector/core coolant tubes/top reflector, hot plenum. Fuel is separate from this coolant.
 
-Each cold leg runs from the steam generator into the bottom of its main pump and from the pump discharge to the reactor. L-201/202/203 each cover the complete cold route, on both sides of a pump; a later line-class/pressure-boundary issue should split these into segments. SG secondary connections identify the power-cycle boundary only. Secondary instrumentation, air passages and emergency cooling circuits are outside this first sheet's scope.
+Each common cold leg runs from the pair’s return header into the bottom of its main pump and from the pump discharge to the reactor. L-201/202/203 each cover the complete cold route, on both sides of a pump; a later line-class/pressure-boundary issue should split these into segments. SG secondary connections identify the power-cycle boundary only. Secondary instrumentation, air passages and emergency cooling circuits are outside this first sheet's scope.
 
-Sheet 2 now shows P-401 as an owner-specified reversible positive-displacement pump (D-054). The same L-401/L-402 connection drains reactor coolant to storage and returns it during refill. Its physical pump ports are named `reactor_side` and `storage_side`: suction/discharge roles exchange with direction. Paired opposing arrows show bidirectional lines; `PD` labels the pump concept. D-055 adds G-401 from preparation to the tank top. A single bottom branch L-404 joins L-402 and reversible L-403 at J-401, the intended low-point tee. Tank pressure sends coolant back to preparation; after the tank empties, gas follows that same bottom branch and L-403. See [the operating-state record](operating-states.md). This does not establish complete SG/low-point drainage, venting or isolation/protection arrangements. PT-401D retains its existing tag but observes the storage-side port, which is suction during refill.
+Sheet 2 now shows P-401 as an owner-specified reversible positive-displacement pump (D-054). The same L-401/L-402 connection drains reactor coolant to storage and returns it during refill. Its physical pump ports are named `reactor_side` and `storage_side`: suction/discharge roles exchange with direction. Paired opposing arrows show bidirectional lines; `PD` labels the pump concept. G-402 connects the tank top to H-401. A single bottom branch L-404 joins L-402 and reversible L-403 at J-401, the intended low-point tee. Tank pressure sends coolant back to preparation; after the tank empties, gas follows that same bottom branch and L-403. See [the operating-state record](operating-states.md). This does not establish complete SG/low-point drainage, venting or isolation/protection arrangements. PT-401D retains its existing tag but observes the storage-side port, which is suction during refill.
 
-## Equipment identification
+## Historical compact layout and earlier engineering decisions
+
+The following records describe the earlier three-generator configuration. For current assignments see the gallery table above.
+
+### Equipment identification
 
 These stable shared IDs leave Blender object names intact. SG/P-101, 102 and 103 map to graphics pairs 1, 2 and 3 at 180°, 60° and 300°. Main circulation data now feeds both views (D-053); changes appear after rebuilding. Other systems remain outside this migration.
 

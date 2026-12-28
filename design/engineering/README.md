@@ -1,5 +1,9 @@
 # Shared coolant engineering model
 
+**Gallery view, 28 December 2026.** The [current P&ID](../pids/coolant-system/coolant-gallery.toml) selects the gallery variant. The shared `gallery.circuits` entries map three compact legs to six units and their headers. The adapter inherits main dimensions, temperatures, efficiencies and circuit flows. Gallery-specific bores, pump rises, inlet density and core loss come from the branch and reflow worksheets. The pump powers use the new differential head. The compact pressure profile, inventory and old 3D coverage counts do not apply to the gallery.
+
+## Compact layout
+
 13 October 2026 — D-053. The main coolant system now has one engineering source consumed by the P&ID and graphics. This is the first shared system, not a whole-plant or solver model.
 
 Start with [coolant-system.toml](coolant-system.toml). Its seven components, named ports and six process connections describe R-101, SG-101–103 and P-101–103. Cold connections include pump suction and discharge; the graphics expands each into two physical pipe segments. Stable tags identify the same equipment across views.

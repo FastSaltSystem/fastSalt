@@ -1,20 +1,20 @@
 # Coolant operating states — working concept
 
-14 October 2026. Owner-selected arrangement, consolidated in D-057. This is a draft flow-path/state record, not an operating procedure. D-059 sets an approximate normal pressure target; pressure bands, vessel volumes, transfer triggers, instrumentation technology and protection remain unresolved.
+28 December 2026. Six-generator application of the owner-selected arrangement, consolidated in D-057. This is a draft flow-path/state record, not an operating procedure. D-059 sets an approximate normal pressure target; pressure bands, vessel volumes, transfer triggers, instrumentation technology and protection remain unresolved.
 
 ## Gas collection and pressure control
 
-Each SG has a top gas-collection vessel AC-101–103, with a continuously open salt/gas connection L-101G–103G. Its gas branch G-101–103 and valve V-101G–103G connect to H-401. Closing a gas valve does not isolate its vessel from the SG. Pressure and salt-level indications are included for each vessel; measurement methods remain unselected.
+Each SG has a top gas-collection vessel AC-101A through AC-103B, with a continuously open salt/gas connection L-101AG through L-103BG. Its gas branch G-101A through G-103B and valve V-101AG through V-103BG connect to H-401. Closing a gas valve does not isolate its vessel from the SG. Pressure and salt-level indications are included for each vessel; measurement methods remain unselected.
 
 A single functional pressure-control station at coolant preparation supplies and receives gas through G-400. It is intended to hold the common SG bias-pressure band. N-603 supplies makeup nitrogen. G-403 takes returning gas from B-401 to B-404 in the Gas Management and Treatment Building ([D-083](../../../decisions/index.md#d-083--coolant-gas-return)). The receiving equipment, pressure band, mode transitions and independent overpressure protection remain open. This is the coolant gas system, separate from fuel off-gas treatment.
 
-G-401 is removed. TK-401 uses G-402 / V-402G for both gas admission and return through H-401 / G-400. During tank emptying and gas sweep the three SG gas valves are closed. Tank pressurization settings are not assumed equal to the normal SG bias pressure.
+G-401 is removed. TK-401 uses G-402 / V-402G for both gas admission and return through H-401 / G-400. During tank emptying and gas sweep the six SG gas valves are closed. Tank pressurization settings are not assumed equal to the normal SG bias pressure.
 
 ## Normal pressure, level and leak basis — D-059
 
 The owner specifies approximately **1 bar gauge (100 kPa gauge) at the steam-generator tops**, with a lower pressure potentially acceptable. This is a normal operating target, not the system design pressure or a relief setpoint. Other locations require a pressure profile accounting for elevation, circulation and pressure losses.
 
-TK-401 is normally nearly empty so expansion space is available. P-401 adjusts circuit inventory to establish the levels in AC-101–103; the common gas station controls pressure separately. Numerical level targets and transfer logic remain unresolved. The selected tank envelope is recorded in D-058; relocation remains deferred.
+TK-401 is normally nearly empty so expansion space is available. P-401 adjusts circuit inventory to establish the levels in AC-101A through AC-103B; the common gas station controls pressure separately. Numerical level targets and transfer logic remain unresolved. The selected tank envelope is recorded in D-058; relocation remains deferred.
 
 The intended steam-side leak path is into the SG air side, **not directly into the coolant**. This corrects the earlier generic tube-failure wording. Air-space pressure response, leak detection and discharge arrangements still require the SG design interface to be developed.
 
@@ -22,7 +22,7 @@ Returning coolant overpressure to TK-401 is a **proposal for review**, not an ad
 
 ## Agreed states
 
-The authoritative state values are in `coolant-system.toml`; sheet 4 is generated from them. All three SG gas valves share the position shown below.
+The authoritative state values are in `coolant-gallery.toml`; sheet 4 is generated from them. All six SG gas valves share the position shown below.
 
 | State | V-401 | V-402 | V-403 | SG gas valves | V-402G | P-401 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -50,7 +50,7 @@ J-401 is the intended physical low point at the tank bottom, joining L-402, L-40
 
 ## Normal pressure follow-up — 14 October 2026
 
-The [normal pressure worksheet](../../../calculations/reactor/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md) provides a preliminary elevation/pump/loss envelope. It does not select relief settings or alter the state table. The owner explicitly defers SG failure assessment; retain it as unresolved work for later. Tank relocation also remains deferred.
+The earlier three-generator [normal pressure worksheet](../../../calculations/reactor/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md) provides a preliminary elevation/pump/loss envelope. It does not select relief settings or alter the state table. The owner explicitly defers SG failure assessment; retain it as unresolved work for later. Tank relocation also remains deferred.
 
 ## Remaining work
 
@@ -60,8 +60,8 @@ This batch updates P&ID sources, generated drawings/registers and documentation 
 
 ## Emergency relief is separate from operating states — D-062
 
-14 October 2026. The owner selects one dedicated high-level coolant-side emergency relief connection on each SG, separate from the normal gas-collection/pressure-control piping. Add shared ports `SG-101/102/103.relief_high`, lines L-101R/102R/103R, and rupture-disc concepts RD-101/102/103. No intervening isolation valves are included. Discs are normally intact and remain open after actuation; they are not operable valves in the normal state table.
+14 October 2026. The owner selects one dedicated high-level coolant-side emergency relief connection on each SG, separate from the normal gas-collection/pressure-control piping. The gallery applies this to SG-101A through SG-103B, with L-101AR through L-103BR and RD-101A through RD-103B. No intervening isolation valves are included. Discs are normally intact and remain open after actuation; they are not operable valves in the normal state table.
 
-The requirement is to preserve reactor coolant inventory and prevent continued gravity drainage or siphoning after relief. A high takeoff alone does not prove retention during pressure-driven two-phase discharge. B-501 is an unresolved receiving-system interface with three separate terminations; it does not select a common header, number of receivers, pit, or vent route. No cold-leg downward dump is adopted.
+The requirement is to preserve reactor coolant inventory and prevent continued gravity drainage or siphoning after relief. A high takeoff alone does not prove retention during pressure-driven two-phase discharge. B-501 is an unresolved receiving-system interface with six separate terminations; it does not select a common header, number of receivers, pit, or vent route. No cold-leg downward dump is adopted.
 
 Exact elevations, burst differential pressure at actual disc temperature, flow area/capacity, expelled salt volume, receiving/venting arrangement, backpressure, freeze protection, burst detection/response and subsequent cooling remain unresolved. Detailed SG-failure/transient assessment remains deferred. P&ID sheet 5 records the concept; sheet 1 cross-references it. Physical 3D nozzles/routing remain pending; no Blender rebuild or pressure-calculation change.

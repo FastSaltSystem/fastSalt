@@ -40,6 +40,18 @@ def parse(text):
 def load(path):
     path=Path(path)
     data=parse(path.read_text(encoding='utf-8'))
+    if 'base_layout' in data:
+        base=parse((path.parent/data['base_layout']).read_text(encoding='utf-8'))
+        old={sheet['number']: sheet for sheet in base['sheets']}
+        for i, sheet in enumerate(data['sheets']):
+            if sheet.get('inherit'):
+                if set(sheet) != {'inherit','number'}:
+                    raise ModelError('Inherited sheet cannot have local edits')
+                data['sheets'][i]=old[sheet['number']]
+                if sheet['number']==6:
+                    for e in data['sheets'][i]['elements']:
+                        if e['kind']=='valve':
+                            e.setdefault('style',{})['vertical']=True
     if 'shared_engineering' in data:
         source=(path.parent/data['shared_engineering']['model']).resolve()
         try:
@@ -76,6 +88,47 @@ def segments(line):
         result.append((start, pump + '.suction'))
         start = pump + '.discharge'
     return result + [(start, line['to'])]
+
+def validate_gallery(model, generators):
+    units = [str(i)+x for i in (101,102,103) for x in 'AB']
+    if generators != {'SG-'+n for n in units}:
+        raise ModelError('Gallery requires three pairs of generators')
+    if set(model['high_level_relief']['dedicated_ports']) != {t+'.relief_high' for t in generators}:
+        raise ModelError('Gallery relief ports disagree with the six generators')
+
+    def check(tag, start, end, via=()):
+        line = model['lines'][tag]
+        if (line['from'], line['to'], tuple(line['via'])) != (start,end,via):
+            raise ModelError(f'{tag}: incorrect gallery path')
+
+    for i in '123':
+        h,c = '10'+i, '20'+i
+        check('L-'+h, 'R-101.H'+i, 'H-'+h+'.main')
+        check('L-'+c, 'H-'+c+'.main', 'R-101.C'+i, ('P-'+h,))
+        for tag in ('FT-'+h, 'TT-'+h+'C'):
+            if model['instruments'].get(tag,{}).get('on') != 'L-'+c:
+                raise ModelError(f'{tag}: expected common return measurement')
+        for x in 'AB':
+            n=h+x
+            if model['instruments'].get('TT-'+n+'C',{}).get('on') != 'L-'+c+x:
+                raise ModelError(f'SG-{n}: temperature tap must be on its own cold outlet')
+            check('L-'+n, 'H-'+h+'.'+x, 'SG-'+n+'.salt_inlet')
+            check('L-'+c+x, 'SG-'+n+'.salt_outlet', 'H-'+c+'.'+x)
+            check('L-'+n+'G', 'SG-'+n+'.gas_top', 'AC-'+n+'.salt')
+            check('G-'+n, 'AC-'+n+'.gas', 'H-401.sg'+i+x)
+            check('L-'+n+'R', 'SG-'+n+'.relief_high', 'B-501.sg'+n)
+            if (model['valves']['V-'+n+'G']['line'] != 'G-'+n or
+                model['relief_devices']['RD-'+n]['line'] != 'L-'+n+'R' or
+                any(model['instruments'][k+'-'+n+'G']['on'] != 'AC-'+n for k in ('PT','LT'))):
+                raise ModelError(f'SG-{n}: incorrect gas or relief association')
+            if any(v['line']=='L-'+n+'G' for v in model['valves'].values()):
+                raise ModelError(f'SG-{n}: vessel connection must stay open')
+    # Sheet 4 has one column for all six valves. Never hide a difference.
+    for key,state in model['operating_states'].items():
+        positions={state['valves'].get('V-'+n+'G') for n in units}
+        if positions not in ({'open'},{'closed'}):
+            raise ModelError(f'{key}: six SG valve positions must agree for the grouped column')
+
 
 def validate(model, layout):
     """Check topology, source completeness, tag use and coolant route end points."""
@@ -123,7 +176,10 @@ def validate(model, layout):
         require(not any(v['line']==item['line'] for v in model['valves'].values()), f'{tag}: concept does not permit an isolation valve in relief path')
         for key in ('burst_differential_pressure_Pa','specified_disc_temperature_C','minimum_flow_area_mm2','relieving_capacity_kg_s','material','discharge_backpressure_Pa'):
             require(key in item, f'{tag}: missing {key}; explicitly mark unresolved')
-    for sg in ('SG-101','SG-102','SG-103'):
+    generators={k for k,v in model['equipment'].items() if v['type']=='heat_exchanger'}
+    if model['shared_engineering'].get('variant')=='gallery':
+        validate_gallery(model, generators)
+    for sg in generators:
         paths=[l for l in model['lines'].values() if l['from']==sg+'.relief_high']
         require(len(paths)==1, f'{sg}: needs exactly one dedicated relief path')
         tags=[tag for tag,l in model['lines'].items() if l['from']==sg+'.relief_high']
@@ -212,7 +268,12 @@ class Drawing:
  def arrow(self,x,y,d='right',color=LINE):
   v={'right':(1,0),'left':(-1,0),'up':(0,-1),'down':(0,1)}[d];a,b=v
   self.line([(x-8*a+4*b,y-8*b-4*a),(x,y),(x-8*a-4*b,y-8*b+4*a)],color,2)
- def valve(self,x,y,tag,color=PROP):
+ def valve(self,x,y,tag,color=PROP,vertical=False):
+  if vertical:
+   self.rect(x-9,y-12,18,24,stroke='white')
+   self.line([(x-7,y-10),(x+7,y+10),(x-7,y+10),(x+7,y-10),(x-7,y-10)],color,1.6)
+   self.text(x+16,y+4,tag,10,color)
+   return
   self.rect(x-12,y-9,24,18,stroke='white');self.line([(x-10,y-7),(x+10,y+7),(x+10,y-7),(x-10,y+7),(x-10,y-7)],color,1.6)
   self.text(x,y-16,tag,10,color,anchor='middle')
  def rupture_disc(self,x,y,tag):
@@ -224,7 +285,7 @@ class Drawing:
   self.text(x,y-23,tag,12,weight=True,anchor='middle')
  def inst(self,x,y,kind,num,tapx,tapy,color=PROP):
   # Dashed line denotes measurement association, not tubing or a control signal.
-  self.line([(tapx,tapy),(x,y-19 if tapy<y else y+19)],color,1,dash=True)
+  self.line([(tapx,tapy),(x,y)],color,1,dash=True)
   self.circle(x,y,19,color);self.text(x,y-1,kind,10,color,True,'middle');self.text(x,y+11,num,9,color,anchor='middle')
  def pump(self,x,y,tag,reversible=False):
   self.circle(x,y,22)
@@ -256,7 +317,7 @@ def write_registers(model, output):
         row['flow_direction']=item.get('flow_direction','from_to')
         row['tag']=tag;row['via']='; '.join(item['via']);rows.append(row)
     register(output,'lines.csv',fields,rows)
-    fields=['tag','name','type','pump_kind','reversible','status','duty_MWth',
+    fields=['tag','name','type','gallery_id','pump_kind','reversible','status','duty_MWth',
             'mass_flow_kg_s','core_height_m','core_pressure_drop_kPa','flow_m3_s',
             'pressure_rise_pa','hydraulic_kw','shaft_kw','electrical_kw','motor_rating_kw',
             'gas_top_pressure_bar_g','suction_pressure_bar_g','discharge_pressure_bar_g','bottom_pressure_bar_g']
@@ -278,14 +339,17 @@ def control_rows(model, layout):
     if any(not text.strip() for text in review['purpose'].values()):
         raise ModelError('Sheet 7: missing operating purpose')
     monitoring = []
+    suffixes = 'AB' if model['shared_engineering'].get('variant')=='gallery' else ['']
     for i in (101, 102, 103):
         monitoring.append([
             tags('equipment', f'P-{i}'),
             tags('instruments', f'FT-{i}'),
             tags('instruments', f'TT-{i}H', f'TT-{i}C'),
             tags('instruments', f'PT-{i}S', f'PT-{i}D'),
-            tags('equipment', f'AC-{i}'),
-            tags('instruments', f'PT-{i}G', f'LT-{i}G')])
+            tags('equipment', *(f'AC-{i}{x}' for x in suffixes)),
+            '     '.join(tags('instruments', f'PT-{i}{x}G', f'LT-{i}{x}G') for x in suffixes)])
+        if suffixes == 'AB':
+            monitoring[-1].insert(3, tags('instruments', f'TT-{i}AC', f'TT-{i}BC'))
     storage = tags('instruments', 'LT-401', 'PT-402', 'TT-402')
     transfer = tags('instruments', 'TT-401', 'PT-401D')
     discs = tags('relief_devices', *model['high_level_relief']['devices'])
@@ -317,9 +381,12 @@ def draw_control_review(d, model, layout):
 
     y=layout['monitor_y']
     heading(y,'Monitoring','Sheets 1, 2 and 3',INK)
-    table(y+14,layout['monitor_widths'],
-          ['Leg pump','Flow','Hot / cold temperature','Suction / discharge pressure',
-           'Gas collection vessel','Gas pressure / salt level'],monitoring,28)
+    labels=['Leg pump','Flow','Hot / cold temperature','Pump suction / discharge',
+            'Gas collection vessels','Gas pressure / salt level by vessel']
+    if model['shared_engineering'].get('variant')=='gallery':
+        labels=['Pump','Pair flow','Main hot / return','SG outlet temp. A / B','Suction / discharge','Gas vessels A / B',
+                'Gas pressure / salt level by vessel']
+    table(y+14,layout['monitor_widths'],labels,monitoring,28)
     d.text(40,y+150,'Storage tank TK-401',13,INK,True)
     d.text(197,y+150,storage+'   (level, pressure, temperature)',12)
     d.text(648,y+150,'Transfer lines',13,INK,True)
@@ -369,25 +436,63 @@ def render(model, layout, output):
                     direction=a[2] if len(a)>2 else 'right'
                     vx,vy={'right':(1,0),'left':(-1,0),'up':(0,-1),'down':(0,1)}[direction]
                     reverse={'right':'left','left':'right','up':'down','down':'up'}[direction]
-                    d.arrow(a[0]-20*vx,a[1]-20*vy,reverse,**style)
+                    d.arrow(a[0]-20*vx,a[1]-20*vy,reverse,color=a[3] if len(a)>3 else style.get('color',LINE))
             else:getattr(d,'line' if kind=='route' else kind)(*a,**style)
         d.footer()
     PDF.save();write_registers(model,output)
 
+def check_gallery_routes(model, path):
+    """Compare the 18 salt lines with 24 centerlines from the gallery export."""
+    export=json.loads(path.read_text())
+    routes=export['routes']
+    contacts=export['contacts']
+    seen=set()
+    def match(tag, key):
+        line,route=model['lines'][tag],routes[key]
+        for field,mm in [('bore',line['bore_mm']),('insulation',line['radial_insulation_mm']),
+                         ('jacket_od',line['od_mm']+2*line['radial_insulation_mm'])]:
+            if abs(route[field]*1000-mm)>1e-4:
+                raise ModelError(f'{tag}: {field} disagrees with {key}')
+        seen.add(key)
+    for i in '123':
+        pair=model['equipment']['P-10'+i]['gallery_id'][-1]
+        match('L-10'+i,pair+' hot')
+        for part in (' cold',' cold header',' suction'):
+            match('L-20'+i,pair+part)
+        for suffix in 'AB':
+            unit=model['equipment']['SG-10'+i+suffix]['gallery_id']
+            for prefix,service,header in [('1','hot',' hot'),('2','cold',' cold header')]:
+                key=f'{unit} {service} branch'
+                match('L-'+prefix+'0'+i+suffix,key)
+                if pair+header not in contacts[key] or not any(
+                        name.startswith(unit+' | ') for name in contacts[key]):
+                    raise ModelError(f'{key}: missing header or generator contact')
+    if seen!=set(routes) or export['unplanned']:
+        raise ModelError('Unexpected routes or mesh contacts in gallery export')
+    return len(seen)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--model',type=Path,default=ROOT/'coolant-system.toml')
-    parser.add_argument('--layout',type=Path,default=ROOT/'layout.toml')
+    parser.add_argument('--model',type=Path,default=ROOT/'coolant-gallery.toml')
+    parser.add_argument('--layout',type=Path,default=ROOT/'gallery-layout.toml')
     parser.add_argument('--output',type=Path,default=ROOT/'outputs'/'current')
     parser.add_argument('--check',action='store_true',help='Validate without writing outputs')
+    parser.add_argument('--gallery-routes',type=Path,help='Check gallery bores, insulation, jacket ODs and branch joins against Blender routes.json')
     args=parser.parse_args()
     try:
         model,layout=load(args.model),load(args.layout);counts=validate(model,layout)
+        if args.gallery_routes:
+            counts['gallery_routes']=check_gallery_routes(model,args.gallery_routes)
         if not args.check:
             # Routine builds must never overwrite the named Revision A package.
             if args.output.resolve()==ROOT:raise ModelError('Use an output subdirectory; the root holds the preserved Rev A snapshot')
             render(model,layout,args.output)
             inputs=[args.model,args.layout,Path(__file__)]
+            if args.gallery_routes:
+                inputs.append(args.gallery_routes)
+            if 'base_layout' in layout:
+                inputs.append(args.layout.parent/layout['base_layout'])
             (args.output/'build-manifest.json').write_text(json.dumps({'document':model['document'],'validated':counts,'shared_engineering':model.get('shared_provenance',{}),'inputs':[{'file':p.name,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in inputs]},indent=2)+'\n')
         print(('Validated' if args.check else 'Built')+': '+json.dumps(counts))
     except (ModelError, KeyError, TypeError) as error:

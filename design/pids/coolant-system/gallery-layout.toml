@@ -1,0 +1,2387 @@
+# P&ID layout; engineering data and operating states are in coolant-gallery.toml.
+schema_version = 1
+base_layout = "layout.toml"
+
+[page]
+width = 1200
+height = 850
+
+[[sheets]]
+number = 1
+title = "Coolant circulation  /  Six steam generators"
+subtitle = "Three coolant circuits share the reactor plenums. Each hot header feeds two generators in parallel. Both returns join upstream of one pump."
+
+[sheets.ports]
+"R-101.H1" = [181, 158]
+"H-101.main" = [721, 158]
+"H-201.main" = [721, 273]
+"P-101.suction" = [521, 295]
+"P-101.discharge" = [499, 273]
+"R-101.C1" = [181, 273]
+"H-101.A" = [721, 158]
+"SG-101A.salt_inlet" = [721, 186]
+"SG-101A.salt_outlet" = [721, 245]
+"H-201.A" = [721, 273]
+"H-101.B" = [971, 158]
+"SG-101B.salt_inlet" = [971, 186]
+"SG-101B.salt_outlet" = [971, 245]
+"H-201.B" = [971, 273]
+"R-101.H2" = [181, 342]
+"H-102.main" = [721, 342]
+"H-202.main" = [721, 457]
+"P-102.suction" = [521, 479]
+"P-102.discharge" = [499, 457]
+"R-101.C2" = [181, 457]
+"H-102.A" = [721, 342]
+"SG-102A.salt_inlet" = [721, 370]
+"SG-102A.salt_outlet" = [721, 429]
+"H-202.A" = [721, 457]
+"H-102.B" = [971, 342]
+"SG-102B.salt_inlet" = [971, 370]
+"SG-102B.salt_outlet" = [971, 429]
+"H-202.B" = [971, 457]
+"R-101.H3" = [181, 526]
+"H-103.main" = [721, 526]
+"H-203.main" = [721, 641]
+"P-103.suction" = [521, 663]
+"P-103.discharge" = [499, 641]
+"R-101.C3" = [181, 641]
+"H-103.A" = [721, 526]
+"SG-103A.salt_inlet" = [721, 554]
+"SG-103A.salt_outlet" = [721, 613]
+"H-203.A" = [721, 641]
+"H-103.B" = [971, 526]
+"SG-103B.salt_inlet" = [971, 554]
+"SG-103B.salt_outlet" = [971, 613]
+"H-203.B" = [971, 641]
+
+[[sheets.elements]]
+kind = "rect"
+args = [36, 140, 145, 540, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [108, 243, "R-101", 20, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [108, 266, "WISTR reactor", 14, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [108, 321, "Hot plenum", 12, "#b7442e", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [108, 341, "H1 / H2 / H3", 12, "#b7442e", false, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [108, 361, "", 12, "#147689", false, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [108, 381, "Cold returns", 12, "#147689", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [108, 401, "C1 / C2 / C3", 12, "#147689", false, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [108, 421, "to downcomer", 12, "#147689", false, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [108, 441, "", 12, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [108, 461, "Bottom plenum", 12, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [108, 481, "to core tubes", 12, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [108, 501, "to hot plenum", 12, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [108, 590, "Fuel is separate", 11, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[108, 680], [108, 710]], "#173345", 2]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [108, 706, "down", "#173345"]
+line = "L-401"
+
+[[sheets.elements]]
+kind = "text"
+args = [125, 702, "A  /  Reactor bottom to sheet 2   L-401", 11, "#173345", true, "start"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[181, 158], [721, 158]], "#b7442e", 3.2]
+line = "L-101"
+segment = 0
+
+[[sheets.elements]]
+kind = "arrow"
+args = [570, 158, "right", "#b7442e"]
+
+[[sheets.elements]]
+kind = "text"
+args = [190, 149, "H1", 11, "#b7442e", true, "start"]
+
+[[sheets.elements]]
+kind = "valve"
+args = [247, 158]
+tag = "V-101H"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [302, 191, 302, 158]
+tag = "TT-101H"
+
+[[sheets.elements]]
+kind = "text"
+args = [354, 148, "L-101   /   hot salt ~${lines.L-101.temperature_C:.0f} C", 12, "#b7442e", true, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [626, 148, "H-101", 11, "#b7442e", true, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[721, 273], [596, 273], [596, 300], [521, 300], [521, 295]], "#147689", 3.2]
+line = "L-201"
+segment = 0
+
+[[sheets.elements]]
+kind = "route"
+args = [[[499, 273], [181, 273]], "#147689", 3.2]
+line = "L-201"
+segment = 1
+
+[[sheets.elements]]
+kind = "arrow"
+args = [559, 300, "left", "#147689"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [205, 273, "left", "#147689"]
+
+[[sheets.elements]]
+kind = "pump"
+args = [521, 273]
+tag = "P-101"
+
+[[sheets.elements]]
+kind = "valve"
+args = [247, 273]
+tag = "V-101C"
+
+[[sheets.elements]]
+kind = "text"
+args = [190, 264, "C1", 11, "#147689", true, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [380, 293, "L-201   /   return ~${lines.L-201.temperature_C:.0f} C", 11, "#147689", true, "middle"]
+
+[[sheets.elements]]
+kind = "instrument"
+args = [321, 241, 321, 273]
+tag = "FT-101"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [386, 241, 386, 273]
+tag = "TT-101C"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [451, 241, 451, 273]
+tag = "PT-101D"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [616, 234, 616, 273]
+tag = "PT-101S"
+
+[[sheets.elements]]
+kind = "text"
+args = [663, 290, "H-201", 11, "#147689", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [380, 182, "CIRCUIT  A", 12, "#546772", true, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [380, 199, "${equipment.P-101.electrical_kw:.0f} kW electric", 11, "#546772", false, "start"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[721, 158], [971, 158]], "#b7442e", 3.2]
+
+[[sheets.elements]]
+kind = "circle"
+args = [721, 158, 3, "#b7442e", "#b7442e"]
+
+[[sheets.elements]]
+kind = "circle"
+args = [971, 158, 3, "#b7442e", "#b7442e"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[721, 273], [971, 273]], "#147689", 3.2]
+
+[[sheets.elements]]
+kind = "circle"
+args = [721, 273, 3, "#147689", "#147689"]
+
+[[sheets.elements]]
+kind = "circle"
+args = [971, 273, 3, "#147689", "#147689"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [657, 186, 128, 59, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [721, 209, "SG-101A", 15, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [721, 230, "${equipment.SG-101A.gallery_id}   /   ${equipment.SG-101A.duty_MWth:g} MWth", 11, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[721, 158], [721, 186]], "#b7442e", 2.5]
+line = "L-101A"
+segment = 0
+
+[[sheets.elements]]
+kind = "route"
+args = [[[721, 245], [721, 273]], "#147689", 2.5]
+line = "L-201A"
+segment = 0
+
+[[sheets.elements]]
+kind = "arrow"
+args = [721, 181, "down", "#b7442e"]
+
+[[sheets.elements]]
+kind = "text"
+args = [734, 178, "L-101A", 11, "#b7442e", true, "start"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [721, 268, "down", "#147689"]
+
+[[sheets.elements]]
+kind = "text"
+args = [708, 265, "L-201A", 11, "#147689", true, "end"]
+
+[[sheets.elements]]
+kind = "instrument"
+args = [822, 249, 721, 249]
+tag = "TT-101AC"
+
+[[sheets.elements]]
+kind = "line"
+args = [[[785, 201], [887, 201]], "#173345", 1.3]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [886, 201, "right", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [837, 195, "Steam", 10, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[887, 225], [785, 225]], "#173345", 1.3]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [786, 225, "left", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [837, 219, "Feedwater", 10, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [907, 186, 128, 59, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [971, 209, "SG-101B", 15, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [971, 230, "${equipment.SG-101B.gallery_id}   /   ${equipment.SG-101B.duty_MWth:g} MWth", 11, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[971, 158], [971, 186]], "#b7442e", 2.5]
+line = "L-101B"
+segment = 0
+
+[[sheets.elements]]
+kind = "route"
+args = [[[971, 245], [971, 273]], "#147689", 2.5]
+line = "L-201B"
+segment = 0
+
+[[sheets.elements]]
+kind = "arrow"
+args = [971, 181, "down", "#b7442e"]
+
+[[sheets.elements]]
+kind = "text"
+args = [984, 178, "L-101B", 11, "#b7442e", true, "start"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [971, 268, "down", "#147689"]
+
+[[sheets.elements]]
+kind = "text"
+args = [958, 265, "L-201B", 11, "#147689", true, "end"]
+
+[[sheets.elements]]
+kind = "instrument"
+args = [1072, 249, 971, 249]
+tag = "TT-101BC"
+
+[[sheets.elements]]
+kind = "line"
+args = [[[1035, 201], [1137, 201]], "#173345", 1.3]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [1136, 201, "right", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1087, 195, "Steam", 10, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[1137, 225], [1035, 225]], "#173345", 1.3]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [1036, 225, "left", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1087, 219, "Feedwater", 10, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[647, 306], [1164, 306]], "#d3dfe4", 0.9]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[181, 342], [721, 342]], "#b7442e", 3.2]
+line = "L-102"
+segment = 0
+
+[[sheets.elements]]
+kind = "arrow"
+args = [570, 342, "right", "#b7442e"]
+
+[[sheets.elements]]
+kind = "text"
+args = [190, 333, "H2", 11, "#b7442e", true, "start"]
+
+[[sheets.elements]]
+kind = "valve"
+args = [247, 342]
+tag = "V-102H"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [302, 375, 302, 342]
+tag = "TT-102H"
+
+[[sheets.elements]]
+kind = "text"
+args = [354, 332, "L-102   /   hot salt ~${lines.L-102.temperature_C:.0f} C", 12, "#b7442e", true, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [626, 332, "H-102", 11, "#b7442e", true, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[721, 457], [596, 457], [596, 484], [521, 484], [521, 479]], "#147689", 3.2]
+line = "L-202"
+segment = 0
+
+[[sheets.elements]]
+kind = "route"
+args = [[[499, 457], [181, 457]], "#147689", 3.2]
+line = "L-202"
+segment = 1
+
+[[sheets.elements]]
+kind = "arrow"
+args = [559, 484, "left", "#147689"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [205, 457, "left", "#147689"]
+
+[[sheets.elements]]
+kind = "pump"
+args = [521, 457]
+tag = "P-102"
+
+[[sheets.elements]]
+kind = "valve"
+args = [247, 457]
+tag = "V-102C"
+
+[[sheets.elements]]
+kind = "text"
+args = [190, 448, "C2", 11, "#147689", true, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [380, 477, "L-202   /   return ~${lines.L-202.temperature_C:.0f} C", 11, "#147689", true, "middle"]
+
+[[sheets.elements]]
+kind = "instrument"
+args = [321, 425, 321, 457]
+tag = "FT-102"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [386, 425, 386, 457]
+tag = "TT-102C"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [451, 425, 451, 457]
+tag = "PT-102D"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [616, 418, 616, 457]
+tag = "PT-102S"
+
+[[sheets.elements]]
+kind = "text"
+args = [663, 474, "H-202", 11, "#147689", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [380, 366, "CIRCUIT  B", 12, "#546772", true, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [380, 383, "${equipment.P-102.electrical_kw:.0f} kW electric", 11, "#546772", false, "start"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[721, 342], [971, 342]], "#b7442e", 3.2]
+
+[[sheets.elements]]
+kind = "circle"
+args = [721, 342, 3, "#b7442e", "#b7442e"]
+
+[[sheets.elements]]
+kind = "circle"
+args = [971, 342, 3, "#b7442e", "#b7442e"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[721, 457], [971, 457]], "#147689", 3.2]
+
+[[sheets.elements]]
+kind = "circle"
+args = [721, 457, 3, "#147689", "#147689"]
+
+[[sheets.elements]]
+kind = "circle"
+args = [971, 457, 3, "#147689", "#147689"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [657, 370, 128, 59, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [721, 393, "SG-102A", 15, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [721, 414, "${equipment.SG-102A.gallery_id}   /   ${equipment.SG-102A.duty_MWth:g} MWth", 11, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[721, 342], [721, 370]], "#b7442e", 2.5]
+line = "L-102A"
+segment = 0
+
+[[sheets.elements]]
+kind = "route"
+args = [[[721, 429], [721, 457]], "#147689", 2.5]
+line = "L-202A"
+segment = 0
+
+[[sheets.elements]]
+kind = "arrow"
+args = [721, 365, "down", "#b7442e"]
+
+[[sheets.elements]]
+kind = "text"
+args = [734, 362, "L-102A", 11, "#b7442e", true, "start"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [721, 452, "down", "#147689"]
+
+[[sheets.elements]]
+kind = "text"
+args = [708, 449, "L-202A", 11, "#147689", true, "end"]
+
+[[sheets.elements]]
+kind = "instrument"
+args = [822, 433, 721, 433]
+tag = "TT-102AC"
+
+[[sheets.elements]]
+kind = "line"
+args = [[[785, 385], [887, 385]], "#173345", 1.3]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [886, 385, "right", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [837, 379, "Steam", 10, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[887, 409], [785, 409]], "#173345", 1.3]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [786, 409, "left", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [837, 403, "Feedwater", 10, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [907, 370, 128, 59, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [971, 393, "SG-102B", 15, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [971, 414, "${equipment.SG-102B.gallery_id}   /   ${equipment.SG-102B.duty_MWth:g} MWth", 11, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[971, 342], [971, 370]], "#b7442e", 2.5]
+line = "L-102B"
+segment = 0
+
+[[sheets.elements]]
+kind = "route"
+args = [[[971, 429], [971, 457]], "#147689", 2.5]
+line = "L-202B"
+segment = 0
+
+[[sheets.elements]]
+kind = "arrow"
+args = [971, 365, "down", "#b7442e"]
+
+[[sheets.elements]]
+kind = "text"
+args = [984, 362, "L-102B", 11, "#b7442e", true, "start"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [971, 452, "down", "#147689"]
+
+[[sheets.elements]]
+kind = "text"
+args = [958, 449, "L-202B", 11, "#147689", true, "end"]
+
+[[sheets.elements]]
+kind = "instrument"
+args = [1072, 433, 971, 433]
+tag = "TT-102BC"
+
+[[sheets.elements]]
+kind = "line"
+args = [[[1035, 385], [1137, 385]], "#173345", 1.3]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [1136, 385, "right", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1087, 379, "Steam", 10, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[1137, 409], [1035, 409]], "#173345", 1.3]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [1036, 409, "left", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1087, 403, "Feedwater", 10, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[647, 490], [1164, 490]], "#d3dfe4", 0.9]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[181, 526], [721, 526]], "#b7442e", 3.2]
+line = "L-103"
+segment = 0
+
+[[sheets.elements]]
+kind = "arrow"
+args = [570, 526, "right", "#b7442e"]
+
+[[sheets.elements]]
+kind = "text"
+args = [190, 517, "H3", 11, "#b7442e", true, "start"]
+
+[[sheets.elements]]
+kind = "valve"
+args = [247, 526]
+tag = "V-103H"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [302, 559, 302, 526]
+tag = "TT-103H"
+
+[[sheets.elements]]
+kind = "text"
+args = [354, 516, "L-103   /   hot salt ~${lines.L-103.temperature_C:.0f} C", 12, "#b7442e", true, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [626, 516, "H-103", 11, "#b7442e", true, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[721, 641], [596, 641], [596, 668], [521, 668], [521, 663]], "#147689", 3.2]
+line = "L-203"
+segment = 0
+
+[[sheets.elements]]
+kind = "route"
+args = [[[499, 641], [181, 641]], "#147689", 3.2]
+line = "L-203"
+segment = 1
+
+[[sheets.elements]]
+kind = "arrow"
+args = [559, 668, "left", "#147689"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [205, 641, "left", "#147689"]
+
+[[sheets.elements]]
+kind = "pump"
+args = [521, 641]
+tag = "P-103"
+
+[[sheets.elements]]
+kind = "valve"
+args = [247, 641]
+tag = "V-103C"
+
+[[sheets.elements]]
+kind = "text"
+args = [190, 632, "C3", 11, "#147689", true, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [380, 661, "L-203   /   return ~${lines.L-203.temperature_C:.0f} C", 11, "#147689", true, "middle"]
+
+[[sheets.elements]]
+kind = "instrument"
+args = [321, 609, 321, 641]
+tag = "FT-103"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [386, 609, 386, 641]
+tag = "TT-103C"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [451, 609, 451, 641]
+tag = "PT-103D"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [616, 602, 616, 641]
+tag = "PT-103S"
+
+[[sheets.elements]]
+kind = "text"
+args = [663, 658, "H-203", 11, "#147689", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [380, 550, "CIRCUIT  C", 12, "#546772", true, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [380, 567, "${equipment.P-103.electrical_kw:.0f} kW electric", 11, "#546772", false, "start"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[721, 526], [971, 526]], "#b7442e", 3.2]
+
+[[sheets.elements]]
+kind = "circle"
+args = [721, 526, 3, "#b7442e", "#b7442e"]
+
+[[sheets.elements]]
+kind = "circle"
+args = [971, 526, 3, "#b7442e", "#b7442e"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[721, 641], [971, 641]], "#147689", 3.2]
+
+[[sheets.elements]]
+kind = "circle"
+args = [721, 641, 3, "#147689", "#147689"]
+
+[[sheets.elements]]
+kind = "circle"
+args = [971, 641, 3, "#147689", "#147689"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [657, 554, 128, 59, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [721, 577, "SG-103A", 15, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [721, 598, "${equipment.SG-103A.gallery_id}   /   ${equipment.SG-103A.duty_MWth:g} MWth", 11, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[721, 526], [721, 554]], "#b7442e", 2.5]
+line = "L-103A"
+segment = 0
+
+[[sheets.elements]]
+kind = "route"
+args = [[[721, 613], [721, 641]], "#147689", 2.5]
+line = "L-203A"
+segment = 0
+
+[[sheets.elements]]
+kind = "arrow"
+args = [721, 549, "down", "#b7442e"]
+
+[[sheets.elements]]
+kind = "text"
+args = [734, 546, "L-103A", 11, "#b7442e", true, "start"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [721, 636, "down", "#147689"]
+
+[[sheets.elements]]
+kind = "text"
+args = [708, 633, "L-203A", 11, "#147689", true, "end"]
+
+[[sheets.elements]]
+kind = "instrument"
+args = [822, 617, 721, 617]
+tag = "TT-103AC"
+
+[[sheets.elements]]
+kind = "line"
+args = [[[785, 569], [887, 569]], "#173345", 1.3]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [886, 569, "right", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [837, 563, "Steam", 10, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[887, 593], [785, 593]], "#173345", 1.3]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [786, 593, "left", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [837, 587, "Feedwater", 10, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [907, 554, 128, 59, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [971, 577, "SG-103B", 15, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [971, 598, "${equipment.SG-103B.gallery_id}   /   ${equipment.SG-103B.duty_MWth:g} MWth", 11, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[971, 526], [971, 554]], "#b7442e", 2.5]
+line = "L-103B"
+segment = 0
+
+[[sheets.elements]]
+kind = "route"
+args = [[[971, 613], [971, 641]], "#147689", 2.5]
+line = "L-203B"
+segment = 0
+
+[[sheets.elements]]
+kind = "arrow"
+args = [971, 549, "down", "#b7442e"]
+
+[[sheets.elements]]
+kind = "text"
+args = [984, 546, "L-103B", 11, "#b7442e", true, "start"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [971, 636, "down", "#147689"]
+
+[[sheets.elements]]
+kind = "text"
+args = [958, 633, "L-203B", 11, "#147689", true, "end"]
+
+[[sheets.elements]]
+kind = "instrument"
+args = [1072, 617, 971, 617]
+tag = "TT-103BC"
+
+[[sheets.elements]]
+kind = "line"
+args = [[[1035, 569], [1137, 569]], "#173345", 1.3]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [1136, 569, "right", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1087, 563, "Steam", 10, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[1137, 593], [1035, 593]], "#173345", 1.3]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [1036, 593, "left", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1087, 587, "Feedwater", 10, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [560, 704, "Gas vessels on sheet 3   /   Relief on sheet 5   /   Amber marks proposed equipment.", 11, "#546772", false, "start"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [35, 720, 1130, 70, "#edf3f6", "#edf3f6"]
+
+[[sheets.elements]]
+kind = "text"
+args = [48, 740, "Mains and headers   ${lines.L-101.bore_mm:g} mm ID      /      Generator branches   ${lines.L-101A.bore_mm:g} mm ID      /      Wall   ${lines.L-101.wall_mm:g} mm      /      Insulation   ${lines.L-101.radial_insulation_mm:g} mm hot, ${lines.L-201.radial_insulation_mm:g} mm cold", 12, "#173345", true, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [48, 761, "Normal flow   ${basis.total_mass_flow_kg_s:g} kg/s total      /      Mean pump rise   ${basis.pump_rise_kPa:.1f} kPa      /      Three pump motors   ${basis.total_electric_MW:.2f} MW electrical input", 12, "#173345", false, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [48, 780, "Equal heat duty and flow split assumed. A1 through C2 identify units in the Blender gallery. Steam and feedwater arrows mark the power-cycle interface.", 11, "#546772", false, "start"]
+
+[[sheets]]
+number = 2
+inherit = true
+
+[[sheets]]
+number = 3
+title = "Coolant gas collection and pressure control"
+subtitle = "One collection vessel per steam generator. The gas valves connect the vessels to H-401. Each vessel stays connected to its generator when its valve closes."
+
+[sheets.ports]
+"SG-101A.gas_top" = [162, 185]
+"AC-101A.salt" = [307, 185]
+"AC-101A.gas" = [419, 158]
+"H-401.sg1A" = [750, 158]
+"SG-101B.gas_top" = [162, 256]
+"AC-101B.salt" = [307, 256]
+"AC-101B.gas" = [419, 229]
+"H-401.sg1B" = [750, 229]
+"SG-102A.gas_top" = [162, 336]
+"AC-102A.salt" = [307, 336]
+"AC-102A.gas" = [419, 309]
+"H-401.sg2A" = [750, 309]
+"SG-102B.gas_top" = [162, 407]
+"AC-102B.salt" = [307, 407]
+"AC-102B.gas" = [419, 380]
+"H-401.sg2B" = [750, 380]
+"SG-103A.gas_top" = [162, 487]
+"AC-103A.salt" = [307, 487]
+"AC-103A.gas" = [419, 460]
+"H-401.sg3A" = [750, 460]
+"SG-103B.gas_top" = [162, 558]
+"AC-103B.salt" = [307, 558]
+"AC-103B.gas" = [419, 531]
+"H-401.sg3B" = [750, 531]
+"TK-401.gas_return" = [350, 630]
+"H-401.tank" = [750, 630]
+"H-401.preparation" = [750, 340]
+"B-401.coolant_gas" = [900, 340]
+"B-401.gas_return" = [1030, 430]
+"B-404.coolant_return" = [1030, 526]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[750, 158], [750, 630]], "#39705b", 3]
+
+[[sheets.elements]]
+kind = "text"
+args = [750, 139, "H-401", 12, "#39705b", true, "middle"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [46, 148, 116, 42, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [104, 166, "SG-101A", 13, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [104, 181, "Top  /  sheet 1", 10, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [307, 143, 112, 55, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [363, 164, "AC-101A", 12, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[308, 175], [418, 175]], "#39705b", 1]
+
+[[sheets.elements]]
+kind = "text"
+args = [363, 190, "Salt", 10, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[162, 185], [307, 185]], "#173345", 2.2]
+line = "L-101AG"
+segment = 0
+
+[[sheets.elements]]
+kind = "text"
+args = [235, 159, "L-101AG", 11, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [235, 174, "Always open", 10, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [250, 185, "right", "#173345"]
+line = "L-101AG"
+
+[[sheets.elements]]
+kind = "route"
+args = [[[419, 158], [750, 158]], "#39705b", 2.5]
+line = "G-101A"
+segment = 0
+
+[[sheets.elements]]
+kind = "circle"
+args = [750, 158, 3, "#39705b", "#39705b"]
+
+[[sheets.elements]]
+kind = "valve"
+args = [582, 158]
+tag = "V-101AG"
+
+[[sheets.elements]]
+kind = "text"
+args = [679, 148, "G-101A", 11, "#39705b", true, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [691, 158, "right", "#39705b"]
+line = "G-101A"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [529, 180, 419, 163]
+tag = "PT-101AG"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [458, 194, 419, 194]
+tag = "LT-101AG"
+
+[[sheets.elements]]
+kind = "rect"
+args = [46, 219, 116, 42, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [104, 237, "SG-101B", 13, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [104, 252, "Top  /  sheet 1", 10, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [307, 214, 112, 55, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [363, 235, "AC-101B", 12, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[308, 246], [418, 246]], "#39705b", 1]
+
+[[sheets.elements]]
+kind = "text"
+args = [363, 261, "Salt", 10, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[162, 256], [307, 256]], "#173345", 2.2]
+line = "L-101BG"
+segment = 0
+
+[[sheets.elements]]
+kind = "text"
+args = [235, 230, "L-101BG", 11, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [235, 245, "Always open", 10, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [250, 256, "right", "#173345"]
+line = "L-101BG"
+
+[[sheets.elements]]
+kind = "route"
+args = [[[419, 229], [750, 229]], "#39705b", 2.5]
+line = "G-101B"
+segment = 0
+
+[[sheets.elements]]
+kind = "circle"
+args = [750, 229, 3, "#39705b", "#39705b"]
+
+[[sheets.elements]]
+kind = "valve"
+args = [582, 229]
+tag = "V-101BG"
+
+[[sheets.elements]]
+kind = "text"
+args = [679, 219, "G-101B", 11, "#39705b", true, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [691, 229, "right", "#39705b"]
+line = "G-101B"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [529, 251, 419, 234]
+tag = "PT-101BG"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [458, 265, 419, 265]
+tag = "LT-101BG"
+
+[[sheets.elements]]
+kind = "rect"
+args = [46, 299, 116, 42, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [104, 317, "SG-102A", 13, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [104, 332, "Top  /  sheet 1", 10, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[44, 282], [407, 282]], "#cfdee4", 1]
+
+[[sheets.elements]]
+kind = "rect"
+args = [307, 294, 112, 55, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [363, 315, "AC-102A", 12, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[308, 326], [418, 326]], "#39705b", 1]
+
+[[sheets.elements]]
+kind = "text"
+args = [363, 341, "Salt", 10, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[162, 336], [307, 336]], "#173345", 2.2]
+line = "L-102AG"
+segment = 0
+
+[[sheets.elements]]
+kind = "text"
+args = [235, 310, "L-102AG", 11, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [235, 325, "Always open", 10, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [250, 336, "right", "#173345"]
+line = "L-102AG"
+
+[[sheets.elements]]
+kind = "route"
+args = [[[419, 309], [750, 309]], "#39705b", 2.5]
+line = "G-102A"
+segment = 0
+
+[[sheets.elements]]
+kind = "circle"
+args = [750, 309, 3, "#39705b", "#39705b"]
+
+[[sheets.elements]]
+kind = "valve"
+args = [582, 309]
+tag = "V-102AG"
+
+[[sheets.elements]]
+kind = "text"
+args = [679, 299, "G-102A", 11, "#39705b", true, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [691, 309, "right", "#39705b"]
+line = "G-102A"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [529, 331, 419, 314]
+tag = "PT-102AG"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [458, 345, 419, 345]
+tag = "LT-102AG"
+
+[[sheets.elements]]
+kind = "rect"
+args = [46, 370, 116, 42, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [104, 388, "SG-102B", 13, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [104, 403, "Top  /  sheet 1", 10, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [307, 365, 112, 55, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [363, 386, "AC-102B", 12, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[308, 397], [418, 397]], "#39705b", 1]
+
+[[sheets.elements]]
+kind = "text"
+args = [363, 412, "Salt", 10, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[162, 407], [307, 407]], "#173345", 2.2]
+line = "L-102BG"
+segment = 0
+
+[[sheets.elements]]
+kind = "text"
+args = [235, 381, "L-102BG", 11, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [235, 396, "Always open", 10, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [250, 407, "right", "#173345"]
+line = "L-102BG"
+
+[[sheets.elements]]
+kind = "route"
+args = [[[419, 380], [750, 380]], "#39705b", 2.5]
+line = "G-102B"
+segment = 0
+
+[[sheets.elements]]
+kind = "circle"
+args = [750, 380, 3, "#39705b", "#39705b"]
+
+[[sheets.elements]]
+kind = "valve"
+args = [582, 380]
+tag = "V-102BG"
+
+[[sheets.elements]]
+kind = "text"
+args = [679, 370, "G-102B", 11, "#39705b", true, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [691, 380, "right", "#39705b"]
+line = "G-102B"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [529, 402, 419, 385]
+tag = "PT-102BG"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [458, 416, 419, 416]
+tag = "LT-102BG"
+
+[[sheets.elements]]
+kind = "rect"
+args = [46, 450, 116, 42, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [104, 468, "SG-103A", 13, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [104, 483, "Top  /  sheet 1", 10, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[44, 433], [407, 433]], "#cfdee4", 1]
+
+[[sheets.elements]]
+kind = "rect"
+args = [307, 445, 112, 55, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [363, 466, "AC-103A", 12, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[308, 477], [418, 477]], "#39705b", 1]
+
+[[sheets.elements]]
+kind = "text"
+args = [363, 492, "Salt", 10, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[162, 487], [307, 487]], "#173345", 2.2]
+line = "L-103AG"
+segment = 0
+
+[[sheets.elements]]
+kind = "text"
+args = [235, 461, "L-103AG", 11, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [235, 476, "Always open", 10, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [250, 487, "right", "#173345"]
+line = "L-103AG"
+
+[[sheets.elements]]
+kind = "route"
+args = [[[419, 460], [750, 460]], "#39705b", 2.5]
+line = "G-103A"
+segment = 0
+
+[[sheets.elements]]
+kind = "circle"
+args = [750, 460, 3, "#39705b", "#39705b"]
+
+[[sheets.elements]]
+kind = "valve"
+args = [582, 460]
+tag = "V-103AG"
+
+[[sheets.elements]]
+kind = "text"
+args = [679, 450, "G-103A", 11, "#39705b", true, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [691, 460, "right", "#39705b"]
+line = "G-103A"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [529, 482, 419, 465]
+tag = "PT-103AG"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [458, 496, 419, 496]
+tag = "LT-103AG"
+
+[[sheets.elements]]
+kind = "rect"
+args = [46, 521, 116, 42, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [104, 539, "SG-103B", 13, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [104, 554, "Top  /  sheet 1", 10, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [307, 516, 112, 55, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [363, 537, "AC-103B", 12, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[308, 548], [418, 548]], "#39705b", 1]
+
+[[sheets.elements]]
+kind = "text"
+args = [363, 563, "Salt", 10, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[162, 558], [307, 558]], "#173345", 2.2]
+line = "L-103BG"
+segment = 0
+
+[[sheets.elements]]
+kind = "text"
+args = [235, 532, "L-103BG", 11, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [235, 547, "Always open", 10, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [250, 558, "right", "#173345"]
+line = "L-103BG"
+
+[[sheets.elements]]
+kind = "route"
+args = [[[419, 531], [750, 531]], "#39705b", 2.5]
+line = "G-103B"
+segment = 0
+
+[[sheets.elements]]
+kind = "circle"
+args = [750, 531, 3, "#39705b", "#39705b"]
+
+[[sheets.elements]]
+kind = "valve"
+args = [582, 531]
+tag = "V-103BG"
+
+[[sheets.elements]]
+kind = "text"
+args = [679, 521, "G-103B", 11, "#39705b", true, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [691, 531, "right", "#39705b"]
+line = "G-103B"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [529, 553, 419, 536]
+tag = "PT-103BG"
+
+[[sheets.elements]]
+kind = "instrument"
+args = [458, 567, 419, 567]
+tag = "LT-103BG"
+
+[[sheets.elements]]
+kind = "rect"
+args = [50, 603, 300, 67]
+style = {fill = "#edf3f6"}
+
+[[sheets.elements]]
+kind = "text"
+args = [65, 621, "TK-401 / TOP GAS CONNECTION", 12]
+style = {weight = true}
+
+[[sheets.elements]]
+kind = "text"
+args = [65, 640, "Gas makeup or return through G-402", 10]
+
+[[sheets.elements]]
+kind = "text"
+args = [65, 657, "Liquid connections: sheet 2", 10]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[350, 630], [750, 630]], "#50745e", 2.5]
+line = "G-402"
+segment = 0
+
+[[sheets.elements]]
+kind = "valve"
+args = [500, 630]
+tag = "V-402G"
+
+[[sheets.elements]]
+kind = "arrow"
+args = [620, 630]
+style = {color = "#50745e"}
+line = "G-402"
+
+[[sheets.elements]]
+kind = "text"
+args = [585, 614, "G-402", 10]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[750, 340], [900, 340]], "#50745e", 2.5]
+line = "G-400"
+segment = 0
+
+[[sheets.elements]]
+kind = "arrow"
+args = [850, 340]
+style = {color = "#50745e"}
+line = "G-400"
+
+[[sheets.elements]]
+kind = "text"
+args = [825, 323, "G-400", 11]
+style = {anchor = "middle"}
+
+[[sheets.elements]]
+kind = "rect"
+args = [900, 255, 265, 175]
+style = {fill = "#edf3f6"}
+
+[[sheets.elements]]
+kind = "text"
+args = [915, 279, "B-401 / COOLANT PREPARATION", 12]
+style = {weight = true}
+
+[[sheets.elements]]
+kind = "text"
+args = [915, 305, "Common pressure-control station", 11]
+
+[[sheets.elements]]
+kind = "text"
+args = [915, 330, "N-603 supplies nitrogen (sheet 6)", 11]
+
+[[sheets.elements]]
+kind = "text"
+args = [915, 357, "SG target ~1 bar(g); band TBD", 11]
+
+[[sheets.elements]]
+kind = "text"
+args = [915, 384, "Tank transfer settings TBD", 11]
+
+[[sheets.elements]]
+kind = "text"
+args = [915, 410, "Separate outlet to gas treatment", 11]
+
+[[sheets.elements]]
+kind = "route"
+line = "G-403"
+segment = 0
+args = [[[1030, 430], [1030, 526]], "#8A376F", 2.8]
+
+[[sheets.elements]]
+kind = "arrow"
+line = "G-403"
+args = [1030, 500, "down", "#8A376F"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1045, 469, "G-403", 13, "#8A376F", true]
+
+[[sheets.elements]]
+kind = "text"
+args = [1045, 488, "Coolant gas return", 11, "#8A376F"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [900, 526, 265, 122, "#fbf3f8", "#8A376F"]
+
+[[sheets.elements]]
+kind = "text"
+args = [914, 549, "B-404 / COOLANT RETURN", 12, "#8A376F", true]
+
+[[sheets.elements]]
+kind = "text"
+args = [914, 573, "${boundaries.B-404.name}", 12, "#173345", true]
+
+[[sheets.elements]]
+kind = "text"
+args = [914, 599, "Dedicated receiving point", 11]
+
+[[sheets.elements]]
+kind = "text"
+args = [914, 623, "Treatment and recovery TBD", 11]
+
+[[sheets.elements]]
+kind = "text"
+args = [45, 688, "Gas valves isolate the header. Each steam generator stays connected to its gas vessel. See sheet 4 for valve and pump states.", 12]
+
+[[sheets.elements]]
+kind = "rect"
+args = [45, 710, 1120, 75]
+style = {fill = "#edf3f6", stroke = "#edf3f6"}
+
+[[sheets.elements]]
+kind = "text"
+args = [60, 732, "OPEN DESIGN ITEMS", 12]
+style = {weight = true}
+
+[[sheets.elements]]
+kind = "text"
+args = [60, 752, "P-401 adjusts SG vessel levels. Vessel sizing, pressure band and transfer triggers remain open. TK-401 normally has room for expansion.", 11]
+
+[[sheets.elements]]
+kind = "text"
+args = [60, 771, "G-403 stays separate from nitrogen supply, fuel off-gas and absorber discharge. Emergency relief uses the dedicated paths on sheet 5.", 11]
+
+[[sheets.elements]]
+kind = "circle"
+args = [750, 340, 3, "#39705b", "#39705b"]
+
+[[sheets.elements]]
+kind = "circle"
+args = [750, 630, 3, "#39705b", "#39705b"]
+
+[[sheets]]
+number = 4
+title = "Coolant operating-state draft"
+subtitle = "Agreed flow-path intent, not an operating procedure. Unassigned entries and automatic actions remain unresolved."
+
+[sheets.ports]
+
+[[sheets.elements]]
+kind = "rect"
+args = [45, 143, 1120, 324]
+style = {fill = "#edf3f6", stroke = "#edf3f6"}
+
+[[sheets.elements]]
+kind = "text"
+args = [58, 169, "Operation", 12]
+style = {weight = true}
+
+[[sheets.elements]]
+kind = "text"
+args = [310, 169, "V-401", 12]
+style = {weight = true}
+
+[[sheets.elements]]
+kind = "text"
+args = [400, 169, "V-402", 12]
+style = {weight = true}
+
+[[sheets.elements]]
+kind = "text"
+args = [490, 169, "V-403", 12]
+style = {weight = true}
+
+[[sheets.elements]]
+kind = "text"
+args = [580, 169, "All six SG gas valves", 12]
+style = {weight = true}
+
+[[sheets.elements]]
+kind = "text"
+args = [750, 169, "V-402G", 12]
+style = {weight = true}
+
+[[sheets.elements]]
+kind = "text"
+args = [870, 169, "P-401", 12]
+style = {weight = true}
+
+[[sheets.elements]]
+kind = "text"
+args = [580, 187, "V-101AG through V-103BG", 9]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [58, 220, "${operating_states.normal.name}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [310, 220, "${operating_states.normal.valves.V-401}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [400, 220, "${operating_states.normal.valves.V-402}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [490, 220, "${operating_states.normal.valves.V-403}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [580, 220, "${operating_states.normal.valves.V-101AG}", 10]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [750, 220, "${operating_states.normal.valves.V-402G}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [870, 220, "${operating_states.normal.pump_P401}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "line"
+args = [[[58, 233], [1150, 233]], "#cfdae0", 0.5]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [58, 256, "${operating_states.expansion.name}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [310, 256, "${operating_states.expansion.valves.V-401}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [400, 256, "${operating_states.expansion.valves.V-402}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [490, 256, "${operating_states.expansion.valves.V-403}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [580, 256, "${operating_states.expansion.valves.V-101AG}", 10]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [750, 256, "${operating_states.expansion.valves.V-402G}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [870, 256, "${operating_states.expansion.pump_P401}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "line"
+args = [[[58, 269], [1150, 269]], "#cfdae0", 0.5]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [58, 292, "${operating_states.contraction.name}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [310, 292, "${operating_states.contraction.valves.V-401}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [400, 292, "${operating_states.contraction.valves.V-402}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [490, 292, "${operating_states.contraction.valves.V-403}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [580, 292, "${operating_states.contraction.valves.V-101AG}", 10]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [750, 292, "${operating_states.contraction.valves.V-402G}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [870, 292, "${operating_states.contraction.pump_P401}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "line"
+args = [[[58, 305], [1150, 305]], "#cfdae0", 0.5]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [58, 328, "${operating_states.drain.name}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [310, 328, "${operating_states.drain.valves.V-401}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [400, 328, "${operating_states.drain.valves.V-402}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [490, 328, "${operating_states.drain.valves.V-403}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [580, 328, "${operating_states.drain.valves.V-101AG}", 10]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [750, 328, "${operating_states.drain.valves.V-402G}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [870, 328, "${operating_states.drain.pump_P401}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "line"
+args = [[[58, 341], [1150, 341]], "#cfdae0", 0.5]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [58, 364, "${operating_states.refill.name}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [310, 364, "${operating_states.refill.valves.V-401}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [400, 364, "${operating_states.refill.valves.V-402}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [490, 364, "${operating_states.refill.valves.V-403}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [580, 364, "${operating_states.refill.valves.V-101AG}", 10]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [750, 364, "${operating_states.refill.valves.V-402G}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [870, 364, "${operating_states.refill.pump_P401}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "line"
+args = [[[58, 377], [1150, 377]], "#cfdae0", 0.5]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [58, 400, "${operating_states.tank_empty.name}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [310, 400, "${operating_states.tank_empty.valves.V-401}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [400, 400, "${operating_states.tank_empty.valves.V-402}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [490, 400, "${operating_states.tank_empty.valves.V-403}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [580, 400, "${operating_states.tank_empty.valves.V-101AG}", 10]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [750, 400, "${operating_states.tank_empty.valves.V-402G}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [870, 400, "${operating_states.tank_empty.pump_P401}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "line"
+args = [[[58, 413], [1150, 413]], "#cfdae0", 0.5]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [58, 436, "${operating_states.gas_sweep.name}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [310, 436, "${operating_states.gas_sweep.valves.V-401}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [400, 436, "${operating_states.gas_sweep.valves.V-402}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [490, 436, "${operating_states.gas_sweep.valves.V-403}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [580, 436, "${operating_states.gas_sweep.valves.V-101AG}", 10]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [750, 436, "${operating_states.gas_sweep.valves.V-402G}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [870, 436, "${operating_states.gas_sweep.pump_P401}", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [58, 510, "EXPANSION / CONTRACTION AS NEEDED", 13]
+style = {weight = true}
+
+[[sheets.elements]]
+kind = "text"
+args = [58, 535, "Transfer expanded salt to TK-401; return salt as the circuit contracts.", 12]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [58, 555, "Most expansion is assigned to storage, not the nominal SG gas vessels.", 12]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [58, 575, "Between transfers: stop P-401; close V-401, V-402 and V-402G.", 12]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [58, 595, "Transfer triggers, level limits and usable storage volume remain TBD.", 12]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [58, 658, "PRESSURE AND GAS PATHS", 13]
+style = {weight = true}
+
+[[sheets.elements]]
+kind = "text"
+args = [58, 683, "Normal circulation: SG gas valves open to the common regulated header.", 12]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [58, 703, "Tank emptying / sweep: isolate SG gas branches; open the TK gas branch.", 12]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [58, 723, "Preparation > G-400 > H-401 > G-402 > TK-401 > L-404 > J-401 > L-403 > preparation.", 12]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [58, 743, "This sweep covers the tank / return line; reactor and SG draining use P-401.", 12]
+style = {}
+
+[[sheets]]
+number = 5
+title = "High-level coolant relief  /  Six dedicated paths"
+subtitle = "Each generator has a separate high-level coolant connection. Closing a gas valve on sheet 3 leaves the corresponding relief path connected."
+
+[sheets.ports]
+"SG-101A.relief_high" = [212, 169]
+"B-501.sg101A" = [902, 172]
+"SG-101B.relief_high" = [212, 243]
+"B-501.sg101B" = [902, 246]
+"SG-102A.relief_high" = [212, 331]
+"B-501.sg102A" = [902, 334]
+"SG-102B.relief_high" = [212, 405]
+"B-501.sg102B" = [902, 408]
+"SG-103A.relief_high" = [212, 493]
+"B-501.sg103A" = [902, 496]
+"SG-103B.relief_high" = [212, 567]
+"B-501.sg103B" = [902, 570]
+
+[[sheets.elements]]
+kind = "rect"
+args = [902, 142, 255, 476, "#f3f6f8", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1030, 190, "B-501", 18, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1030, 216, "Discharge interface", 14, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1030, 273, "Six distinct terminations", 12, "#546772", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1030, 299, "Receiver arrangement open", 12, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1030, 325, "", 12, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1030, 351, "Salt, steam or gas", 12, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1030, 377, "may reach this interface.", 12, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1030, 403, "", 12, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1030, 429, "Capacity, vent routing and", 12, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1030, 455, "backpressure remain open.", 12, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1030, 481, "", 12, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1030, 507, "Separate from H-401 and", 12, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1030, 533, "normal gas treatment.", 12, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [48, 169, 188, 47, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [142, 188, "SG-101A   /   ${equipment.SG-101A.gallery_id}", 14, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [142, 205, "Coolant side", 11, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[212, 169], [212, 161], [282, 161], [282, 172], [902, 172]], "#b7442e", 2.5]
+line = "L-101AR"
+segment = 0
+
+[[sheets.elements]]
+kind = "rupture_disc"
+args = [474, 172]
+tag = "RD-101A"
+
+[[sheets.elements]]
+kind = "text"
+args = [359, 162, "L-101AR", 12, "#b7442e", true, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [886, 172, "right", "#b7442e"]
+
+[[sheets.elements]]
+kind = "text"
+args = [581, 161, "B-501.sg101A", 11, "#173345", true, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [581, 192, "Gas collection on sheet 3   /   AC-101A", 11, "#546772", false, "start"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [48, 243, 188, 47, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [142, 262, "SG-101B   /   ${equipment.SG-101B.gallery_id}", 14, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [142, 279, "Coolant side", 11, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[212, 243], [212, 235], [282, 235], [282, 246], [902, 246]], "#b7442e", 2.5]
+line = "L-101BR"
+segment = 0
+
+[[sheets.elements]]
+kind = "rupture_disc"
+args = [474, 246]
+tag = "RD-101B"
+
+[[sheets.elements]]
+kind = "text"
+args = [359, 236, "L-101BR", 12, "#b7442e", true, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [886, 246, "right", "#b7442e"]
+
+[[sheets.elements]]
+kind = "text"
+args = [581, 235, "B-501.sg101B", 11, "#173345", true, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [581, 266, "Gas collection on sheet 3   /   AC-101B", 11, "#546772", false, "start"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[45, 297], [874, 297]], "#c9d9df", 1]
+
+[[sheets.elements]]
+kind = "rect"
+args = [48, 331, 188, 47, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [142, 350, "SG-102A   /   ${equipment.SG-102A.gallery_id}", 14, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [142, 367, "Coolant side", 11, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[212, 331], [212, 323], [282, 323], [282, 334], [902, 334]], "#b7442e", 2.5]
+line = "L-102AR"
+segment = 0
+
+[[sheets.elements]]
+kind = "rupture_disc"
+args = [474, 334]
+tag = "RD-102A"
+
+[[sheets.elements]]
+kind = "text"
+args = [359, 324, "L-102AR", 12, "#b7442e", true, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [886, 334, "right", "#b7442e"]
+
+[[sheets.elements]]
+kind = "text"
+args = [581, 323, "B-501.sg102A", 11, "#173345", true, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [581, 354, "Gas collection on sheet 3   /   AC-102A", 11, "#546772", false, "start"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [48, 405, 188, 47, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [142, 424, "SG-102B   /   ${equipment.SG-102B.gallery_id}", 14, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [142, 441, "Coolant side", 11, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[212, 405], [212, 397], [282, 397], [282, 408], [902, 408]], "#b7442e", 2.5]
+line = "L-102BR"
+segment = 0
+
+[[sheets.elements]]
+kind = "rupture_disc"
+args = [474, 408]
+tag = "RD-102B"
+
+[[sheets.elements]]
+kind = "text"
+args = [359, 398, "L-102BR", 12, "#b7442e", true, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [886, 408, "right", "#b7442e"]
+
+[[sheets.elements]]
+kind = "text"
+args = [581, 397, "B-501.sg102B", 11, "#173345", true, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [581, 428, "Gas collection on sheet 3   /   AC-102B", 11, "#546772", false, "start"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[45, 459], [874, 459]], "#c9d9df", 1]
+
+[[sheets.elements]]
+kind = "rect"
+args = [48, 493, 188, 47, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [142, 512, "SG-103A   /   ${equipment.SG-103A.gallery_id}", 14, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [142, 529, "Coolant side", 11, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[212, 493], [212, 485], [282, 485], [282, 496], [902, 496]], "#b7442e", 2.5]
+line = "L-103AR"
+segment = 0
+
+[[sheets.elements]]
+kind = "rupture_disc"
+args = [474, 496]
+tag = "RD-103A"
+
+[[sheets.elements]]
+kind = "text"
+args = [359, 486, "L-103AR", 12, "#b7442e", true, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [886, 496, "right", "#b7442e"]
+
+[[sheets.elements]]
+kind = "text"
+args = [581, 485, "B-501.sg103A", 11, "#173345", true, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [581, 516, "Gas collection on sheet 3   /   AC-103A", 11, "#546772", false, "start"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [48, 567, 188, 47, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [142, 586, "SG-103B   /   ${equipment.SG-103B.gallery_id}", 14, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [142, 603, "Coolant side", 11, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[212, 567], [212, 559], [282, 559], [282, 570], [902, 570]], "#b7442e", 2.5]
+line = "L-103BR"
+segment = 0
+
+[[sheets.elements]]
+kind = "rupture_disc"
+args = [474, 570]
+tag = "RD-103B"
+
+[[sheets.elements]]
+kind = "text"
+args = [359, 560, "L-103BR", 12, "#b7442e", true, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [886, 570, "right", "#b7442e"]
+
+[[sheets.elements]]
+kind = "text"
+args = [581, 559, "B-501.sg103B", 11, "#173345", true, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [581, 590, "Gas collection on sheet 3   /   AC-103B", 11, "#546772", false, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [40, 655, "REQUIREMENT: preserve reactor coolant inventory; prevent continued gravity drainage and siphoning after relief.", 11]
+style = {weight = true}
+
+[[sheets.elements]]
+kind = "text"
+args = [40, 678, "Discs normally intact; remain open after actuation. No intervening isolation valve is included in this concept.", 11]
+style = {weight = false}
+
+[[sheets.elements]]
+kind = "text"
+args = [40, 701, "All six lines bypass the gas vessels and H-401. No common relief header is shown.", 11]
+style = {weight = false}
+
+[[sheets.elements]]
+kind = "text"
+args = [40, 724, "High takeoffs do not prove retention during pressure-driven discharge; expelled salt and two-phase flow remain to assess.", 11]
+style = {weight = false}
+
+[[sheets.elements]]
+kind = "text"
+args = [40, 747, "TBD: elevations, burst pressure at disc temperature, area/capacity, backpressure, freeze protection and post-event cooling.", 11]
+style = {weight = false}
+
+[[sheets.elements]]
+kind = "text"
+args = [40, 770, "Symbol: curved diaphragm between holder faces = rupture disc. Functional schematic; no physical pipe slopes implied.", 11]
+style = {weight = false}
+
+[[sheets]]
+number = 6
+inherit = true
+
+[[sheets]]
+number = 7
+title = "Coolant control and protection functions"
+subtitle = "Expansion and draining use the same pump and valve positions. The transfer purpose distinguishes the two operating states."
+ports = {}
+
+[[sheets.elements]]
+kind = "control_review"
+args = []
+monitor_y = 145
+control_y = 346
+protection_y = 674
+monitor_widths = [75, 76, 145, 160, 151, 159, 354]
+state_widths = [263, 245, 612]
+state_order = ["normal", "expansion", "contraction", "drain", "refill", "tank_empty", "gas_sweep"]
