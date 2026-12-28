@@ -169,8 +169,71 @@ def pid_projection(model):
     return dict(equipment=equipment,lines=lines,basis=basis)
 
 
+def gallery_projection(model, shared):
+    """Expand each original leg into two units between separate salt headers."""
+    gallery = model['gallery']
+    circuits = gallery['circuits']
+    if set(circuits) != {'101','102','103'}:
+        raise ValueError('Expected three gallery circuits')
+    eq, lines = shared['equipment'], shared['lines']
+    density = gallery['cold_density_kg_m3']
+    flow = value(model,'mass_flow') / density
+    bore = gallery['branch_bore_mm']
+    if not 0 < bore < lines['L-101']['bore_mm'] or density <= 0:
+        raise ValueError('Invalid gallery bore or density')
+    # Only the differential head was recalculated. Earlier gauge pressures
+    # refer to a different layout and must not appear in the gallery register.
+    eq['R-101'].pop('bottom_pressure_bar_g')
+    eq['R-101']['core_pressure_drop_kPa'] = gallery['core_loss_kPa']
+    rises, powers = [], []
+    for n, pair in sorted(circuits.items()):
+        original = eq.pop('SG-'+n)
+        pump = eq['P-'+n]
+        pump.pop('suction_pressure_bar_g')
+        pump.pop('discharge_pressure_bar_g')
+        rise = pair['pump_rise_Pa']
+        hydraulic = flow*rise/1000
+        shaft = hydraulic/value(model,'pump_efficiency')
+        power = shaft/value(model,'motor_efficiency')
+        pump.update(flow_m3_s=flow, pressure_rise_pa=rise, hydraulic_kw=hydraulic,
+                    shaft_kw=shaft, electrical_kw=power, gallery_id='P-'+pair['pair'])
+        rises.append(rise)
+        powers.append(power)
+        if pair['units'] != ['SG-'+n+x for x in 'AB'] or rise <= 0:
+            raise ValueError(f'{n}: invalid gallery assignment')
+        for j, unit in enumerate(pair['units'],1):
+            alias = pair['pair']+str(j)
+            eq[unit] = dict(original, name='Steam generator '+alias, gallery_id=alias,
+                            duty_MWth=original['duty_MWth']/2, mass_flow_kg_s=value(model,'mass_flow')/2)
+        for service, main, end, port in [('hot','L-'+n,'to','salt_inlet'),
+                                          ('cold','L-2'+n[-2:],'from','salt_outlet')]:
+            header = pair[service+'_header']
+            if header in eq or lines[main][end] != 'SG-'+n+'.'+port:
+                raise ValueError(f'{main}: invalid gallery header or base connection')
+            eq[header] = dict(type='header', name=pair['pair']+' '+service+' salt header',
+                              ports=['main','A','B'], status='Paired gallery layout')
+            lines[main][end] = header+'.main'
+            lines[main]['status'] = 'Gallery main and header, conditional dimensions'
+            for suffix, unit in zip('AB',pair['units'],strict=True):
+                branch = dict(lines[main], via=[], bore_mm=bore,
+                              od_mm=bore+2*lines[main]['wall_mm'],
+                              status='Generator branch, conditional dimensions')
+                branch[end] = unit+'.'+port
+                branch['from' if end=='to' else 'to'] = header+'.'+suffix
+                lines[main+suffix] = branch
+    shared['basis'].update(flow_m3_s=flow, pump_rise_kPa=sum(rises)/3000,
+                           electrical_MW=sum(powers)/3000, total_electric_MW=sum(powers)/1000,
+                           shaft_MW=sum(powers)*value(model,'motor_efficiency')/3000)
+    return shared
+
+
 def merge_pid(view, model):
     result=deepcopy(view);shared=pid_projection(model)
+    variant = view.get('shared_engineering',{}).get('variant','compact')
+    if variant=='gallery':
+        shared=gallery_projection(model,shared)
+    elif variant!='compact':
+        raise ValueError('Unknown coolant layout variant')
     if 'basis' in result:
         raise ValueError('P&ID must not override shared basis')
     result['basis']=shared['basis']

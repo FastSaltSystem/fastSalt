@@ -1,5 +1,9 @@
 # Project status and next work
 
+## Six-generator coolant P&ID — 28 December 2026
+
+[Revision E-working](design/pids/coolant-system/README.md#six-steam-generators-in-three-circuits) maps the three pairs to the [gallery pump study](calculations/steam-generator/gallery-reflow.md). Updated absolute pressures, inventory and per-branch flow distribution remain open.
+
 ## Fuel maintenance operating modes — 26 December 2026
 
 [Fuel maintenance Sheets 3 and 4](design/pids/fuel-maintenance/README.md#operating-modes-and-protection-review) separate four gas selector positions from six system modes. Maintain Operation requires empty maintenance tanks. Add Fuel is the only mode for routine additions. Sheet 4 proposes a combined US/LT transfer completion indication for Fill Core, Empty Core and Add Fuel. Each compartment’s level transmitter provides a proposed Indicated empty status. The threshold, low-level accuracy, allowable residual inventory and transfer acceptance criteria remain open. Sheets 1 and 4 show one proposed ultrasonic sensor per transfer-line high point with flow and liquid presence indications. In Maintain Storage, only the core and storage gas spaces share the equalization connection. The proposal assumes that core gas reaches the high point through the fuel transfer line. Sheets 3 and 4 describe the proposed anti-siphon function. Sheet 4 pairs ultrasonic flow direction and the corresponding compartment level trend to indicate possible backflow during Maintain Storage. Backflow protection remains unverified. Sheet 4 covers [potential emergency use of Empty Core](design/pids/fuel-maintenance/emergency-removal-review.md) as a review topic. See [D-084](decisions/index.md#d-084--fuel-maintenance-operating-modes).

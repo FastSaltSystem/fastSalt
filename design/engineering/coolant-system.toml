@@ -309,3 +309,41 @@ to = "R-101.C3"
 via = ["P-103"]
 specification = "cold"
 status = "Established topology; dimensions conditional; includes pump suction and discharge"
+
+[sources.gallery_branches]
+path = "calculations/steam-generator/Gallery branches - Hurmet.md"
+sha256 = "7e28791ebdf7008afef9b66f5da633effc5f131e2ce8ae3a73228721fc98557c"
+role = "Paired gallery only. Checked 28 December 2026."
+
+[sources.gallery_reflow]
+path = "calculations/steam-generator/Gallery reflow - Hurmet.md"
+sha256 = "0131e2067d4d76ef6417f479481e41acb71dd575e86581684652986ad8489b14"
+role = "Paired gallery only. Checked 28 December 2026."
+
+# Gallery variant. Each existing 500 MW circuit now serves two equal target loads.
+[gallery]
+branch_bore_mm = 1000
+cold_density_kg_m3 = 1656.245
+core_loss_kPa = 62.816926969712
+model_commit = "FastSaltSystem/fastSaltModels@5cae7a8"
+
+[gallery.circuits."101"]
+pair = "A"
+units = ["SG-101A", "SG-101B"]
+hot_header = "H-101"
+cold_header = "H-201"
+pump_rise_Pa = 160100.77379560412
+
+[gallery.circuits."102"]
+pair = "B"
+units = ["SG-102A", "SG-102B"]
+hot_header = "H-102"
+cold_header = "H-202"
+pump_rise_Pa = 159284.66863739566
+
+[gallery.circuits."103"]
+pair = "C"
+units = ["SG-103A", "SG-103B"]
+hot_header = "H-103"
+cold_header = "H-203"
+pump_rise_Pa = 160078.80602509272

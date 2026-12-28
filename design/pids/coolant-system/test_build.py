@@ -124,4 +124,101 @@ class ModelWorkflowTests(unittest.TestCase):
         self.layout['sheets'][0]['elements']=[e for e in self.layout['sheets'][0]['elements'] if e.get('tag')!='FT-101']
         with self.assertRaisesRegex(build.ModelError,'Missing or extra drawn instruments'):build.validate(self.model,self.layout)
 
+
+class GalleryTests(unittest.TestCase):
+    def setUp(self):
+        self.model = build.load(build.ROOT/'coolant-gallery.toml')
+        self.layout = build.load(build.ROOT/'gallery-layout.toml')
+
+    def test_pairs_and_registers(self):
+        m=self.model
+        counts=build.validate(m,self.layout)
+        self.assertEqual(counts,dict(equipment=27,lines=47,instruments=38,valves=19,
+                                     relief_devices=6,route_segments=50))
+        self.assertAlmostEqual(m['basis']['total_electric_MW'],2.3244537144)
+        self.assertAlmostEqual(m['basis']['pump_rise_kPa'],159.82141615)
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)
+            build.render(m,self.layout,out)
+            pages={i:(out/f'FS-CS-00{i}.svg').read_text() for i in range(1,8)}
+            with (out/'equipment.csv').open() as f:
+                equipment={r['tag']:r for r in csv.DictReader(f)}
+            for k,letter in enumerate('ABC',1):
+                pump=equipment[f'P-10{k}']
+                self.assertEqual(pump['gallery_id'],'P-'+letter)
+                self.assertEqual(pump['suction_pressure_bar_g'],'')
+                self.assertEqual(m['lines'][f'L-20{k}']['via'],[f'P-10{k}'])
+                for j,x in enumerate('AB',1):
+                    n=f'10{k}{x}'
+                    sg=equipment['SG-'+n]
+                    self.assertEqual(sg['gallery_id'],letter+str(j))
+                    self.assertAlmostEqual(float(sg['duty_MWth']),250)
+                    for prefix in ('1','2'):
+                        tag=f'L-{prefix}0{k}'
+                        self.assertEqual(m['lines'][tag]['bore_mm'],1425)
+                        self.assertEqual(m['lines'][tag+x]['bore_mm'],1000)
+                        self.assertIn(tag+x,pages[1])
+                    for page,tags in [(1,['SG-'+n]),(3,['AC-'+n,'V-'+n+'G']),
+                                      (5,['RD-'+n,'L-'+n+'R']),
+                                      (7,['PT-'+n+'G','LT-'+n+'G','RD-'+n])]:
+                        for tag in tags:self.assertIn(tag,pages[page])
+            self.assertIn('All six SG gas valves',pages[4])
+            self.assertIn('2.32 MW',pages[1])
+
+    def test_outlet_temperatures_and_common_flow(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)
+            build.render(self.model,self.layout,out)
+            with (out/'instruments.csv').open() as f:
+                instruments={r['tag']:r for r in csv.DictReader(f)}
+            self.assertEqual({k:v['on'] for k,v in instruments.items() if v['type']=='FT'},
+                             {f'FT-10{i}':f'L-20{i}' for i in '123'})
+            controls=(out/'FS-CS-007.svg').read_text()
+            sheet=self.layout['sheets'][0]['elements']
+            for i in '123':
+                self.assertEqual(instruments[f'TT-10{i}C']['on'],f'L-20{i}')
+                for suffix in 'AB':
+                    tag=f'TT-10{i}{suffix}C'
+                    line=f'L-20{i}{suffix}'
+                    self.assertIn(tag,controls)
+                    self.assertEqual(instruments[tag]['on'],line)
+                    tap=next(e for e in sheet if e.get('tag')==tag)['args'][2:]
+                    route=next(e for e in sheet if e.get('line')==line and e['kind']=='route')
+                    self.assertNotIn(tap,[route['args'][0][0],route['args'][0][-1]])
+
+    def test_outlet_sensor_cannot_move_to_mixed_return(self):
+        self.model['instruments']['TT-102BC']['on']='L-202'
+        with self.assertRaisesRegex(build.ModelError,'own cold outlet'):
+            build.validate(self.model,self.layout)
+
+    def test_crossed_pair_rejected(self):
+        self.model['lines']['L-201B']['to']='H-202.B'
+        with self.assertRaisesRegex(build.ModelError,'incorrect gallery path'):
+            build.validate(self.model,self.layout)
+
+    def test_no_silent_grouping_of_different_gas_positions(self):
+        self.model['operating_states']['normal']['valves']['V-103BG']='closed'
+        with self.assertRaisesRegex(build.ModelError,'six SG valve'):
+            build.validate(self.model,self.layout)
+
+    def test_relief_cannot_share_termination(self):
+        self.model['lines']['L-102BR']['to']='B-501.sg102A'
+        with self.assertRaisesRegex(build.ModelError,'incorrect gallery path'):
+            build.validate(self.model,self.layout)
+
+    def test_instruments_cannot_swap_vessels(self):
+        self.model['instruments']['LT-101BG']['on']='AC-101A'
+        with self.assertRaisesRegex(build.ModelError,'incorrect gas or relief'):
+            build.validate(self.model,self.layout)
+
+    def test_six_valves_match_original_modes(self):
+        original=build.load(build.ROOT/'coolant-system.toml')
+        for state,row in original['operating_states'].items():
+            new=self.model['operating_states'][state]
+            self.assertEqual(row['pump_P401'],new['pump_P401'])
+            for k,v in row['valves'].items():
+                if k.startswith('V-10'):
+                    for x in 'AB':self.assertEqual(new['valves'][k[:-1]+x+'G'],v)
+                else:self.assertEqual(new['valves'][k],v)
+
 if __name__=='__main__':unittest.main()

@@ -10,7 +10,9 @@ Inputs to agree: system operating cases; heat duty and allocation among coolant 
 
 Outputs expected from the component study: calculation basis, performance estimates and limits, equipment envelope, connection positions and directions, mass estimates where available, access requirements, and uncertainties.
 
-The current three-leg visual arrangement is a starting interface assumption. It does not by itself establish a steam-generator design or equal-load operating conditions.
+**28 December 2026.** [D-087](../decisions/index.md#d-087--paired-steam-generator-gallery) keeps the three reactor legs and places two steam generators in parallel on each. Each pair connects to its own 1,425 mm ID headers by four 1,000 mm ID branches. A single pump receives both returns. The 250 MWth per unit is a target under an equal split. See the [gallery tag map](pids/coolant-system/README.md#six-steam-generators-in-three-circuits).
+
+### Earlier compact layout
 
 For the current 10 October single-floor draft, generator casings are rotated
 90°: hot/cold salt manifolds face the reactor; water/steam manifolds face the

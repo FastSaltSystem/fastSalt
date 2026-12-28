@@ -72,3 +72,9 @@ The prior shared source hashes referred to worksheets from before the [Hurmet di
 ## D-working / coolant gas return — D-083
 
 26 December 2026. Sheet 3 adds G-403 and B-404. Sheets 6 and 7 identify the separate return and clean supply. The former Off-gas Treatment Building is now the Gas Management and Treatment Building. No change to the seven operating states. Treatment and recovery equipment remain open.
+
+## E-working / paired gallery — 28 December 2026
+
+D-087 applies the paired gallery to Sheets 1, 3, 4, 5 and 7. Six generators have twelve process branches, six gas vessels and six relief terminations. The original storage and nitrogen connections remain. Rebuild the compact model using its original model and layout arguments. The working exports remain local.
+
+The 28 December instrumentation update adds six individual cold salt outlet temperature measurements on Sheets 1 and 7. Each pair retains its common flowmeter and mixed return temperature measurement. The seven operating states are unchanged.

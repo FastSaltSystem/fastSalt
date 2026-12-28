@@ -1231,3 +1231,11 @@ The owner consolidated bulk transfer to storage under Empty Core. Sheet 3 lists 
 ## Format for subsequent decisions
 
 Use a stable ID, date, context, decision, responsible participants, source, affected models/interfaces, and consequences. Preserve superseded decisions and link to their replacements.
+
+## D-087 — Paired steam generator gallery
+
+28 December 2026. The owner requested the coolant P&ID follow the six-generator gallery in fastSaltModels commit `5cae7a8`. Each of three circuits has two parallel units, one pump and its own hot and cold headers. [Sheet 1 and the tag map](../design/pids/coolant-system/README.md#six-steam-generators-in-three-circuits) use 1,425 mm ID mains and 1,000 mm ID branches. The [gallery calculation](../calculations/steam-generator/gallery-reflow.md) supplies normal pump estimates.
+
+The draft assumes equal duty and repeats the existing gas and relief concepts for each unit. It retains circuit-level measurement and isolation. Individual branch flow, local pressures, inventory, receiver arrangements and relief capacity remain open.
+
+On 28 December the owner retained one common flowmeter per circuit and added a temperature measurement at each generator’s cold salt outlet before the return header. Sheets 1 and 7 show the six individual measurements alongside the existing mixed return temperatures. No branch flowmeters or new trip functions were added.
