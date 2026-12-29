@@ -1,0 +1,88 @@
+{
+  "units": 6,
+  "bank_m": 22.14,
+  "side_webs_per_bank": 50,
+  "slot_width_m": 0.65,
+  "slot_length_m": 21.7,
+  "slots_per_unit": 2,
+  "upper_air_openings_per_section": 64,
+  "plan_cuts_m": [
+    0.23,
+    0.8,
+    1.65,
+    2.25,
+    2.4
+  ],
+  "counts_water_salt_air": [
+    [
+      252,
+      64,
+      0
+    ],
+    [
+      252,
+      144,
+      0
+    ],
+    [
+      252,
+      144,
+      0
+    ],
+    [
+      252,
+      144,
+      0
+    ],
+    [
+      252,
+      144,
+      64
+    ]
+  ],
+  "deck_samples": 1836,
+  "supply_path_hits": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ],
+  "fit_hits": [],
+  "views": [
+    "entry",
+    "bends",
+    "path",
+    "cut",
+    "gallery",
+    "mouths",
+    "sections",
+    "rails"
+  ],
+  "feedwater": {
+    "clear_widths_mm": [
+      41.6,
+      86.2,
+      88.1
+    ],
+    "plane_area_m2": 4.78
+  },
+  "steam": {
+    "clear_widths_mm": [
+      12.3,
+      27.6,
+      58.8
+    ],
+    "plane_area_m2": 2.185
+  },
+  "clear_vertical_rays_to_800mm": [
+    1539,
+    1143,
+    925,
+    1557,
+    1143,
+    901
+  ],
+  "rays_per_slot": 1557
+}

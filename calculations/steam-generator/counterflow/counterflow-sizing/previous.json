@@ -1,0 +1,172 @@
+{
+  "rows": 364,
+  "water_positions": 5110,
+  "salt_paths": 3276,
+  "air_paths": 2912,
+  "air_slots": [
+    [
+      2,
+      5,
+      9,
+      12
+    ],
+    [
+      3,
+      6,
+      8,
+      11
+    ]
+  ],
+  "checked_tubes": 76,
+  "intersections": [],
+  "csv_positions": 16772,
+  "full_length_mm": 17958.0,
+  "width_mm": 2546.0,
+  "floor_raise_mm": 650.0,
+  "under_chamber_mm": [
+    238.7,
+    139.2
+  ],
+  "height_above_floor_mm": 10389.5,
+  "pitch_mm": [
+    42.0,
+    49.2
+  ],
+  "split_pitch_mm": 228.0,
+  "bank_centers_mm": [
+    255.0,
+    735.0
+  ],
+  "bank_gaps_mm": [
+    86.2,
+    27.6
+  ],
+  "bottom_sections_mm": {
+    "-1": [
+      [
+        255.0,
+        196.9,
+        214.4,
+        44.4
+      ],
+      [
+        735.0,
+        196.9,
+        214.4,
+        44.4
+      ]
+    ],
+    "1": [
+      [
+        255.0,
+        226.2,
+        284.6,
+        73.7
+      ],
+      [
+        735.0,
+        226.2,
+        284.6,
+        73.7
+      ]
+    ]
+  },
+  "nominal_web_mm": [
+    17.3,
+    24.5
+  ],
+  "salt_half_area_m2": 0.061581499195667126,
+  "salt_branch_m2": 0.7853981633974483,
+  "bottom_half_area_m2": 0.03653083207502381,
+  "envelope_only": true,
+  "salt_taps_per_side": 8,
+  "tap_bore_mm": 360,
+  "header_centers_mm": [
+    -1374.0,
+    1374.0
+  ],
+  "bare_width_trial_mm": 3798.0,
+  "available_pitch_mm": 2685.1,
+  "required_pitch_jackets_touching_mm": 4548.0,
+  "chamber_end_feed_ratio": 12.753800632588511,
+  "chamber_centered_bay_ratio": 0.797112539536782,
+  "integral_clear_area_m2": 1.18904,
+  "gross_two_side_volume_m3": 42.70556064000001,
+  "integral_outer_width_mm": 2418,
+  "integral_jacket_gap_mm": -482.9000000000001,
+  "boundary_tubes_checked": 107,
+  "access_ends": 8,
+  "access_bore_mm": 305,
+  "cover_projection_mm": 68,
+  "cover_display_offset_mm": 380.0,
+  "max_tool_envelope_radius_mm": 146.99,
+  "minimum_axial_tool_radius_margin_mm": 5.47,
+  "gallery_roof_interface_shift_mm": 1088.1,
+  "stepped_header_ids_mm": [
+    1000,
+    875,
+    700,
+    500
+  ],
+  "stepped_header_axes_mm": [
+    -1600.0,
+    1600.0
+  ],
+  "stepped_header_elevation_mm": 2110.0,
+  "stepped_bare_width_mm": 4250.0,
+  "stepped_spacing_mm": 5500.0,
+  "stepped_jacket_gap_mm": 500.0,
+  "stepped_taps_y_mm": [
+    -7856.625000000002,
+    -5611.875000000001,
+    -3367.125000000001,
+    -1122.3750000000002,
+    1122.3750000000002,
+    3367.125000000001,
+    5611.875000000001,
+    7856.625000000002
+  ],
+  "reducer_starts_mm": [
+    -5311.875000000001,
+    -822.3750000000002,
+    3667.125000000001
+  ],
+  "reducer_length_mm": 400.0,
+  "curved_connections_checked": 16,
+  "gas_collector_header": "cold outlet",
+  "gas_collector_center_mm": [
+    -1600.0,
+    -6734.250000000002,
+    3315.0
+  ],
+  "gas_collector_envelope_mm": [
+    600,
+    1000
+  ],
+  "turbine_bores_mm": {
+    "Feed": [
+      375,
+      275,
+      195
+    ],
+    "Steam": [
+      425,
+      305,
+      220
+    ]
+  },
+  "checked_secondary_routes": 4,
+  "branch_inset_mm": 400.0,
+  "secondary_extension_mm": 800.0,
+  "secondary_length_mm": 18758.000000000004,
+  "secondary_stub_mm": 3520.0,
+  "branch_entry": "top",
+  "branch_outboard_mm": 400.0,
+  "gallery_tie_in_above_deck_mm": 1550.0,
+  "insulated_deck_gap_mm": {
+    "Feed": 1112.5,
+    "Steam": 872.5
+  },
+  "service_end_clearance_bound_mm": 390.9,
+  "lowered_mm": 1550.0
+}

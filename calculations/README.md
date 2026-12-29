@@ -49,6 +49,12 @@ and numerical comparisons for the 29 working worksheets. Locally generated
 [browser previews](outputs/worksheet-review/index.html) provide a quick way to
 read the current results; these outputs are not committed to Git.
 
+## Counterflow steam generators
+
+[Study guide and results](steam-generator/counterflow/README.md) · [Enclosure insulation](steam-generator/counterflow/Enclosure%20insulation%20-%20Hurmet.md) · [Local report index](steam-generator/outputs/counterflow/index.html)
+
+The 29 December 2026 studies cover the tube supports, 50-section thermal sizing, bottom inlet resistance, natural circulation, larger exhaust ducts and mineral wool panels. The guide separates results for the earlier structural trials from the 10 m gallery layout.
+
 ## Current worksheets
 
 | Worksheet | Role and status | Checks |

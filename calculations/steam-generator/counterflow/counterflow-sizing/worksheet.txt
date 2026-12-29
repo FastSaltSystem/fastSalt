@@ -1,0 +1,127 @@
+---------------
+decimalFormat: 1,000,000.
+fontSize: 12
+pageSize: letter
+dateFormat: yyyy-mm-dd
+saveDate: 2026-12-29
+---------------
+
+# Counterflow steam generator
+
+=format = "h3"
+
+Exploratory layout for six generators. The [thermal study](index.html) supplies the required height and crossover temperature at the reference dimensions. Rerun thermal.py and study.py when changing thermal inputs. These cells independently check the flow areas and dimensions.
+
+## Duty and mass flow
+
+=Plant = 1500 MW
+
+=Units = 6
+
+=SaltFlow = 18500 kg/s
+
+=HotDensity = 1611.165 kg/m3
+
+=CrossDensity = 1625.4173232013 kg/m3
+
+=Rise = 2107.71773539940 kJ/kg
+
+=WaterDensity = 764.509244639 kg/m3
+
+=SteamDensity = 73.6283741527 kg/m3
+
+>Duty = Plant / Units = %% MW
+
+>Salt = SaltFlow / Units = %% kg/s
+
+>Water = Duty / Rise = %% kg/s
+
+## Bundle dimensions
+
+Each module contains eight rows of salt tubes and nine rows of water tubes. A water tube makes both passes. The two salt legs are separate tubes.
+
+=Modules = 50
+
+=Pitch = 49.2 mm
+
+=Active = 10 m
+
+=Required = 9.6145078832 m
+
+=Allowance = 0.8 m
+
+=Level = 0.65 m
+
+=Overhead = 4.086 m
+
+>Length = Modules * 9 * Pitch = %% m
+
+>Extended = Length + Allowance = %% m
+
+>Crown = Level + Active + Overhead = %% m
+
+>Excess = Active - Required = %% m
+
+>Paths = Modules * 8 * 9 = %%
+
+>Pieces = 2 * Paths = %%
+
+>Utubes = Modules * 9 * 14 = %%
+
+>Air = 2 * Modules * 8 * 4 = %%
+
+## Mean salt velocities
+
+The high flow case assigns 60% of a pump circuit to one generator and uses the inlet density throughout. The preceding study used the same allowance. It assumes equal sharing within each generator.
+
+=Limit = 3 m/s
+
+=Current = 146 mm
+
+=Crossings = 25
+
+=Bore = 200 mm
+
+=Ports = 10
+
+=DropBore = 325 mm
+
+=Oval = 232.59744 mm2
+
+=Formed = 490.86369132 mm2
+
+>High = SaltFlow * 0.60 / 3 = %% kg/s
+
+>Volume = Salt / CrossDensity = %% m3/s
+
+>OldSpeed = Volume / (12 * pi * Current^2 / 4) = %% m/s
+
+>MinBore = sqrt(4 * High / (HotDensity * Crossings * pi * Limit)) = %% mm
+
+>Speed = Volume / (Crossings * pi * Bore^2 / 4) = %% m/s
+
+>Fast = High / (HotDensity * Crossings * pi * Bore^2 / 4) = %% m/s
+
+>Spacing = Length / Crossings = %% mm
+
+>DropSpeed = High / (HotDensity * Ports * pi * DropBore^2 / 4) = %% m/s
+
+>OvalSpeed = High / (HotDensity * Paths * Oval) = %% m/s
+
+>LegSpeed = High / (HotDensity * Paths * Formed) = %% m/s
+
+## Secondary flow
+
+Two semicircular passages per service have the same total flow area as one full circle of the same diameter. The water properties come from the Michigan State November workbook at 24 MPa.
+
+=Chamber = 305 mm
+
+=Inside = 20 mm
+
+>Section = pi * Chamber^2 / 4 = %% m2
+
+>FeedSpeed = Water / (WaterDensity * Section) = %% m/s
+
+>SteamSpeed = Water / (SteamDensity * Section) = %% m/s
+
+>Flux = Water / (Utubes * pi * Inside^2 / 4) = %% kg/m2/s
