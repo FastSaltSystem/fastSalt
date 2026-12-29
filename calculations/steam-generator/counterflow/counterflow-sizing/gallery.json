@@ -1,0 +1,52 @@
+{
+  "units": "m",
+  "axes": {
+    "A1": 13.75,
+    "A2": 8.25,
+    "B1": 2.75,
+    "B2": -2.75,
+    "C1": -8.25,
+    "C2": -13.75
+  },
+  "parts_per_unit": 329,
+  "port_centers_checked": 24,
+  "lines_checked": 40,
+  "route_conflicts": [],
+  "hall_connections": [
+    [
+      -56.477203369140625,
+      -4.1948394775390625,
+      6.399999618530273
+    ],
+    [
+      -56.477203369140625,
+      -4.1948394775390625,
+      -3.7800002098083496
+    ]
+  ],
+  "gallery_width": 39.0,
+  "main_roof_length": 30.177200000000003,
+  "roof_above_grade": 26.049999999999997,
+  "crane_raise": 3.7,
+  "deck_above_grade": 2.0999999999999996,
+  "secondary_length": 18.758000000000003,
+  "top_ports": 24,
+  "tube_sheet_above_deck": 0.6500000000000004,
+  "crown_above_deck": 10.3895,
+  "hoist_to_duct": 6.5929,
+  "flue_above_grade": 45.0,
+  "min_pipe_to_deck": 0.3025,
+  "header_jacket_gap": 0.5,
+  "views": [
+    "gallery",
+    "plan",
+    "steam",
+    "pair",
+    "coolant",
+    "crane",
+    "section",
+    "air",
+    "site",
+    "outside"
+  ]
+}
