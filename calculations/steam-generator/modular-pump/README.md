@@ -1,6 +1,6 @@
 # Coolant pump studies for the modular gallery
 
-[Local review page with all six worksheets](../outputs/modular-pump/index.html) · [Installed pump model](https://github.com/FastSaltSystem/fastSaltModels/blob/c2833be/docs/gallery-pumps.md) · [Coolant P&ID](../../../design/pids/coolant-system/README.md#coolant-pump-seal-gas)
+[Local review page with all seven worksheets](../outputs/modular-pump/index.html) · [Installed pump model](https://github.com/FastSaltSystem/fastSaltModels/blob/c2833be/docs/gallery-pumps.md) · [Coolant P&ID](../../../design/pids/coolant-system/README.md#coolant-pump-seal-gas)
 
 These preliminary studies cover P-101, P-102 and P-103. Each pump serves two steam generators. The modular estimate is **3.12 MW electrical for all three drives**. D-091 applies this duty to the [gallery pressure profile](../../reactor/coolant-pressure-check.md) and P&ID. No new motor rating, pressure setting or operating limit is selected here.
 
@@ -12,6 +12,7 @@ These preliminary studies cover P-101, P-102 and P-103. Each pump serves two ste
 | [Gas cushion](Coolant%20pump%20gas%20cushion%20-%20Hurmet.md) | Hydrostatic sensitivity below the bushing | ±6.20 kPa from mid-travel to either end of the straight annulus |
 | [Bearing cooling](Coolant%20pump%20bearing%20cooling%20-%20Hurmet.md) | Heat balance, airflow and blower power per pump | Lower seat 66.1 °C nominal and 98.0 °C with combined adverse assumptions |
 | [Pedestal](Coolant%20pump%20pedestal%20-%20Hurmet.md) | Heat paths, joint loads, guide stress and thermal movement | 0.163 K/W across the foot, with 30–150 kN per pad in the nominal envelope |
+| [Coastdown](Coolant%20pump%20coastdown%20-%20Hurmet.md) | Simultaneous loss of torque on all three pumps | Mean shaft speed halves in 0.90 s and total flow halves in 2.50 s |
 
 ## Hydraulic duty
 
@@ -55,6 +56,32 @@ The nominal raised case includes 96 additional fins. It assumes 1.50 m³/s in th
 - The original break study used rounded values informed by [Morgan Nilcra TS](https://www.morgantechnicalceramics.com/media/4cra0tmb/nilcra-zirconia-ts-grade.pdf), [Alloy 718](https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-718.pdf), [Microtherm](https://media.promat.com/doc_367155_global/original/-1267788662/microtherm-panel_tds_en.pdf?brand=promatindustry&market=global) and [Alleima 316/316L](https://www.alleima.com/contentassets/d9a24351616945c79d55bbe3ffd2ddb9/datasheet-sanmac-316316l-en-v2025-05-09-0637-version-1.pdf/download). These are screening properties. The higher conduction case raises ceramic, metal and fill conductivities from 2.7, 17 and 0.040 to 3.1, 21 and 0.060 W/(m·K), and the extra bypass from 1 to 2 W/K.
 - The support uses 25 tonnes, 0.3 g lateral acceleration, ±100 kN thrust and 75 kN retained clamp per stud. These are independent trial loads. It retains the original 9.81 m/s² gravity and 42 kN·m torque envelope. With 35 tonnes and 250 kN thrust, the least loaded pad carries 10.5 kN. The 64 mm annular plate gives 0.67 or 1.39 mm pad-circle motion at assumed clamp radii of 1.075 or 1.291 m. The plate omits pressure, the diffuser crown, overturning and thermal distortion. Check alignment, creep, contact, sliding and spring relaxation separately.
 
+## Pump coastdown after loss of power
+
+[Calculation](coastdown.py) · [Local curves](../outputs/pump-coastdown/index.html) · [Hurmet preview](../outputs/modular-pump/coastdown/worksheet.html) · [Time series](../outputs/pump-coastdown/coastdown.csv) · [Case results](../outputs/pump-coastdown/sensitivity.csv)
+
+The D-091 estimate starts with 18,500 kg/s total flow and 460 rpm on each shaft. All three drives lose torque together. The model assumes free rotation, open paths, fixed initial buoyancy and estimated pump curves. The salt moving in each circuit stores about 851 kJ on average, compared with 389 kJ per rotor. This difference helps explain why flow persists as the shafts slow.
+
+The table gives elapsed seconds from the trip. Speed is the mean of the three shafts. Flow is the sum of all three circuits. Each percentage refers to its own initial value.
+
+| Case | 50% speed (s) | 50% flow (s) | 25% flow (s) | 20% flow (s) |
+|---|---:|---:|---:|---:|
+| Reference, 1250 kW analog | 0.899 | 2.498 | 7.280 | 10.059 |
+| 1000 kW analog, no entrainment | 0.706 | 2.334 | 6.915 | 9.582 |
+| 2000 kW analog, full entrainment scale | 1.449 | 3.001 | 8.536 | 11.740 |
+| Shallower head curve | 0.664 | 2.500 | 6.995 | 9.607 |
+| Steeper head curve | 1.177 | 2.498 | 7.446 | 10.310 |
+| Resistance exponent 1.8 | 0.896 | 2.342 | 6.216 | 8.214 |
+| 80% liquid inertance | 0.876 | 2.139 | 6.157 | 8.489 |
+| 120% liquid inertance | 0.919 | 2.861 | 8.428 | 11.666 |
+| Zero buoyancy, renormalized loss | 0.898 | 2.460 | 6.739 | 8.856 |
+
+The reference inertia of 335 kg·m² per pump combines the [modeled rotor](https://github.com/FastSaltSystem/fastSaltModels/blob/c2833be/scripts/build_salt_pump.py), half the rigid rotation estimate for salt in the runner, and a 251 kg·m² motor from the [KONČAR comparison table](https://d3pcsg2wjq9izr.cloudfront.net/files/53589/download/792899/0-1-2.pdf#page=18). The baseline uses fastSalt 8a769fc and fastSaltModels 5bd4b5b.
+
+Python couples three shaft and three liquid momentum balances. Hurmet checks inertia, energy and the simplified speed estimate, then imports the coupled results. The 15 s trace estimates early coastdown only. It gives neither a stopping time nor a sustained natural circulation rate. Confirm motor inertia, drive trip behavior and pump curves before using it in a safety assessment. Prescribing flow as well as pump speed in a model that solves liquid momentum would double count fluid inertia.
+
+Run `python3 -B modular-pump/coastdown.py` from the steam-generator calculation directory to regenerate the chart and both CSVs with NumPy and SciPy alone. The full rebuild below also updates the worksheet preview. On first consolidation, all 301 samples at 0.05 s spacing and all nine cases matched the original CSVs byte for byte. Reducing the maximum solver step from 0.05 s to 0.01 s changed normalized speed and flow by less than 0.000001 at the comparison points.
+
 ## Reproduction and checks
 
 Run from the steam-generator calculation directory. Set HURMET_RUNTIME to the absolute directory containing hurmet.cjs and temml.mjs. The checked environment used Python 3.13.15, NumPy 2.5.4, SciPy 1.18.1, Node 24.21.0 and Hurmet reporting 0.1.1.
@@ -63,8 +90,8 @@ Run from the steam-generator calculation directory. Set HURMET_RUNTIME to the ab
 python3 -B modular-pump/design.py
 ```
 
-[design.py](design.py) runs [study.py](study.py) for hydraulic duty first, then regenerates the other five sheets. Use `--refresh` only to replace the published worksheets after reviewing the generated copies. Edit the generators for lasting changes. Each worksheet is usable separately in Hurmet. Rebuild the set to propagate changes across sheets or refresh imported solver results. Updating the route snapshot requires [extract.py](extract.py) in Blender 5.2 with the transverse plenum study open. Check bores, station spacing and loss assumptions separately.
+[design.py](design.py) runs [study.py](study.py) for hydraulic duty first, then regenerates the other six sheets. Use `--refresh` only to replace the published worksheets after reviewing the generated copies. Edit the generators for lasting changes. Each worksheet is usable separately in Hurmet. Rebuild the set to propagate changes across sheets or refresh imported solver results. Updating the route snapshot requires [extract.py](extract.py) in Blender 5.2 with the transverse plenum study open. Check bores, station spacing and loss assumptions separately.
 
-[check.cjs](check.cjs) checks 125 Hurmet results against Python twice at high precision (relative tolerance 0.000001), verifies compact h3 round trips and renders each worksheet. The default run also compares all six saved sheets byte for byte. The thermal solver checks energy closure within 0.001 W and seat-temperature changes under 0.1 °C on doubling 268 axial cells. On consolidation the hydraulic results and all 45 rows across five original CSV tables matched the working calculations. The checks establish numerical agreement only.
+[check.cjs](check.cjs) checks 131 Hurmet results against Python twice at high precision (relative tolerance 0.000001), verifies compact h3 round trips and renders each worksheet. The default run also compares all seven saved sheets byte for byte. The thermal solver checks energy closure within 0.001 W and seat-temperature changes under 0.1 °C on doubling 268 axial cells. On consolidation the hydraulic results and all 45 rows across five original CSV tables matched the working calculations. The checks establish numerical agreement only.
 
-The [local review page](../outputs/modular-pump/index.html) links the six worksheets, hydraulic JSON and five CSV files. The original cooling CSV uses m³/s, m/s, Pa, W/(m²·K), W/K, kW and °C. The other tables identify their units in the headers. Outputs stay outside Git.
+The [local review page](../outputs/modular-pump/index.html) links the seven worksheets, hydraulic JSON, five design tables and the coastdown report. The original cooling CSV uses m³/s, m/s, Pa, W/(m²·K), W/K, kW and °C. The other tables identify their units in the headers. Outputs stay outside Git.

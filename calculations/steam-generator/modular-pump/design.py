@@ -1,4 +1,4 @@
-"""Rebuild all six provisional pump sheets, including the hydraulic duty."""
+"""Rebuild all seven provisional pump sheets, including the hydraulic duty."""
 import json
 import math
 from math import pi, sqrt
@@ -11,7 +11,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / 'outputs' / 'modular-pump'
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--refresh', action='store_true', help='replace all six versioned worksheets')
+parser.add_argument('--refresh', action='store_true', help='replace all seven versioned worksheets')
 options = parser.parse_args()
 if not __debug__:
     sys.exit('Assertions must be enabled')
@@ -318,11 +318,49 @@ def pedestal():
     w.save()
 
 
+def coastdown_sheet():
+    import coastdown as c
+    assert math.isclose(c.P, power*1000) and math.isclose(c.Q, Q)
+    w = Sheet('coastdown', 'Coolant pump coastdown')
+    v, e = w.val, w.eq
+    w.text('P-101 through P-103 lose motor torque together at full flow. The D-091 estimate covers the first 15 seconds with free rotation and fixed buoyancy. It does not predict time to standstill or sustained natural circulation.')
+    w.text('Rotating assembly per pump. The dry inertia comes from the modeled geometry. The motor is a catalog comparison. Only half the rigidly rotating passage salt inertia is included.')
+    v('DryRotor', c.dry[1], 'kg.m2')
+    v('MotorRotor', c.motor_J, 'kg.m2')
+    v('PassageSalt', c.wet[1], 'kg.m2')
+    v('SaltShare', c.salt_share)
+    e('Combined', 'DryRotor + MotorRotor + SaltShare * PassageSalt', 'kg.m2',
+      c.dry[1]+c.motor_J+c.salt_share*c.wet[1])
+    w.text('The solver rounds the inertia to the nearest 5 kg·m². The speed-only check assumes torque proportional to speed squared.')
+    v('Rotor', c.J0, 'kg.m2')
+    v('Speed', c.w*30/pi, 'rpm')
+    v('ShaftPower', power, 'kW')
+    e('RotorEnergy', 'Rotor * Speed^2 / 2', 'kJ', c.J0*c.w**2/2000)
+    e('SimpleHalf', '2 * RotorEnergy / ShaftPower', 's', c.J0*c.w**2/c.P)
+    w.text('Moving salt per circuit at the initial flow, averaged over all three circuits.')
+    v('VolumeRate', Q, 'm3/s')
+    v('LiquidInertance', c.inertance, 'kg/m4')
+    e('LiquidEnergy', 'LiquidInertance * VolumeRate^2 / 2', 'kJ', c.inertance*Q**2/2000)
+    w.text('Coupled model results imported from coastdown.py. Times refer to mean shaft speed and total salt flow. Editing inputs in Hurmet does not rerun the transient.')
+    times = c.summary[0][6:10]
+    for name, t in zip(('HalfSpeedTime', 'HalfFlowTime', 'QuarterFlowTime', 'FifthFlowTime'), times):
+        v(name, t, 's')
+    e('FlowDelay', 'HalfFlowTime - HalfSpeedTime', 's', times[1]-times[0])
+    w.text('Total mass flow five seconds after the trip.')
+    v('InitialFlow', 18500, 'kg/s')
+    v('FractionAtFive', c.f(5)[1])
+    e('FlowAtFive', 'InitialFlow * FractionAtFive', 'kg/s', 18500*c.f(5)[1])
+    w.text('The assumed motor inertia and off-design pump curves need confirmation before safety analysis. The report compares eight changes to the reference case.')
+    w.save()
+
+
 impellers()
 shaft()
 gas()
 cooling()
 pedestal()
+coastdown_sheet()
+links.append('<a href="../pump-coastdown/index.html">Coastdown curves and CSVs</a>')
 
 # Add all studies to the hydraulic review page and keep full precision CSVs local.
 page = OUT/'index.html'

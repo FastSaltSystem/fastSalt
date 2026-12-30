@@ -4,6 +4,8 @@
 
 [Six pump studies](calculations/steam-generator/modular-pump/README.md) now supply the [normal pressure profile](calculations/reactor/coolant-pressure-check.md) and [coolant P&ID H-working](design/pids/coolant-system/README.md#normal-pump-duty). The modular gallery is the sole current steam generator design. It requires 214.3 kPa mean pump rise and 3.12 MW total electrical input under D-091. At the provisional 1 bar(g) crossover reference, mean suction and discharge are 2.23 and 4.23 bar(g). Review actual gas levels, branch flow sharing and adverse bearing cooling.
 
+The [pump coastdown study](calculations/steam-generator/modular-pump/README.md#pump-coastdown-after-loss-of-power) estimates 0.90 s to half mean shaft speed and 2.50 s to half total flow after simultaneous loss of drive torque. Motor inertia and pump curves remain provisional.
+
 ## Coolant pump seal gas — 30 December 2026
 
 [Revision G-working](design/pids/coolant-system/README.md#coolant-pump-seal-gas) shows three mechanical differential-pressure regulators on Sheet 6 and their control function on Sheet 7. G-404 and G-403 use separate B-404 inlets. Setpoints, reference hardware and pump start/stop analysis remain open.
