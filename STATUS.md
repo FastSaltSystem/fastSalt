@@ -1,5 +1,11 @@
 # Project status and next work
 
+## Outside review v0.1 — 30 December 2026
+
+[One-page overview](results/2026-12-30/WISTR-review.pdf) · [Review guide](results/2026-12-30/README.md) · [Offline package](results/WISTR-review-v0.1.zip) · [Next work](#next-work-in-order)
+
+The package follows the D-093 geometry, with six model views, 16 drawing sheets and 71 worksheet previews. [Fuel maintenance D-working](results/2026-12-30/fuel-revision.md) updates the tank cooling notes. The source patch accompanies the drawing.
+
 ## Insulation fit — D-093
 
 [End panels](calculations/geometry-reconciliation.md#generator-end-insulation) now accommodate 450 mm of wool. The [six covers](calculations/geometry-reconciliation.md#removable-vessel-covers) clear 500 mm of calcium silicate at the service channels. Review the 400 mm side panels, pickup loads and local thermal bridges next.
@@ -33,6 +39,10 @@ The [inventory check](calculations/reactor/coolant-inventory-check.md) gives 1,0
 ## Six-generator coolant P&ID — 28 December 2026
 
 [Revision E-working](design/pids/coolant-system/README.md#six-steam-generators-in-three-circuits) maps the three pairs to the [gallery pump study](calculations/steam-generator/gallery-reflow.md). D-091 updates the normal gauge pressures. Per-branch flow distribution remains open.
+
+## Vessel-mounted tank air connections — 27 December 2026
+
+[Sheet 2](design/pids/fuel-maintenance/README.md) and the [well model](../fastSaltModels/docs/storage-well.md#tank-cooling-in-the-curved-layout) omit the former separate tank air ducts. Cooling passages, airflow control and freeze protection remain open under [D-085](decisions/index.md#d-085--vessel-mounted-tank-air-connections).
 
 ## Fuel maintenance operating modes — 26 December 2026
 
@@ -267,11 +277,11 @@ An exploratory [steam Brayton cooler calculation](calculations/power-cycle/Steam
 
 ## Next work, in order
 
-A provisional three-flight stair in the 210° equipment bay and approximately 8.2 m dogleg bridge to the catwalk are now modeled (D-039), with selected solid and walking/headroom clearance checks. D-040 adds the internal hot-air header and straight reactor-to-stack exhaust. D-042 adds cover/cap laydown and mobile sector removal. Next review: platform and receiving-frame loads, canister/cart design (only 0.17 m door-height reserve), crane transfer paths, exhaust sizing and complete access/egress. Absorber tubes retain their accessible spider penetrations.
+1. Check tube restraint assumptions, inventory volumes and the applicability of Michigan transient cases. Use the [review questions](results/2026-12-30/README.md#questions-for-independent-review) and log each finding against a drawing sheet or study in the [comment form](results/2026-12-30/review-comments.csv).
+2. Review [remaining differences](calculations/geometry-reconciliation.md), including the maintenance tank fill elevation, tank cooling, insulation details, cover lifting loads and outstanding station loads.
+3. Record accepted changes in the [decision log](decisions/index.md) and update the corresponding drawings, models and studies together. Retain the reviewed versions for comparison.
 
-1. Review the [timed workshop outline](presentations/workshop-outline.md) for “Fast Salt System - Progress” at the October 27–29, 2026 workshop, and select the supporting UM research figure.
-2. Review the [provisional site layout](../fastSaltModels/docs/site-study.md), then refine the [motor-BFP equipment arrangement](../fastSaltModels/docs/site-study.md) with supplier outlines, piping corridors, columns, stairs, crane/rotor handling and installation access. Develop the off-gas and fuel/coolant preparation briefs, process duties and reactor-side collection/supply interfaces.
-3. Select readable views and any short handling animation, then build and rehearse the 15-minute deck. Preserve the exact model revisions and graphics used.
+The earlier handling and access checks also remain open. Confirm platform and receiving-frame loads, canister and cart dimensions, crane transfer paths and access around equipment against the current layout.
 
 The [coolant pipe-wall worksheet](calculations/steam-generator/Molten-salt%20coolant%20pipe%20wall%20-%20Hurmet.md)
 now records the conditional 25 mm nominal wall case (1.425 m bore, 1.475 m bare OD).
@@ -279,13 +289,11 @@ Pressure, alloy, effective allowable stress and structural checks remain provisi
 
 ## Inputs still to collect
 
-These items can be resolved alongside presentation work; they do not prevent drafting its structure.
-
-- UM: latest accident-scenario reports, specific results approved for citation, and associated design revisions. See [RS-006](research/studies.md).
-- MSU: point of contact, existing deliverables/repository, and an agreed steam-generator input basis. See [IF-001](design/interfaces.md#if-001-reactor-and-steam-generator).
+- UM: identify the corrected peak-temperature cases, source model revisions and results approved for citation. See [RS-006](research/studies.md).
+- MSU: inventory final calculations and models and compare their input basis with the modular generator. See [IF-001](design/interfaces.md#if-001-reactor-and-steam-generator).
 - Publications: preferred manuscript versions and outstanding citation questions in the [curation notes](publications/curation-notes.md).
 - Shared engineering basis: the installation now uses a conditional 1.425 m bore / 25 mm salt wall with 400/350 mm insulation; confirm design pressure, salt-compatible alloy, allowable stress and generator internals before pipe selection.
-- Public release: choose hosting and licenses, confirm reuse terms, and replace local-only document links. The local cleanup does not publish the project.
+- Publication: confirm reuse terms for external reports and identify public copies for references that still point to local files.
 
 ## Continuing in focused chats
 

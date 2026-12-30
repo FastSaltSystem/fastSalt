@@ -56,6 +56,8 @@ elevation. See [D-007](../decisions/index.md#d-007--lower-generators-stacks-and-
 
 ## IF-004: Equipment cooling air and installation headers
 
+**Vessel-mounted tank update, 27 December 2026.** [D-085](../decisions/index.md#d-085--vessel-mounted-tank-air-connections) removes the six tank-specific inlet and exhaust pairs in the curved layout. Reactor and steam-generator air connections remain. Air space around the tanks does not establish a cooling path through them. The [30 December drawing revision](../results/2026-12-30/fuel-revision.md) identifies twelve vertical air tubes per tank. Airflow control and thermal performance remain open. The original installation records follow.
+
 The 36 m installation draft connects ten air-cooled equipment envelopes to
 separate hot and fresh headers: reactor, three generators and six fuel
 maintenance tanks. Reactor endpoints come from the preserved hood-stub geometry.

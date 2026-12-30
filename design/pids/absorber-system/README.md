@@ -1,6 +1,6 @@
 # Absorber system draft
 
-**Historical public drawing** [15 October review snapshot](../../../results/2026-10-15/README.md#absorber). Links into `outputs/` below refer to local builds and are not hosted on GitHub.
+[30 December review PDF](../../../results/2026-12-30/drawings/WISTR-absorber-PID.pdf) · [15 October review snapshot](../../../results/2026-10-15/README.md#absorber). Links into `outputs/` below refer to local builds and are not hosted on GitHub.
 
 Revision E, 26 December 2026. D-081 adds one proposed high-temperature switch per chamber and a fifth sheet for control and protection. Revision D (D-080) moved the twelve maintenance connections introduced in D-079 to the bottoms of the hot-plenum reservoirs. Revision B (D-078) updated the D-070 capacity screen and D-071 gas services for the [in-vessel reservoir model](https://github.com/FastSaltSystem/fastSaltModels/blob/b5812b2/docs/plenum-reservoirs.md). The original process and gas service tags are unchanged.
 

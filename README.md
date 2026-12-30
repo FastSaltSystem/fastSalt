@@ -2,27 +2,31 @@
 
 An open research and design project investigating conversion of spent nuclear fuel into salt fuel, its use in the **Wielenga Innovation Salt Tank Reactor (WISTR)**, and the associated fuel processing and steam power plant.
 
-**[View drawings and results](results/README.md)** · **[Explore the 3D models](https://github.com/FastSaltSystem/fastSaltModels/blob/aebdd36c7e7e6599c538882262847f7253aa5afb/results/README.md)** · **[Contribute](CONTRIBUTING.md)**
+**[WISTR design review v0.1](results/2026-12-30/README.md)** · [One-page overview](results/2026-12-30/WISTR-review.pdf) · [Offline review ZIP](results/WISTR-review-v0.1.zip) · [All results](results/README.md) · [Contribute](CONTRIBUTING.md)
 
-![Provisional Fast Salt plant layout: turbine hall, reactor building and control annex](https://raw.githubusercontent.com/FastSaltSystem/fastSaltModels/aebdd36c7e7e6599c538882262847f7253aa5afb/results/2026-10-15/control-annex/site.png)
+![Turbine hall, six-generator gallery and reactor building](results/2026-12-30/views/plant.jpg)
 
-*14 October 2026 site draft, published in the 15 October review collection. Selected roofs and walls are hidden to show equipment. The image is pinned to its model revision.*
+*30 December 2026. The gallery between the turbine hall and reactor building houses three pairs of steam generators. [See inside the plant](results/2026-12-30/README.md#views-of-the-installed-model).*
+
+For an offline copy, download **WISTR-review-v0.1.zip** from the [v0.1 release](https://github.com/FastSaltSystem/fastSalt/releases/tag/v0.1), extract the folder and open **index.html**. The package includes the model views, drawings, searchable worksheet register and a comment form.
 
 ## Start here
 
 | I want to… | Start with |
 | --- | --- |
 | Understand the system | [System overview](design/system-overview.md) and [design basis](design/design-basis.md) |
-| Read the coolant, absorber or fuel-maintenance P&IDs | [Viewable PDFs and individual SVG sheets](results/README.md#pid-review-snapshot--15-october-2026) |
+| Read the coolant, absorber or fuel-maintenance P&IDs | [December PDFs and revision notes](results/2026-12-30/README.md#drawings-in-this-review) |
 | See the power cycle | [Motor-driven feed-pump cycle diagram](results/README.md#steam-power-cycle--11-october-2026) |
-| See or rotate the mechanical models | [Dated model gallery](https://github.com/FastSaltSystem/fastSaltModels/blob/aebdd36c7e7e6599c538882262847f7253aa5afb/results/README.md) and [Blender downloads](https://github.com/FastSaltSystem/fastSaltModels/blob/aebdd36c7e7e6599c538882262847f7253aa5afb/README.md#open-a-model) |
-| Inspect calculation assumptions | [Calculation conventions](calculations/README.md) and [selected Hurmet worksheets](results/README.md#read-the-calculations) |
+| See or rotate the mechanical models | [Six current views](results/2026-12-30/README.md#views-of-the-installed-model), [installed model guide](https://github.com/FastSaltSystem/fastSaltModels/blob/1560906bcaea5153a8f9470f7dd45b8f07b7514b/docs/insulation-fit.md) and [Blender downloads](https://github.com/FastSaltSystem/fastSaltModels/blob/1560906bcaea5153a8f9470f7dd45b8f07b7514b/README.md#open-a-model) |
+| Inspect calculation assumptions | [Calculation conventions](calculations/README.md) and [worksheet register](results/2026-12-30/worksheets.md) |
 | Find research and project history | [Research studies](research/studies.md), [publication index](publications/index.md), [decision record](decisions/index.md) |
 | Join the work | [Contributing](CONTRIBUTING.md), [responsibilities](collaboration/contributors.md), [MSU steam-generator project](collaboration/steam-generator-project.md) |
 
 The publication index identifies research and source documents; many original-file links refer to the project owner's local collection. It is a bibliography, not a public document-download library. The selected PDFs and images under **Viewable results** are included in these repositories.
 
-## Current review material
+## December review and earlier snapshots
+
+The [30 December review](results/2026-12-30/README.md) follows the six modular steam generators, three pumps and updated vessel layout. It includes 16 P&ID sheets, a [worksheet register](results/2026-12-30/worksheets.md) and open questions about which studies apply to this configuration. The cover image and all six views use fastSaltModels revision `1560906`.
 
 The 15 October collection preserves six coolant P&ID sheets, four absorber sheets, and the three-sheet B3 fuel-maintenance P&ID. The model gallery includes the 14 October control-annex site views and dated reactor, turbine and insulation checkpoints. Each item retains its own revision and limitations; this is not a synchronized engineering release.
 

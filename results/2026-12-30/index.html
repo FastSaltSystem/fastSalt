@@ -1,0 +1,603 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>WISTR | Design review v0.1</title><link rel="stylesheet" href="review.css"></head><body id="top"><nav><b>FAST SALT SYSTEM · v0.1</b><a href="WISTR-review.pdf">One-page PDF</a><a href="index.html#drawings-in-this-review">P&amp;IDs</a><a href="index.html#views-of-the-installed-model">Model views</a><a href="index.html#register">Worksheets</a><a href="review-comments.csv" download>Comment form</a></nav><h1 id="wistr-design-review">WISTR design review v0.1</h1>
+<p>30 December 2026 · <a href="#questions-for-independent-review">Questions for independent review</a> · <a href="#scope-and-sources">Revision details</a></p>
+<p>The Wielenga Innovation Salt Tank Reactor (WISTR) holds molten fuel in six sectors. A separate coolant salt carries heat through three circuits. Each circuit serves two parallel steam generators. Steam drives the turbines, and the condenser and feedwater pumps return water to the generators.</p>
+<figure><a href="views/plant.jpg"><img src="views/plant.jpg" alt="Exterior of the modeled plant"></a><figcaption>From left to right &nbsp; Turbine hall, six-generator gallery and reactor building. Select a view to enlarge it.</figcaption></figure>
+
+<p><strong>Start with one circuit.</strong> On <a href="drawings/WISTR-coolant-PID.pdf">coolant Sheet 1</a>, follow P-101 and the two generators it serves. Compare the <a href="views/vessel.jpg">pump installation</a> with the <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/reactor/coolant-pressure-check.md">pressure profile</a>. Then check the <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/geometry-reconciliation.md#steam-generator-gallery">gallery calculation</a> for the assumptions that change when the pumps and fans stop.</p>
+<h2 id="what-changed-in-december">What changed in December</h2>
+<p>The <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/geometry-reconciliation.md">calculation revision</a> uses the installed modules, all 30 upper crossovers per generator and 27 measured pipe routes. It replaces the old 25-crossover inventory. The <a href="https://github.com/FastSaltSystem/fastSaltModels/blob/1560906bcaea5153a8f9470f7dd45b8f07b7514b/docs/insulation-fit.md">insulation revision</a> fits the generator ends and six removable reactor covers around the existing connections. All six covers cleared the 29 sampled lift positions. The calculation still needs the mass and attachment loads for the lifting hardware.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Review basis</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reactor and steam system</td>
+<td>1,500 MWth target, six generators at 250 MWth each</td>
+<td>Three pairs share three coolant pumps. Each generator has ten five-section modules.</td>
+</tr>
+<tr>
+<td>Electrical output</td>
+<td>697.09 MWe gross, 671.59 MWe after feedwater and condensate pumps, 668.47 MWe after the coolant drives</td>
+<td><strong>600 MWe is a net target.</strong> The <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/geometry-reconciliation.md#power-and-external-evidence">power balance</a> still needs cooling-water and other station loads.</td>
+</tr>
+<tr>
+<td>Normal coolant flow</td>
+<td>18,500 kg/s total, 810 K entering the core and 890 K leaving</td>
+<td>The <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/modular-pump/README.md">pump studies</a> give 214.36 kPa mean pressure rise and 3.118 MW electrical for three drives. The modeled total flow halves in 2.514 s after loss of torque.</td>
+</tr>
+<tr>
+<td>Coolant inventory</td>
+<td>1,044.8 m³ of primary space, 1,105.8 m³ hot charge</td>
+<td>The <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/reactor/coolant-inventory-check.md">TK-401 calculation</a> gives 1,227.9 m³ working capacity against 1,216.3 m³ required with the 10% allowance. The remaining 11.6 m³ depends on the assumed internal volumes.</td>
+</tr>
+<tr>
+<td>Natural circulation</td>
+<td>20.57 MW across six generators at 890 K salt inlet, 25 °C air inlet, no steam duty and no powered pumps or fans</td>
+<td>The <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/reactor/vessel-air-check.md">vessel estimate</a> of 2.43 MW assumes hot walls and empty maintenance tanks. The two steady estimates have different boundaries. Combining them requires a common transient analysis.</td>
+</tr>
+<tr>
+<td>Insulation</td>
+<td>450 mm of mineral wool at the generator ends and 500 mm of calcium silicate over the vessel channels</td>
+<td>At 40 °C room temperature the <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/geometry-reconciliation.md#generator-end-insulation">flat surface estimates</a> are 58.0 °C and 57.3 °C. The 400 mm sides reach 60.12 °C against a 60 °C target. Check joints, metal heat paths and tolerances.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="drawings-in-this-review">Drawings in this review</h2>
+<p>The 16 sheets show functional connections and proposed controls. Use the tags and sheet references to identify review comments. The <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/results/2026-10-15/README.md">October drawings</a> preserve earlier layouts.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Drawing</th>
+<th style="text-align: right;">Sheets</th>
+<th>Where to start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="drawings/WISTR-coolant-PID.pdf">Coolant H-working</a></td>
+<td style="text-align: right;">7</td>
+<td>Sheet 1 shows the three pairs. Sheets 2 and 3 cover storage and gas collection. Sheets 4–7 cover modes, relief, nitrogen and control functions. <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/design/pids/coolant-system/README.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="drawings/WISTR-absorber-PID.pdf">Absorber E-draft</a></td>
+<td style="text-align: right;">5</td>
+<td>Start with the representative circuit on Sheet 1. Sheet 3 gives the capacity basis and Sheet 5 shows the proposed controls. <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/design/pids/absorber-system/README.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="drawings/WISTR-fuel-maintenance-PID.pdf">Fuel maintenance D-working</a></td>
+<td style="text-align: right;">4</td>
+<td>Sheet 2 replaces the old external cooling ducts with a note on the 12 vertical air tubes per curved tank. Sheets 3 and 4 cover modes and indications. <a href="fuel-revision.html">Drawing revision</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="views-of-the-installed-model">Views of the installed model</h2>
+<p>Open any image for the full view. All six views come from the same Blender assembly. Some scenes hide surrounding structures to show the equipment.</p>
+<div class="views"><a href="views/vessel.jpg"><img loading="lazy" src="views/vessel.jpg" alt="20 · Reactor building and pumps">20 · Reactor building and pumps</a><a href="views/banks.jpg"><img loading="lazy" src="views/banks.jpg" alt="10 · Six installed generators">10 · Six installed generators</a><a href="views/gallery.jpg"><img loading="lazy" src="views/gallery.jpg" alt="01 · Support frame beneath one generator">01 · Support frame beneath one generator</a><a href="views/salt.jpg"><img loading="lazy" src="views/salt.jpg" alt="26 · Salt connections and insulation">26 · Salt connections and insulation</a><a href="views/covers.jpg"><img loading="lazy" src="views/covers.jpg" alt="29 · Six covers and fixed outlet">29 · Six covers and fixed outlet</a><a href="views/plant.jpg"><img loading="lazy" src="views/plant.jpg" alt="11 · Overall plant layout">11 · Overall plant layout</a></div>
+
+<h2 id="how-the-design-evolved">How the design evolved</h2>
+<ol type="1">
+<li><strong>From WISSR to WISTR.</strong> The <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/research/studies.md">research register</a> separates earlier annular chambers from the tank reactor. The University of Michigan <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/publications/index.md#w10">W10 report entry</a> records the design evolution. Do not transfer the variable-fuel results to the later core without checking the study configuration.</li>
+<li><strong>From system sketches to defined interfaces.</strong> <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/decisions/index.md#d-024--start-the-rankine-cycle-from-the-supplied-system-diagram">D-024 through D-029</a> trace the steam cycle and feed-pump choice. D-052 and D-053 established shared identities for selected calculations, drawings and models. <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/decisions/index.md#d-060--um-coolant-flow-and-corrected-core-height">D-060</a> records the flow and core-height correction.</li>
+<li><strong>From external equipment to the vessel and well.</strong> D-078 through D-084 cover the reservoir move, service connections, controls and fuel maintenance. Compare the <a href="https://github.com/FastSaltSystem/fastSaltModels/blob/1560906bcaea5153a8f9470f7dd45b8f07b7514b/docs/plenum-reservoirs.md">reservoir layout</a> with the <a href="https://github.com/FastSaltSystem/fastSaltModels/blob/1560906bcaea5153a8f9470f7dd45b8f07b7514b/docs/tank-air.md">tank and baffle sequence</a>. The later well studies bring storage close to the vessel and change the air path.</li>
+<li><strong>From three generators to three pairs.</strong> <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/decisions/index.md#d-087--paired-steam-generator-gallery">D-087</a> changes the topology. The <a href="https://github.com/FastSaltSystem/fastSaltModels/blob/1560906bcaea5153a8f9470f7dd45b8f07b7514b/docs/sg-repeat.md">counterflow concept</a> led to a gallery of six units. The team divided each continuous bank into transportable modules and added <a href="https://github.com/FastSaltSystem/fastSaltModels/blob/1560906bcaea5153a8f9470f7dd45b8f07b7514b/docs/sg-salt-tees.md">lower</a> and <a href="https://github.com/FastSaltSystem/fastSaltModels/blob/1560906bcaea5153a8f9470f7dd45b8f07b7514b/docs/sg-upper-tees.md">upper</a> inspection access. Follow the <a href="https://github.com/FastSaltSystem/fastSaltModels/blob/1560906bcaea5153a8f9470f7dd45b8f07b7514b/docs/sg-transverse-plenum.md">bracing sequence</a> to the <a href="https://github.com/FastSaltSystem/fastSaltModels/blob/1560906bcaea5153a8f9470f7dd45b8f07b7514b/docs/gallery-pumps.md">pump installation</a>.</li>
+<li><strong>From pump allowances to installed routes.</strong> <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/decisions/index.md#d-091--modular-gallery-pump-duty-and-pressures">D-091</a> selected the modular gallery. <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/decisions/index.md#d-092--installed-geometry-and-calculation-basis">D-092</a> aligned the hydraulic, inventory and gravity calculations. The <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/research/auxiliary-brayton-cooling/README.md">auxiliary Brayton study</a> retains its original basis.</li>
+<li><strong>From nominal insulation to available space.</strong> <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/decisions/index.md#d-093--generator-ends-and-reactor-covers">D-093</a> raised the moving tops by 260 mm and moved the pickups above the covers. The <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/design/engineering/insulation.toml">shared inputs</a> distinguish thermal thickness from the overall panel depth.</li>
+</ol>
+<h2 id="questions-for-independent-review">Questions for independent review</h2>
+<ol type="1">
+<li><strong>How do the tube bundles bear against their posts?</strong> The <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/geometry-reconciliation.md#tube-supports-and-gravity-loads">10 m bundle study</a> estimates transverse buckling load divided by applied gravity load at 0.25 with no post contact and 7.10 with all seven bands engaged. The predicted result depends on gaps, stiffness and hot movement. Which configuration does the proposed hardware support? What evidence supports the thermal contact conductance?</li>
+<li><strong>How much volume remains in TK-401?</strong> With the 10% provision, another 9.9 m³ of cold inventory would use up the remaining 11.6 m³ of working capacity. Check pump and plenum volumes, small lines, branch overlaps and tank internals against the <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/reactor/coolant-inventory-check.md">inventory calculation</a>.</li>
+<li><strong>Which university cases represent this configuration?</strong> Compare the <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/presentations/Summary_SafetyAnalysisWISTR_MSRWorkshop_20261028_rev.pptx">Michigan workshop results</a> with the pump history and geometry used here. Identify the case revision and distinguish peak tube mid-wall temperatures from core averages. The subsequent temperature correction still needs a controlled case record. The <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/collaboration/steam-generator-project.md">MSU project brief</a> describes the scope. The final student files and their applicability remain to be confirmed.</li>
+<li><strong>What does the storage calculation establish?</strong> Each curved tank provides 3.859 m³ after tube and divider deductions for 3.087 m³ assigned to three compartments. The <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/geometry-reconciliation.md#fuel-maintenance">calculated surface</a> is 2.08 m above the active core base. This misses the earlier below-core objective. Retention, heat removal, freeze protection and criticality require their own assessments.</li>
+<li><strong>Which protection claims have supporting evidence?</strong> Six absorber tanks contain twelve chambers, each with a <a href="https://github.com/FastSaltSystem/fastSaltModels/blob/1560906bcaea5153a8f9470f7dd45b8f07b7514b/docs/plenum-reservoirs.md">hot-plenum reservoir</a> and its own gas module. The <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/reactor/Absorber%20capacity%20and%20gas%20modules%20-%20Hurmet.md">capacity check</a> leaves delivery time, functional independence and common failures open.</li>
+<li><strong>Can the equipment be lifted and serviced as drawn?</strong> Check cover mass, pickup loads, local insulation and hot clearances. The <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/geometry-reconciliation.md#transport-inspection-and-insulation">inspection comparison</a> identifies tight clearances and earlier reinforcement studies that used different fittings.</li>
+</ol>
+<p>Use the <a href="review-comments.csv">comment form</a> or cite the drawing tag, page or worksheet, your observation, its consequence and the evidence that would resolve it.</p>
+<h2 id="scope-and-sources">Scope and sources</h2>
+<p>Cite this package as Fast Salt System, WISTR Design Review v0.1, 30 December 2026. The v0.1 tag in fastSalt contains this package and the revised fuel drawing source. The same tag in fastSaltModels identifies the geometry used for the six views.</p>
+<p>The underlying studies and views use <a href="https://github.com/FastSaltSystem/fastSalt/tree/f03fe549605efdcfdde8709669619e4bf68b3aaf">fastSalt f03fe54</a> and <a href="https://github.com/FastSaltSystem/fastSaltModels/tree/1560906bcaea5153a8f9470f7dd45b8f07b7514b">fastSaltModels 1560906</a>. The fuel drawing incorporates the <a href="fuel-revision.html">documented Sheet 2 update</a> beyond that baseline. The <a href="manifest.json">manifest</a> identifies files and checksums. The <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/decisions/index.md">decision log</a> records earlier choices. The <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/design/system-overview.md">system description</a> covers the fuel cycle and plant services. The <a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/publications/index.md">publication register</a> includes citations to some owner-held reports.</p>
+<p>For offline use, extract the package and open index.html. The views, P&amp;IDs and worksheet previews are included. GitHub sources and third-party references need internet access. The worksheet previews show the saved studies. They do not recalculate when opened. Links to generated outputs within older repository documents may require a local build.</p>
+<section id="register"><a class="top" href="#top">Back to overview</a><h1 id="worksheet-register">Worksheet register</h1><div class="filter" hidden><label for="find">Find a worksheet by name or topic</label><br><input id="find" type="search" placeholder="Try storage, coastdown or gallery"><output id="count" aria-live="polite"></output></div>
+<p><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/geometry-reconciliation.md">Calculation basis</a></p>
+<p>This register covers all 71 Hurmet files at fastSalt f03fe54. The 67 named studies include earlier concepts and alternatives. The last four entries preserve older versions. <strong>Source</strong> opens the exact Hurmet file on GitHub. In the downloaded package, open index.html to read the formatted calculations offline.</p>
+<p>Start with the modular gallery review, coolant inventory and curved maintenance tank capacity. Older studies retain their original assumptions and units.</p>
+<h2 id="reactor-and-coolant">Reactor and coolant</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Worksheet</th>
+<th>Application</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="worksheets/core-coolant-pressure-loss.html">Core coolant pressure loss</a></td>
+<td>D-060 flow and corrected active height</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/reactor/Core%20coolant%20pressure%20loss%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/normal-coolant-pressure-profile.html">Normal coolant pressure profile</a></td>
+<td>D-092 pressure profile for six modular generators</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/reactor/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/coolant-inventory-and-storage-capacity.html">Coolant inventory and storage capacity</a></td>
+<td>D-092, 30 upper crossovers per bank and TK-401 working capacity</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/reactor/Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/curved-maintenance-tank-capacity.html">Curved maintenance tank capacity</a></td>
+<td>Six tanks, net volume by compartment. See the stored level in the review.</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/reactor/Curved%20maintenance%20tank%20capacity%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/vessel-air-cooling.html">Vessel air cooling</a></td>
+<td>Double fins and two baffles, steady hot vessel with empty maintenance tanks</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/reactor/Vessel%20air%20cooling%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/vessel-air-options.html">Vessel air options</a></td>
+<td>Sensitivity study, compare against the double-fin case</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/reactor/Vessel%20air%20options%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/absorber-capacity-and-gas-modules.html">Absorber capacity and gas modules</a></td>
+<td>In-vessel capacity screen, no demonstrated delivery time</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/reactor/Absorber%20capacity%20and%20gas%20modules%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/maintenance-fuel-tank-capacity.html">Maintenance fuel tank capacity</a></td>
+<td>Historical rectangular tanks, superseded geometry</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/reactor/Maintenance%20fuel%20tank%20capacity%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/reactor-top-insulation.html">Reactor top insulation</a></td>
+<td>Earlier cover thermal assumptions</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/reactor/Reactor%20top%20insulation%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/rigid-cover-cassette.html">Rigid cover cassette</a></td>
+<td>Earlier concept</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/reactor/Rigid%20cover%20cassette%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/zirconia-cover-supports.html">Zirconia cover supports</a></td>
+<td>Earlier support concept</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/reactor/Zirconia%20cover%20supports%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/t-grid-cover.html">T-grid cover</a></td>
+<td>Earlier cassette, separate outlet piece came later</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/reactor/T-grid%20cover%20-%20Hurmet.md">Source</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="modular-steam-generator">Modular steam generator</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Worksheet</th>
+<th>Application</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="worksheets/modular-gallery-review.html">Modular gallery review</a></td>
+<td>D-092 and D-093. Six installed generators, tube support, gravity loads and insulation</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/modular-generator/Modular%20gallery%20review%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/steam-generator-shipping-modules.html">Steam generator shipping modules</a></td>
+<td>Earlier module weights. See the current review for revised shipping estimates.</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/modular-generator/Steam%20generator%20shipping%20modules%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/side-opening-reinforcement.html">Side opening reinforcement</a></td>
+<td>Earlier bosses, before inspection tees replaced the elbows</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/modular-generator/Side%20opening%20reinforcement%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/open-plenum-supports.html">Open plenum supports</a></td>
+<td>Earlier gravity loads. The gallery review accounts for the new insulation and removed dampers.</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/modular-generator/Open%20plenum%20supports%20-%20Hurmet.md">Source</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pump-train">Pump train</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Worksheet</th>
+<th>Application</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="worksheets/modular-coolant-pumps.html">Modular coolant pumps</a></td>
+<td>D-092 normal duty</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Modular%20coolant%20pumps%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/coolant-pump-impellers.html">Coolant pump impellers</a></td>
+<td>Component study, see pump guide for assumptions</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/modular-pump/Coolant%20pump%20impellers%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/coolant-pump-shaft.html">Coolant pump shaft</a></td>
+<td>Component study, see pump guide for assumptions</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/modular-pump/Coolant%20pump%20shaft%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/coolant-pump-gas-cushion.html">Coolant pump gas cushion</a></td>
+<td>Component study, see pump guide for assumptions</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/modular-pump/Coolant%20pump%20gas%20cushion%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/coolant-pump-bearing-cooling.html">Coolant pump bearing cooling</a></td>
+<td>Component study, see pump guide for assumptions</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/modular-pump/Coolant%20pump%20bearing%20cooling%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/coolant-pump-pedestal.html">Coolant pump pedestal</a></td>
+<td>Component study, see pump guide for assumptions</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/modular-pump/Coolant%20pump%20pedestal%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/coolant-pump-coastdown.html">Coolant pump coastdown</a></td>
+<td>Trip estimate, first 15 s</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/modular-pump/Coolant%20pump%20coastdown%20-%20Hurmet.md">Source</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="counterflow-development">Counterflow development</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Worksheet</th>
+<th>Application</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="worksheets/counterflow-sizing.html">Counterflow sizing</a></td>
+<td>Earlier counterflow basis, see applicability notes in the review</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/counterflow/Counterflow%20sizing%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/air-inlet-resistance.html">Air inlet resistance</a></td>
+<td>Earlier counterflow basis, see applicability notes in the review</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/counterflow/Air%20inlet%20resistance%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/counterflow-natural-circulation.html">Counterflow natural circulation</a></td>
+<td>Earlier counterflow basis, see applicability notes in the review</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/counterflow/Counterflow%20natural%20circulation%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/exhaust-duct-area.html">Exhaust duct area</a></td>
+<td>Earlier counterflow basis, see applicability notes in the review</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/counterflow/Exhaust%20duct%20area%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/enclosure-insulation.html">Enclosure insulation</a></td>
+<td>Earlier counterflow basis, see applicability notes in the review</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/counterflow/Enclosure%20insulation%20-%20Hurmet.md">Source</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="steam-cycle">Steam cycle</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Worksheet</th>
+<th>Application</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="worksheets/rankine-cycle.html">Rankine cycle</a></td>
+<td>Initial heat balance</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/power-cycle/Rankine%20cycle%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/selected-reheat-and-wetness.html">Selected reheat and wetness</a></td>
+<td>Reheat selection</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/power-cycle/Selected%20reheat%20and%20wetness%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/cooling-water-cases.html">Cooling-water cases</a></td>
+<td>Condenser sensitivities</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/power-cycle/Cooling-water%20cases%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/bfp-drive-comparison.html">BFP drive comparison</a></td>
+<td>Steam versus motor drives</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/power-cycle/BFP%20drive%20comparison%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/power-plant-equipment-sizing.html">Power plant equipment sizing</a></td>
+<td>Steam-drive comparison</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/power-cycle/Power%20plant%20equipment%20sizing%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/motor-bfp-equipment-sizing.html">Motor-BFP equipment sizing</a></td>
+<td>D-029 working equipment basis, excludes other plant loads</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/power-cycle/Motor-BFP%20equipment%20sizing%20-%20Hurmet.md">Source</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="auxiliary-cooling-alternatives">Auxiliary cooling alternatives</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Worksheet</th>
+<th>Application</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="worksheets/brayton-cooler-size-comparison.html">Brayton cooler size comparison</a></td>
+<td>RS-008 comparison, original pump allowance</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/power-cycle/Brayton%20cooler%20size%20comparison%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/brayton-fan-and-salt-pump-balance.html">Brayton fan and salt pump balance</a></td>
+<td>RS-008 comparison, original pump allowance</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/power-cycle/Brayton%20fan%20and%20salt%20pump%20balance%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/brayton-driven-salt-pump.html">Brayton-driven salt pump</a></td>
+<td>RS-008 comparison, original pump allowance</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/power-cycle/Brayton-driven%20salt%20pump%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/nitrogen-versus-steam-brayton.html">Nitrogen versus steam Brayton</a></td>
+<td>RS-008 comparison, original pump allowance</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/power-cycle/Nitrogen%20versus%20steam%20Brayton%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/open-air-brayton-cooler.html">Open-air Brayton cooler</a></td>
+<td>RS-008 comparison, original pump allowance</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/power-cycle/Open-air%20Brayton%20cooler%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/simple-co2-brayton-cooler.html">Simple CO2 Brayton cooler</a></td>
+<td>RS-008 comparison, original pump allowance</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/power-cycle/Simple%20CO2%20Brayton%20cooler%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/steam-brayton-cooler.html">Steam Brayton cooler</a></td>
+<td>RS-008 comparison, original pump allowance</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/power-cycle/Steam%20Brayton%20cooler%20-%20Hurmet.md">Source</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="earlier-gallery-and-pump-estimates">Earlier gallery and pump estimates</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Worksheet</th>
+<th>Application</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="worksheets/coolant-pump-estimate.html">Coolant pump estimate</a></td>
+<td>Comparison only, use D-092 for pump duty</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Coolant%20pump%20estimate%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/gallery-50-mw-fans.html">Gallery 50 MW fans</a></td>
+<td>Comparison only, use D-092 for pump duty</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Gallery%2050%20MW%20fans%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/gallery-branches.html">Gallery branches</a></td>
+<td>Comparison only, use D-092 for pump duty</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Gallery%20branches%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/gallery-forced-air.html">Gallery forced air</a></td>
+<td>Comparison only, use D-092 for pump duty</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Gallery%20forced%20air%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/gallery-louvres.html">Gallery louvres</a></td>
+<td>Comparison only, use D-092 for pump duty</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Gallery%20louvres%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/gallery-pumped-salt.html">Gallery pumped salt</a></td>
+<td>Comparison only, use D-092 for pump duty</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Gallery%20pumped%20salt%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/gallery-reflow.html">Gallery reflow</a></td>
+<td>Comparison only, use D-092 for pump duty</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Gallery%20reflow%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/gallery-salt-circulation.html">Gallery salt circulation</a></td>
+<td>Comparison only, use D-092 for pump duty</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Gallery%20salt%20circulation%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/itemized-coolant-pump-estimate.html">Itemized coolant pump estimate</a></td>
+<td>Comparison only, use D-092 for pump duty</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Itemized%20coolant%20pump%20estimate%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/raised-annex-circulation.html">Raised annex circulation</a></td>
+<td>Comparison only, use D-092 for pump duty</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Raised%20annex%20circulation%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/steam-generator-air-cooling.html">Steam generator air cooling</a></td>
+<td>Comparison only, use D-092 for pump duty</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Steam%20generator%20air%20cooling%20-%20Hurmet.md">Source</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="generator-and-manifold-concepts">Generator and manifold concepts</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Worksheet</th>
+<th>Application</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="worksheets/bottom-tube-sheets.html">Bottom tube sheets</a></td>
+<td>Development study, check geometry before reuse</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Bottom%20tube%20sheets%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/generator-sizing.html">Generator sizing</a></td>
+<td>Development study, check geometry before reuse</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Generator%20sizing%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/manifold-depth.html">Manifold depth</a></td>
+<td>Development study, check geometry before reuse</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Manifold%20depth%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/manifold-flow-area.html">Manifold flow area</a></td>
+<td>Development study, check geometry before reuse</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Manifold%20flow%20area%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/ribbed-tube-sheets.html">Ribbed tube sheets</a></td>
+<td>Development study, check geometry before reuse</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Ribbed%20tube%20sheets%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/salt-manifold-check.html">Salt manifold check</a></td>
+<td>Development study, check geometry before reuse</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Salt%20manifold%20check%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/shared-manifolds.html">Shared manifolds</a></td>
+<td>Development study, check geometry before reuse</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Shared%20manifolds%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/single-partition.html">Single partition</a></td>
+<td>Development study, check geometry before reuse</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Single%20partition%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/stepped-salt-headers.html">Stepped salt headers</a></td>
+<td>Development study, check geometry before reuse</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Stepped%20salt%20headers%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/three-manifolds.html">Three manifolds</a></td>
+<td>Development study, check geometry before reuse</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Three%20manifolds%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/twin-semicircular-manifolds.html">Twin semicircular manifolds</a></td>
+<td>Development study, check geometry before reuse</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Twin%20semicircular%20manifolds%20-%20Hurmet.md">Source</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="plant-piping">Plant piping</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Worksheet</th>
+<th>Application</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="worksheets/molten-salt-coolant-insulation.html">Molten-salt coolant insulation</a></td>
+<td>Earlier sizing or insulation basis, verify against installed routes</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Molten-salt%20coolant%20insulation%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/molten-salt-coolant-pipe-wall.html">Molten-salt coolant pipe wall</a></td>
+<td>Earlier sizing or insulation basis, verify against installed routes</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Molten-salt%20coolant%20pipe%20wall%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/steam-and-feedwater-insulation.html">Steam and feedwater insulation</a></td>
+<td>Earlier sizing or insulation basis, verify against installed routes</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Steam%20and%20feedwater%20insulation%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/steam-and-feedwater-pipe-sizing.html">Steam and feedwater pipe sizing</a></td>
+<td>Earlier sizing or insulation basis, verify against installed routes</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/Steam%20and%20feedwater%20pipe%20sizing%20-%20Hurmet.md">Source</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="preserved-revisions">Preserved revisions</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Worksheet</th>
+<th>Application</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="worksheets/normal-coolant-pressure-profile-pressure-before-itemized-2026-10-14.html">Normal coolant pressure profile</a></td>
+<td>pressure-before-itemized-2026-10-14</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/reactor/revisions/pressure-before-itemized-2026-10-14/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/coolant-inventory-and-storage-capacity-before-countersg-2026-10-14.html">Coolant inventory and storage capacity</a></td>
+<td>before-counterSG-2026-10-14</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/revisions/before-counterSG-2026-10-14/Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/itemized-coolant-pump-estimate-before-countersg-2026-10-14.html">Itemized coolant pump estimate</a></td>
+<td>before-counterSG-2026-10-14</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/revisions/before-counterSG-2026-10-14/Itemized%20coolant%20pump%20estimate%20-%20Hurmet.md">Source</a></td>
+</tr>
+<tr>
+<td><a href="worksheets/normal-coolant-pressure-profile-before-countersg-2026-10-14.html">Normal coolant pressure profile</a></td>
+<td>before-counterSG-2026-10-14</td>
+<td><a href="https://github.com/FastSaltSystem/fastSalt/blob/f03fe549605efdcfdde8709669619e4bf68b3aaf/calculations/steam-generator/revisions/before-counterSG-2026-10-14/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md">Source</a></td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<script>
+const box=document.querySelector('#find'), tables=[...document.querySelectorAll('#register .scroll')];
+function filter(){
+ const query=box.value.trim().toLowerCase();
+ let n=0;
+ for(const table of tables){
+  const heading=table.previousElementSibling;
+  let shown=0;
+  for(const row of table.querySelectorAll('tbody tr')){
+   row.hidden=!(heading.textContent+' '+row.textContent).toLowerCase().includes(query);
+   if(!row.hidden)shown++;
+  }
+  heading.hidden=table.hidden=!shown;
+  n+=shown;
+ }
+ document.querySelector('#count').textContent=n+' of 71 worksheets';
+}
+box.addEventListener('input',filter);filter();document.querySelector('.filter').hidden=false
+</script></body></html>

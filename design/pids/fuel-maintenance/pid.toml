@@ -1,7 +1,7 @@
 schema_version = 1
 basis = "fuel-maintenance.toml"
-revision = "C-working"
-date = "2026-12-26"
+revision = "D-working"
+date = "2026-12-30"
 title = "WISTR fuel maintenance"
 status = "PRELIMINARY - FOR REVIEW"
 representative_sector = 1
@@ -22,6 +22,10 @@ surge_header = "H-S"
 offgas_header = "H-O"
 addition = "F-ADD"
 removal = "F-REM"
+
+[tank_cooling]
+layout = "Six vessel-mounted tanks inside the reactor well. No separate tank air ducts."
+review = "The model shows 12 vertical air tubes per tank. Heat removal, airflow control and freeze protection remain under review."
 
 [identification]
 storage_tank = "TK-FM-{sector:02d}"
