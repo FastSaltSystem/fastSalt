@@ -1,5 +1,7 @@
 # Design basis and current assumptions
 
+**D-088 · Gallery storage.** The [six-generator balance](../calculations/reactor/coolant-inventory-check.md) supersedes the compact inventory and tank sizes below. TK-401 is 11.5 m in diameter and 16 m high with 1,227.9 m³ of working capacity.
+
 Initial register: 10 October 2026. This is a sourced starting point, not a harmonized or approved engineering specification.
 
 ## Status vocabulary

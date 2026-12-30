@@ -1,12 +1,16 @@
 # Project status and next work
 
+## Coolant storage for the six-generator gallery
+
+The [inventory check](calculations/reactor/coolant-inventory-check.md) gives 1,021.5 m³ and 1,189.2 m³ required working capacity. The revised 11.5 m × 16 m TK-401 provides 1,227.9 m³. The widened silo retains its original roof elevation.
+
 ## Counterflow steam generator studies — 29 December 2026
 
 [Eight studies and five Hurmet worksheets](calculations/steam-generator/counterflow/README.md) record the earlier 7 m structural trials, 50-section sizing, bottom air entry, circulation, exhaust options and enclosure heat loss. The 400 mm panel lies close to the 60 °C comparison target. Check the 10 m supports, contact conductance and widened gallery routes before applying the estimates to the complete installation.
 
 ## Six-generator coolant P&ID — 28 December 2026
 
-[Revision E-working](design/pids/coolant-system/README.md#six-steam-generators-in-three-circuits) maps the three pairs to the [gallery pump study](calculations/steam-generator/gallery-reflow.md). Updated absolute pressures, inventory and per-branch flow distribution remain open.
+[Revision E-working](design/pids/coolant-system/README.md#six-steam-generators-in-three-circuits) maps the three pairs to the [gallery pump study](calculations/steam-generator/gallery-reflow.md). Updated absolute pressures and per-branch flow distribution remain open.
 
 ## Fuel maintenance operating modes — 26 December 2026
 

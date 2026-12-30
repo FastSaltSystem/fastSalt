@@ -3,33 +3,17 @@ decimalFormat: 1,000,000.
 fontSize: 12
 pageSize: letter
 dateFormat: yyyy-mm-dd
-saveDate: 2026-10-20
+saveDate: 2026-12-29
 ---------------
 
-# Coolant inventory, expansion and TK-401 capacity
+# Coolant salt inventory and TK-401
 
 ¢` format = "h3" `
 
-14 October 2026. Preliminary volume and mass balance for the current three-leg
-installation. **TK-401 is an expansion-storage concept and a proposed
-full-drain receiver; those are different capacity requirements.** The 4 m
-diameter × 8 m bare tank in Blender is an external visual envelope, not a
-specified internal capacity.
-
-D-063 adopts counterSG tube geometry, 810/890 K temperatures and UM density
-coefficients consistent with the pump/core calculations. The owner-selected 8.2
-× 16 m tank reservation is checked separately from the smaller tank still drawn
-in Blender. No tank or building is resized. Editable allowances are identified
-below. Open this Markdown file in Hurmet to recalculate; saved answers are not
-a certified inventory or an operating instruction.
-
-## Inputs and their provenance
-
-Current reactor and installation geometry is imported from the sibling Python
-models, with hashes in `coolant-inventory-results.json`. Route lengths are
-computed externally from resolved connections using the current bend-radius and
-trim rules; Hurmet computes volume from those lengths. Insulation is excluded
-from fluid volume.
+Three circuits serve two 50-section, 10 m counterflow generators apiece. This
+worksheet counts the full cold fill once, then compares its volume at two
+temperatures with available storage. Water, steam, fuel, absorber, gas spaces
+and pipe insulation are excluded.
 
 ### Reactor coolant spaces
 
@@ -81,83 +65,72 @@ UpperReflector) = 〔14.9〕 m3 `
 
 ### Steam generators
 
-The adopted counterSG workbook calculates **4,902 salt tubes per generator**, 20
-mm bore and 11.920866 m tube length. Only the salt tubes are counted; the
-water/steam tubes are excluded. The current 17 m graphic casing height is not a
-validated replacement for tube length. The 17 m full-casing-length alternative
-is only a sensitivity; MSU's eventual internal design should replace this basis.
+Each generator has 400 rows of nine paths with two salt legs each. Leg volume
+integrates the 18 exported profiles with the additional 3 m straight length and
+end penetrations. Two upper and two lower half chambers, 25 crossovers, two
+stepped headers and 20 drops follow the counterflow sizing study. Header and
+drop volumes are estimates.
 
-¢` SGTubeCount = 4902 `
+¢` UnitsPerLoop = 2 `
 
-¢` SGTubeBore = 0.02 m `
+¢` SaltLegs = 7200 `
 
-¢` SGTubeLength = 11.9208662442 m `
+¢` LegVolume = 0.00605489725461 m3 `
 
-¢` SGCasingLength = 17 m `
+¢` SheetLength = 22.14 m `
 
-¢%%` SGVolumeEach = SGTubeCount * pi * SGTubeBore^2 * SGTubeLength / 4 = 〔18.4〕 m3 `
+¢` UpperRadius = 0.181 m `
 
-¢%%` SGVolume = Legs * SGVolumeEach = 〔55.1〕 m3 `
+¢` LowerChamberRadius = 0.179 m `
 
-¢%%` SGCasingVolume = Legs * SGTubeCount * pi * SGTubeBore^2 * SGCasingLength /
-4 = 〔78.5〕 m3 `
+¢` CrossCount = 25 `
 
-### Main pipes and vessel nozzles
+¢` CrossBore = 0.2 m `
 
-These are all three legs combined. Rounded lengths run from the vessel nozzle
-ends to SG manifold ports and pump casing ports. Separate nozzle lengths cover
-the vessel inner wall to those ends; the small CAD overlap inside the vessel is
-excluded. Hot/cold pipe bend fillets replace corner chords with arcs. The old
-1.33 m nozzle bore and the installation's 1.425 m pipe bore remain a known
-interface mismatch.
+¢` CrossLength = 0.872162787842 m `
+
+¢` HeaderPair = 20.6190854726 m3 `
+
+¢` DropBank = 2.70433223563 m3 `
+
+¢%%` Generators = Legs * UnitsPerLoop = 〔6〕 `
+
+¢%%` TubeBank = SaltLegs * LegVolume = 〔43.6〕 m3 `
+
+¢%%` Chambers = pi * SheetLength * (UpperRadius^2 + LowerChamberRadius^2) =
+〔4.51〕 m3 `
+
+¢%%` Crossovers = CrossCount * pi * CrossBore^2 * CrossLength / 4 = 〔0.685〕 m3 `
+
+¢%%` SGVolumeEach = TubeBank + Chambers + Crossovers + HeaderPair + DropBank =
+〔72.1〕 m3 `
+
+¢%%` SGVolume = Generators * SGVolumeEach = 〔433〕 m3 `
+
+### Piping, pumps and services
+
+The insulated gallery export counts nine routes per circuit, including both
+common collectors and all four ties. Centerline lengths use fluid bores. Tee
+overlaps are retained. Vessel nozzles extend from the inner walls to the
+modeled line starts, retaining the earlier 1.33 m bore pending transition
+details. Pump cavities use half the volute envelopes. Small services carry a
+combined allowance.
 
 ¢` MainBore = 1.425 m `
 
-¢` HotLength = 47.253415924 m `
+¢` BranchBore = 1 m `
 
-¢` ColdLength = 48.5509352093 m `
+¢` HotLength = 95.880455 m `
 
-¢` PolylineLength = 107.629050936 m `
+¢` ColdLength = 107.543288 m `
+
+¢` HotTies = 34.65387 m `
+
+¢` ColdTies = 21.192126 m `
 
 ¢` NozzleBore = 1.33 m `
 
-¢` HotNozzleLength = 1.772 m `
-
-¢` ColdNozzleLength = 2.75363966835 m `
-
-¢%%` HotPipeVolume = pi * MainBore^2 * HotLength / 4 = 〔75.4〕 m3 `
-
-¢%%` ColdPipeVolume = pi * MainBore^2 * ColdLength / 4 = 〔77.4〕 m3 `
-
-¢%%` HotNozzleVolume = Legs * pi * NozzleBore^2 * HotNozzleLength / 4 = 〔7.39〕 m3 `
-
-¢%%` ColdNozzleVolume = Legs * pi * NozzleBore^2 * ColdNozzleLength / 4 = 〔11.5〕 m3 `
-
-¢%%` PolylineVolume = pi * MainBore^2 * PolylineLength / 4 = 〔172〕 m3 `
-
-¢%%` BendVolumeDifference = PolylineVolume - HotPipeVolume - ColdPipeVolume =
-〔18.9〕 m3 `
-
-### Unresolved equipment allowances
-
-Approximate each of the six salt collectors by a 2.8 m long half cylinder, using
-the modeled 2.1 m bare diameter and an **assumed** 25 mm wall. Actual
-transitions are not integrated; they are part of inventory uncertainty. Count
-three hot and three cold collectors, with no air, steam or feedwater collector
-volume.
-
-Pump liquid cavities are unresolved: use **50% of the modeled cylindrical pump
-envelopes**, and test 0–100% below. Add **2 m³** for small service lines,
-valves and salt held in nominal gas vessels; this is an editable aggregate
-allowance, not a selected gas-vessel volume. The modeled transfer line is only
-44 mm bore. No additional coolant inside the separate fuel tanks or other
-unconnected systems is assumed.
-
-¢` CollectorOD = 2.1 m `
-
-¢` CollectorWall = 0.025 m `
-
-¢` CollectorLength = 2.8 m `
+¢` EndRadius = 6.24000106647 m `
 
 ¢` PumpDiameter = 2.8 m `
 
@@ -167,38 +140,36 @@ unconnected systems is assumed.
 
 ¢` ServiceVolume = 2 m3 `
 
-¢%%` CollectorBore = CollectorOD - 2 * CollectorWall = 〔2.05〕 m `
+¢%%` HotPipeVolume = pi * (MainBore^2 * HotLength + BranchBore^2 * HotTies) / 4
+= 〔180〕 m3 `
 
-¢%%` CollectorVolumeEach = pi * CollectorBore^2 * CollectorLength / 8 = 〔4.62〕 m3 `
+¢%%` ColdPipeVolume = pi * (MainBore^2 * ColdLength + BranchBore^2 * ColdTies) /
+4 = 〔188〕 m3 `
 
-¢%%` CollectorVolume = 2 * Legs * CollectorVolumeEach = 〔27.7〕 m3 `
+¢%%` HotNozzleVolume = Legs * pi * NozzleBore^2 * (EndRadius - HotRadius) / 4 =
+〔10〕 m3 `
+
+¢%%` ColdNozzleVolume = Legs * pi * NozzleBore^2 * (EndRadius - LowerRadius) / 4
+= 〔12.7〕 m3 `
+
+¢%%` PipeVolume = HotPipeVolume + ColdPipeVolume + HotNozzleVolume +
+ColdNozzleVolume = 〔391〕 m3 `
 
 ¢%%` PumpEnvelopeVolume = Legs * pi * PumpDiameter^2 * PumpHeight / 4 = 〔33.3〕 m3 `
 
 ¢%%` PumpVolume = PumpEnvelopeVolume * PumpVoidFraction = 〔16.6〕 m3 `
 
-¢%%` LoopVolume = ReactorVolume + SGVolume + HotPipeVolume + ColdPipeVolume +
-HotNozzleVolume + ColdNozzleVolume + CollectorVolume + PumpVolume +
-ServiceVolume = 〔452〕 m3 `
+¢%%` LoopVolume = ReactorVolume + SGVolume + PipeVolume + PumpVolume +
+ServiceVolume = 〔1,021〕 m3 `
 
-## Temperature cases and fixed-mass balance
+## Fixed charge and expansion
 
-Use an editable **450°C (723.15 K) cold-fill/storage case**. It is above the
-inherited 674 K liquidus, but is not a selected operating minimum or a verified
-property-correlation validity limit. The existing density correlation is ρ =
-2112.8 − 0.56355 T, with T in kelvin; coefficients follow UM Table 43 and the
-current pump/core basis.
-
-For the normal circuit, hot plenum/legs/nozzles/collectors use 890 K; bottom
-plenum/downcomer/cold legs/nozzles/collectors/pumps/service allowance use 810
-K; core/reflector channels and SG tubes use their mean 850 K. Temperature
-profiles are screening approximations.
-
-Hold **the total charge fixed** at the mass required to fill the loop at the
-cold-fill temperature. At normal operation the loop contains less mass;
-transfer the difference to storage. An all-hot 890 K loop bounds this modeled
-thermal case. Full drain includes that already-transferred expansion salt
-exactly once. Fixed geometric volumes neglect thermal expansion of the metal.
+Use 450 °C for cold fill and normal storage. Density follows the counterflow
+sizing study in kelvin. Hot and cold piping, plenums and nozzles use their
+respective temperatures. Pumps, services and downcomer use cold conditions.
+Channels and generator internals use the mean. Metal dimensions are held fixed.
+The 890 K case applies the hot density to the entire charge including any salt
+already transferred.
 
 ¢` FillTemperature = 723.15 K `
 
@@ -208,9 +179,9 @@ exactly once. Fixed geometric volumes neglect thermal expansion of the metal.
 
 ¢` ColdTemperature = 810 K `
 
-¢` DensityIntercept = 2112.8 'kg/m3' `
+¢` DensityIntercept = 2112.68 'kg/m3' `
 
-¢` DensitySlope = 0.56355 'kg.m-3.K-1' `
+¢` DensitySlope = 0.5635 'kg.m-3.K-1' `
 
 ¢%%` MeanTemperature = (HotTemperature + ColdTemperature) / 2 = 〔850〕 K `
 
@@ -229,59 +200,41 @@ exactly once. Fixed geometric volumes neglect thermal expansion of the metal.
 ¢%%` MeanDensity = DensityIntercept - DensitySlope * MeanTemperature = 〔1,634〕
 'kg/m3' `
 
-¢%%` HotGroup = HotVolume + HotPipeVolume + HotNozzleVolume + Legs *
-CollectorVolumeEach = 〔170〕 m3 `
+¢%%` HotGroup = HotVolume + HotPipeVolume + HotNozzleVolume = 〔264〕 m3 `
 
 ¢%%` ColdGroup = BottomVolume + DownVolume + ColdPipeVolume + ColdNozzleVolume +
-Legs * CollectorVolumeEach + PumpVolume + ServiceVolume = 〔212〕 m3 `
+PumpVolume + ServiceVolume = 〔310〕 m3 `
 
-¢%%` MeanGroup = ChannelVolume + SGVolume = 〔70〕 m3 `
+¢%%` MeanGroup = ChannelVolume + SGVolume = 〔448〕 m3 `
 
-¢%%` VolumeClosure = LoopVolume - HotGroup - ColdGroup - MeanGroup = 〔0〕 m3 `
-
-¢%%` ChargeMass = LoopVolume * FillDensity = 〔771,260〕 kg `
+¢%%` ChargeMass = LoopVolume * FillDensity = 〔1,741,830〕 kg `
 
 ¢%%` NormalLoopMass = HotGroup * HotDensity + ColdGroup * ColdDensity +
-MeanGroup * MeanDensity = 〔739,863〕 kg `
+MeanGroup * MeanDensity = 〔1,669,850〕 kg `
 
-¢%%` NormalExpansionMass = ChargeMass - NormalLoopMass = 〔31,398〕 kg `
+¢%%` NormalExpansionMass = ChargeMass - NormalLoopMass = 〔71,980〕 kg `
 
-¢%%` NormalExpansionVolume = NormalExpansionMass / StoreDensity = 〔18.4〕 m3 `
+¢%%` NormalExpansionVolume = NormalExpansionMass / StoreDensity = 〔42.2〕 m3 `
 
-¢%%` AllHotExpansionMass = ChargeMass - LoopVolume * HotDensity = 〔42,527〕 kg `
+¢%%` AllHotExpansionMass = ChargeMass - LoopVolume * HotDensity = 〔96,041〕 kg `
 
-¢%%` AllHotExpansionVolume = AllHotExpansionMass / StoreDensity = 〔24.9〕 m3 `
+¢%%` AllHotExpansionVolume = AllHotExpansionMass / StoreDensity = 〔56.3〕 m3 `
 
-¢%%` NormalMassClosure = NormalLoopMass + NormalExpansionMass - ChargeMass = 〔0〕 kg `
+¢%%` NormalDrainVolume = NormalLoopMass / StoreDensity = 〔979〕 m3 `
 
-¢%%` NormalDrainVolume = NormalLoopMass / StoreDensity = 〔434〕 m3 `
+¢%%` FullDrainStore = ChargeMass / StoreDensity = 〔1,021〕 m3 `
 
-¢%%` FullDrainStore = ChargeMass / StoreDensity = 〔452〕 m3 `
+¢%%` FullDrainHot = ChargeMass / HotDensity = 〔1,081〕 m3 `
 
-¢%%` FullDrainHot = ChargeMass / HotDensity = 〔479〕 m3 `
+## Tank capacity
 
-¢%%` DrainClosure = FullDrainStore - NormalDrainVolume - NormalExpansionVolume =
-〔0〕 m3 `
+Reserve 20% of internal cylinder volume for freeboard and 5% for a heel. Apply
+10% uncertainty once to the all-hot charge. Wall and end deductions are space
+allowances. No credit for head volume or salt left in the loop.
 
-`NormalDrainVolume` is the space for the circulating inventory after it reaches
-the assumed storage temperature; `FullDrainStore` also includes the expansion
-salt already there. `FullDrainHot` assumes the entire charge is at 890 K, an
-inventory reservation rather than a claim that drain mixing reaches that
-temperature. Additional purchased inventory or reserve beyond the stated heel
-must be added separately.
+¢` TankOD = 11.5 m `
 
-## Current tank capacity and expansion-only margin
-
-Deduct an assumed 25 mm radial wall and 100 mm total end/internal-height
-allowance from the 4 × 8 m bare external envelope. This is not a pressure-wall
-calculation. Reserve **20% gas freeboard** and a **5% unavailable heel** as
-separate fractions of the internal geometric volume. The heel is a capacity
-reservation, not a claim that 5% remains after a gas sweep. No head volume is
-credited. Insulation is outside the tank and adds no salt capacity.
-
-¢` TankOD = 4 m `
-
-¢` TankHeight = 8 m `
+¢` TankHeight = 16 m `
 
 ¢` TankWall = 0.025 m `
 
@@ -293,133 +246,43 @@ credited. Insulation is outside the tank and adds no salt capacity.
 
 ¢` InventoryMargin = 0.1 `
 
-¢%%` TankID = TankOD - 2 * TankWall = 〔3.95〕 m `
+¢` Jacket = 0.351 m `
 
-¢%%` TankClearHeight = TankHeight - TankEndAllowance = 〔7.9〕 m `
+¢` OldDiameter = 8.2 m `
 
-¢%%` TankGrossEnvelope = pi * TankOD^2 * TankHeight / 4 = 〔101〕 m3 `
+¢` OldHeight = 16 m `
 
-¢%%` TankInternal = pi * TankID^2 * TankClearHeight / 4 = 〔96.8〕 m3 `
+¢%%` OutsideDiameter = TankOD + 2 * Jacket = 〔12.2〕 m `
 
-¢%%` Freeboard = TankInternal * FreeboardFraction = 〔19.4〕 m3 `
+¢%%` TankID = TankOD - 2 * TankWall = 〔11.4〕 m `
 
-¢%%` Heel = TankInternal * HeelFraction = 〔4.84〕 m3 `
+¢%%` TankClearHeight = TankHeight - TankEndAllowance = 〔15.9〕 m `
+
+¢%%` TankGrossEnvelope = pi * TankOD^2 * TankHeight / 4 = 〔1,662〕 m3 `
+
+¢%%` TankInternal = pi * TankID^2 * TankClearHeight / 4 = 〔1,637〕 m3 `
+
+¢%%` Freeboard = TankInternal * FreeboardFraction = 〔327〕 m3 `
+
+¢%%` Heel = TankInternal * HeelFraction = 〔81.9〕 m3 `
 
 ¢%%` TankWorking = TankInternal * (1 - FreeboardFraction - HeelFraction) =
-〔72.6〕 m3 `
+〔1,228〕 m3 `
 
-¢%%` ExpansionMargin = TankWorking - AllHotExpansionVolume = 〔47.7〕 m3 `
+¢%%` OldWorking = pi * (OldDiameter - 2 * TankWall)^2 * (OldHeight -
+TankEndAllowance) * (1 - FreeboardFraction - HeelFraction) / 4 = 〔622〕 m3 `
 
-¢%%` NormalExpansionRise = NormalExpansionVolume / (pi * TankID^2 / 4) = 〔1.5〕 m `
-
-¢%%` FullDrainDeficit = FullDrainHot - TankWorking = 〔406〕 m3 `
-
-¢%%` FullDrainRatio = FullDrainHot / TankWorking = 〔6.59〕 `
-
-Expansion-only margin assumes the tank starts at the reserved heel and has no
-other inventory. The full-drain comparison credits no permanently trapped loop
-salt: retaining it would not satisfy complete drainage. A final
-receiving-temperature transient and total charge definition must be agreed.
-
-## Conditional full-drain storage reservation
-
-Apply a separate **10% inventory uncertainty allowance** to the entire hot drain
-charge, then divide by the 75% working fraction. This allowance is not another
-thermal-expansion addition. Show an equivalent single cylinder at the existing
-8 m external height; it is a space estimate, not an adopted replacement tank.
-Multiple tanks or an external store are alternatives to evaluate.
-
-¢%%` RequiredWorking = FullDrainHot * (1 + InventoryMargin) = 〔527〕 m3 `
+¢%%` RequiredWorking = FullDrainHot * (1 + InventoryMargin) = 〔1,189〕 m3 `
 
 ¢%%` RequiredInternal = RequiredWorking / (1 - FreeboardFraction - HeelFraction)
-= 〔702〕 m3 `
+= 〔1,586〕 m3 `
 
-¢%%` EquivalentID = sqrt(4 * RequiredInternal / (pi * TankClearHeight)) = 〔10.6〕 m `
+¢%%` EquivalentID = sqrt(4 * RequiredInternal / (pi * TankClearHeight)) = 〔11.3〕 m `
 
-¢%%` EquivalentOD = EquivalentID + 2 * TankWall = 〔10.7〕 m `
+¢%%` EquivalentOD = EquivalentID + 2 * TankWall = 〔11.3〕 m `
 
-¢%%` EquivalentCurrentTanks = RequiredWorking / TankWorking = 〔7.25〕 `
+¢%%` WorkingSurplus = TankWorking - RequiredWorking = 〔38.7〕 m3 `
 
-## Selected TK-401 reservation — D-058
-
-The 8.2 m diameter × 16 m high bare tank is the adopted planning envelope,
-pending relocation. Apply the same provisional wall/end, 20% freeboard and 5%
-heel allowances; compare its working acceptance against the hot charge plus 10%
-inventory allowance. This does not change the saved Blender tank or qualify
-tank construction.
-
-¢` SelectedTankOD = 8.2 m `
-
-¢` SelectedTankHeight = 16 m `
-
-¢%%` SelectedTankInternal = pi * (SelectedTankOD - 2 * TankWall)^2 *
-(SelectedTankHeight - TankEndAllowance) / 4 = 〔829〕 m3 `
-
-¢%%` SelectedTankWorking = SelectedTankInternal * (1 - FreeboardFraction -
-HeelFraction) = 〔622〕 m3 `
-
-¢%%` SelectedTankMargin = SelectedTankWorking - RequiredWorking = 〔95.6〕 m3 `
-
-## Sensitivity and checks
-
-¢%%` CasingLengthLoop = LoopVolume - SGVolume + SGCasingVolume = 〔476〕 m3 `
-
-¢%%` ZeroPumpLoop = LoopVolume - PumpVolume = 〔436〕 m3 `
-
-¢%%` FullPumpLoop = LoopVolume - PumpVolume + PumpEnvelopeVolume = 〔469〕 m3 `
-
-¢%%` SGOnlyDeficit = SGVolume - TankInternal = 〔-41.7〕 m3 `
-
-¢%%` CasingSGOnlyDeficit = SGCasingVolume - TankWorking = 〔5.93〕 m3 `
-
-¢%%` TenPercentPlenumDeduction = 0.1 * (BottomVolume + DownVolume + HotVolume) =
-〔16.4〕 m3 `
-
-¢%%` ReducedPlenumLoop = LoopVolume - TenPercentPlenumDeduction = 〔436〕 m3 `
-
-The full-casing SG tube-length case, pump-cavity extremes and a 10% deduction
-from gross plenums/downcomer do not establish design bounds, but reveal the
-effect of major provisional inputs. The full circuit exceeds the small tank
-still drawn in Blender. The selected larger tank is assessed separately below.
-
-## Sources, differences and reproduction
-
-*   [counterSG workbook][1]: SG tube bore/count and length, independently reproduced
-    by counter_sg_basis.py. UM properties and the adopted 810–890 K operating
-    case are used here.
-*   `fastSaltModels/models/wistr_installation.py`, `models/wistr_reactor.py`,
-    `models/coolant_assembly.py`: current placement and dimensions. See
-    [assembly workflow][2].
-*   UM/NRDSL-25/02, _Core Design Evolution of Wielenga Innovation Salt Tank
-    Reactor_, November 15, 2025: Table 43 (printed p.110; PDF p.126), density;
-    Table 58 (printed p.139; PDF p.155), 3.86 m² coolant area. [Library record
-    W10][3]. Appendix B lists 3.80 m height / 3.40 m diameter, differing from
-    the owner's current 3.40 m height / 3.80 m diameter; this sheet retains
-    owner geometry and the coolant area calculated from tube count and bore,
-    matching the active core loss sheet. The 890 K outlet is adopted.
-*   [NREL publication record][4] confirms the investigated 45.98/38.91/15.11 wt%
-    MgCl₂/KCl/NaCl mixture. It does not independently validate the inherited
-    density coefficients in this sheet.
-
-The current reactor's coarse 48 mm holes at 85 mm pitch are presentation
-geometry, not a replacement for the engineering coolant-flow area. No fuel or
-absorber inventory is calculated. SG manifolds, pumps, service inventory,
-internal tank dimensions and freeboard remain provisional. This sheet does not
-size pressure protection or establish drainage gradients, heating/cooling
-capacity, seismic support or transfer timing.
-
-Run `python coolant_inventory.py --models /path/to/fastSaltModels`, then run
-`check_coolant_inventory.cjs` with `HURMET_ENGINE` and `TEMML_ENGINE` pointing
-to matching Hurmet bundles. Python independently calculates the saved numerical
-checks; Hurmet recalculates every worksheet equation, saves/reopens it and
-exercises temperature/diameter sensitivities. No Blender build is required. If
-the generated worksheet's inputs are edited directly, the checker comparisons
-to the Python baseline will need a corresponding reviewed update.
-
-[1]: ../steam-generator/sources/counterSG.xlsx
-
-[2]: ../../../fastSaltModels/docs/assembly-models.md
-
-[3]: ../../publications/index.md#w10
-
-[4]: https://research-hub.nlr.gov/en/publications/thermophysical-properties-experimentally-tested-for-nacl-kcl-mgcl-2/
+The minimum bare diameter assumes the selected height. Confirm net wetted
+volumes, actual salt charge and tank internals before fixing dimensions. The
+pressure wall and support design remain open.
