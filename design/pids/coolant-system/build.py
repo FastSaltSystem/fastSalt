@@ -101,6 +101,33 @@ def validate_gallery(model, generators):
         if (line['from'], line['to'], tuple(line['via'])) != (start,end,via):
             raise ModelError(f'{tag}: incorrect gallery path')
 
+    # The seal supply tees off ahead of H-601. Leakage has a separate B-404 port.
+    seal_paths = {
+        'N-600': ('B-601.gas_supply', 'J-600.inlet'),
+        'N-600A': ('J-600.rooms', 'H-601.supply'),
+        'N-604': ('J-600.pumps', 'H-604.inlet'),
+        'G-404': ('H-404.outlet', 'B-404.pump_seal_return'),
+    }
+    for i, suffix in enumerate('ABC', 1):
+        seal_paths['N-604'+suffix] = ('H-604.'+suffix, f'P-10{i}.seal_supply')
+        seal_paths['G-404'+suffix] = (f'P-10{i}.seal_return', 'H-404.'+suffix)
+        tag = 'PDCV-604'+suffix
+        valve = model['valves'].get(tag, {})
+        if (valve.get('line') != 'N-604'+suffix or valve.get('sheet') != 6 or
+                valve.get('reference_pump') != f'P-10{i}' or 'differential_setpoint_kPa' not in valve):
+            raise ModelError(f'{tag}: expected nitrogen branch and local pump reference')
+    if not model['control_review'].get('seal_gas'):
+        raise ModelError('Sheet 7: missing pump seal regulation')
+    for tag, (start, end) in seal_paths.items():
+        line = model['lines'].get(tag, {})
+        if line.get('sheet') != 6 or line.get('flow_direction') != 'from_to':
+            raise ModelError(f'{tag}: expected one-way service on sheet 6')
+        check(tag, start, end)
+    seal_ports = {port for pair in seal_paths.values() for port in pair}
+    for tag, line in model['lines'].items():
+        if tag not in seal_paths and seal_ports.intersection((line['from'], line['to'])):
+            raise ModelError(f'{tag}: unexpected connection to pump seal service')
+
     for i in '123':
         h,c = '10'+i, '20'+i
         check('L-'+h, 'R-101.H'+i, 'H-'+h+'.main')
@@ -268,6 +295,17 @@ class Drawing:
  def arrow(self,x,y,d='right',color=LINE):
   v={'right':(1,0),'left':(-1,0),'up':(0,-1),'down':(0,1)}[d];a,b=v
   self.line([(x-8*a+4*b,y-8*b-4*a),(x,y),(x-8*a-4*b,y-8*b+4*a)],color,2)
+ def regulator(self,x,y,tag,port):
+  # Mechanical actuator with local coolant reference and downstream gas sensing.
+  self.rect(x-11,y-8,22,16,stroke='white')
+  self.line([(x-11,y-7),(x+11,y+7),(x+11,y-7),(x-11,y+7),(x-11,y-7)],INK,1.6)
+  self.line([(x,y),(x,y-15)],INK,1.5)
+  self.circle(x,y-26,11,INK)
+  self.line([(x-11,y-26),(x+11,y-26)],INK,1.4)
+  self.line([(x+10,y-31),(port[0],y-31)],MUTED,1.4,True)
+  self.line([(x+10,y-21),(x+33,y-21),(x+33,y)],MUTED,1.4,True)
+  self.circle(x+33,y,2.2,LINE,LINE)
+  self.text(x,y+23,tag,12,INK,True,'middle')
  def valve(self,x,y,tag,color=PROP,vertical=False):
   if vertical:
    self.rect(x-9,y-12,18,24,stroke='white')
@@ -307,7 +345,7 @@ def register(output, name, fields, rows):
 
 def write_registers(model, output):
     for group in ('instruments','valves','relief_devices'):
-        fields=['tag']+list(next(iter(model[group].values())))
+        fields=['tag']+list(dict.fromkeys(key for item in model[group].values() for key in item))
         register(output,group+'.csv',fields,[{'tag':tag,**{key:('TBD' if value is None else value) for key,value in item.items()}} for tag,item in model[group].items()])
     fields=['tag','service','from','via','to','bore_mm','od_mm','wall_mm','radial_insulation_mm','temperature_C','heated','flow_direction','status','sheet']
     rows=[]
@@ -397,6 +435,10 @@ def draw_control_review(d, model, layout):
     for dy,title,key in [(25,'Gas pressure','pressure'),(46,'Salt inventory','inventory')]:
         d.text(40,y+dy,title,13,COLD,True)
         d.text(176,y+dy,review[key],13)
+    if 'seal_gas' in review:
+        d.text(40,y+67,'Pump seals',13,COLD,True)
+        d.text(176,y+67,review['seal_gas'],13)
+        y+=21
     table(y+60,layout['state_widths'],['Operating state (sheet 4)','P-401 direction or status','Purpose'],purposes,25)
     d.text(40,y+283,'Sheet 4 lists valve positions. Transfer triggers, automatic commands and level targets remain open.',12,MUTED)
 
@@ -427,6 +469,9 @@ def render(model, layout, output):
             elif kind=='instrument':
                 tag=e['tag'];kind_code,number=tag.split('-',1)
                 d.inst(a[0],a[1],kind_code,number,a[2],a[3],color=PROP if model['instruments'][tag]['status']=='proposed' else INK,**style)
+            elif kind=='valve' and 'reference_pump' in model['valves'][e['tag']]:
+                pump=model['valves'][e['tag']]['reference_pump']
+                d.regulator(*a,e['tag'],sheet['ports'][pump+'.seal_supply'])
             elif kind=='valve':d.valve(*a,e['tag'],color=PROP if model['valves'][e['tag']]['status']=='proposed' else INK,**style)
             elif kind=='rupture_disc':d.rupture_disc(*a,e['tag'])
             elif kind=='pump':d.pump(*a,e['tag'],reversible=model['equipment'][e['tag']].get('reversible',False),**style)
@@ -472,6 +517,29 @@ def check_gallery_routes(model, path):
     return len(seen)
 
 
+def check_pump_routes(model, path):
+    """Compare seal line ODs and end contacts with the installed Blender pumps."""
+    export = json.loads(path.read_text())
+    contacts = {(name, part.split('.')[0] if ' | tube' in part else part)
+                for name, part in export['connections']}
+    expected = {
+        'N-604': ('Seal nitrogen | N-600 to row', 'coolant.pid.routes.N-600'),
+        'G-404': ('Seal leakage | row to B-404', 'coolant.pid.B-404.receiving_interface'),
+    }
+    for i, x in enumerate('ABC', 1):
+        pump = f'P-10{i}'
+        if pump+' | Loop '+x not in export['pumps'] or model['equipment'][pump]['gallery_id'] != 'P-'+x:
+            raise ModelError(f'{pump}: gallery assignment differs from Blender')
+        expected['N-604'+x] = (pump+' | supply', 'Gas supply | tube')
+        expected['G-404'+x] = (pump+' | return', 'Leakage return | tube')
+    for tag, (route, target) in expected.items():
+        if (route, target) not in contacts:
+            raise ModelError(f'{tag}: missing Blender contact with {target}')
+        if export['routes'][route]['OD_mm'] != model['lines'][tag]['od_mm']:
+            raise ModelError(f'{tag}: OD disagrees with {route}')
+    return len(expected)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model',type=Path,default=ROOT/'coolant-gallery.toml')
@@ -479,11 +547,14 @@ def main():
     parser.add_argument('--output',type=Path,default=ROOT/'outputs'/'current')
     parser.add_argument('--check',action='store_true',help='Validate without writing outputs')
     parser.add_argument('--gallery-routes',type=Path,help='Check gallery bores, insulation, jacket ODs and branch joins against Blender routes.json')
+    parser.add_argument('--pump-routes',type=Path,help='Check seal ODs and contacts against gallery-pumps/checks.json')
     args=parser.parse_args()
     try:
         model,layout=load(args.model),load(args.layout);counts=validate(model,layout)
         if args.gallery_routes:
             counts['gallery_routes']=check_gallery_routes(model,args.gallery_routes)
+        if args.pump_routes:
+            counts['pump_routes']=check_pump_routes(model,args.pump_routes)
         if not args.check:
             # Routine builds must never overwrite the named Revision A package.
             if args.output.resolve()==ROOT:raise ModelError('Use an output subdirectory; the root holds the preserved Rev A snapshot')
@@ -491,6 +562,8 @@ def main():
             inputs=[args.model,args.layout,Path(__file__)]
             if args.gallery_routes:
                 inputs.append(args.gallery_routes)
+            if args.pump_routes:
+                inputs.append(args.pump_routes)
             if 'base_layout' in layout:
                 inputs.append(args.layout.parent/layout['base_layout'])
             (args.output/'build-manifest.json').write_text(json.dumps({'document':model['document'],'validated':counts,'shared_engineering':model.get('shared_provenance',{}),'inputs':[{'file':p.name,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in inputs]},indent=2)+'\n')

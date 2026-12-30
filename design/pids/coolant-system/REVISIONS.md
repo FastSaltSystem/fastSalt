@@ -78,3 +78,11 @@ The prior shared source hashes referred to worksheets from before the [Hurmet di
 D-087 applies the paired gallery to Sheets 1, 3, 4, 5 and 7. Six generators have twelve process branches, six gas vessels and six relief terminations. The original storage and nitrogen connections remain. Rebuild the compact model using its original model and layout arguments. The working exports remain local.
 
 The 28 December instrumentation update adds six individual cold salt outlet temperature measurements on Sheets 1 and 7. Each pair retains its common flowmeter and mixed return temperature measurement. The seven operating states are unchanged.
+
+## F-working / coolant pump seal gas — 30 December 2026
+
+D-089 adds two seal connections per pump on Sheet 1 and the nitrogen tee, distribution and leakage return on Sheet 6. Sheets 3 and 7 distinguish the two B-404 ports. The compact layout, room branches, salt circulation and operating states remain unchanged.
+
+## G-working / mechanical pump seal regulation — 30 December 2026
+
+Sheet 6 adds PDCV-604A, PDCV-604B and PDCV-604C on their respective nitrogen branches. Sheet 7 records local differential-pressure control. Reference hardware, settings and start/stop performance remain open. Sheet 4 and the existing leakage returns are unchanged.

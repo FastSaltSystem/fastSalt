@@ -618,3 +618,9 @@ The shared TOML, P&ID and resolved graphics duty metadata use the checked revisi
 | G-403 | B-401 → B-404 | Dedicated coolant gas return to the Gas Management and Treatment Building |
 
 B-602 remains the building's clean nitrogen distribution point. B-404 identifies a separate receiving point. The model ends there.
+
+## Coolant pump seal connections — D-089
+
+[Coolant Sheet 6](pids/coolant-system/README.md#coolant-pump-seal-gas) uses N-604 from J-600 to H-604. Branches A, B and C feed the seal cushions of P-101, P-102 and P-103, respectively. The matching G-404 branches collect leakage above each seal and join H-404. G-404 ends at B-404.pump_seal_return. G-403 retains B-404.coolant_return. Both connections end at the receiving boundary.
+
+[D-090](../decisions/index.md#d-090--mechanical-pump-seal-regulation) adds PDCV-604A/B/C on the matching N-604 branches. Each mechanical regulator references its own pump's coolant pressure and downstream nitrogen pressure. The drawing shows the sensing functions only. Physical pickups and settings remain open.

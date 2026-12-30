@@ -9,8 +9,8 @@ model = "../../engineering/coolant-system.toml"
 [document]
 id = "FS-CS"
 title = "WISTR coolant system"
-revision = "E-working"
-date = "28 December 2026"
+revision = "G-working"
+date = "30 December 2026"
 status = "Preliminary - for discussion"
 
 [equipment]
@@ -1051,14 +1051,14 @@ status = "accepted_for_concept"
 supply = "B-601.gas_supply"
 header = "H-601"
 layout = "Existing outdoor tank/vaporizer; exterior wall rack below low-building roof edges; separate accessible branches into three rooms"
-separation = "Clean nitrogen supply only. Coolant G-400 / H-401 is a separate bidirectional process-gas network; G-403 takes return gas to B-404 separately from H-601. Fuel off-gas remains separate."
+separation = "Clean nitrogen supply only. Coolant G-400 / H-401 is a separate bidirectional process-gas network; J-600 supplies H-604 upstream of H-601. G-403 and G-404 use distinct B-404 ports. Fuel off-gas remains separate."
 branch_function = "Independent exterior isolation, pressure regulation and prevention of process-gas backflow; functional reservations, internal hardware unresolved"
 unresolved_fields = ["flow_demand", "supply_pressure", "branch_pressures", "regulator_selection", "backflow_protection_arrangement", "failure_response", "supports_and_penetration_seals"]
 
 [boundaries.B-404]
 name = "Gas Management and Treatment Building"
-ports = ["coolant_return"]
-status = "Dedicated coolant return interface. Receiving equipment and treatment remain open."
+ports = ["coolant_return", "pump_seal_return"]
+status = "Separate connections for coolant preparation and pump seals. Receiving equipment and treatment remain open."
 
 [lines.G-403]
 from = "B-401.gas_return"
@@ -1072,13 +1072,130 @@ unresolved_fields = ["bore_mm", "od_mm", "wall_mm", "radial_insulation_mm", "tem
 
 [lines.N-600]
 from = "B-601.gas_supply"
-to = "H-601.supply"
+to = "J-600.inlet"
 via = []
 flow_direction = "from_to"
-service = "Nitrogen vaporizer to common header"
+service = "Nitrogen vaporizer to pump service tee"
 sheet = 6
 status = "Owner-selected exterior supply concept; dimensions and pressure unresolved"
 unresolved_fields = ["bore_mm", "od_mm", "wall_mm", "radial_insulation_mm", "temperature_C", "heated"]
+
+# D-089. The two seal ports are shared with the gallery pump identities on sheet 1.
+[equipment.J-600]
+type = "junction"
+name = "Pump nitrogen takeoff downstream of the vaporizer"
+ports = ["inlet", "rooms", "pumps"]
+status = "Tap on N-600 before H-601"
+
+[equipment.H-604]
+type = "header"
+name = "Clean nitrogen to coolant pump seals"
+ports = ["inlet", "A", "B", "C"]
+status = "Pump service only"
+
+[equipment.H-404]
+type = "header"
+name = "Coolant pump seal leakage collection"
+ports = ["A", "B", "C", "outlet"]
+status = "Dedicated return to B-404"
+
+[lines.N-600A]
+from = "J-600.rooms"
+to = "H-601.supply"
+via = []
+flow_direction = "from_to"
+service = "Clean nitrogen to exterior room header"
+sheet = 6
+status = "Continuation of N-600 to the existing room header"
+unresolved_fields = ["bore_mm", "od_mm", "wall_mm", "radial_insulation_mm", "temperature_C", "heated"]
+
+[lines.N-604]
+from = "J-600.pumps"
+to = "H-604.inlet"
+via = []
+flow_direction = "from_to"
+service = "Clean nitrogen to pump seal supply header"
+sheet = 6
+od_mm = 50
+status = "Illustrative OD from Blender. Sizing and controls open."
+unresolved_fields = ["bore_mm", "wall_mm", "radial_insulation_mm", "temperature_C", "heated"]
+
+[lines.G-404]
+from = "H-404.outlet"
+to = "B-404.pump_seal_return"
+via = []
+flow_direction = "from_to"
+service = "Pump seal leakage to gas management and treatment"
+sheet = 6
+od_mm = 50
+status = "Illustrative OD from Blender. Sizing and controls open."
+unresolved_fields = ["bore_mm", "wall_mm", "radial_insulation_mm", "temperature_C", "heated"]
+
+[lines.N-604A]
+from = "H-604.A"
+to = "P-101.seal_supply"
+via = []
+flow_direction = "from_to"
+service = "Clean nitrogen to P-101 cushion below graphite seal"
+sheet = 6
+od_mm = 25
+status = "Illustrative OD from Blender. Sizing and controls open."
+unresolved_fields = ["bore_mm", "wall_mm", "radial_insulation_mm", "temperature_C", "heated"]
+
+[lines.G-404A]
+from = "P-101.seal_return"
+to = "H-404.A"
+via = []
+flow_direction = "from_to"
+service = "Leakage collected above P-101 graphite seal"
+sheet = 6
+od_mm = 25
+status = "Illustrative OD from Blender. Sizing and controls open."
+unresolved_fields = ["bore_mm", "wall_mm", "radial_insulation_mm", "temperature_C", "heated"]
+
+[lines.N-604B]
+from = "H-604.B"
+to = "P-102.seal_supply"
+via = []
+flow_direction = "from_to"
+service = "Clean nitrogen to P-102 cushion below graphite seal"
+sheet = 6
+od_mm = 25
+status = "Illustrative OD from Blender. Sizing and controls open."
+unresolved_fields = ["bore_mm", "wall_mm", "radial_insulation_mm", "temperature_C", "heated"]
+
+[lines.G-404B]
+from = "P-102.seal_return"
+to = "H-404.B"
+via = []
+flow_direction = "from_to"
+service = "Leakage collected above P-102 graphite seal"
+sheet = 6
+od_mm = 25
+status = "Illustrative OD from Blender. Sizing and controls open."
+unresolved_fields = ["bore_mm", "wall_mm", "radial_insulation_mm", "temperature_C", "heated"]
+
+[lines.N-604C]
+from = "H-604.C"
+to = "P-103.seal_supply"
+via = []
+flow_direction = "from_to"
+service = "Clean nitrogen to P-103 cushion below graphite seal"
+sheet = 6
+od_mm = 25
+status = "Illustrative OD from Blender. Sizing and controls open."
+unresolved_fields = ["bore_mm", "wall_mm", "radial_insulation_mm", "temperature_C", "heated"]
+
+[lines.G-404C]
+from = "P-103.seal_return"
+to = "H-404.C"
+via = []
+flow_direction = "from_to"
+service = "Leakage collected above P-103 graphite seal"
+sheet = 6
+od_mm = 25
+status = "Illustrative OD from Blender. Sizing and controls open."
+unresolved_fields = ["bore_mm", "wall_mm", "radial_insulation_mm", "temperature_C", "heated"]
 
 [lines.N-601]
 from = "H-601.offgas"
@@ -1128,13 +1245,41 @@ purpose = "Independent exterior nitrogen branch isolation; valve type, actuation
 status = "accepted_for_concept"
 sheet = 6
 
-# Sheet 7 describes existing functions. Sheet 4 owns pump and valve positions.
+[valves.PDCV-604A]
+line = "N-604A"
+purpose = "Regulate nitrogen makeup to the P-101 cushion relative to local coolant pressure"
+status = "accepted_for_concept"
+selection = "Self-operated mechanical differential-pressure regulator"
+reference_pump = "P-101"
+unresolved_fields = ["differential_setpoint_kPa"]
+sheet = 6
+
+[valves.PDCV-604B]
+line = "N-604B"
+purpose = "Regulate nitrogen makeup to the P-102 cushion relative to local coolant pressure"
+status = "accepted_for_concept"
+selection = "Self-operated mechanical differential-pressure regulator"
+reference_pump = "P-102"
+unresolved_fields = ["differential_setpoint_kPa"]
+sheet = 6
+
+[valves.PDCV-604C]
+line = "N-604C"
+purpose = "Regulate nitrogen makeup to the P-103 cushion relative to local coolant pressure"
+status = "accepted_for_concept"
+selection = "Self-operated mechanical differential-pressure regulator"
+reference_pump = "P-103"
+unresolved_fields = ["differential_setpoint_kPa"]
+sheet = 6
+
+# Sheet 4 covers commanded positions. The seal regulators are self-operated.
 [control_review]
+seal_gas = "PDCV-604A/B/C regulate seal nitrogen against local coolant pressure at each pump. Setpoints and start/stop response remain open."
 absorber_reference = "FS-AS-005"
 absorber_interface = "Each absorber chamber has a proposed trip switch. Coolant trip inputs, setpoints and interlocks remain open."
 relief_interface = "Each steam generator has a dedicated high-level relief concept. B-501 marks the receiving interface."
 open_items = "Disc sizing, discharge handling and inventory retention remain open. The design takes no relief credit for P-401."
-pressure = "B-401 controls pressure via G-400. N-603 supplies nitrogen. G-403 carries return gas to B-404."
+pressure = "B-401 controls pressure via G-400. N-603 supplies B-401. G-403 and pump seal return G-404 enter B-404 separately (sheets 3 and 6)."
 inventory = "P-401 moves salt between the circuit and TK-401 to adjust levels in the six gas collection vessels."
 
 [control_review.purpose]

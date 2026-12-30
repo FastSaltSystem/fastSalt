@@ -1243,3 +1243,11 @@ On 28 December the owner retained one common flowmeter per circuit and added a t
 ## D-088 — TK-401 for six counterflow generators
 
 The owner chose an 11.5 m bare diameter and retained the 16 m height. This supersedes the D-058 size and D-063 inventory for the gallery. The [mass balance](../calculations/reactor/coolant-inventory-check.md) uses 20% freeboard, 5% heel and a 10% allowance on the hot charge. The [storage record](../design/engineering/coolant-storage.toml) governs the revised Blender layout. Pressure wall, supports and installed capacity remain subject to review.
+
+## D-089 — Coolant pump seal gas
+
+30 December 2026. The owner asked to align the [coolant P&ID](../design/pids/coolant-system/README.md#coolant-pump-seal-gas) with the [installed pump model](https://github.com/FastSaltSystem/fastSaltModels/blob/034019b/docs/gallery-pumps.md). J-600 takes nitrogen from N-600 before H-601. H-604 supplies the three cushions below the graphite seals. H-404 collects leakage above the seals for a separate B-404 connection via G-404. The D-083 return G-403 remains dedicated to coolant preparation. The 50 mm and 25 mm outside diameters reflect the model. Sizing, isolation, pressure regulation and treatment remain open.
+
+## D-090 — Mechanical pump seal regulation
+
+30 December 2026. The owner selected one self-operated mechanical differential-pressure regulator per pump for the [coolant P&ID](../design/pids/coolant-system/README.md#coolant-pump-seal-gas). Each compares downstream nitrogen pressure with local coolant pressure at its own pump. D-089 routing remains unchanged. Reference hardware, setpoints, leakage response and analysis of running, stopped and transient conditions are deferred. The regulators govern makeup only.

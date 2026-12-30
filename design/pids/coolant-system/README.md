@@ -2,6 +2,22 @@
 
 **Public drawing:** [15 October review snapshot](../../../results/2026-10-15/README.md#coolant). Links into `outputs/` below refer to local builds and are not hosted on GitHub.
 
+## Coolant pump seal gas
+
+**Revision G-working, 30 December 2026.** [Sheet 1](outputs/current/FS-CS-001.svg) identifies both ports at each circulation pump. [Sheet 6](outputs/current/FS-CS-006.svg) traces the paths from the nitrogen vaporizer to the [three installed pumps](../../../../fastSaltModels/docs/gallery-pumps.md) and back to gas treatment. [Seven-sheet PDF](outputs/current/WISTR-coolant-PID.pdf) · [Line register](outputs/current/lines.csv) · [D-089](../../../decisions/index.md#d-089--coolant-pump-seal-gas)
+
+J-600 tees off N-600 downstream of the vaporizer. N-600A continues to the existing room header H-601. N-604 feeds the pump header H-604.
+
+| Pump | Nitrogen to cushion below graphite seal | Mechanical regulator | Leakage from above seal to H-404 |
+| --- | --- | --- | --- |
+| P-101 | N-604A | PDCV-604A | G-404A |
+| P-102 | N-604B | PDCV-604B | G-404B |
+| P-103 | N-604C | PDCV-604C | G-404C |
+
+G-404 leaves H-404 for a separate inlet on B-404. G-403 remains the coolant preparation return on Sheet 3. The 50 mm common lines and 25 mm branches are illustrative outside diameters from Blender. Each self-operated differential-pressure regulator compares downstream nitrogen pressure with local coolant pressure at the same pump. Dashed connections on Sheet 6 show the two sensing functions. The reference pickup and its hardware remain open. [Sheet 7](outputs/current/FS-CS-007.svg) records the control function. The [valve register](outputs/current/valves.csv) lists the three references and leaves the differentials TBD.
+
+The seven operating states are unchanged. The regulators control makeup only. No depressurization performance is assumed for the leakage return. The review of running, stopped and transient conditions is deferred along with sizing, isolation and treatment. See [D-090](../../../decisions/index.md#d-090--mechanical-pump-seal-regulation).
+
 ## Six steam generators in three circuits
 
 **Revision E-working, 28 December 2026.** Open the [seven-sheet PDF](outputs/current/WISTR-coolant-PID.pdf) or [circulation sheet](outputs/current/FS-CS-001.svg). The [gallery study](../../../calculations/steam-generator/gallery-reflow.md) supplies the pump estimates. See [D-087](../../../decisions/index.md#d-087--paired-steam-generator-gallery).
@@ -18,10 +34,11 @@ Each pair shares a 1,425 mm hot header and a 1,425 mm cold header. The twelve 1,
 
 Each generator retains its own top gas vessel, isolation valve, level and pressure indication on Sheet 3 and dedicated relief path on Sheet 5. The six gas valves follow the same position in each existing mode on Sheet 4. Sheet 7 lists both vessels per pump. FT-101 through FT-103 measure total flow per pair. The six cold salt outlet transmitters (TT-101AC, TT-101BC and their counterparts for circuits 102 and 103) measure temperature upstream of the return headers. TT-101C through TT-103C still measure mixed return temperatures at pump discharge. Sheet 7 groups the two outlet measurements by pump. A temperature difference alone does not quantify flow sharing. Individual branch balancing, isolation and relief destinations remain open. Steam and feedwater arrows mark the boundary with the power cycle.
 
-The default build uses [coolant-gallery.toml](coolant-gallery.toml) and [gallery-layout.toml](gallery-layout.toml). The latter reuses Sheets 2 and 6 from the compact layout. For a comparison against an existing Blender export, run the following from this directory.
+The default build uses [coolant-gallery.toml](coolant-gallery.toml) and [gallery-layout.toml](gallery-layout.toml). The latter reuses Sheet 2 from the compact layout. For a comparison against an existing Blender export, run the following from this directory.
 
 ```sh
-python3 build.py --check --gallery-routes ../../../../fastSaltModels/outputs/sg-gallery-branches/routes.json
+python3 build.py --check --gallery-routes ../../../../fastSaltModels/outputs/sg-gallery-branches/routes.json \
+  --pump-routes ../../../../fastSaltModels/outputs/gallery-pumps/checks.json
 ```
 
 To rebuild the earlier compact layout separately, run `python3 build.py --model coolant-system.toml --layout layout.toml --output outputs/compact`. This preserves the earlier view used by the original installation and inventory tools.

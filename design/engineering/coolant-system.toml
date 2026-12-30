@@ -322,6 +322,9 @@ role = "Paired gallery only. Checked 28 December 2026."
 
 # Gallery variant. Each existing 500 MW circuit now serves two equal target loads.
 [gallery]
+# Installed seal service connections in fastSaltModels, separate from salt.
+pump_gas_ports = ["seal_supply", "seal_return"]
+pump_model_commit = "FastSaltSystem/fastSaltModels@034019b"
 branch_bore_mm = 1000
 cold_density_kg_m3 = 1656.245
 core_loss_kPa = 62.816926969712
