@@ -1239,3 +1239,7 @@ Use a stable ID, date, context, decision, responsible participants, source, affe
 The draft assumes equal duty and repeats the existing gas and relief concepts for each unit. It retains circuit-level measurement and isolation. Individual branch flow, local pressures, inventory, receiver arrangements and relief capacity remain open.
 
 On 28 December the owner retained one common flowmeter per circuit and added a temperature measurement at each generator’s cold salt outlet before the return header. Sheets 1 and 7 show the six individual measurements alongside the existing mixed return temperatures. No branch flowmeters or new trip functions were added.
+
+## D-088 — TK-401 for six counterflow generators
+
+The owner chose an 11.5 m bare diameter and retained the 16 m height. This supersedes the D-058 size and D-063 inventory for the gallery. The [mass balance](../calculations/reactor/coolant-inventory-check.md) uses 20% freeboard, 5% heel and a 10% allowance on the hot charge. The [storage record](../design/engineering/coolant-storage.toml) governs the revised Blender layout. Pressure wall, supports and installed capacity remain subject to review.

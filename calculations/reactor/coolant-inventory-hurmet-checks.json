@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "numerical_comparisons": 67,
+  "numerical_comparisons": 51,
   "checks": [
     "Hurmet save/reopen",
     "tank diameter sensitivity",

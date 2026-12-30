@@ -1,5 +1,7 @@
 # Shared coolant engineering model
 
+**D-088 · Gallery storage.** The [six-generator balance](../../calculations/reactor/coolant-inventory-check.md) supersedes the compact inventory and tank sizes below. TK-401 is 11.5 m in diameter and 16 m high with 1,227.9 m³ of working capacity.
+
 **Gallery view, 28 December 2026.** The [current P&ID](../pids/coolant-system/coolant-gallery.toml) selects the gallery variant. The shared `gallery.circuits` entries map three compact legs to six units and their headers. The adapter inherits main dimensions, temperatures, efficiencies and circuit flows. Gallery-specific bores, pump rises, inlet density and core loss come from the branch and reflow worksheets. The pump powers use the new differential head. The compact pressure profile, inventory and old 3D coverage counts do not apply to the gallery.
 
 ## Compact layout

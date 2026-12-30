@@ -1,10 +1,8 @@
-# Owner-selected draft envelope; placement remains unresolved (D-058).
-# Current Blender scene still contains the earlier 4 m x 8 m tank.
 schema_version = 1
 [equipment.TK-401]
 name = "Coolant inventory storage"
-status = "Owner-selected provisional size; placement and construction unresolved"
-bare_diameter_m = 8.2
+status = "Counterflow gallery layout allowance, subject to review"
+bare_diameter_m = 11.5
 bare_height_m = 16.0
 radial_insulation_m = 0.350
 cladding_m = 0.001
