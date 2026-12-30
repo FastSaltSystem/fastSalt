@@ -3,7 +3,7 @@ decimalFormat: 1,000,000.
 fontSize: 12
 pageSize: letter
 dateFormat: yyyy-mm-dd
-saveDate: 2026-12-29
+saveDate: 2026-12-30
 ---------------
 
 # Coolant salt inventory and TK-401
@@ -65,33 +65,60 @@ UpperReflector) = 〔14.9〕 m3 `
 
 ### Steam generators
 
-Each generator has 400 rows of nine paths with two salt legs each. Leg volume
-integrates the 18 exported profiles with the additional 3 m straight length and
-end penetrations. Two upper and two lower half chambers, 25 crossovers, two
-stepped headers and 20 drops follow the counterflow sizing study. Header and
-drop volumes are estimates.
+Each module has five sections of 144 salt legs. Leg volume integrates 18
+profiles with 3 m additional straight length and end penetrations. The active
+chamber length excludes solid ends and assembly gaps. Two stepped headers span
+23.30 m each with four 400 mm tapered sections apiece.
+
+Use the flooded support study convention. Count crossover bores to the plug
+noses and the full transverse passage. Lower drops end at the header bore and
+include a 500 mm horizontal allowance. Overlap at the tees and chambers is
+retained. Hydraulic lengths for friction exclude blind pockets.
 
 ¢` UnitsPerLoop = 2 `
 
-¢` SaltLegs = 7200 `
+¢` ModuleCount = 10 `
+
+¢` LegsPerModule = 720 `
 
 ¢` LegVolume = 0.00605489725461 m3 `
 
-¢` SheetLength = 22.14 m `
+¢` ActiveSpan = 2.214 m `
 
 ¢` UpperRadius = 0.181 m `
 
 ¢` LowerChamberRadius = 0.179 m `
 
-¢` CrossCount = 25 `
+¢` BridgesPerModule = 3 `
 
 ¢` CrossBore = 0.2 m `
 
-¢` CrossLength = 0.872162787842 m `
+¢` CrossSpan = 0.5398 m `
 
-¢` HeaderPair = 20.6190854726 m3 `
+¢` CrossRise = 0.426 m `
 
-¢` DropBank = 2.70433223563 m3 `
+¢` PlugReach = 0.104 m `
+
+¢` HeaderPair = 22.5065661199 m3 `
+
+¢` MeanHeaderBore = 0.76 m `
+
+¢` DropBore = 0.325 m `
+
+¢` DropRise = 1.863 m `
+
+¢` DropAllowance = 0.5 m `
+
+¢%%` SaltLegs = ModuleCount * LegsPerModule = 〔7,200〕 `
+
+¢%%` SheetLength = ModuleCount * ActiveSpan = 〔22.1〕 m `
+
+¢%%` CrossCount = ModuleCount * BridgesPerModule = 〔30〕 `
+
+¢%%` CrossLength = CrossSpan + 2 * (CrossRise + PlugReach) = 〔1.6〕 m `
+
+¢%%` DropBank = 2 * ModuleCount * pi * DropBore^2 * (DropRise - MeanHeaderBore /
+2 + DropAllowance) / 4 = 〔3.29〕 m3 `
 
 ¢%%` Generators = Legs * UnitsPerLoop = 〔6〕 `
 
@@ -100,21 +127,23 @@ drop volumes are estimates.
 ¢%%` Chambers = pi * SheetLength * (UpperRadius^2 + LowerChamberRadius^2) =
 〔4.51〕 m3 `
 
-¢%%` Crossovers = CrossCount * pi * CrossBore^2 * CrossLength / 4 = 〔0.685〕 m3 `
+¢%%` Crossovers = CrossCount * pi * CrossBore^2 * CrossLength / 4 = 〔1.51〕 m3 `
 
 ¢%%` SGVolumeEach = TubeBank + Chambers + Crossovers + HeaderPair + DropBank =
-〔72.1〕 m3 `
+〔75.4〕 m3 `
 
-¢%%` SGVolume = Generators * SGVolumeEach = 〔433〕 m3 `
+¢%%` SGVolume = Generators * SGVolumeEach = 〔452〕 m3 `
 
 ### Piping, pumps and services
 
-The insulated gallery export counts nine routes per circuit, including both
+The modular pump route export counts nine routes per circuit, including both
 common collectors and all four ties. Centerline lengths use fluid bores. Tee
 overlaps are retained. Vessel nozzles extend from the inner walls to the
 modeled line starts, retaining the earlier 1.33 m bore pending transition
-details. Pump cavities use half the volute envelopes. Small services carry a
-combined allowance.
+details. Use the full collector bore to its cover, inlet neck and a bounding
+outlet length from the shortest intersection radius to the discharge face. Omit
+rotor and diffuser deductions. The service allowance covers small internal
+spaces including the seal throat. Small services carry a combined allowance.
 
 ¢` MainBore = 1.425 m `
 
@@ -124,19 +153,21 @@ combined allowance.
 
 ¢` ColdLength = 107.543288 m `
 
-¢` HotTies = 34.65387 m `
+¢` HotTies = 34.416906 m `
 
-¢` ColdTies = 21.192126 m `
+¢` ColdTies = 21.654264 m `
 
 ¢` NozzleBore = 1.33 m `
 
 ¢` EndRadius = 6.24000106647 m `
 
-¢` PumpDiameter = 2.8 m `
+¢` CollectorID = 2.15 m `
 
-¢` PumpHeight = 1.8 m `
+¢` CollectorHeight = 1.616 m `
 
-¢` PumpVoidFraction = 0.5 `
+¢` InletLength = 0.12 m `
+
+¢` OutletReach = 1.18 m `
 
 ¢` ServiceVolume = 2 m3 `
 
@@ -144,7 +175,7 @@ combined allowance.
 = 〔180〕 m3 `
 
 ¢%%` ColdPipeVolume = pi * (MainBore^2 * ColdLength + BranchBore^2 * ColdTies) /
-4 = 〔188〕 m3 `
+4 = 〔189〕 m3 `
 
 ¢%%` HotNozzleVolume = Legs * pi * NozzleBore^2 * (EndRadius - HotRadius) / 4 =
 〔10〕 m3 `
@@ -155,12 +186,13 @@ combined allowance.
 ¢%%` PipeVolume = HotPipeVolume + ColdPipeVolume + HotNozzleVolume +
 ColdNozzleVolume = 〔391〕 m3 `
 
-¢%%` PumpEnvelopeVolume = Legs * pi * PumpDiameter^2 * PumpHeight / 4 = 〔33.3〕 m3 `
+¢%%` OutletLength = OutletReach - sqrt(CollectorID^2 - MainBore^2) / 2 = 〔0.375〕 m `
 
-¢%%` PumpVolume = PumpEnvelopeVolume * PumpVoidFraction = 〔16.6〕 m3 `
+¢%%` PumpVolume = Legs * pi * (CollectorID^2 * CollectorHeight + MainBore^2 *
+(InletLength + OutletLength)) / 4 = 〔20〕 m3 `
 
 ¢%%` LoopVolume = ReactorVolume + SGVolume + PipeVolume + PumpVolume +
-ServiceVolume = 〔1,021〕 m3 `
+ServiceVolume = 〔1,045〕 m3 `
 
 ## Fixed charge and expansion
 
@@ -203,28 +235,28 @@ already transferred.
 ¢%%` HotGroup = HotVolume + HotPipeVolume + HotNozzleVolume = 〔264〕 m3 `
 
 ¢%%` ColdGroup = BottomVolume + DownVolume + ColdPipeVolume + ColdNozzleVolume +
-PumpVolume + ServiceVolume = 〔310〕 m3 `
+PumpVolume + ServiceVolume = 〔314〕 m3 `
 
-¢%%` MeanGroup = ChannelVolume + SGVolume = 〔448〕 m3 `
+¢%%` MeanGroup = ChannelVolume + SGVolume = 〔467〕 m3 `
 
-¢%%` ChargeMass = LoopVolume * FillDensity = 〔1,741,830〕 kg `
+¢%%` ChargeMass = LoopVolume * FillDensity = 〔1,781,556〕 kg `
 
 ¢%%` NormalLoopMass = HotGroup * HotDensity + ColdGroup * ColdDensity +
-MeanGroup * MeanDensity = 〔1,669,850〕 kg `
+MeanGroup * MeanDensity = 〔1,707,998〕 kg `
 
-¢%%` NormalExpansionMass = ChargeMass - NormalLoopMass = 〔71,980〕 kg `
+¢%%` NormalExpansionMass = ChargeMass - NormalLoopMass = 〔73,558〕 kg `
 
-¢%%` NormalExpansionVolume = NormalExpansionMass / StoreDensity = 〔42.2〕 m3 `
+¢%%` NormalExpansionVolume = NormalExpansionMass / StoreDensity = 〔43.1〕 m3 `
 
-¢%%` AllHotExpansionMass = ChargeMass - LoopVolume * HotDensity = 〔96,041〕 kg `
+¢%%` AllHotExpansionMass = ChargeMass - LoopVolume * HotDensity = 〔98,231〕 kg `
 
-¢%%` AllHotExpansionVolume = AllHotExpansionMass / StoreDensity = 〔56.3〕 m3 `
+¢%%` AllHotExpansionVolume = AllHotExpansionMass / StoreDensity = 〔57.6〕 m3 `
 
-¢%%` NormalDrainVolume = NormalLoopMass / StoreDensity = 〔979〕 m3 `
+¢%%` NormalDrainVolume = NormalLoopMass / StoreDensity = 〔1,002〕 m3 `
 
-¢%%` FullDrainStore = ChargeMass / StoreDensity = 〔1,021〕 m3 `
+¢%%` FullDrainStore = ChargeMass / StoreDensity = 〔1,045〕 m3 `
 
-¢%%` FullDrainHot = ChargeMass / HotDensity = 〔1,081〕 m3 `
+¢%%` FullDrainHot = ChargeMass / HotDensity = 〔1,106〕 m3 `
 
 ## Tank capacity
 
@@ -272,16 +304,16 @@ allowances. No credit for head volume or salt left in the loop.
 ¢%%` OldWorking = pi * (OldDiameter - 2 * TankWall)^2 * (OldHeight -
 TankEndAllowance) * (1 - FreeboardFraction - HeelFraction) / 4 = 〔622〕 m3 `
 
-¢%%` RequiredWorking = FullDrainHot * (1 + InventoryMargin) = 〔1,189〕 m3 `
+¢%%` RequiredWorking = FullDrainHot * (1 + InventoryMargin) = 〔1,216〕 m3 `
 
 ¢%%` RequiredInternal = RequiredWorking / (1 - FreeboardFraction - HeelFraction)
-= 〔1,586〕 m3 `
+= 〔1,622〕 m3 `
 
-¢%%` EquivalentID = sqrt(4 * RequiredInternal / (pi * TankClearHeight)) = 〔11.3〕 m `
+¢%%` EquivalentID = sqrt(4 * RequiredInternal / (pi * TankClearHeight)) = 〔11.4〕 m `
 
-¢%%` EquivalentOD = EquivalentID + 2 * TankWall = 〔11.3〕 m `
+¢%%` EquivalentOD = EquivalentID + 2 * TankWall = 〔11.4〕 m `
 
-¢%%` WorkingSurplus = TankWorking - RequiredWorking = 〔38.7〕 m3 `
+¢%%` WorkingSurplus = TankWorking - RequiredWorking = 〔11.6〕 m3 `
 
 The minimum bare diameter assumes the selected height. Confirm net wetted
 volumes, actual salt charge and tank internals before fixing dimensions. The

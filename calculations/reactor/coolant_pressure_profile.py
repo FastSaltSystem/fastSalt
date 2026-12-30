@@ -127,7 +127,7 @@ def calculate(p):
     descend = gc*(z['TopZ']-z['SGOutZ']) - (gc-gh)*correction
     climb = descend-(gc-gh)*(z['CoolingZ']-z['SGInZ'])
     check(descend-climb+(gc-gh)*(z['SGInZ']-z['HeatingZ']), p.lift)
-    result = dict(revision='D-091', date='2026-12-30', elevations_m=z,
+    result = dict(nozzle_length_m=p.nozzle_length,revision='D-091', date='2026-12-30', elevations_m=z,
                   top_pressure_kPa_g=top, cold_density_kg_m3=cold, hot_density_kg_m3=hot,
                   gravity_m_s2=p.g, flow_m3_s=p.Q, pump_efficiency=p.ep, motor_efficiency=p.em,
                   cold_correction_m=correction, buoyancy_kPa=p.lift, cases={})
@@ -254,7 +254,7 @@ saveDate: 2026-12-30
 if __name__ == '__main__':
     p = load_pump()
     data = calculate(p)
-    files = [PUMP/'study.py', PUMP/'routes.json', SG/'Modular coolant pumps - Hurmet.md',
+    files = [HERE/'coolant-inventory-results.json', PUMP/'study.py', PUMP/'routes.json', SG/'Modular coolant pumps - Hurmet.md',
              SG/'gallery_coupled.py', SG/'counterflow/counterflow-sizing/study.py',
              SG/'counterflow/counterflow-sizing/thermal.py', SG/'counterflow/counterflow-sizing/water.csv',
              SG/'counterflow/straight-support-stability/inputs.json', SG/'gallery_pumped.py',

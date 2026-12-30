@@ -1,8 +1,11 @@
 {
   "passed": true,
-  "numerical_comparisons": 51,
+  "numerical_comparisons": 56,
   "checks": [
     "Hurmet save/reopen",
+    "support mass closure",
+    "27 modular routes",
+    "crossover sensitivity",
     "tank diameter sensitivity",
     "fill temperature mass balance",
     "storage temperature sensitivity"

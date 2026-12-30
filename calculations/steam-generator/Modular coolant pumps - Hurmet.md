@@ -126,7 +126,11 @@ filled loop.
 
 ¢` CoreLoss = 62.816926969712 kPa `
 
-¢` Nozzles = 9.2573112488319 kPa `
+The two vessel nozzles total 5.448 m per circuit at 1.33 m bore, from the inner
+walls to the 6.24 m gallery connection radius. The pump duty and storage
+worksheets share this length.
+
+¢` Nozzles = 9.3003796068222 kPa `
 
 ¢` BranchLoss = 14.641433284016 kPa `
 
@@ -144,7 +148,7 @@ filled loop.
 
 ¢%%` ShaftA = HydraulicA / PumpEfficiency = 〔999〕 kW `
 
-¢%%` InputA = ShaftA / MotorEfficiency = 〔1,040〕 kW `
+¢%%` InputA = ShaftA / MotorEfficiency = 〔1,041〕 kW `
 
 ## P-102 · circuit B
 
@@ -195,14 +199,14 @@ m branches, keeping the core and common mains fixed. The values below describe
 scenarios at the same flow and efficiencies. They are not motor ratings or
 statistical bounds.
 
-¢` HalfRise = 179.97412069368 kPa `
+¢` HalfRise = 180.01718905167 kPa `
 
 ¢%%` HalfHead = HalfRise / (Gravity * ColdDensity) = 〔11.1〕 m `
 
 ¢%%` HalfInput = 3 * HalfRise * VolumeRate / (PumpEfficiency * MotorEfficiency)
 = 〔2.62〕 MW `
 
-¢` DoubleRise = 283.01082999051 kPa `
+¢` DoubleRise = 283.0538983485 kPa `
 
 ¢%%` DoubleHead = DoubleRise / (Gravity * ColdDensity) = 〔17.4〕 m `
 

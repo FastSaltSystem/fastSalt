@@ -1,31 +1,42 @@
 # Coolant inventory and TK-401 storage
 
-[Live Hurmet worksheet](Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md) · [Equipment record](../../design/engineering/coolant-storage.toml) · [Counterflow studies](../steam-generator/counterflow/README.md)
+[Hurmet worksheet](Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md) · [Equipment record](../../design/engineering/coolant-storage.toml) · [Geometry review](../geometry-reconciliation.md)
 
-The six-generator installation holds **1,021.5 m³**. A full charge at 450 °C weighs approximately **1,742 tonnes**. The 11.5 m × 16 m bare tank provides **1,227.9 m³** of working capacity. The same charge at 890 K plus 10% inventory uncertainty requires **1,189.2 m³**, leaving **38.7 m³**. This replaces the compact three-generator estimate of 452.3 m³ and the 622.1 m³ working tank.
+The modular installation holds **1,044.8 m³**. The 11.5 m × 16 m bare tank provides **1,227.9 m³** of working capacity. A full charge at 890 K plus 10% uncertainty requires **1,216.3 m³**, leaving **11.6 m³** or 0.94% of working capacity. An additional 9.9 m³ of uncounted cold-fill volume would consume this surplus. Confirm displacements and service inventories before relying on the fit.
 
 | Coolant space | Volume (m³) | Basis |
 |---|---:|---|
-| Reactor | 179.2 | Gross plenums and downcomer plus 24,576 channels of 14 mm bore through core and reflectors |
-| Six generators | 432.7 | 72.111 m³ each including chambers, headers, drops and crossovers |
-| Common piping and ties | 368.3 | 203.42 m at 1.425 m bore plus 55.85 m at 1.000 m bore |
-| Vessel nozzles | 22.7 | Inner wall to gallery route starts at the inherited 1.33 m bore |
-| Three pump cavities | 16.6 | Half of each 2.8 m × 1.8 m volute envelope |
-| Services | 2.0 | Small lines and ancillary liquid inventory allowance |
-| **Total** | **1,021.5** | Fixed equipment volume |
+| Reactor | 179.20 | Gross plenums and downcomer plus 24,576 channels of 14 mm bore through 3.95 m of core and reflectors |
+| Six generators | 452.44 | 75.407 m³ each |
+| Common piping and ties | 368.47 | 203.42 m at 1.425 m bore plus 56.07 m at 1.000 m bore |
+| Vessel nozzles | 22.71 | Three sets of hot and cold stubs totaling 5.448 m per circuit at the assumed 1.33 m bore |
+| Three pump cavities | 19.97 | Gross collectors to the cover, inlet necks and bounding outlet stubs |
+| Services | 2.00 | Small lines, seal throats and ancillary liquid allowance |
+| **Total** | **1,044.79** | Fixed equipment volume |
 
-The model counts every physical branch once, including parallel branches. The [route export](coolant-inventory-routes.json) ends at each generator header. Centerline junction overlaps, internal displacements, nozzle transitions and pump cavities remain approximate. At 0–100% pump void fraction the required working capacity changes by about ±19.4 m³. The 10% provision is a planning assumption.
+The increase from 1,021.5 m³ comprises 19.78 m³ in the generators, 0.18 m³ in the ties and 3.34 m³ in the pumps. Each physical path in the [shared export](../steam-generator/modular-pump/routes.json) counts once. The [former route export](coolant-inventory-routes.json) documents the earlier gallery. Plenum hardware and pump rotor displacements remain undeducted. Centerline intersections, transitions and fitted parts still require a net wetted-volume takeoff.
 
-## Mass balance
+## One modular generator
 
-The counterflow study uses ρ = 2112.68 − 0.5635 T in kg/m³ with T in K. At 810–890 K the circulating inventory weighs about 1,670 tonnes. The remaining 72 tonnes occupy 42.2 m³ at the assumed 450 °C storage temperature. The entire charge occupies 1,021.5 m³ after cooling to 450 °C or 1,081.1 m³ at 890 K. Both totals include this expansion inventory exactly once.
+| Part | m³ | What counts |
+|---|---:|---|
+| Formed salt tubes | 43.5953 | 7,200 legs with 10 m straights and integrated ends |
+| Half-round chambers | 4.5073 | 10 × 2.214 m active length with solid ends and module gaps excluded |
+| Upper connections | 1.5078 | 30 × 200 mm bore, including both inspection pockets |
+| Two stepped headers | 22.5066 | 23.30 m each, five bore sizes with four 400 mm reducers per header |
+| Lower connections | 3.2901 | 20 × 325 mm bore, risers to the header wall with a 0.50 m allowance |
+| **Total** | **75.4070** | Agrees with the [gravity takeoff](../steam-generator/modular-generator/sg-open-plenum/study.py) |
 
-## Storage allowance
+For inventory, each upper tee pair contributes 1.5998 m of filled bore including dead ends. The [pump study](../steam-generator/modular-pump/README.md) uses the 1.0298 m flowing path and 2.204 m lower centerline path. The estimates share dimensions and allowances. Agreement checks bookkeeping.
 
-The 25 mm radial wall and 100 mm total end deductions give 11.45 m inside diameter and 15.9 m usable cylinder height. Of 1,637.2 m³ internal volume, 327.4 m³ is reserved for gas and 81.9 m³ for heel. No head volume is credited. The minimum calculated external diameter at 16 m height is 11.318 m. The selected 11.5 m diameter becomes 12.202 m with 350 mm insulation and 1 mm cladding on each side. Confirm actual liquid cavities and tank internals before fixing construction dimensions. This check addresses space and inventory only.
+## Mass balance and storage allowances
+
+Using ρ = 2112.68 − 0.5635 T in kg/m³ with T in K, a full charge at 450 °C weighs 1,781.6 t. At 810–890 K the circulating inventory weighs 1,708.0 t. The remaining 73.6 t occupy 43.1 m³ at 450 °C. The entire charge occupies 1,044.8 m³ after cooling or 1,105.8 m³ at 890 K. Both totals include the expansion inventory once.
+
+The 25 mm radial wall and 100 mm total end deductions give 11.45 m inside diameter and 15.9 m cylinder height. Of 1,637.2 m³ internal volume, 327.4 m³ is reserved for gas and 81.9 m³ for heel. No head volume is credited. The equivalent bare diameter is 11.446 m at 16 m height. The selected tank measures 12.202 m over insulation and cladding.
 
 ## Reproduce
 
-1. For changed routes, run Blender on fastSaltModels/scripts/export_coolant_routes.py and copy the resulting outputs/coolant-storage/coolant-inventory-routes.json into this directory. Otherwise use the saved export.
-2. Run `python3 coolant_inventory.py` here with fastSaltModels beside fastSalt. The generator integrates the exported 18 profiles, extends their 7 m straights to 10 m and follows the counterflow sizing study for chambers, crossovers, headers and drops.
-3. Set `HURMET_RUNTIME` to the directory containing hurmet.cjs and temml.mjs and run `node check_coolant_inventory.cjs`. It checks 51 results on save and reopen, the generator subtotal, tank diameter and two temperature sensitivities. The browser preview is in outputs/coolant-inventory/coolant-inventory.html.
+1. Use the saved modular routes or [verify the installed Blender model](../geometry-reconciliation.md#reproduce).
+2. With fastSaltModels beside fastSalt, run `python3 -B coolant_inventory.py` here. The generator integrates 18 end profiles with the straights extended from 7 m to 10 m.
+3. Set `HURMET_RUNTIME` to the directory containing hurmet.cjs and temml.mjs and run `node check_coolant_inventory.cjs`. This checks 56 results on save and reopen, the generator subtotal, tank diameter and temperature sensitivities. See the [local preview](outputs/coolant-inventory/coolant-inventory.html).

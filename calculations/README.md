@@ -1,5 +1,7 @@
 # Calculations
 
+[Current geometry, calculations and outstanding differences](geometry-reconciliation.md)
+
 **Hurmet Markdown (`.md`) is the preferred official format for Fast Salt System calculation results wherever practical.** This convention is recorded in [D-003](../decisions/index.md#d-003--prefer-hurmet-for-official-calculation-results).
 
 ## Working and publishing
@@ -116,6 +118,8 @@ checks. The calculated 1.475 m bare OD fits inside the earlier 1.5 m thermal env
 
 ## Reactor top insulation without hood cooling
 
+See the [current recessed covers](geometry-reconciliation.md#removable-vessel-covers) before using the earlier mass or insulation results.
+
 [Reactor top insulation — Hurmet](reactor/Reactor%20top%20insulation%20-%20Hurmet.md)
 estimates a conditional 500 mm calcium-silicate top cover at a 602°C hot face
 and 40°C room: about 57°C exposed surface and 5 kW top heat leakage. It includes
@@ -130,7 +134,7 @@ well or decay-heat cooling. [Verification](reactor/reactor-top-insulation-check.
   block pressure, bottom channel/liner and rod screening, plus explicitly imported
   Python upper-frame deflections for the rigid-block alternative.
 
-- [T-grid cover — Hurmet](reactor/T-grid%20cover%20-%20Hurmet.md): current five-level recessed-grid
+- [T-grid cover — Hurmet](reactor/T-grid%20cover%20-%20Hurmet.md): earlier five-level recessed-grid
   per-layer runner/collar and accumulated hanger/ceramic-bearing screening, direct-seating average pressure,
   and explicitly imported lifted-only upper-frame result. Supersedes the tray/post
   assumptions of the previous rigid-cover sheet for this revision.
@@ -180,11 +184,7 @@ Earlier steam-drive schedules remain historical references. Fifty Hurmet numeric
 comparisons, two sensitivities and four-case pipe-velocity checks passed.
 
 
-[Maintenance fuel tank capacity — Hurmet](reactor/Maintenance%20fuel%20tank%20capacity%20-%20Hurmet.md)
-compares one tank with the full gross core-sector envelope. At 50% cooling-pipe
-occupancy, the modeled tank provides 11.81 m³ versus a 6.43 m³ sector envelope.
-This preliminary check uses exterior tank dimensions; internal construction,
-freeboard and connected-pipe fuel inventory remain to be resolved.
+[Curved maintenance tank capacity — Hurmet](reactor/Curved%20maintenance%20tank%20capacity%20-%20Hurmet.md) gives 3.859 m³ per tank after deducting the air tubes and divider plates against 3.087 m³ assigned. The [compartment comparison](geometry-reconciliation.md#fuel-maintenance) replaces the [October rectangular tank estimate](reactor/Maintenance%20fuel%20tank%20capacity%20-%20Hurmet.md) for the vessel-mounted layout.
 
 
 [Steam Brayton cooler — Hurmet](power-cycle/Steam%20Brayton%20cooler%20-%20Hurmet.md) screens a non-condensing auxiliary heat-removal loop at the existing generator temperature endpoints. Real-steam states are explicitly imported from Python; Hurmet checks duty scaling, shaft-power margin and an illustrative air-fan load. It does not revise the main power cycle or establish a qualified cooling system.
@@ -201,7 +201,7 @@ freeboard and connected-pipe fuel inventory remain to be resolved.
 
 [Simple CO₂ Brayton cooler — Hurmet](power-cycle/Simple%20CO2%20Brayton%20cooler%20-%20Hurmet.md) screens a compact, unrecuperated high-pressure working loop and its separate dry cooler. It includes same-pressure nitrogen and compressor-temperature comparisons. Twelve Hurmet checks pass. Student emergency-air-passage calculations are excluded.
 
-[Coolant inventory and storage capacity — Hurmet](reactor/Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md) covers 1,021.5 m³ in the six-generator gallery. The 11.5 m × 16 m TK-401 provides 1,227.9 m³ working capacity. [Volume breakdown and checks](reactor/coolant-inventory-check.md).
+[Coolant inventory and storage capacity — Hurmet](reactor/Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md) covers 1,044.8 m³ in the six-generator gallery. The 11.5 m × 16 m TK-401 provides 1,227.9 m³ working capacity. [Volume breakdown and checks](reactor/coolant-inventory-check.md).
 
 
 [Normal coolant pressure profile — Hurmet](reactor/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md) follows the three modular gallery circuits from the 1 bar(g) crossover reference. Estimated mean pressures are 2.23 bar(g) suction, 4.23 bar(g) discharge and 4.91 bar(g) at the bottom-plenum midpoint. [Results, assumptions and 47 Hurmet checks](reactor/coolant-pressure-check.md).

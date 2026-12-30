@@ -17,9 +17,9 @@ and head coefficients.
 
 ¢` VolumeRate = 3.7232816803472 m3/s `
 
-¢` Head = 13.19522553256 m `
+¢` Head = 13.197877163382 m `
 
-¢` ShaftPower = 997.46572153094 kW `
+¢` ShaftPower = 997.66616606633 kW `
 
 ## Mixed flow
 

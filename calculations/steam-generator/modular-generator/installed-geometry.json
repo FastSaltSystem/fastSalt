@@ -1,0 +1,97 @@
+{
+  "model_revision": "5bd4b5b92e5f39a9117207b0d898a23ed434f711",
+  "module": {
+    "sections": 5,
+    "pitch_m": 0.4428,
+    "bank_m": 2.214,
+    "bounds_xyz_m": [
+      [
+        -1.45,
+        1.45
+      ],
+      [
+        -1.147,
+        1.147
+      ],
+      [
+        -0.79,
+        14.4
+      ]
+    ],
+    "salt_tubes": 720,
+    "air_tubes": 320,
+    "water_U": 630,
+    "base_drop_m": 0.14
+  },
+  "bank": {
+    "modules": 10,
+    "module_pitch_m": 2.36,
+    "counts_per_generator": {
+      "sections": 50,
+      "water_U": 6300,
+      "salt_tubes": 7200,
+      "air_tubes": 3200,
+      "post_count": 50
+    },
+    "row_pitch_m": 6.4
+  },
+  "upper": {
+    "crossovers": 30,
+    "upper_plugs": 60,
+    "gas_taps": 30,
+    "lower_salt_plugs": 20
+  },
+  "lower": {
+    "branches_per_side": 10,
+    "bore_mm": 325.0,
+    "riser_center_from_bank_m": 1.65
+  },
+  "gallery": {
+    "modules": 60,
+    "sections": 300,
+    "gas_taps": 180,
+    "generator_centres_y_m": {
+      "A1": 16.0,
+      "A2": 9.6,
+      "B1": 3.2,
+      "B2": -3.2,
+      "C1": -9.6,
+      "C2": -16.0
+    },
+    "bank_datum_z_m": -6.21,
+    "deck_z_m": -7
+  },
+  "exhaust": {
+    "clear_m": 2.13,
+    "flue_clear_m": 2.03,
+    "lip_above_grade_m": 45,
+    "center_z_m": 10.588600196838378
+  },
+  "stack_move_m": 2.250000000000001,
+  "frame": {
+    "post_stations_m": [
+      -11.4,
+      -7.08,
+      -2.36,
+      2.36,
+      7.08,
+      11.4
+    ],
+    "slot_widths_m": [
+      0.7409,
+      0.7702
+    ],
+    "center_web_mm": 20.0,
+    "post_wall_mm": 16.0,
+    "post_outside_mm": 210,
+    "under_manifold_louver_rows": 0,
+    "diagonals_per_generator": 16,
+    "horizontal_ties_per_generator": 12
+  },
+  "covers": {
+    "moving_radius_m": 4.39,
+    "joint_mm": 6,
+    "bar_spacing_mm": 750,
+    "stroke_mm": 40
+  }
+}

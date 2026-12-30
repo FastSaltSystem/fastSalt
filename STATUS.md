@@ -1,14 +1,22 @@
 # Project status and next work
 
+## Insulation fit — D-093
+
+[End panels](calculations/geometry-reconciliation.md#generator-end-insulation) now accommodate 450 mm of wool. The [six covers](calculations/geometry-reconciliation.md#removable-vessel-covers) clear 500 mm of calcium silicate at the service channels. Review the 400 mm side panels, pickup loads and local thermal bridges next.
+
+## Geometry reconciliation — 30 December 2026
+
+[Current comparison and open items](calculations/geometry-reconciliation.md) · D-092. TK-401 has 11.6 m³ left after the hot charge and allowance. Check actual cavities before changing storage capacity. The six-bank natural draft estimate is 20.57 MW. Each curved maintenance tank has 3.859 m³ net for 3.087 m³ assigned. The stored level exceeds the earlier elevation objective.
+
 ## Modular steam generator studies — 30 December 2026
 
-[Three historical studies](calculations/steam-generator/modular-generator/README.md) preserve the shipping comparison, side-opening reinforcement and open-plenum supports. They document earlier layouts. The solid ends, vertical inspection tees and later bracing still need review against the study assumptions.
+[Three historical studies](calculations/steam-generator/modular-generator/README.md) preserve the shipping comparison, side-opening reinforcement and open-plenum supports. They document earlier layouts. The updated gravity check includes the solid ends and inspection tees. Shipping fixtures, tee reinforcement and bracing connections remain open.
 
 ## Coolant pump studies — 30 December 2026
 
-[Six pump studies](calculations/steam-generator/modular-pump/README.md) now supply the [normal pressure profile](calculations/reactor/coolant-pressure-check.md) and [coolant P&ID H-working](design/pids/coolant-system/README.md#normal-pump-duty). The modular gallery is the sole current steam generator design. It requires 214.3 kPa mean pump rise and 3.12 MW total electrical input under D-091. At the provisional 1 bar(g) crossover reference, mean suction and discharge are 2.23 and 4.23 bar(g). Review actual gas levels, branch flow sharing and adverse bearing cooling.
+[Six pump studies](calculations/steam-generator/modular-pump/README.md) now supply the [normal pressure profile](calculations/reactor/coolant-pressure-check.md) and [coolant P&ID H-working](design/pids/coolant-system/README.md#normal-pump-duty). The modular gallery is the sole current steam generator design. It requires 214.4 kPa mean pump rise and 3.12 MW total electrical input under D-091. At the provisional 1 bar(g) crossover reference, mean suction and discharge are 2.23 and 4.23 bar(g). Review actual gas levels, branch flow sharing and adverse bearing cooling.
 
-The [pump coastdown study](calculations/steam-generator/modular-pump/README.md#pump-coastdown-after-loss-of-power) estimates 0.90 s to half mean shaft speed and 2.50 s to half total flow after simultaneous loss of drive torque. Motor inertia and pump curves remain provisional.
+The [pump coastdown study](calculations/steam-generator/modular-pump/README.md#pump-coastdown-after-loss-of-power) estimates 0.90 s to half mean shaft speed and 2.51 s to half total flow after simultaneous loss of drive torque. Motor inertia and pump curves remain provisional.
 
 ## Coolant pump seal gas — 30 December 2026
 
@@ -16,7 +24,7 @@ The [pump coastdown study](calculations/steam-generator/modular-pump/README.md#p
 
 ## Coolant storage for the six-generator gallery
 
-The [inventory check](calculations/reactor/coolant-inventory-check.md) gives 1,021.5 m³ and 1,189.2 m³ required working capacity. The revised 11.5 m × 16 m TK-401 provides 1,227.9 m³. The widened silo retains its original roof elevation.
+The [inventory check](calculations/reactor/coolant-inventory-check.md) gives 1,044.8 m³ and 1,216.3 m³ required working capacity. The revised 11.5 m × 16 m TK-401 provides 1,227.9 m³. The widened silo retains its original roof elevation.
 
 ## Counterflow steam generator studies — 29 December 2026
 
@@ -240,7 +248,7 @@ Earlier site checkpoint: fastSaltModels `a6bbc77`, preserved with its Blender sc
 | Fuel handling and recycling layout | Presentation reviewed: separate SNF-conversion and liquid-salt refining/recycling buildings. D-044 horseshoe retained as an observation/access concept only; 28 m / 8 m dimensions and seven bays withdrawn as sizing basis. Current converter/refiner reports reviewed and indexed as W15/W16; no dimensioned facility schedule found. D-045 adopts rectangular layout placeholders (converter 20 × 15 × 8 m; refiner 15 × 12 × 5 m) and adds separate fuel supply/return in the shared duct | [Floor-plan study](../fastSaltModels/docs/fuel-handling-study.md) |
 | Steam-generator estimate | Calca converted to Hurmet; pump allowance worksheet supports three provisional 2 MW motors; steam/feedwater bore and wall worksheet added with explicit provisional pressure/stress inputs; insulation worksheets add conditional 350 mm steam / 175 mm feedwater and 400 mm hot-salt / 350 mm return-salt radial allowances | [Calculation conventions and worksheet](calculations/README.md) |
 | Rankine-cycle plant | Motor-BFP equipment basis D-029: 697.1 MW gross / 671.6 MW after BFP + condensate loads at 5 kPa, other loads excluded; 282 MW reheater, 550/350 MVA generator allowances, revised pipe bores and three 15 MW BFP motor trains. Original steam-drive calculation retained; preliminary equipment and dimensional checks complete | [Current equipment](calculations/power-cycle/Motor-BFP%20equipment%20sizing%20-%20Hurmet.md) |
-| Maintenance fuel tank volume | Preliminary geometric check: 11.81 m³ per tank after 50% cooling-pipe occupancy, versus 6.43 m³ gross core-sector envelope (1.84×). No enlargement indicated at this stage; clear internal dimensions, freeboard and connected-pipe inventory remain open | [Hurmet worksheet](calculations/reactor/Maintenance%20fuel%20tank%20capacity%20-%20Hurmet.md) |
+| Earlier rectangular tank volume | Historical geometric check: 11.81 m³ per tank after 50% cooling-pipe occupancy, versus 6.43 m³ gross core-sector envelope (1.84×). No enlargement indicated at this stage; clear internal dimensions, freeboard and connected-pipe inventory remain open | [Hurmet worksheet](calculations/reactor/Maintenance%20fuel%20tank%20capacity%20-%20Hurmet.md) |
 | Reactor top insulation | No-hood-flow thermal estimate: conditional 500 mm calcium silicate, about 5 kW through the top; room-condition sensitivity and 6.4 t insulation mass documented; six fitted covers now replace the hood in the graphics; local service wells and thermal bridges need an updated heat balance | [Hurmet worksheet](calculations/reactor/Reactor%20top%20insulation%20-%20Hurmet.md) |
 | Removable insulation cover | Five grids, bottom grooves and flat upper bearing retained; six fitted covers with hook pockets and removable service inserts are in the reactor. Earlier source cassette ~2.16 t; earlier fitted estimate 2.10 t excludes separate thermal inserts. D-038 installation copies add open-bottom channels, local insulation strips and extended pickups; revised mass/strength/thermal checks pending | [Cover and integration](../fastSaltModels/docs/tgrid-insulation-cover.md) |
 | Research evidence | Sixteen indexed work groups, including historical designs and manuscripts; later UM accident work reported but not yet documented here | [Publication library](publications/index.md), [study register](research/studies.md) |

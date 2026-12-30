@@ -80,7 +80,7 @@ ColdCorrection = 〔191〕 kPa `
 
 ¢` CoreLoss = 62.816926969712 kPa `
 
-¢` Nozzles = 9.25731124883189 kPa `
+¢` Nozzles = 9.30037960682216 kPa `
 
 ¢%%` SGOut = TopPressure + Descent - ColdSG = 〔2.34〕 bar `
 
@@ -97,7 +97,7 @@ downcomer allowance.
 
 ¢` HotLossA = 15.5335612848841 kPa `
 
-¢` RiseA = 214.620340128867 kPa `
+¢` RiseA = 214.663408486857 kPa `
 
 ¢%%` SuctionA = SGOut + ColdGradient * (SGOutZ - SuctionZ) - SuctionLossA =
 〔2.23〕 bar `
@@ -122,7 +122,7 @@ ReturnLossA = 〔4.41〕 bar `
 
 ¢%%` ShaftA = RiseA * VolumeRate / PumpEfficiency = 〔999〕 kW `
 
-¢%%` InputA = ShaftA / MotorEfficiency = 〔1,040〕 kW `
+¢%%` InputA = ShaftA / MotorEfficiency = 〔1,041〕 kW `
 
 ## P-102 · Circuit B
 
@@ -132,7 +132,7 @@ ReturnLossA = 〔4.41〕 bar `
 
 ¢` HotLossB = 15.1815978712419 kPa `
 
-¢` RiseB = 213.707560696729 kPa `
+¢` RiseB = 213.750629054719 kPa `
 
 ¢%%` SuctionB = SGOut + ColdGradient * (SGOutZ - SuctionZ) - SuctionLossB =
 〔2.24〕 bar `
@@ -167,7 +167,7 @@ ReturnLossB = 〔4.41〕 bar `
 
 ¢` HotLossC = 15.6305568696287 kPa `
 
-¢` RiseC = 214.631170552271 kPa `
+¢` RiseC = 214.674238910261 kPa `
 
 ¢%%` SuctionC = SGOut + ColdGradient * (SGOutZ - SuctionZ) - SuctionLossC =
 〔2.23〕 bar `
@@ -214,7 +214,7 @@ mean circuit at fixed flow.
 
 ¢` SuctionLossHalf = 7.6127118297909 kPa `
 
-¢` RiseHalf = 179.974120693678 kPa `
+¢` RiseHalf = 180.017189051668 kPa `
 
 ¢%%` SuctionHalf = TopPressure + Descent - ColdSGHalf + ColdGradient * (SGOutZ -
 SuctionZ) - SuctionLossHalf = 〔2.4〕 bar `
@@ -228,7 +228,7 @@ SuctionZ) - SuctionLossHalf = 〔2.4〕 bar `
 
 ¢` SuctionLossDouble = 18.0813245958944 kPa `
 
-¢` RiseDouble = 283.01082999051 kPa `
+¢` RiseDouble = 283.053898348501 kPa `
 
 ¢%%` SuctionDouble = TopPressure + Descent - ColdSGDouble + ColdGradient *
 (SGOutZ - SuctionZ) - SuctionLossDouble = 〔1.89〕 bar `

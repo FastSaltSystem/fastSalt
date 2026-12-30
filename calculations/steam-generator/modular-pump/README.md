@@ -12,17 +12,17 @@ These preliminary studies cover P-101, P-102 and P-103. Each pump serves two ste
 | [Gas cushion](Coolant%20pump%20gas%20cushion%20-%20Hurmet.md) | Hydrostatic sensitivity below the bushing | ±6.20 kPa from mid-travel to either end of the straight annulus |
 | [Bearing cooling](Coolant%20pump%20bearing%20cooling%20-%20Hurmet.md) | Heat balance, airflow and blower power per pump | Lower seat 66.1 °C nominal and 98.0 °C with combined adverse assumptions |
 | [Pedestal](Coolant%20pump%20pedestal%20-%20Hurmet.md) | Heat paths, joint loads, guide stress and thermal movement | 0.163 K/W across the foot, with 30–150 kN per pad in the nominal envelope |
-| [Coastdown](Coolant%20pump%20coastdown%20-%20Hurmet.md) | Simultaneous loss of torque on all three pumps | Mean shaft speed halves in 0.90 s and total flow halves in 2.50 s |
+| [Coastdown](Coolant%20pump%20coastdown%20-%20Hurmet.md) | Simultaneous loss of torque on all three pumps | Mean shaft speed halves in 0.90 s and total flow halves in 2.51 s |
 
 ## Hydraulic duty
 
-For P-101 through P-103, the estimated mean duty is **3.72 m³/s at 13.2 m of return salt**, or 214 kPa differential. Each pump takes about 997 kW at its shaft and 1.04 MW electrical. All three together draw 3.12 MW at the assumed efficiencies. The earlier [gallery study](../gallery-reflow.md) gave 2.324 MW.
+For P-101 through P-103, the estimated mean duty is **3.72 m³/s at 13.2 m of return salt**, or 214 kPa differential. Each pump takes about 998 kW at its shaft and 1.04 MW electrical. All three together draw 3.12 MW at the assumed efficiencies. The earlier [gallery study](../gallery-reflow.md) gave 2.324 MW.
 
 ### Model and assumptions
 
-[Blender revision 64fcd9f](https://github.com/FastSaltSystem/fastSaltModels/tree/64fcd9f) supplies the 27 swept pipe paths in [routes.json](routes.json), the modular connections and the header schedule. The external paths come from ring centroids. A common segment carries its pump flow, and the pressure contribution of each parallel branch is weighted by its share. Each generator receives one sixth of 18,500 kg/s. Equal splits between and within generators are imposed. Actual individual flows and balancing losses are unresolved.
+[Blender revision 64fcd9f](https://github.com/FastSaltSystem/fastSaltModels/tree/64fcd9f) supplies the 27 swept pipe paths in [routes.json](routes.json), the modular connections and the header schedule. The external paths come from ring centroids. The [inventory](../../reactor/coolant-inventory-check.md) supplies 5.448 m of radial nozzle length per circuit, replacing 4.53 m. The installed pump model retains all 27 paths. A common segment carries its pump flow, and the pressure contribution of each parallel branch is weighted by its share. Each generator receives one sixth of 18,500 kg/s. Equal splits between and within generators are imposed. Actual individual flows and balancing losses are unresolved.
 
-- The [old normal case](../gallery_reflow.py) provides the 890/810 K endpoints, 80% pump and 96% motor efficiency, core, nozzles, common and branch fitting allowances. The motor input excludes any separate variable-speed drive loss. The cold salt density is 1,656.245 kg/m³. Pump head uses that density.
+- The [old normal case](../gallery_reflow.py) provides the 890/810 K endpoints, 80% pump and 96% motor efficiency, core, nozzle fitting losses, common and branch fitting allowances. The motor input excludes any separate variable-speed drive loss. The cold salt density is 1,656.245 kg/m³. Pump head uses that density.
 - [Counterflow sizing](../counterflow/counterflow-sizing/study.py) supplies the 3,600 parallel paths per leg, two 10 m formed legs, 18 representative tube-end profiles and tube fitting terms. The reference temperature profile gives 809.95 K at the outlet. It is stretched axially to 10 m per leg to estimate the elevation of cooling. The active zone begins 2.10 + 0.79 + 2.372 m above grade. The temperature-weighted mean is 10.34 m, compared with 3.53 m for core heating. The resulting buoyancy credit is 3.01 kPa. The filled loop has no net full-height lift term.
 - The [distribution model](../counterflow/counterflow-natural/circulation.py) supplies the starting local loss coefficients. The calculation uses turbulent Darcy friction at full flow. It preserves the combined K of 3 for the upper crossover and K of 2 per lower branch assembly as provisional allowances for the new inspection tees. No separate elbow loss is added. The 30 upper crossings use 200 mm bores and a nominal 1.030 m path. Each 325 mm lower connection has a 2.204 m nominal path. The 20 lower connections per generator comprise ten in parallel on each side.
 - Two stepped headers per generator use bores of 1,000, 900, 800, 650 and 450 mm at two takeoffs per size, with 400 mm transitions centered between pairs. The first takeoff is 1.03 m from the open end. The pitch is 2.36 m. K is 0.10 per station and 0.15 per transition at mean bore. The 358 and 362 mm semicircular chambers use the half-bay approximation with K of 1 per chamber passage. The main lines retain combined K of 3.1. The 1 m tie pipes use 1.5 each.
@@ -60,23 +60,23 @@ The nominal raised case includes 96 additional fins. It assumes 1.50 m³/s in th
 
 [Calculation](coastdown.py) · [Local curves](../outputs/pump-coastdown/index.html) · [Hurmet preview](../outputs/modular-pump/coastdown/worksheet.html) · [Time series](../outputs/pump-coastdown/coastdown.csv) · [Case results](../outputs/pump-coastdown/sensitivity.csv)
 
-The D-091 estimate starts with 18,500 kg/s total flow and 460 rpm on each shaft. All three drives lose torque together. The model assumes free rotation, open paths, fixed initial buoyancy and estimated pump curves. The salt moving in each circuit stores about 851 kJ on average, compared with 389 kJ per rotor. This difference helps explain why flow persists as the shafts slow.
+The D-091 estimate starts with 18,500 kg/s total flow and 460 rpm on each shaft. All three drives lose torque together. The model assumes free rotation, open paths, fixed initial buoyancy and estimated pump curves. The salt moving in each circuit stores about 859 kJ on average, compared with 389 kJ per rotor. This difference helps explain why flow persists as the shafts slow.
 
 The table gives elapsed seconds from the trip. Speed is the mean of the three shafts. Flow is the sum of all three circuits. Each percentage refers to its own initial value.
 
 | Case | 50% speed (s) | 50% flow (s) | 25% flow (s) | 20% flow (s) |
 |---|---:|---:|---:|---:|
-| Reference, 1250 kW analog | 0.899 | 2.498 | 7.280 | 10.059 |
-| 1000 kW analog, no entrainment | 0.706 | 2.334 | 6.915 | 9.582 |
-| 2000 kW analog, full entrainment scale | 1.449 | 3.001 | 8.536 | 11.740 |
-| Shallower head curve | 0.664 | 2.500 | 6.995 | 9.607 |
-| Steeper head curve | 1.177 | 2.498 | 7.446 | 10.310 |
-| Resistance exponent 1.8 | 0.896 | 2.342 | 6.216 | 8.214 |
-| 80% liquid inertance | 0.876 | 2.139 | 6.157 | 8.489 |
-| 120% liquid inertance | 0.919 | 2.861 | 8.428 | 11.666 |
-| Zero buoyancy, renormalized loss | 0.898 | 2.460 | 6.739 | 8.856 |
+| Reference, 1250 kW analog | 0.900 | 2.514 | 7.329 | 10.128 |
+| 1000 kW analog, no entrainment | 0.707 | 2.350 | 6.966 | 9.652 |
+| 2000 kW analog, full entrainment scale | 1.450 | 3.016 | 8.581 | 11.802 |
+| Shallower head curve | 0.664 | 2.516 | 7.045 | 9.677 |
+| Steeper head curve | 1.180 | 2.514 | 7.495 | 10.378 |
+| Resistance exponent 1.8 | 0.897 | 2.357 | 6.257 | 8.269 |
+| 80% liquid inertance | 0.877 | 2.151 | 6.196 | 8.542 |
+| 120% liquid inertance | 0.920 | 2.880 | 8.488 | 11.751 |
+| Zero buoyancy, renormalized loss | 0.899 | 2.475 | 6.785 | 8.917 |
 
-The reference inertia of 335 kg·m² per pump combines the [modeled rotor](https://github.com/FastSaltSystem/fastSaltModels/blob/c2833be/scripts/build_salt_pump.py), half the rigid rotation estimate for salt in the runner, and a 251 kg·m² motor from the [KONČAR comparison table](https://d3pcsg2wjq9izr.cloudfront.net/files/53589/download/792899/0-1-2.pdf#page=18). The baseline uses fastSalt 8a769fc and fastSaltModels 5bd4b5b.
+The reference inertia of 335 kg·m² per pump combines the [modeled rotor](https://github.com/FastSaltSystem/fastSaltModels/blob/c2833be/scripts/build_salt_pump.py), half the rigid rotation estimate for salt in the runner, and a 251 kg·m² motor from the [KONČAR comparison table](https://d3pcsg2wjq9izr.cloudfront.net/files/53589/download/792899/0-1-2.pdf#page=18). The [geometry review](../../geometry-reconciliation.md) updates the earlier fastSalt 8a769fc baseline against fastSaltModels 5bd4b5b.
 
 Python couples three shaft and three liquid momentum balances. Hurmet checks inertia, energy and the simplified speed estimate, then imports the coupled results. The 15 s trace estimates early coastdown only. It gives neither a stopping time nor a sustained natural circulation rate. Confirm motor inertia, drive trip behavior and pump curves before using it in a safety assessment. Prescribing flow as well as pump speed in a model that solves liquid momentum would double count fluid inertia.
 

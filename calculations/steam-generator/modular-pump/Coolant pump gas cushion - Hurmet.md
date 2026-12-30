@@ -44,7 +44,7 @@ surface. Use a rounded 70 kPa loss to suction and vary the unknown fraction of
 running pump differential seen at the cavity. Positive liquid pressure change
 raises the interface. All pressures here are differences.
 
-¢` PumpRise = 214.31969045929 kPa `
+¢` PumpRise = 214.36275881728 kPa `
 
 ¢` SuctionLoss = 70 kPa `
 
@@ -58,21 +58,21 @@ raises the interface. All pressures here are differences.
 
 ¢` FractionThirty = 0.3 `
 
-¢%%` ChangeThirty = FractionThirty * PumpRise - SuctionLoss = 〔-5.7〕 kPa `
+¢%%` ChangeThirty = FractionThirty * PumpRise - SuctionLoss = 〔-5.69〕 kPa `
 
-¢%%` ShiftThirty = ChangeThirty / Gradient = 〔-0.351〕 m `
+¢%%` ShiftThirty = ChangeThirty / Gradient = 〔-0.35〕 m `
 
 ¢` FractionThird = 0.33333333333333 `
 
-¢%%` ChangeThird = FractionThird * PumpRise - SuctionLoss = 〔1.44〕 kPa `
+¢%%` ChangeThird = FractionThird * PumpRise - SuctionLoss = 〔1.45〕 kPa `
 
-¢%%` ShiftThird = ChangeThird / Gradient = 〔0.0887〕 m `
+¢%%` ShiftThird = ChangeThird / Gradient = 〔0.0895〕 m `
 
 ¢` FractionForty = 0.4 `
 
 ¢%%` ChangeForty = FractionForty * PumpRise - SuctionLoss = 〔15.7〕 kPa `
 
-¢%%` ShiftForty = ChangeForty / Gradient = 〔0.968〕 m `
+¢%%` ShiftForty = ChangeForty / Gradient = 〔0.969〕 m `
 
 ¢` FractionHalf = 0.5 `
 

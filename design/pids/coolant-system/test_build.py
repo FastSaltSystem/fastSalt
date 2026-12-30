@@ -139,9 +139,9 @@ class GalleryTests(unittest.TestCase):
         profile = json.loads((build.ROOT.parents[2]/'calculations/reactor/coolant-pressure-results.json').read_text())
         nominal = profile['cases']['Nominal']
         self.assertAlmostEqual(m['basis']['total_electric_MW'],nominal['total_electrical_MW'])
-        self.assertAlmostEqual(m['basis']['total_electric_MW'],3.11708038)
-        self.assertAlmostEqual(m['basis']['mean_head_m'],13.19522553)
-        self.assertAlmostEqual(m['basis']['pump_rise_kPa'],214.31969046)
+        self.assertAlmostEqual(m['basis']['total_electric_MW'],3.11770677)
+        self.assertAlmostEqual(m['basis']['mean_head_m'],13.19787716)
+        self.assertAlmostEqual(m['basis']['pump_rise_kPa'],214.36275882)
         with tempfile.TemporaryDirectory() as tmp:
             out=Path(tmp)
             build.render(m,self.layout,out)
@@ -181,7 +181,7 @@ class GalleryTests(unittest.TestCase):
                         for tag in tags:self.assertIn(tag,pages[page])
             self.assertIn('All six SG gas valves',pages[4])
             self.assertIn('3.12 MW',pages[1])
-            self.assertIn('214.3 kPa',pages[1])
+            self.assertIn('214.4 kPa',pages[1])
             bottom = sum(v['pressures_bar_g']['Bottom'] for v in nominal['circuits'].values())/3
             self.assertAlmostEqual(float(equipment['R-101']['bottom_pressure_bar_g']),bottom)
             self.assertIn(f'{bottom:.2f} bar(g) mean',pages[1])

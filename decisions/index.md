@@ -1222,6 +1222,10 @@ The owner removed the GD-FM bottom-line detectors from the working P&ID. The ear
 
 The owner consolidated bulk transfer to storage under Empty Core. Sheet 3 lists six modes and retains Remove Fuel for metered withdrawal. Sheet 4 keeps [potential emergency use of Empty Core](../design/pids/fuel-maintenance/emergency-removal-review.md) as a review topic. This change to the mode list assigns no emergency procedure or safety credit.
 
+## D-086 — Separate insulation at the collector outlet
+
+28 December 2026. The owner requested separate exhaust-side insulation and revised pickups without a thickness change. In the earlier building scene, cover 2 met the catwalk beam after about 206 mm of vertical lift. In the [working model](../../fastSaltModels/docs/tank-air.md#removable-covers), the projecting piece stays on the collector when cover 2 lifts. The change concerns the [cover interface](../design/interfaces.md#removable-cover-interface-with-the-rim-collector). Joint and seating details remain illustrative. Thermal and lifting calculations are unchanged.
+
 ## Proposals not yet adopted
 
 - Extending the D-052 resolved assembly definition to additional plant systems and qualified analysis adapters.
@@ -1255,3 +1259,11 @@ The owner chose an 11.5 m bare diameter and retained the 16 m height. This super
 ## D-091 — Modular gallery pump duty and pressures
 
 30 December 2026. Use the [checked modular duty](../calculations/steam-generator/modular-pump/README.md) and [station pressures](../calculations/reactor/coolant-pressure-check.md) for the working gallery [P&ID](../design/pids/coolant-system/README.md#normal-pump-duty). At 18,500 kg/s the mean pump rise is 214.32 kPa or 13.20 m of return salt. Three drives draw 3.117 MW. Retain 1 bar(g) at the generator tops, represented by the crossovers pending liquid levels. Retire the compact D-063 generator layout. Maintain one pressure profile and one seven-sheet P&ID for the six modular generators. [Git history](https://github.com/FastSaltSystem/fastSalt/tree/df7c564/design/pids/coolant-system) preserves the earlier files. The D-087 topology, motor envelopes, protection functions and unresolved D-090 setpoints are unchanged.
+
+## D-092 — Installed geometry and calculation basis
+
+30 December 2026. The [geometry reconciliation](../calculations/geometry-reconciliation.md) updates the quantities under D-088 and D-091 using fastSaltModels 5bd4b5b. Use 30 upper crossovers, 20 lower branches, two 23.30 m stepped headers per generator and the shared 27-route export. At 18,500 kg/s the corrected nozzle lengths give 214.36 kPa mean rise and 3.118 MW electrical. The revised coolant space is 1,044.8 m³. TK-401 retains its 11.5 m × 16 m envelope with 11.6 m³ calculated surplus. Use the three-bay curved tank worksheet for vessel-mounted fuel storage. These updates change the calculation basis only. Restraint engagement, local insulation, tank internals and equipment qualification remain open.
+
+## D-093 — Generator ends and reactor covers
+
+30 December 2026. The [installed comparison](../calculations/geometry-reconciliation.md#generator-end-insulation) found 130 mm generator ends and only 254 mm above the highest vessel service recess. Use the [shared insulation basis](../design/engineering/insulation.toml) for the revised model and worksheet. Allocate 450 mm of wool and 6 mm of facings to the ends. Keep the 400 mm sides pending review of their 60.12 °C estimate. Raise the six cover tops by 260 mm and put the pickup shoulders above the skin to preserve 500 mm of calcium silicate. Keep the stationary outlet, existing service routes and 40 mm pickup stroke. This is a geometric allowance and flat heat balance. Local detailing, handling loads and thermal movement remain open.

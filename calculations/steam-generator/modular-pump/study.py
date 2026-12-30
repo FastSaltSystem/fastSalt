@@ -20,6 +20,16 @@ import sizing as s
 import gallery_reflow as prev
 
 routes=json.loads((HERE/'routes.json').read_text())
+# Physical radial runs from the inner walls to the gallery end faces.
+# Compare with the independently extracted TK-401 inventory on each rebuild.
+inventory=json.loads((SG.parent/'reactor/coolant-inventory-results.json').read_text())
+dims=inventory['inputs']
+nozzle_length=2*dims['EndRadius']['value']-dims['HotRadius']['value']-dims['LowerRadius']['value']
+assert abs(nozzle_length-5.44836)<.0001
+assert abs(dims['NozzleBore']['value']-1.33)<1e-8
+assert inventory['hurmet_checks']['CrossCount']==30
+for key,route in routes.items():
+    assert inventory['routes'][key]['length_m']==route['length']
 old=prev.normal(prev.SNAPSHOT[0],1.,*prev.SNAPSHOT[1:])
 assert abs(old['pumpMW']-2.324454)<1e-5
 assert abs(s.losses[1]-87.37)<.01 and s.ns==3600
@@ -86,7 +96,7 @@ def chamber(d,n,t,scale):
 
 def study(scale=1.,branch=1.,upper=3.,lower=2.,count=30):
     common=dict(core=loss(flow*3,850,.014,3.95,1.5,prev.c.Acore),
-                nozzles=loss(flow,850,1.33,4.53,1.5))
+                nozzles=loss(flow,850,1.33,nozzle_length,1.5))
     bank=dict(formed=s.formed,ends=s.fr.mean(),fittings=s.kends*scale,
               crossover=loss(m/count,cross,.2,.5398+2*(14.006-13.580-.181),upper*scale),
               headers=sum(header(t,scale) for t in (hot,cold)),
@@ -181,6 +191,7 @@ val('Heating',prev.c.core_z,'m')
 val('Cooling',zmean,'m')
 eq('Buoyancy','Gravity * (ColdDensity - HotDensity) * (Cooling - Heating)','kPa',lift)
 val('CoreLoss',a['common']['core'],'kPa')
+add('The two vessel nozzles total 5.448 m per circuit at 1.33 m bore, from the inner walls to the 6.24 m gallery connection radius. The pump duty and storage worksheets share this length.')
 val('Nozzles',a['common']['nozzles'],'kPa')
 val('BranchLoss',a['loops']['A']['branches'],'kPa')
 eq('Shared','CoreLoss + Nozzles + BranchLoss + GeneratorLoss - Buoyancy','kPa',a['loops']['A']['rise']-a['loops']['A']['mains'])

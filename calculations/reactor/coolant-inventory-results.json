@@ -1,5 +1,5 @@
 {
-  "status": "Counterflow six-generator gallery, preliminary capacity",
+  "status": "Modular six-generator gallery, gross cavity allowances",
   "inputs": {
     "Legs": {
       "value": 3,
@@ -49,16 +49,20 @@
       "value": 2,
       "unit": ""
     },
-    "SaltLegs": {
-      "value": 7200,
+    "ModuleCount": {
+      "value": 10,
+      "unit": ""
+    },
+    "LegsPerModule": {
+      "value": 720,
       "unit": ""
     },
     "LegVolume": {
       "value": 0.006054897254614889,
       "unit": "m3"
     },
-    "SheetLength": {
-      "value": 22.14,
+    "ActiveSpan": {
+      "value": 2.214,
       "unit": "m"
     },
     "UpperRadius": {
@@ -69,25 +73,45 @@
       "value": 0.179,
       "unit": "m"
     },
-    "CrossCount": {
-      "value": 25,
+    "BridgesPerModule": {
+      "value": 3,
       "unit": ""
     },
     "CrossBore": {
       "value": 0.2,
       "unit": "m"
     },
-    "CrossLength": {
-      "value": 0.8721627878423159,
+    "CrossSpan": {
+      "value": 0.5398,
+      "unit": "m"
+    },
+    "CrossRise": {
+      "value": 0.42600000000000016,
+      "unit": "m"
+    },
+    "PlugReach": {
+      "value": 0.104,
       "unit": "m"
     },
     "HeaderPair": {
-      "value": 20.61908547260893,
+      "value": 22.506566119858128,
       "unit": "m3"
     },
-    "DropBank": {
-      "value": 2.7043322356328603,
-      "unit": "m3"
+    "MeanHeaderBore": {
+      "value": 0.76,
+      "unit": "m"
+    },
+    "DropBore": {
+      "value": 0.325,
+      "unit": "m"
+    },
+    "DropRise": {
+      "value": 1.863,
+      "unit": "m"
+    },
+    "DropAllowance": {
+      "value": 0.5,
+      "unit": "m"
     },
     "MainBore": {
       "value": 1.425,
@@ -106,11 +130,11 @@
       "unit": "m"
     },
     "HotTies": {
-      "value": 34.65387,
+      "value": 34.416906000000004,
       "unit": "m"
     },
     "ColdTies": {
-      "value": 21.192126,
+      "value": 21.654263999999998,
       "unit": "m"
     },
     "NozzleBore": {
@@ -121,17 +145,21 @@
       "value": 6.240001066471254,
       "unit": "m"
     },
-    "PumpDiameter": {
-      "value": 2.8,
+    "CollectorID": {
+      "value": 2.15,
       "unit": "m"
     },
-    "PumpHeight": {
-      "value": 1.8,
+    "CollectorHeight": {
+      "value": 1.616,
       "unit": "m"
     },
-    "PumpVoidFraction": {
-      "value": 0.5,
-      "unit": ""
+    "InletLength": {
+      "value": 0.12,
+      "unit": "m"
+    },
+    "OutletReach": {
+      "value": 1.18,
+      "unit": "m"
     },
     "ServiceVolume": {
       "value": 2,
@@ -204,382 +232,382 @@
   },
   "routes": {
     "A cold": {
-      "bore_m": 1.425,
-      "end_m": [
-        -15.32,
-        6.3702,
-        -3.23
-      ],
       "length_m": 25.391426,
       "start_m": [
         4.41235,
         4.41234,
         -4.59
-      ]
-    },
-    "A cold collector": {
-      "bore_m": 1.425,
-      "end_m": [
-        -24.15,
-        14.55,
-        -5.61
       ],
-      "length_m": 8.3298,
-      "start_m": [
-        -24.15,
-        6.2202,
-        -5.61
-      ]
-    },
-    "A hot collector": {
-      "bore_m": 1.425,
       "end_m": [
-        -21.75,
-        17.75,
-        -2.91
+        -15.32,
+        6.3702,
+        -3.23
       ],
-      "length_m": 8.940001,
-      "start_m": [
-        -21.75,
-        8.81,
-        -2.91
-      ]
+      "bore_m": 1.425
     },
     "A hot supply": {
-      "bore_m": 1.425,
-      "end_m": [
-        -21.75,
-        8.96,
-        -2.91
-      ],
       "length_m": 25.541487,
       "start_m": [
         1.61503,
         6.02738,
         -2.82
-      ]
+      ],
+      "end_m": [
+        -21.75,
+        8.96,
+        -2.91
+      ],
+      "bore_m": 1.425
     },
     "A suction": {
-      "bore_m": 1.425,
-      "end_m": [
-        -16.5,
-        6.3702,
-        -4.13
-      ],
       "length_m": 8.562918,
       "start_m": [
         -24.15,
         6.3702,
         -5.61
-      ]
-    },
-    "A1 cold tie": {
-      "bore_m": 1.0,
-      "end_m": [
-        -24.15,
-        14.4,
-        -5.61
       ],
-      "length_m": 3.532021,
+      "end_m": [
+        -16.5,
+        6.3702,
+        -4.13
+      ],
+      "bore_m": 1.425
+    },
+    "A hot collector": {
+      "length_m": 8.940001,
       "start_m": [
-        -27.2192,
-        14.4,
-        -4.24
-      ]
+        -21.75,
+        8.81,
+        -2.91
+      ],
+      "end_m": [
+        -21.75,
+        17.75,
+        -2.91
+      ],
+      "bore_m": 1.425
     },
     "A1 hot tie": {
-      "bore_m": 1.0,
+      "length_m": 5.736151,
+      "start_m": [
+        -27.2192,
+        17.65,
+        -4.1
+      ],
       "end_m": [
         -21.75,
         17.6,
         -2.91
       ],
-      "length_m": 5.775645,
+      "bore_m": 1.0
+    },
+    "A2 hot tie": {
+      "length_m": 5.736151,
       "start_m": [
         -27.2192,
-        17.6,
-        -4.24
-      ]
+        11.25,
+        -4.1
+      ],
+      "end_m": [
+        -21.75,
+        11.2,
+        -2.91
+      ],
+      "bore_m": 1.0
+    },
+    "A cold collector": {
+      "length_m": 8.3298,
+      "start_m": [
+        -24.15,
+        6.2202,
+        -5.61
+      ],
+      "end_m": [
+        -24.15,
+        14.55,
+        -5.61
+      ],
+      "bore_m": 1.425
+    },
+    "A1 cold tie": {
+      "length_m": 3.609044,
+      "start_m": [
+        -27.2192,
+        14.35,
+        -4.1
+      ],
+      "end_m": [
+        -24.15,
+        14.4,
+        -5.61
+      ],
+      "bore_m": 1.0
     },
     "A2 cold tie": {
-      "bore_m": 1.0,
+      "length_m": 3.609044,
+      "start_m": [
+        -27.2192,
+        7.95,
+        -4.1
+      ],
       "end_m": [
         -24.15,
         8.0,
         -5.61
       ],
-      "length_m": 3.532021,
-      "start_m": [
-        -27.2192,
-        8.0,
-        -4.24
-      ]
-    },
-    "A2 hot tie": {
-      "bore_m": 1.0,
-      "end_m": [
-        -21.75,
-        11.2,
-        -2.91
-      ],
-      "length_m": 5.775645,
-      "start_m": [
-        -27.2192,
-        11.2,
-        -4.24
-      ]
+      "bore_m": 1.0
     },
     "B cold": {
-      "bore_m": 1.425,
-      "end_m": [
-        -15.32,
-        0.0,
-        -3.23
-      ],
       "length_m": 10.28368,
       "start_m": [
         -6.02738,
         1.61503,
         -4.59
-      ]
-    },
-    "B cold collector": {
-      "bore_m": 1.425,
-      "end_m": [
-        -24.15,
-        1.75,
-        -5.61
       ],
-      "length_m": 6.7,
-      "start_m": [
-        -24.15,
-        -4.95,
-        -5.61
-      ]
-    },
-    "B hot collector": {
-      "bore_m": 1.425,
       "end_m": [
-        -21.75,
-        4.95,
-        -2.91
+        -15.32,
+        0.0,
+        -3.23
       ],
-      "length_m": 8.18,
-      "start_m": [
-        -21.75,
-        -3.23,
-        -2.91
-      ]
+      "bore_m": 1.425
     },
     "B hot supply": {
-      "bore_m": 1.425,
-      "end_m": [
-        -21.75,
-        -3.08,
-        -2.91
-      ],
       "length_m": 15.859959,
       "start_m": [
         -6.02738,
         -1.61503,
         -2.82
-      ]
+      ],
+      "end_m": [
+        -21.75,
+        -3.08,
+        -2.91
+      ],
+      "bore_m": 1.425
     },
     "B suction": {
-      "bore_m": 1.425,
-      "end_m": [
-        -16.5,
-        0.0,
-        -4.13
-      ],
       "length_m": 8.562918,
       "start_m": [
         -24.15,
         0.0,
         -5.61
-      ]
-    },
-    "B1 cold tie": {
-      "bore_m": 1.0,
-      "end_m": [
-        -24.15,
-        1.6,
-        -5.61
       ],
-      "length_m": 3.532021,
+      "end_m": [
+        -16.5,
+        0.0,
+        -4.13
+      ],
+      "bore_m": 1.425
+    },
+    "B hot collector": {
+      "length_m": 8.18,
       "start_m": [
-        -27.2192,
-        1.6,
-        -4.24
-      ]
+        -21.75,
+        -3.23,
+        -2.91
+      ],
+      "end_m": [
+        -21.75,
+        4.95,
+        -2.91
+      ],
+      "bore_m": 1.425
     },
     "B1 hot tie": {
-      "bore_m": 1.0,
+      "length_m": 5.736151,
+      "start_m": [
+        -27.2192,
+        4.85,
+        -4.1
+      ],
       "end_m": [
         -21.75,
         4.8,
         -2.91
       ],
-      "length_m": 5.775645,
+      "bore_m": 1.0
+    },
+    "B2 hot tie": {
+      "length_m": 5.736151,
       "start_m": [
         -27.2192,
-        4.8,
-        -4.24
-      ]
+        -1.55,
+        -4.1
+      ],
+      "end_m": [
+        -21.75,
+        -1.6,
+        -2.91
+      ],
+      "bore_m": 1.0
+    },
+    "B cold collector": {
+      "length_m": 6.7,
+      "start_m": [
+        -24.15,
+        -4.95,
+        -5.61
+      ],
+      "end_m": [
+        -24.15,
+        1.75,
+        -5.61
+      ],
+      "bore_m": 1.425
+    },
+    "B1 cold tie": {
+      "length_m": 3.609044,
+      "start_m": [
+        -27.2192,
+        1.55,
+        -4.1
+      ],
+      "end_m": [
+        -24.15,
+        1.6,
+        -5.61
+      ],
+      "bore_m": 1.0
     },
     "B2 cold tie": {
-      "bore_m": 1.0,
+      "length_m": 3.609044,
+      "start_m": [
+        -27.2192,
+        -4.85,
+        -4.1
+      ],
       "end_m": [
         -24.15,
         -4.8,
         -5.61
       ],
-      "length_m": 3.532021,
-      "start_m": [
-        -27.2192,
-        -4.8,
-        -4.24
-      ]
-    },
-    "B2 hot tie": {
-      "bore_m": 1.0,
-      "end_m": [
-        -21.75,
-        -1.6,
-        -2.91
-      ],
-      "length_m": 5.775645,
-      "start_m": [
-        -27.2192,
-        -1.6,
-        -4.24
-      ]
+      "bore_m": 1.0
     },
     "C cold": {
-      "bore_m": 1.425,
-      "end_m": [
-        -15.32,
-        -6.3702,
-        -3.23
-      ],
       "length_m": 19.619828,
       "start_m": [
         1.61503,
         -6.02738,
         -4.59
-      ]
-    },
-    "C cold collector": {
-      "bore_m": 1.425,
-      "end_m": [
-        -24.15,
-        -6.2202,
-        -5.61
       ],
-      "length_m": 11.5298,
-      "start_m": [
-        -24.15,
-        -17.75,
-        -5.61
-      ]
-    },
-    "C hot collector": {
-      "bore_m": 1.425,
       "end_m": [
-        -21.75,
-        -7.85,
-        -2.91
+        -15.32,
+        -6.3702,
+        -3.23
       ],
-      "length_m": 6.7,
-      "start_m": [
-        -21.75,
-        -14.55,
-        -2.91
-      ]
+      "bore_m": 1.425
     },
     "C hot supply": {
-      "bore_m": 1.425,
-      "end_m": [
-        -21.75,
-        -8.96,
-        -2.91
-      ],
       "length_m": 30.659008,
       "start_m": [
         4.41234,
         -4.41235,
         -2.82
-      ]
+      ],
+      "end_m": [
+        -21.75,
+        -8.96,
+        -2.91
+      ],
+      "bore_m": 1.425
     },
     "C suction": {
-      "bore_m": 1.425,
-      "end_m": [
-        -16.5,
-        -6.3702,
-        -4.13
-      ],
       "length_m": 8.562918,
       "start_m": [
         -24.15,
         -6.3702,
         -5.61
-      ]
-    },
-    "C1 cold tie": {
-      "bore_m": 1.0,
-      "end_m": [
-        -24.15,
-        -11.2,
-        -5.61
       ],
-      "length_m": 3.532021,
+      "end_m": [
+        -16.5,
+        -6.3702,
+        -4.13
+      ],
+      "bore_m": 1.425
+    },
+    "C hot collector": {
+      "length_m": 6.7,
       "start_m": [
-        -27.2192,
-        -11.2,
-        -4.24
-      ]
+        -21.75,
+        -14.55,
+        -2.91
+      ],
+      "end_m": [
+        -21.75,
+        -7.85,
+        -2.91
+      ],
+      "bore_m": 1.425
     },
     "C1 hot tie": {
-      "bore_m": 1.0,
+      "length_m": 5.736151,
+      "start_m": [
+        -27.2192,
+        -7.95,
+        -4.1
+      ],
       "end_m": [
         -21.75,
         -8.0,
         -2.91
       ],
-      "length_m": 5.775645,
+      "bore_m": 1.0
+    },
+    "C2 hot tie": {
+      "length_m": 5.736151,
       "start_m": [
         -27.2192,
-        -8.0,
-        -4.24
-      ]
+        -14.35,
+        -4.1
+      ],
+      "end_m": [
+        -21.75,
+        -14.4,
+        -2.91
+      ],
+      "bore_m": 1.0
+    },
+    "C cold collector": {
+      "length_m": 11.5298,
+      "start_m": [
+        -24.15,
+        -17.75,
+        -5.61
+      ],
+      "end_m": [
+        -24.15,
+        -6.2202,
+        -5.61
+      ],
+      "bore_m": 1.425
+    },
+    "C1 cold tie": {
+      "length_m": 3.609044,
+      "start_m": [
+        -27.2192,
+        -11.25,
+        -4.1
+      ],
+      "end_m": [
+        -24.15,
+        -11.2,
+        -5.61
+      ],
+      "bore_m": 1.0
     },
     "C2 cold tie": {
-      "bore_m": 1.0,
+      "length_m": 3.609044,
+      "start_m": [
+        -27.2192,
+        -17.65,
+        -4.1
+      ],
       "end_m": [
         -24.15,
         -17.6,
         -5.61
       ],
-      "length_m": 3.532021,
-      "start_m": [
-        -27.2192,
-        -17.6,
-        -4.24
-      ]
-    },
-    "C2 hot tie": {
-      "bore_m": 1.0,
-      "end_m": [
-        -21.75,
-        -14.4,
-        -2.91
-      ],
-      "length_m": 5.775645,
-      "start_m": [
-        -27.2192,
-        -14.4,
-        -4.24
-      ]
+      "bore_m": 1.0
     }
   },
   "geometry_notes": {
@@ -599,38 +627,43 @@
     "HotVolume": 73.79707981584802,
     "ChannelVolume": 14.943566023122235,
     "ReactorVolume": 179.19966470643476,
+    "SaltLegs": 7200,
+    "SheetLength": 22.14,
+    "CrossCount": 30,
+    "CrossLength": 1.5998,
+    "DropBank": 3.2901016288112084,
     "Generators": 6,
     "TubeBank": 43.5952602332272,
     "Chambers": 4.507294125233677,
-    "Crossovers": 0.6849950517549535,
-    "SGVolumeEach": 72.11096711845762,
-    "SGVolume": 432.66580271074577,
-    "HotPipeVolume": 180.13194758420784,
-    "ColdPipeVolume": 188.15957781521126,
+    "Crossovers": 1.5077759781638855,
+    "SGVolumeEach": 75.4069980852941,
+    "SGVolume": 452.44198851176463,
+    "HotPipeVolume": 179.94583649381656,
+    "ColdPipeVolume": 188.5225401516474,
     "HotNozzleVolume": 10.03774308163286,
     "ColdNozzleVolume": 12.670336643367905,
-    "PipeVolume": 390.99960512441993,
-    "PumpEnvelopeVolume": 33.25061664559437,
-    "PumpVolume": 16.625308322797185,
-    "LoopVolume": 1021.4903808643977,
+    "PipeVolume": 391.1764563704648,
+    "OutletLength": 0.37503493864640314,
+    "PumpVolume": 19.969196740708476,
+    "LoopVolume": 1044.7873063293725,
     "MeanTemperature": 850.0,
     "FillDensity": 1705.184975,
     "StoreDensity": 1705.184975,
     "HotDensity": 1611.165,
     "ColdDensity": 1656.245,
     "MeanDensity": 1633.705,
-    "HotGroup": 263.96677048168874,
-    "ColdGroup": 309.91424164884086,
-    "MeanGroup": 447.609368733868,
-    "ChargeMass": 1741830.0495569983,
-    "NormalLoopMass": 1669849.598670178,
-    "NormalExpansionMass": 71980.45088682021,
-    "NormalExpansionVolume": 42.21269360341403,
-    "AllHotExpansionMass": 96040.50007161102,
-    "AllHotExpansionVolume": 56.32262861781962,
-    "NormalDrainVolume": 979.2776872609836,
-    "FullDrainStore": 1021.4903808643977,
-    "FullDrainHot": 1081.0997319064145,
+    "HotGroup": 263.78065939129743,
+    "ColdGroup": 313.6210924031883,
+    "MeanGroup": 467.38555453488686,
+    "ChargeMass": 1781555.6168235682,
+    "NormalLoopMass": 1707997.6496469157,
+    "NormalExpansionMass": 73557.96717665251,
+    "NormalExpansionVolume": 43.13782273190187,
+    "AllHotExpansionMass": 98230.87642140477,
+    "AllHotExpansionVolume": 57.60716746956135,
+    "NormalDrainVolume": 1001.6494835974706,
+    "FullDrainStore": 1044.7873063293725,
+    "FullDrainHot": 1105.7561558397608,
     "OutsideDiameter": 12.202,
     "TankID": 11.45,
     "TankClearHeight": 15.9,
@@ -640,32 +673,32 @@
     "Heel": 81.8592918598671,
     "TankWorking": 1227.8893778980064,
     "OldWorking": 622.1047058860838,
-    "RequiredWorking": 1189.209705097056,
-    "RequiredInternal": 1585.6129401294081,
-    "EquivalentID": 11.2682140410092,
-    "EquivalentOD": 11.3182140410092,
-    "WorkingSurplus": 38.67967280095036
+    "RequiredWorking": 1216.331771423737,
+    "RequiredInternal": 1621.7756952316495,
+    "EquivalentID": 11.39598557768253,
+    "EquivalentOD": 11.445985577682531,
+    "WorkingSurplus": 11.557606474269278
   },
   "fill_temperature_sensitivity": [
     {
       "fill_temperature_K": 698.15,
-      "normal_expansion_m3": 50.65180487368966,
-      "hot_drain_m3": 1090.0313098270044
+      "normal_expansion_m3": 51.7694031139159,
+      "hot_drain_m3": 1114.891434459837
     },
     {
       "fill_temperature_K": 723.15,
-      "normal_expansion_m3": 42.21269360341403,
-      "hot_drain_m3": 1081.0997319064145
+      "normal_expansion_m3": 43.13782273190187,
+      "hot_drain_m3": 1105.7561558397608
     },
     {
       "fill_temperature_K": 773.15,
-      "normal_expansion_m3": 25.334471062862768,
-      "hot_drain_m3": 1063.2365760652349
+      "normal_expansion_m3": 25.874661967873944,
+      "hot_drain_m3": 1087.4855985996085
     },
     {
       "fill_temperature_K": 810,
-      "normal_expansion_m3": 12.89522105047649,
-      "hot_drain_m3": 1050.0714302102854
+      "normal_expansion_m3": 13.151712484785282,
+      "hot_drain_m3": 1074.0201979136164
     }
   ],
   "sources": [
@@ -674,8 +707,12 @@
       "sha256": "b334c38d0def66a5c61faf2fccd40cf27802ebb9c5f92ef7a1039b504dbe9b8d"
     },
     {
-      "path": "calculations/reactor/coolant-inventory-routes.json",
-      "sha256": "d6f6c34fe96cf96483a036db035929b2b4da7f755693cf085f99311c16933266"
+      "path": "calculations/steam-generator/modular-pump/routes.json",
+      "sha256": "b0d020d33f166af4f70e6334d21e60613c1139c51908078bdf57596864d52a13"
+    },
+    {
+      "path": "calculations/steam-generator/modular-generator/sg-open-plenum/expected.json",
+      "sha256": "a6ea023dce25476fde082bce9671fff310979d1e72c0ff042b0b8aaf013c79fd"
     },
     {
       "path": "design/engineering/coolant-storage.toml",
@@ -684,6 +721,30 @@
     {
       "path": "../fastSaltModels/models/wistr_reactor.py",
       "sha256": "29735dd6c39ec47f17e66c44d2e444c163cf817246803f95e95b766592eff564"
+    },
+    {
+      "path": "../fastSaltModels/scripts/build_sg_five.py",
+      "sha256": "3f4521f7a84bd2e706c2d79f54bb534efd4ab6b36a6b5d344e3ed3ea72a63c9f"
+    },
+    {
+      "path": "../fastSaltModels/scripts/build_sg_ten.py",
+      "sha256": "5e0aca5a1fa6d5c876971bd499b210f712bd6800d62661776748546817e5cced"
+    },
+    {
+      "path": "../fastSaltModels/scripts/build_sg_upper_tees.py",
+      "sha256": "40061119ac0ebf3b1e18190fbc6a15585cd8b08e7ea1907732601ef9f4d04f00"
+    },
+    {
+      "path": "../fastSaltModels/scripts/build_sg_salt_tees.py",
+      "sha256": "796231c7ed409a8461576409acd6005a565b95f0a85845716bf1a2da32b66d9d"
+    },
+    {
+      "path": "../fastSaltModels/scripts/build_sg_modular_gallery.py",
+      "sha256": "1637e9fe8ce7bf4c35a4008cc84d4416030859298f9fa165e03e79aba0b5517f"
+    },
+    {
+      "path": "../fastSaltModels/scripts/build_salt_pump.py",
+      "sha256": "7fb6d7bb860c0e97078f75ad11ccfb3fc280ee124781d549998de61cd0c95c83"
     },
     {
       "path": "calculations/steam-generator/counterflow/counterflow-sizing/study.py",

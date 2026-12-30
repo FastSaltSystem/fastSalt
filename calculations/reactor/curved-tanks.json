@@ -1,0 +1,46 @@
+{
+  "model_revision": "5bd4b5b92e5f39a9117207b0d898a23ed434f711",
+  "source": "outputs/tall-tanks/fit.json",
+  "tank_count": 6,
+  "bores_per_tank": 12,
+  "layout": {
+    "tank_outer_m": 3.908137399525537,
+    "radial_width_m": 0.498137244283694,
+    "plate_thickness_m": 0.01,
+    "outer_height_m": 4.049999999999999,
+    "top_m": -4.3499996185302745,
+    "bottom_m": -8.399999618530273,
+    "net_height_m": 3.9579999999999997,
+    "bays": [
+      {
+        "pair": "R1/R2",
+        "inventory_m3": 0.6036666666666667,
+        "after_tubes_m3": 0.7545833333333335,
+        "plate_displacement_m3": 0.016110190955463507,
+        "cooling_tube_displacement_m3": 0.27977453376543904,
+        "start_deg": 0.2,
+        "end_deg": 9.639572520510178
+      },
+      {
+        "pair": "R3/R4",
+        "inventory_m3": 1.073,
+        "after_tubes_m3": 1.34125,
+        "plate_displacement_m3": 0.032220381910927014,
+        "cooling_tube_displacement_m3": 0.27977453376543904,
+        "start_deg": 10.039572520510177,
+        "end_deg": 24.895736071640307
+      },
+      {
+        "pair": "R5/R6",
+        "inventory_m3": 1.4106666666666667,
+        "after_tubes_m3": 1.7633333333333336,
+        "plate_displacement_m3": 0.016110190955463507,
+        "cooling_tube_displacement_m3": 0.27977453376543904,
+        "start_deg": 25.295736071640306,
+        "end_deg": 43.80000000000004
+      }
+    ],
+    "extra_fraction": 0.25,
+    "basis": "UM Table 47, six equal sectors. Walls, air tubes and modeled full plate envelopes deducted. Small fittings and internal service lines excluded."
+  }
+}

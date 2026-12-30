@@ -25,7 +25,7 @@ pressure, rho, g = case['mean'], 1656.245, 9.80665
 power = sum(x['shaft'] for x in case['loops'].values()) / 3
 assert math.isclose(power, pressure*Q/.80)
 assert math.isclose(head*rho*g, pressure*1000)
-assert abs(case['total']-3117.08038) < .001
+assert abs(case['total']-3117.70677) < .001
 assert abs(s.results['96 added fins'][5]-66.12556) < .001
 assert abs(s.results['96 fins, all adverse changes'][5]-97.95064) < .001
 

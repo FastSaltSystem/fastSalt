@@ -16,7 +16,16 @@ function near(a,b,name){if(!Number.isFinite(a)||Math.abs(a-b)>3e-6*Math.max(Math
  const d=results.inputs.TankOD.value,wall=results.inputs.TankWall.value;
  const bigger=await calc(saved.replace(/TankOD = [0-9.]+ m/,'TankOD = 12 m'));
  near(val(bigger,'TankWorking')/val(saved,'TankWorking'),Math.pow((12-2*wall)/(d-2*wall),2),'Tank diameter sensitivity');
- near(val(saved,'SGVolumeEach'),72.1109671,'Independent counterflow study');
+ const reference=require('../steam-generator/modular-generator/sg-open-plenum/expected.json');
+ near(val(saved,'SGVolumeEach')*(2112.68-.5635*723.15),reference.Salt,'Support study flooded salt mass');
+ near(val(saved,'CrossCount'),30,'Upper bridges per bank');
+ near(val(saved,'SaltLegs'),7200,'Salt legs per bank');
+ const routes=require('../steam-generator/modular-pump/routes.json');
+ const pipes=Object.entries(routes).reduce((sum,[name,route])=>
+    sum+route.length*Math.PI/4*(name.endsWith(' tie')?1:1.425**2),0);
+ near(val(saved,'HotPipeVolume')+val(saved,'ColdPipeVolume'),pipes,'All 27 physical pipe routes');
+ const less=await calc(saved.replace('BridgesPerModule = 3','BridgesPerModule = 2'));
+ near(val(saved,'LoopVolume')-val(less,'LoopVolume'),60*Math.PI*.1**2*1.5998,'One fewer bridge in each module');
  near(val(saved,'Generators'),6,'SG count');
  if(val(saved,'WorkingSurplus')<0)throw Error('Storage undersized');
  const warmer=await calc(saved.replace('FillTemperature = 723.15 K','FillTemperature = 773.15 K'));
@@ -27,7 +36,7 @@ function near(a,b,name){if(!Number.isFinite(a)||Math.abs(a-b)>3e-6*Math.max(Math
  const density=2112.68-.5635*773.15;
  near(val(cooler,'FullDrainStore'),results.hurmet_checks.ChargeMass/density,'Storage temperature sensitivity');
  near(val(cooler,'FullDrainHot'),val(saved,'FullDrainHot'),'Hot drain independent of storage temperature');
- fs.writeFileSync(file,(await h.forDisplay(saved)).replace(/^saveDate: .*$/m,'saveDate: 2026-12-29'));const preview=path.join(root,'outputs','coolant-inventory');fs.mkdirSync(preview,{recursive:true});
+ fs.writeFileSync(file,(await h.forDisplay(saved)).replace(/^saveDate: .*$/m,'saveDate: 2026-12-30'));const preview=path.join(root,'outputs','coolant-inventory');fs.mkdirSync(preview,{recursive:true});
  const page=await h.hurmet2html(saved);
  if(/NaN|Error\.|<merror|\?\?/.test(page))throw Error('Worksheet markup error');
  const v=results.hurmet_checks;
@@ -37,6 +46,6 @@ function near(a,b,name){if(!Number.isFinite(a)||Math.abs(a-b)>3e-6*Math.max(Math
  <style>body{max-width:850px;margin:40px auto;padding:0 5%;color:#19354b;font:17px/1.5 system-ui,sans-serif}h2{border-top:2px solid #10766b;padding-top:1em;margin-top:1.6em}.hurmet-calc{display:block;overflow-x:auto}p:has(.hurmet-calc){margin:.42em 0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td{border-bottom:1px solid #ced9de;padding:6px}td+td{text-align:right}tr:nth-child(6),tr:last-child{font-weight:bold;background:#def2eb}</style>
  <body><h1>TK-401 · ${d} m diameter × ${results.inputs.TankHeight.value} m high</h1><table>${rows.map(([n,k])=>'<tr><td>'+n+'</td><td>'+(v[k]??results.inputs[k].value).toFixed(1)+' m³</td></tr>').join('')}</table>${page}</body></html>`);
 
- const report={passed:true,numerical_comparisons:Object.keys(results.hurmet_checks).length,checks:['Hurmet save/reopen','tank diameter sensitivity','fill temperature mass balance','storage temperature sensitivity'],engine_sha256:crypto.createHash('sha256').update(fs.readFileSync(bundle)).digest('hex')};
+ const report={passed:true,numerical_comparisons:Object.keys(results.hurmet_checks).length,checks:['Hurmet save/reopen','support mass closure','27 modular routes','crossover sensitivity','tank diameter sensitivity','fill temperature mass balance','storage temperature sensitivity'],engine_sha256:crypto.createHash('sha256').update(fs.readFileSync(bundle)).digest('hex')};
  fs.writeFileSync(path.join(root,'coolant-inventory-hurmet-checks.json'),JSON.stringify(report,null,2)+'\n');console.log(report);
 })().catch(e=>{console.error(e);process.exit(1)});
