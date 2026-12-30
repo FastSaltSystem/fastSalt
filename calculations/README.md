@@ -49,6 +49,12 @@ and numerical comparisons for the 29 working worksheets. Locally generated
 [browser previews](outputs/worksheet-review/index.html) provide a quick way to
 read the current results; these outputs are not committed to Git.
 
+## Coolant pumps for the modular gallery
+
+[Six Hurmet worksheets and calculation sources](steam-generator/modular-pump/README.md) · [Local review page](steam-generator/outputs/modular-pump/index.html)
+
+The 30 December 2026 studies cover duty, impeller comparison, shaft bending, the seal gas cushion, bearing cooling and the pedestal thermal break. Estimated electrical demand for three pump drives is 3.12 MW. The 96-fin lower bearing seat reaches 66.1 °C nominally and 98.0 °C in the combined adverse case. Shared interface values remain unchanged pending review.
+
 ## Counterflow steam generators
 
 [Study guide and results](steam-generator/counterflow/README.md) · [Enclosure insulation](steam-generator/counterflow/Enclosure%20insulation%20-%20Hurmet.md) · [Local report index](steam-generator/outputs/counterflow/index.html)
