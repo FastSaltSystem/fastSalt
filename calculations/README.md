@@ -51,9 +51,9 @@ read the current results; these outputs are not committed to Git.
 
 ## Coolant pumps for the modular gallery
 
-[Six Hurmet worksheets and calculation sources](steam-generator/modular-pump/README.md) · [Local review page](steam-generator/outputs/modular-pump/index.html)
+[Seven Hurmet worksheets and calculation sources](steam-generator/modular-pump/README.md) · [Local review page](steam-generator/outputs/modular-pump/index.html)
 
-The 30 December 2026 studies cover duty, impeller comparison, shaft bending, the seal gas cushion, bearing cooling and the pedestal thermal break. Estimated electrical demand for three pump drives is 3.12 MW. The 96-fin lower bearing seat reaches 66.1 °C nominally and 98.0 °C in the combined adverse case. D-091 applies the hydraulic duty to the gallery pressure profile and P&ID.
+The 30 December 2026 studies cover duty, impeller comparison, shaft bending, the seal gas cushion, bearing cooling, the pedestal thermal break and [pump coastdown](steam-generator/modular-pump/README.md#pump-coastdown-after-loss-of-power). Estimated electrical demand for three pump drives is 3.12 MW. The 96-fin lower bearing seat reaches 66.1 °C nominally and 98.0 °C in the combined adverse case. D-091 applies the hydraulic duty to the gallery pressure profile and P&ID.
 
 ## Counterflow steam generators
 
