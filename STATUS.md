@@ -1,5 +1,9 @@
 # Project status and next work
 
+## Coolant pump studies — 30 December 2026
+
+[Six Hurmet worksheets](calculations/steam-generator/modular-pump/README.md) cover the modular pump duty, rotor, shaft, gas cushion, bearing cooling and pedestal. The three drives total 3.12 MW in the study. Review bearing cooling under adverse conditions and reconcile the hydraulic duty with the shared interfaces before adoption.
+
 ## Coolant pump seal gas — 30 December 2026
 
 [Revision G-working](design/pids/coolant-system/README.md#coolant-pump-seal-gas) shows three mechanical differential-pressure regulators on Sheet 6 and their control function on Sheet 7. G-404 and G-403 use separate B-404 inlets. Setpoints, reference hardware and pump start/stop analysis remain open.
