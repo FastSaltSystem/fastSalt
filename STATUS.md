@@ -2,7 +2,7 @@
 
 ## Coolant pump studies — 30 December 2026
 
-[Six Hurmet worksheets](calculations/steam-generator/modular-pump/README.md) cover the modular pump duty, rotor, shaft, gas cushion, bearing cooling and pedestal. The three drives total 3.12 MW in the study. Review bearing cooling under adverse conditions and reconcile the hydraulic duty with the shared interfaces before adoption.
+[Six pump studies](calculations/steam-generator/modular-pump/README.md) now supply the [normal pressure profile](calculations/reactor/coolant-pressure-check.md) and [coolant P&ID H-working](design/pids/coolant-system/README.md#normal-pump-duty). The modular gallery is the sole current steam generator design. It requires 214.3 kPa mean pump rise and 3.12 MW total electrical input under D-091. At the provisional 1 bar(g) crossover reference, mean suction and discharge are 2.23 and 4.23 bar(g). Review actual gas levels, branch flow sharing and adverse bearing cooling.
 
 ## Coolant pump seal gas — 30 December 2026
 
@@ -18,7 +18,7 @@ The [inventory check](calculations/reactor/coolant-inventory-check.md) gives 1,0
 
 ## Six-generator coolant P&ID — 28 December 2026
 
-[Revision E-working](design/pids/coolant-system/README.md#six-steam-generators-in-three-circuits) maps the three pairs to the [gallery pump study](calculations/steam-generator/gallery-reflow.md). Updated absolute pressures and per-branch flow distribution remain open.
+[Revision E-working](design/pids/coolant-system/README.md#six-steam-generators-in-three-circuits) maps the three pairs to the [gallery pump study](calculations/steam-generator/gallery-reflow.md). D-091 updates the normal gauge pressures. Per-branch flow distribution remains open.
 
 ## Fuel maintenance operating modes — 26 December 2026
 

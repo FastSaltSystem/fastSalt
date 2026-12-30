@@ -1,14 +1,14 @@
 {
   "passed": true,
-  "revision": "itemized",
-  "numerical_comparisons": 53,
+  "revision": "D-091",
+  "numerical_comparisons": 47,
   "checks": [
-    "independent pressure balances",
-    "save/reopen",
-    "three case loop closures",
-    "reference pressure shift",
-    "reference elevation shift",
-    "uniform-density hydrostatic sensitivities"
+    "two high-precision passes",
+    "compact save/reopen",
+    "three circuits and three loss cases",
+    "gas bias shift",
+    "crossover elevation shift",
+    "efficiency sensitivity"
   ],
   "engine_sha256": "97bbc0c4107d05f817e2ff6f2212d448355603c57d9171edcc541f01e560c96a"
 }

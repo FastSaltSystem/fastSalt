@@ -14,7 +14,9 @@ Outputs expected from the component study: calculation basis, performance estima
 
 **28 December 2026.** [D-087](../decisions/index.md#d-087--paired-steam-generator-gallery) keeps the three reactor legs and places two steam generators in parallel on each. Each pair connects to its own 1,425 mm ID headers by four 1,000 mm ID branches. A single pump receives both returns. The 250 MWth per unit is a target under an equal split. See the [gallery tag map](pids/coolant-system/README.md#six-steam-generators-in-three-circuits).
 
-### Earlier compact layout
+[D-091](../decisions/index.md#d-091--modular-gallery-pump-duty-and-pressures) applies the modular gallery [normal pressure profile](../calculations/reactor/coolant-pressure-check.md). Three drives draw 3.117 MW at a mean rise of 214.32 kPa. With the crossover reference at 1 bar(g), suction averages 2.234 bar(g) and discharge 4.231 bar(g). The 0.90 m port lift accounts for the difference between static pressure change and pump rise.
+
+### Historical interfaces for the retired compact layout
 
 For the current 10 October single-floor draft, generator casings are rotated
 90°: hot/cold salt manifolds face the reactor; water/steam manifolds face the

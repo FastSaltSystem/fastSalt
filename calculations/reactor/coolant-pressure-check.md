@@ -1,28 +1,56 @@
-# Normal coolant pressure profile — counterSG update
+# Normal coolant pressure profile for the modular gallery
 
-14 October 2026. [Live Hurmet sheet](Normal%20coolant%20pressure%20profile%20-%20Hurmet.md). D-063 supersedes the D-061 SG resistance; 1 bar(g) top reference and geometric elevations are retained.
+30 December 2026 · [Hurmet worksheet](Normal%20coolant%20pressure%20profile%20-%20Hurmet.md) · [Local preview](outputs/coolant-pressure/coolant-pressure.html) · [Pump study](../steam-generator/modular-pump/README.md) · [P&ID](../../design/pids/coolant-system/README.md#normal-pump-duty) · [D-091](../../decisions/index.md#d-091--modular-gallery-pump-duty-and-pressures)
 
-| Station | Base bar(g) |
-| --- | ---: |
-| SGIn | 1.2403 |
-| SGOut | 2.5493 |
-| Suction | 2.2456 |
-| Discharge | 3.8230 |
-| ReactorIn | 3.7841 |
-| Bottom | 4.2536 |
-| ReactorOut | 2.7739 |
+At 18,500 kg/s and 810–890 K, the three drives draw **3.117 MW electrical** at 80% pump efficiency and 96% motor efficiency. Mean pump rise is **214.32 kPa** or **13.20 m** of return salt. The previous paired-gallery estimate was 159.82 kPa and 2.324 MW.
 
-D-063 adopts the newer `counterSG.xlsx` geometry: **4,902 salt tubes per SG, 20 mm ID / 24 mm OD and 11.920866 m calculated active length**, provisionally used as straight hydraulic length. The 6,536 steam tubes are a separate bank. The 17 m casing, 18,500 kg/s total flow, 810–890 K temperatures and 3.4 m active core remain unchanged. Salt inlet/outlet labels were corrected to 890/810 K; numeric cells and formulas are unchanged.
+| Normal duty | P-101 · A | P-102 · B | P-103 · C |
+|---|---:|---:|---:|
+| Pump rise (kPa) | 214.62 | 213.71 | 214.63 |
+| Head (m of cold salt) | 13.21 | 13.16 | 13.21 |
+| Shaft power (kW) | 998.9 | 994.6 | 998.9 |
+| Electrical input (kW) | 1,040.5 | 1,036.1 | 1,040.5 |
 
-At the retained flow, mean SG tube velocity is 2.451 m/s. SG tube friction is **70.491 kPa**, or **87.004 kPa including tube ends and collector allowances**. Full-loop pump rise is **172.162 kPa** (10.599 m cold-salt head). Per pump: **801.2 kW shaft / 834.6 kW electrical**; three-pump total **2.504 MW electrical**. Fitting sensitivity is 2.241–3.065 MW, not a certified range. The prior D-061 total was 3.355 MW.
+| Station | Elevation (m) | A (bar gauge) | B (bar gauge) | C (bar gauge) |
+|---|---:|---:|---:|---:|
+| SG crossover reference | 16.896 | 1.000 | 1.000 | 1.000 |
+| SG cold outlet | 5.000 | 2.341 | 2.341 | 2.341 |
+| Pump suction | 4.970 | 2.235 | 2.235 | 2.233 |
+| Pump discharge | 5.870 | 4.235 | 4.226 | 4.234 |
+| Reactor inlet | 4.510 | 4.411 | 4.408 | 4.412 |
+| Bottom-plenum midpoint | 1.155 | 4.910 | 4.907 | 4.911 |
+| Reactor outlet | 6.280 | 3.415 | 3.412 | 3.416 |
+| SG hot inlet | 5.000 | 3.462 | 3.462 | 3.462 |
 
-With 1 bar(g) at SG tops, suction is **2.246 bar(g)**, discharge **3.823 bar(g)**, and reactor bottom-plenum midpoint **4.254 bar(g)**. Lower SG resistance raises suction and reduces required pump rise by matching amounts; downstream pressures stay unchanged in this fixed-flow, mean-density screen.
+**Why the gauges differ by about 2.00 bar.** Both pump connections have the same bore. The discharge is 0.90 m higher, so 14.62 kPa of the pump rise goes into elevation. The pressure difference between the ports averages 199.70 kPa. The static bottom-plenum pressure is higher because the midpoint sits below the ports. It is a representative location, not a peak pressure or a rating. Extra digits document the reconciliation.
 
-The revised inventory is approximately **452.3 m³**, including **55.1 m³ in all three SG tube banks**. At 890 K, the fixed cold-fill charge requires 478.7 m³, or 526.5 m³ including 10% inventory allowance. The already-selected 8.2 × 16 m storage reservation provides 622.1 m³ working acceptance under existing allowances, leaving 95.6 m³. Tank placement remains pending; the smaller saved Blender tank remains a historical layout envelope.
+## Basis and limits
 
-The shared TOML, P&ID and resolved graphics duty metadata use the checked revision. Existing 2 MW motor reservations and physical equipment/pipe envelopes are retained. Actual SG contact conductance, hydraulic extensions, local coefficients, roughness and pump curves/NPSH remain provisional. No protection setpoints, relief capacity or SG-failure assessment are established. Older Generator sizing and Brayton worksheets remain explicitly historical cases.
+- Use the [27 archived paths](../steam-generator/modular-pump/routes.json) from fastSaltModels 64fcd9f. The [installed pumps](https://github.com/FastSaltSystem/fastSaltModels/blob/c2833be/docs/gallery-pumps.md) retain their port centers. Elevations reference the [floor at −9.10 m](https://github.com/FastSaltSystem/fastSaltModels/blob/c2833be/models/wistr_installation.py). The [bank datum](https://github.com/FastSaltSystem/fastSaltModels/blob/c2833be/scripts/build_sg_modular_gallery.py) at −6.21 m plus the [14.006 m crossover height](https://github.com/FastSaltSystem/fastSaltModels/blob/c2833be/docs/sg-upper-tees.md) gives 16.896 m above that floor. The crossover represents the nominal 1 bar(g) reference pending actual liquid levels. A 0.5 bar reduction in bias shifts every gauge pressure down 0.5 bar at unchanged duty.
+- Use the [modular losses](../steam-generator/modular-pump/study.py) for one path through a pair. Split the 114.542 kPa generator total at mid-crossover. The formed-tube profile, end geometry, fittings, headers, drops and chambers give 57.046 kPa downstream and 57.496 kPa upstream. Each receives half the crossover loss. Both lower connections are at 5 m. The thermal profile runs from the cold end back to the hot end in the sizing data. Normalize its temperature increments to the 810–890 K endpoints. The correction to cold-density descent is the sum of each cold-leg increment's fraction of total temperature change times its distance below the crossover. The integrated loop recovers the pump study's 3.011 kPa buoyancy credit exactly once. See the [DOE fluid flow handbook](https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL3.pdf) for the energy balance and thermal driving head.
+- Allocate straight runs and branch losses by service and route. Assign the combined main fitting allowance 50% to hot supply, 25% to suction and 25% to discharge. Split the combined nozzle loss equally. These provisional splits affect individual pressures. The sum remains fixed. The pump study includes no extra downcomer term. The core loss is 62.817 kPa and the effective heating elevation is 3.53 m.
+- Fixed equal flows give a 0.45 kPa spread in calculated bottom pressure at the shared plenum. Sheet 1 reports the mean of 4.91 bar(g). A network solution would determine actual flow sharing. Local velocity-head changes at area transitions, gas levels, pump curves, suction margin and transient pressures remain open. Neither seal regulator setpoints nor relief settings follow from these operating pressures. The 2 MW motor reservation per pump remains a layout allowance.
 
-The pump ports differ in height by 0.90 m. The pump static pressure difference is therefore less than its equivalent pressure rise; the elevation term accounts for the difference. Case losses close to the imported pump duty and each loop closes to numerical precision. Lower/higher local-loss cases are correlated alternatives, not independently selectable station limits. This remains a mean-density screen, excluding velocity-head changes, thermosiphon credit and detailed gas/free-surface geometry.
+## Fitting sensitivity
 
-Workbook recalculation and 62 independent segment-length comparisons pass. Hurmet save/reopen and sensitivities pass for 62 pump, 53 pressure and 67 inventory results. Source workbook, corrected-label provenance and prior hydraulic snapshots are retained under calculations/steam-generator/.
-Run `coolant_pressure_profile.py` after the reviewed pump results are adopted, then `check_coolant_pressure.cjs`. Archive: `../steam-generator/revisions/before-counterSG-2026-10-14/`.
+| Generator and branch local coefficients | Mean suction (bar g) | Mean discharge (bar g) | Mean rise (kPa) | Three drives (MW) |
+|---|---:|---:|---:|---:|
+| Half | 2.404 | 4.058 | 179.97 | 2.618 |
+| Nominal | 2.234 | 4.231 | 214.32 | 3.117 |
+| Double | 1.895 | 4.579 | 283.01 | 4.116 |
+
+The cases change local losses together at fixed flow. These are sensitivities, not independent pressure limits.
+
+## Reproduce
+
+From the repository root, use the [pump study environment](../steam-generator/modular-pump/README.md#reproduction-and-checks) with HURMET_RUNTIME set. The Python step stages outputs and checks the upstream pump sheet. The Node step publishes after checking the worksheet. Review the new files and update the adopted gallery quantities and source hashes in [shared TOML](../../design/engineering/coolant-system.toml) before rebuilding the P&ID.
+
+```sh
+python3 -B calculations/reactor/coolant_pressure_profile.py
+node calculations/reactor/check_coolant_pressure.cjs
+cd design/pids/coolant-system
+python3 -B -m unittest test_build.py
+python3 -B build.py
+```
+
+[Modular gallery results](coolant-pressure-results.json) include all nine circuit balances and input hashes. [Hurmet checks](coolant-pressure-hurmet-checks.json) cover 47 results on two passes, compact save/reopen, the reference pressure and elevation shifts and an efficiency perturbation. Agreement checks arithmetic and data transfer. The [14 October method and notes](https://github.com/FastSaltSystem/fastSalt/blob/df7c564/calculations/reactor/coolant-pressure-check.md) remain in Git.

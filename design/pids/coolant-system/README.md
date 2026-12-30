@@ -2,6 +2,12 @@
 
 **Public drawing:** [15 October review snapshot](../../../results/2026-10-15/README.md#coolant). Links into `outputs/` below refer to local builds and are not hosted on GitHub.
 
+## Normal pump duty
+
+**Revision H-working, 30 December 2026.** [Sheet 1](outputs/current/FS-CS-001.svg) · [Seven-sheet PDF](outputs/current/WISTR-coolant-PID.pdf) · [Equipment register](outputs/current/equipment.csv) · [D-091](../../../decisions/index.md#d-091--modular-gallery-pump-duty-and-pressures)
+
+The [modular study](../../../calculations/steam-generator/modular-pump/README.md) gives a mean 214.3 kPa rise, 13.20 m head and 3.12 MW electrical input across the three drives. Sheet 1 gives each circuit's head, differential and electrical input. Values beside the pressure transmitters are normal gauge estimates from the [pressure balance](../../../calculations/reactor/coolant-pressure-check.md). The 0.90 m lift consumes 14.62 kPa of the rise. The bottom-plenum label is the mean of the three paths. Flow split and the 1 bar(g) crossover reference are assumed. Operating states, protection settings and the 2 MW motor space allowance remain unchanged.
+
 ## Coolant pump seal gas
 
 **Revision G-working, 30 December 2026.** [Sheet 1](outputs/current/FS-CS-001.svg) identifies both ports at each circulation pump. [Sheet 6](outputs/current/FS-CS-006.svg) traces the paths from the nitrogen vaporizer to the [three installed pumps](../../../../fastSaltModels/docs/gallery-pumps.md) and back to gas treatment. [Seven-sheet PDF](outputs/current/WISTR-coolant-PID.pdf) · [Line register](outputs/current/lines.csv) · [D-089](../../../decisions/index.md#d-089--coolant-pump-seal-gas)
@@ -20,7 +26,7 @@ The seven operating states are unchanged. The regulators control makeup only. No
 
 ## Six steam generators in three circuits
 
-**Revision E-working, 28 December 2026.** Open the [seven-sheet PDF](outputs/current/WISTR-coolant-PID.pdf) or [circulation sheet](outputs/current/FS-CS-001.svg). The [gallery study](../../../calculations/steam-generator/gallery-reflow.md) supplies the pump estimates. See [D-087](../../../decisions/index.md#d-087--paired-steam-generator-gallery).
+**Revision E-working, 28 December 2026.** Open the [seven-sheet PDF](outputs/current/WISTR-coolant-PID.pdf) or [circulation sheet](outputs/current/FS-CS-001.svg). The [gallery study](../../../calculations/steam-generator/gallery-reflow.md) supplied the earlier pump estimates, superseded by H-working. See [D-087](../../../decisions/index.md#d-087--paired-steam-generator-gallery).
 
 | Blender units | Reactor ports | Pump | Hot / cold headers | Generators |
 | --- | --- | --- | --- | --- |
@@ -28,20 +34,18 @@ The seven operating states are unchanged. The regulators control makeup only. No
 | B1, B2 | H2, C2 | P-102 | H-102, H-202 | SG-102A, SG-102B |
 | C1, C2 | H3, C3 | P-103 | H-103, H-203 | SG-103A, SG-103B |
 
-Each pair shares a 1,425 mm hot header and a 1,425 mm cold header. The twelve 1,000 mm branches carry suffixes A and B. Both cold branches join before the pump suction. The 250 MWth per generator is an equal allocation of the 500 MWth circuit target. Pump loads use the normal steam case. Local gauge pressures need a separate review.
+Each pair shares a 1,425 mm hot header and a 1,425 mm cold header. The twelve 1,000 mm branches carry suffixes A and B. Both cold branches join before the pump suction. The 250 MWth per generator is an equal allocation of the 500 MWth circuit target. Pump loads use the normal steam case. H-working adds the normal gauge estimates.
 
 **D-088 · Gallery storage.** The [six-generator balance](../../../calculations/reactor/coolant-inventory-check.md) supersedes the compact inventory and tank sizes below. TK-401 is 11.5 m in diameter and 16 m high with 1,227.9 m³ of working capacity.
 
 Each generator retains its own top gas vessel, isolation valve, level and pressure indication on Sheet 3 and dedicated relief path on Sheet 5. The six gas valves follow the same position in each existing mode on Sheet 4. Sheet 7 lists both vessels per pump. FT-101 through FT-103 measure total flow per pair. The six cold salt outlet transmitters (TT-101AC, TT-101BC and their counterparts for circuits 102 and 103) measure temperature upstream of the return headers. TT-101C through TT-103C still measure mixed return temperatures at pump discharge. Sheet 7 groups the two outlet measurements by pump. A temperature difference alone does not quantify flow sharing. Individual branch balancing, isolation and relief destinations remain open. Steam and feedwater arrows mark the boundary with the power cycle.
 
-The default build uses [coolant-gallery.toml](coolant-gallery.toml) and [gallery-layout.toml](gallery-layout.toml). The latter reuses Sheet 2 from the compact layout. For a comparison against an existing Blender export, run the following from this directory.
+The modular gallery is the sole working design. The build uses [coolant-gallery.toml](coolant-gallery.toml) and [gallery-layout.toml](gallery-layout.toml). The layout contains all seven sheets, including the storage and transfer drawing. For a comparison against an existing Blender export, run the following from this directory.
 
 ```sh
 python3 build.py --check --gallery-routes ../../../../fastSaltModels/outputs/sg-gallery-branches/routes.json \
   --pump-routes ../../../../fastSaltModels/outputs/gallery-pumps/checks.json
 ```
-
-To rebuild the earlier compact layout separately, run `python3 build.py --model coolant-system.toml --layout layout.toml --output outputs/compact`. This preserves the earlier view used by the original installation and inventory tools.
 
 ## Previous revisions
 
@@ -129,7 +133,7 @@ Validation rejects duplicate TOML tables/keys, unknown equipment ports, missing 
 3. When a draft is ready to preserve, set its revision/date in the model and create a new `revisions/rev-B/` (or subsequent revision) directory. Keep copies of the view and shared model TOML, shared loader, layout TOML, renderer, requirements, review notes, calculation revisions/recoverable references, reference manifest and generated drawings/registers together. Never overwrite an earlier named revision.
 4. Record the revision and change summary in `REVISIONS.md`, then commit the reviewed source and deliberate snapshot together when requested.
 
-The existing Revision A deliverables remain at the package root for stable links. Their original renderer and a hash manifest are retained in `revisions/rev-A/`. The current source is labeled **E-working** to distinguish a regenerable working draft from that preserved package. The earlier YAML model, layout, renderer and dependencies are archived in [the YAML source snapshot](revisions/yaml-source-2026-10-13/README.md). The working renderer now uses TOML only. No engineering values or drawing contents changed, and no commit was made by this format migration.
+The existing Revision A deliverables remain at the package root for stable links. Their original renderer and a hash manifest are retained in `revisions/rev-A/`. The current source is labeled **H-working** to distinguish a regenerable working draft from that preserved package. The earlier YAML model, layout, renderer and dependencies are archived in [the YAML source snapshot](revisions/yaml-source-2026-10-13/README.md). The working renderer now uses TOML only. No engineering values or drawing contents changed, and no commit was made by this format migration.
 
 ## How to read the drawing
 

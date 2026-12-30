@@ -53,7 +53,7 @@ read the current results; these outputs are not committed to Git.
 
 [Six Hurmet worksheets and calculation sources](steam-generator/modular-pump/README.md) · [Local review page](steam-generator/outputs/modular-pump/index.html)
 
-The 30 December 2026 studies cover duty, impeller comparison, shaft bending, the seal gas cushion, bearing cooling and the pedestal thermal break. Estimated electrical demand for three pump drives is 3.12 MW. The 96-fin lower bearing seat reaches 66.1 °C nominally and 98.0 °C in the combined adverse case. Shared interface values remain unchanged pending review.
+The 30 December 2026 studies cover duty, impeller comparison, shaft bending, the seal gas cushion, bearing cooling and the pedestal thermal break. Estimated electrical demand for three pump drives is 3.12 MW. The 96-fin lower bearing seat reaches 66.1 °C nominally and 98.0 °C in the combined adverse case. D-091 applies the hydraulic duty to the gallery pressure profile and P&ID.
 
 ## Counterflow steam generators
 
@@ -198,23 +198,19 @@ freeboard and connected-pipe fuel inventory remain to be resolved.
 [Coolant inventory and storage capacity — Hurmet](reactor/Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md) covers 1,021.5 m³ in the six-generator gallery. The 11.5 m × 16 m TK-401 provides 1,227.9 m³ working capacity. [Volume breakdown and checks](reactor/coolant-inventory-check.md).
 
 
-[Normal coolant pressure profile — Hurmet](reactor/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md) now combines the 1 bar(g) SG-top reference with the UM flow and allocated itemized losses: approximately 2.25 bar(g) suction, 3.82 discharge and 4.25 at the reactor bottom-plenum midpoint. The earlier broad envelope is archived. [Results, assumptions and 53 Hurmet checks](reactor/coolant-pressure-check.md). Mean-density screening only; no pressure ratings or relief settings are selected. SG failure assessment remains deferred.
+[Normal coolant pressure profile — Hurmet](reactor/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md) follows the three modular gallery circuits from the 1 bar(g) crossover reference. Estimated mean pressures are 2.23 bar(g) suction, 4.23 bar(g) discharge and 4.91 bar(g) at the bottom-plenum midpoint. [Results, assumptions and 47 Hurmet checks](reactor/coolant-pressure-check.md).
 
 
 [Core coolant pressure loss — Hurmet](reactor/Core%20coolant%20pressure%20loss%20-%20Hurmet.md) uses owner-selected UM flow and corrected 3.4 m height: approximately 44.5 kPa active-core friction or 62.7 kPa including reflector extensions and provisional end losses. It distinguishes 2.993 m/s mean velocity from 3.035 m/s hot-outlet velocity and documents the report's count/area mismatch. [Checks](reactor/core-coolant-loss-check.md).
 
 
-## Itemized coolant pump power
+## Modular coolant pumps
 
-[Itemized coolant pump estimate — Hurmet](steam-generator/Itemized%20coolant%20pump%20estimate%20-%20Hurmet.md) replaces the blanket allowance for the new UM-flow calculation with SG/core/piping and explicit provisional fitting losses. Working total is 2.504 MW electrical for three pumps, with 2.24–3.07 MW fitting sensitivity. [Checks and limits](steam-generator/coolant-pump-itemized-check.md). D-063 updates the shared graphics/P&ID duty; no motor change is selected.
+Use the [modular pump studies](steam-generator/modular-pump/README.md) for all three circuits. The modular pressure balance supersedes the [October pump estimate](steam-generator/coolant-pump-itemized-check.md). The 2 MW motor reservation per pump remains unchanged.
 
-## Current shared coolant hydraulic case — D-063
+## Historical SG workbook — D-063
 
-Use the core, **Itemized coolant pump estimate**, and **Normal coolant pressure profile** Hurmet sheets for current normal-duty inputs. D-063 retains 18,500 kg/s total and 810–890 K, and adopts 172.162 kPa full-loop loss with counterSG tube geometry into the shared views. The original **Coolant pump estimate** remains historical except for its retained 2 MW motor-envelope reservation. Earlier Brayton studies are separate exploratory cases, not revised automatically by this adoption.
-
-## Newer SG workbook — D-063
-
-[Source and correction record](steam-generator/sources/README.md). Corrected `counterSG.xlsx` labels; independently reproduced 11.920866 m length. Active pump, pressure and inventory Hurmet sheets now use this geometry. Earlier Generator sizing and auxiliary Brayton calculations remain historical.
+[Source and correction record](steam-generator/sources/README.md). Corrected `counterSG.xlsx` labels; independently reproduced 11.920866 m length. The compact October estimates used this geometry. Earlier Generator sizing and auxiliary Brayton calculations remain historical.
 
 ## Absorber system
 

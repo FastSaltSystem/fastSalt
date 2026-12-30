@@ -14,8 +14,6 @@ DEFAULT_MODEL = Path(__file__).resolve().parents[1] / 'coolant-system.toml'
 CASE_UNITS = {'total_mass_flow': 'kg/s',
  'mass_flow': 'kg/s',
  'cold_density': 'kg/m3',
- 'generator_tube_friction': 'Pa',
- 'pump_pressure_rise': 'Pa',
  'core_height': 'm',
  'core_pressure_drop': 'Pa',
  'pump_efficiency': '1',
@@ -24,8 +22,6 @@ CASE_UNITS = {'total_mass_flow': 'kg/s',
  'hot_temperature': 'K',
  'cold_temperature': 'K',
  'gas_top_pressure': 'Pa_g',
- 'pump_suction_pressure': 'Pa_g',
- 'pump_discharge_pressure': 'Pa_g',
  'reactor_bottom_pressure': 'Pa_g',
  'generator_duty': 'MW',
  'secondary_pressure': 'MPa_abs'}
@@ -50,6 +46,12 @@ def validate(model):
     require(set(normal) == set(CASE_UNITS), 'Unsupported or missing normal-case quantities')
     for key,unit in CASE_UNITS.items():
         quantity(normal[key],unit)
+    gallery = model['gallery']
+    require(set(gallery['circuits']) == {'101','102','103'}, 'Expected three gallery circuits')
+    for n,c in gallery['circuits'].items():
+        require(c['pair'] == 'ABC'[int(n)-101] and c['units'] == ['SG-'+n+x for x in 'AB'],
+                f'{n}: incorrect generator pair')
+        require(math.isfinite(c['pump_rise_Pa']) and c['pump_rise_Pa'] > 0, f'{n}: invalid pump rise')
     for key in ('pump_efficiency','motor_efficiency'):
         require(normal[key]['value'] <= 1, 'Efficiency exceeds one')
     require(math.isclose(normal['total_mass_flow']['value'], 3*normal['mass_flow']['value'], rel_tol=1e-10), 'Total flow must equal three leg flows')
@@ -111,18 +113,24 @@ def pipe_specs(model):
     return result
 
 
+def pump_rise(model, tag=None):
+    circuits = model['gallery']['circuits']
+    if tag is None:
+        return sum(c['pump_rise_Pa'] for c in circuits.values()) / len(circuits)
+    return circuits[tag.removeprefix('P-')]['pump_rise_Pa']
+
+
 def pump_inputs(model):
     names={'mass_flow_kg_s':'mass_flow','density_kg_m3':'cold_density',
-           'sg_tube_friction_pa':'generator_tube_friction','pressure_rise_pa':'pump_pressure_rise',
            'pump_efficiency':'pump_efficiency','motor_efficiency':'motor_efficiency',
            'motor_rating_kw':'motor_rating'}
-    return {name:value(model,key) for name,key in names.items()}
+    return dict(pressure_rise_pa=pump_rise(model), **{k:value(model,v) for k,v in names.items()})
 
 
-def pump_duty(model):
-    """Per-pump duty from the explicitly adopted full-loop pressure loss."""
+def pump_duty(model, tag=None):
+    """Named pump duty, or the mean for a shared drawing envelope."""
     flow=value(model,'mass_flow')/value(model,'cold_density')
-    rise=value(model,'pump_pressure_rise')
+    rise=pump_rise(model,tag)
     hydraulic=flow*rise/1000
     shaft=hydraulic/value(model,'pump_efficiency')
     return dict(flow_m3_s=flow,pressure_rise_pa=rise,hydraulic_kw=hydraulic,
@@ -139,10 +147,6 @@ def pid_projection(model):
         if c['type']=='heat_exchanger':
             c['duty_MWth']=value(model,'generator_duty')
             c['gas_top_pressure_bar_g']=value(model,'gas_top_pressure')/1e5
-        elif c['type']=='pump':
-            c.update(pump_duty(model))
-            c['suction_pressure_bar_g']=value(model,'pump_suction_pressure')/1e5
-            c['discharge_pressure_bar_g']=value(model,'pump_discharge_pressure')/1e5
         elif c['type']=='reactor':
             c['core_height_m']=value(model,'core_height')
             c['mass_flow_kg_s']=value(model,'total_mass_flow')
@@ -155,57 +159,42 @@ def pid_projection(model):
         lines[tag].update(bore_mm=1000*spec['bore'],wall_mm=1000*spec['wall'],
                           od_mm=1000*spec['bare_od'],radial_insulation_mm=1000*spec['insulation'],
                           temperature_C=round(value(model,service+'_temperature')-273.15,8),heated=None)
-    duty=pump_duty(model);flow=duty['flow_m3_s'];rise=duty['pressure_rise_pa']
-    # Preserve the worksheet's seven significant figures in existing drawing labels/registers.
-    rounded=lambda x:float(format(x,'.7g'))
-    basis=dict(flow_m3_s=rounded(flow),pump_rise_kPa=rounded(rise/1000),
-               shaft_MW=rounded(duty['shaft_kw']/1000),
-               electrical_MW=rounded(duty['electrical_kw']/1000),
-               total_mass_flow_kg_s=value(model,'total_mass_flow'),
+    basis=dict(total_mass_flow_kg_s=value(model,'total_mass_flow'),
                core_height_m=value(model,'core_height'),
                motor_MW=value(model,'motor_rating')/1000,
                screening_pressure_MPag=model['cases']['wall_screening']['pressure']['value'],
                secondary_pressure_MPaa=value(model,'secondary_pressure'))
-    return dict(equipment=equipment,lines=lines,basis=basis)
-
-
-def gallery_projection(model, shared):
-    """Expand each original leg into two units between separate salt headers."""
+    # Expand the three logical pairs only after resolving the common mains.
+    shared = dict(equipment=equipment,lines=lines,basis=basis)
     gallery = model['gallery']
     circuits = gallery['circuits']
-    if set(circuits) != {'101','102','103'}:
-        raise ValueError('Expected three gallery circuits')
-    eq, lines = shared['equipment'], shared['lines']
-    density = gallery['cold_density_kg_m3']
+    eq = equipment
+    density = value(model,'cold_density')
     flow = value(model,'mass_flow') / density
     bore = gallery['branch_bore_mm']
     if not 0 < bore < lines['L-101']['bore_mm'] or density <= 0:
         raise ValueError('Invalid gallery bore or density')
-    # Only the differential head was recalculated. Earlier gauge pressures
-    # refer to a different layout and must not appear in the gallery register.
-    eq['R-101'].pop('bottom_pressure_bar_g')
-    eq['R-101']['core_pressure_drop_kPa'] = gallery['core_loss_kPa']
+    gradient = density * gallery['gravity_m_s2']
+    lift = gallery['discharge_z_m'] - gallery['suction_z_m']
     rises, powers = [], []
     for n, pair in sorted(circuits.items()):
         original = eq.pop('SG-'+n)
         pump = eq['P-'+n]
         pump['ports'] = pump['ports'] + gallery['pump_gas_ports']
-        pump.pop('suction_pressure_bar_g')
-        pump.pop('discharge_pressure_bar_g')
         rise = pair['pump_rise_Pa']
-        hydraulic = flow*rise/1000
-        shaft = hydraulic/value(model,'pump_efficiency')
-        power = shaft/value(model,'motor_efficiency')
-        pump.update(flow_m3_s=flow, pressure_rise_pa=rise, hydraulic_kw=hydraulic,
-                    shaft_kw=shaft, electrical_kw=power, gallery_id='P-'+pair['pair'])
+        suction = pair['suction_pressure_bar_g']
+        discharge = pair['discharge_pressure_bar_g']
+        if not math.isclose((discharge-suction)*1e5 + gradient*lift, rise, abs_tol=.01):
+            raise ValueError(f'P-{n}: port pressures and differential head disagree')
+        pump.update(head_m=rise/gradient, pressure_rise_kPa=rise/1000,
+                    suction_pressure_bar_g=suction, discharge_pressure_bar_g=discharge)
+        pump.update(pump_duty(model,'P-'+n), gallery_id='P-'+pair['pair'])
         rises.append(rise)
-        powers.append(power)
-        if pair['units'] != ['SG-'+n+x for x in 'AB'] or rise <= 0:
-            raise ValueError(f'{n}: invalid gallery assignment')
+        powers.append(pump['electrical_kw'])
         for j, unit in enumerate(pair['units'],1):
             alias = pair['pair']+str(j)
             eq[unit] = dict(original, name='Steam generator '+alias, gallery_id=alias,
-                            duty_MWth=original['duty_MWth']/2, mass_flow_kg_s=value(model,'mass_flow')/2)
+                            mass_flow_kg_s=value(model,'mass_flow')/2)
         for service, main, end, port in [('hot','L-'+n,'to','salt_inlet'),
                                           ('cold','L-2'+n[-2:],'from','salt_outlet')]:
             header = pair[service+'_header']
@@ -222,7 +211,8 @@ def gallery_projection(model, shared):
                 branch[end] = unit+'.'+port
                 branch['from' if end=='to' else 'to'] = header+'.'+suffix
                 lines[main+suffix] = branch
-    shared['basis'].update(flow_m3_s=flow, pump_rise_kPa=sum(rises)/3000,
+    shared['basis'].update(port_lift_m=lift, flow_m3_s=flow, mean_head_m=sum(rises)/(3*gradient),
+                           pump_rise_kPa=sum(rises)/3000,
                            electrical_MW=sum(powers)/3000, total_electric_MW=sum(powers)/1000,
                            shaft_MW=sum(powers)*value(model,'motor_efficiency')/3000)
     return shared
@@ -230,11 +220,8 @@ def gallery_projection(model, shared):
 
 def merge_pid(view, model):
     result=deepcopy(view);shared=pid_projection(model)
-    variant = view.get('shared_engineering',{}).get('variant','compact')
-    if variant=='gallery':
-        shared=gallery_projection(model,shared)
-    elif variant!='compact':
-        raise ValueError('Unknown coolant layout variant')
+    if view.get('shared_engineering',{}).get('variant') != 'gallery':
+        raise ValueError('Use the six-generator modular gallery P&ID')
     if 'basis' in result:
         raise ValueError('P&ID must not override shared basis')
     result['basis']=shared['basis']
@@ -288,4 +275,5 @@ if __name__=='__main__':
     if args.output:
         args.output.parent.mkdir(parents=True,exist_ok=True)
         args.output.write_text(json.dumps(model,indent=2)+'\n')
-    print(f"Validated {len(model['components'])} components and {len(model['connections'])} connections; worksheet hashes current")
+    view=pid_projection(model)
+    print(f"Validated {len(view['equipment'])} components and {len(view['lines'])} connections in the modular gallery. Worksheet hashes current.")

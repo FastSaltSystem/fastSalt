@@ -1,28 +1,82 @@
-const fs=require('fs'),path=require('path'),crypto=require('crypto');
-const h=require('../hurmet_display.cjs').checkingEngine(require(process.env.HURMET_ENGINE));globalThis.temml=require(process.env.TEMML_ENGINE);
-const root=__dirname,file=path.join(root,'Normal coolant pressure profile - Hurmet.md');
-const results=JSON.parse(fs.readFileSync(path.join(root,'coolant-pressure-results.json'),'utf8'));
-function val(s,n){const m=s.match(new RegExp('¢(?:\\?\\?|%%)` '+n+' = (?:(?!`).)*?〔([^〕]+)〕','s'));if(!m)throw Error('Missing '+n);return Number(m[1].replaceAll(',',''));}
-async function calc(s){const out=await h.updateAndSave(s);const html=await h.hurmet2html(out);if(html.includes('Error.')||out.includes('NaN'))throw Error('Hurmet evaluation error');return out;}
-function near(a,b,n){if(!Number.isFinite(a)||Math.abs(a-b)>Math.max(1e-7,3e-6*Math.abs(b)))throw Error(`${n}: ${a} != ${b}`);}
-function input(s,n,x){const pattern=new RegExp('¢` '+n+' = [^`]+`');if(!pattern.test(s))throw Error('Missing input '+n);return s.replace(pattern,'¢` '+n+' = '+x+' `');}
-(async()=>{
- const source=fs.readFileSync(file,'utf8'),first=await calc(source),saved=await calc(first);
- for(const [n,v] of Object.entries(results.hurmet_checks)){near(val(saved,n),v,n);near(val(saved,n),val(first,n),'reopen '+n);}
- const names=['SGIn','SGOut','Suction','Discharge','ReactorIn','Bottom','ReactorOut'];
- const lower=await calc(input(saved,'TopPressure','50000 Pa'));
- for(const c of ['Base','Low','High'])for(const n of names)near(val(lower,c+n),val(saved,c+n)-.5,'reference shift '+c+n);
- const raised=await calc(input(saved,'TopZ','18 m'));
- for(const n of names)near(val(raised,'Base'+n),val(saved,'Base'+n)+val(saved,'Gradient'),'reference elevation '+n);
- const i=results.inputs;
- const z={SGIn:'SGInZ',SGOut:'SGOutZ',Suction:'SuctionZ',Discharge:'DischargeZ',ReactorIn:'ReactorInZ',Bottom:'BottomZ',ReactorOut:'ReactorOutZ'};
- for(const rho of [1611.2405,1656.3245]){
-  const changed=await calc(input(saved,'Density',rho+' kg/m3'));
-  for(const n of names)near(val(changed,'Base'+n),val(saved,'Base'+n)+(rho-i.Density.value)*i.Gravity.value*(i.TopZ.value-i[z[n]].value)/1e5,'hydrostatic density '+n);
-  near(val(changed,'BasePumpRise'),val(saved,'BasePumpRise'),'density screen leaves imported losses fixed');
- }
- for(const c of ['Base','Low','High'])near(val(saved,c+'ClosureError'),0,'loop closure '+c);
- fs.writeFileSync(file,await h.forDisplay(saved));const preview=path.join(root,'outputs','coolant-pressure');fs.mkdirSync(preview,{recursive:true});fs.writeFileSync(path.join(preview,'coolant-pressure.html'),await h.hurmet2html(saved));
- const report={passed:true,revision:'itemized',numerical_comparisons:Object.keys(results.hurmet_checks).length,checks:['independent pressure balances','save/reopen','three case loop closures','reference pressure shift','reference elevation shift','uniform-density hydrostatic sensitivities'],engine_sha256:crypto.createHash('sha256').update(fs.readFileSync(process.env.HURMET_ENGINE)).digest('hex')};
- fs.writeFileSync(path.join(root,'coolant-pressure-hurmet-checks.json'),JSON.stringify(report,null,2)+'\n');console.log(report);
-})().catch(e=>{console.error(e);process.exit(1)});
+// Check the entire gallery profile before refreshing any published worksheet.
+const fs = require('fs'), path = require('path'), crypto = require('crypto')
+const {pathToFileURL} = require('url')
+const root = __dirname, out = path.join(root,'outputs','coolant-pressure')
+const runtime = process.env.HURMET_RUNTIME || path.dirname(process.env.HURMET_ENGINE || '')
+if (!process.env.HURMET_RUNTIME && !process.env.HURMET_ENGINE)
+  throw Error('Set HURMET_RUNTIME to the directory with hurmet.cjs and temml.mjs')
+const engine = process.env.HURMET_ENGINE || path.join(runtime,'hurmet.cjs')
+const h = require('../hurmet_display.cjs').checkingEngine(require(engine))
+const read = file => fs.readFileSync(path.join(out,file),'utf8')
+const file = 'Normal coolant pressure profile - Hurmet.md'
+const resultFile = 'coolant-pressure-results.json'
+const results = JSON.parse(read(resultFile))
+const sha = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')
+
+function values(text) {
+  const result = {}
+  for (const block of text.split('¢')) {
+    const match = block.match(/^%%`\s*(\w+)\s*=[^`]*?〔([^〕]+)〕/)
+    if (match) result[match[1]] = Number(match[2].replaceAll(',','').replace('−','-'))
+  }
+  return result
+}
+function near(x,y,key) {
+  if (!Number.isFinite(x) || !Number.isFinite(y) || Math.abs(x-y)>1e-7*Math.max(1,Math.abs(y)))
+    throw Error(key+' differs: '+x+' vs '+y)
+}
+function change(source, key, value) {
+  const re = new RegExp('¢` '+key+' = [^`]+`')
+  if (!re.test(source)) throw Error('Missing input '+key)
+  return source.replace(re,'¢` '+key+' = '+value+' `')
+}
+async function run(){
+  globalThis.temml = process.env.TEMML_ENGINE ? require(process.env.TEMML_ENGINE)
+    : (await import(pathToFileURL(path.join(runtime,'temml.mjs')).href)).default
+  for (const [name,hash] of Object.entries(results.sources)) {
+    if (sha(path.resolve(root,'../..',name))!==hash) throw Error('Stale source '+name)
+  }
+  const refs = results.hurmet_checks
+  let text = read(file)
+  for (let pass=0; pass<2; pass++) {
+    text = await h.updateAndSave(text)
+    const calc = values(text)
+    near(Object.keys(calc).length,Object.keys(refs).length,'result count')
+    for (const [key,x] of Object.entries(refs)) near(calc[key],x,key)
+  }
+  const lower = values(await h.updateAndSave(change(text,'TopPressure','0.5 bar')))
+  const raised = values(await h.updateAndSave(change(text,'TopZ',(results.elevations_m.TopZ+1)+' m')))
+  const changed = values(await h.updateAndSave(change(text,'PumpEfficiency','0.75')))
+  for (const k of 'ABC') {
+    near(refs['ReturnTop'+k], results.top_pressure_kPa_g/100, 'closure '+k)
+    for (const tag of ['SGOut','Suction'+k,'Discharge'+k,'ReactorIn'+k,'Bottom'+k,'ReactorOut'+k,'SGIn'+k,'ReturnTop'+k])
+      near(lower[tag], refs[tag]+.5-results.top_pressure_kPa_g/100, 'bias '+tag)
+    near(raised['Suction'+k],refs['Suction'+k]+refs.ColdGradient/100,'datum '+k)
+    near(changed['Input'+k],refs['Input'+k]*results.pump_efficiency/.75,'power '+k)
+    near(changed['Discharge'+k],refs['Discharge'+k],'fixed pressure '+k)
+  }
+  near(lower.TotalInput,refs.TotalInput,'fixed power')
+  const display = async text => (await h.forDisplay(text)).replace(/^saveDate: .*$/m,'saveDate: '+results.date)
+  const saved = await display(text)
+  const page = await h.hurmet2html(saved)
+  if (await display(saved)!==saved || /NaN|Error\.|<merror|\?\?/.test(saved+page)
+      || !saved.includes('format = "h3"')) throw Error('Check display or save/reopen')
+  const report = {passed:true,revision:results.revision,numerical_comparisons:Object.keys(refs).length,
+    checks:['two high-precision passes','compact save/reopen','three circuits and three loss cases',
+            'gas bias shift','crossover elevation shift','efficiency sensitivity'],engine_sha256:sha(engine)}
+  const rows = Object.entries(results.cases.Nominal.circuits).map(([k,c],i) => {
+    const p=c.pressures_bar_g
+    const cells=[c.rise_kPa.toFixed(1),c.head_m.toFixed(2),p.Suction.toFixed(3),p.Discharge.toFixed(3),
+                 c.shaft_kW.toFixed(1),c.electrical_kW.toFixed(1)]
+    return '<tr><th>P-'+(101+i)+' · '+k+'</th>'+cells.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+  }).join('')
+  const table = '<div style="overflow:auto"><table><tr><th>Pump</th><th>Rise (kPa)</th><th>Head (m)</th><th>Suction (bar g)</th><th>Discharge (bar g)</th><th>Shaft (kW)</th><th>Input (kW)</th></tr>'+rows+'</table></div>'
+  const summary = '<p><b>'+refs.TotalInput.toFixed(2)+' MW electrical</b> across three pumps. The mean bottom-plenum pressure is '+refs.MeanBottom.toFixed(2)+' bar(g) at the assumed '+results.top_pressure_kPa_g/100+' bar(g) crossover reference.</p>'
+  const preview = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coolant pressure · Modular gallery</title><style>body{max-width:850px;margin:32px auto;padding:0 5%;color:#17334c;font:17px/1.5 system-ui,sans-serif}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:7px;text-align:right;border-bottom:1px solid #b7ced6}th{background:#eaf4f4}h2{border-top:2px solid #10766b;padding-top:.8em}a{color:#06645e}.hurmet-calc{display:block;overflow-x:auto;padding:.2em 0}p:has(.hurmet-calc){margin:.4em 0}</style><a href="pump/index.html">Pump duty and loss breakdown</a>'+page.replace('</h1>','</h1>'+summary+table)
+  fs.writeFileSync(path.join(out,'coolant-pressure.html'),preview)
+  fs.writeFileSync(path.join(root,file), saved)
+  fs.copyFileSync(path.join(out,resultFile),path.join(root,resultFile))
+  fs.writeFileSync(path.join(root,'coolant-pressure-hurmet-checks.json'),JSON.stringify(report,null,2)+'\n')
+  console.log(report)
+}
+run().catch(error=>{console.error(error);process.exitCode=1})

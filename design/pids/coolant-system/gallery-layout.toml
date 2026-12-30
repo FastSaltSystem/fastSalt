@@ -1,6 +1,5 @@
 # P&ID layout; engineering data and operating states are in coolant-gallery.toml.
 schema_version = 1
-base_layout = "layout.toml"
 
 [page]
 width = 1200
@@ -93,7 +92,7 @@ args = [108, 421, "to downcomer", 12, "#147689", false, "middle"]
 
 [[sheets.elements]]
 kind = "text"
-args = [108, 441, "", 12, "#173345", false, "middle"]
+args = [108, 441, "${equipment.R-101.bottom_pressure_bar_g:.2f} bar(g) mean", 11, "#173345", true, "middle"]
 
 [[sheets.elements]]
 kind = "text"
@@ -234,7 +233,7 @@ tag = "TT-101C"
 
 [[sheets.elements]]
 kind = "instrument"
-args = [451, 241, 451, 273]
+args = [440, 241, 440, 273]
 tag = "PT-101D"
 
 [[sheets.elements]]
@@ -248,11 +247,19 @@ args = [663, 290, "H-201", 11, "#147689", true, "middle"]
 
 [[sheets.elements]]
 kind = "text"
-args = [380, 182, "CIRCUIT  A", 12, "#546772", true, "start"]
+args = [337, 181, "CIRCUIT A    /    ${equipment.P-101.head_m:.2f} m", 12, "#173345", true, "start"]
 
 [[sheets.elements]]
 kind = "text"
-args = [380, 199, "${equipment.P-101.electrical_kw:.0f} kW electric", 11, "#546772", false, "start"]
+args = [337, 199, "${equipment.P-101.pressure_rise_kPa:.1f} kPa   /   ${equipment.P-101.electrical_kw:.0f} kW", 11, "#546772", false, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [440, 216, "${equipment.P-101.discharge_pressure_bar_g:.2f} bar(g)", 10, "#147689", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [616, 208, "${equipment.P-101.suction_pressure_bar_g:.2f} bar(g)", 10, "#147689", true, "middle"]
 
 [[sheets.elements]]
 kind = "line"
@@ -530,7 +537,7 @@ tag = "TT-102C"
 
 [[sheets.elements]]
 kind = "instrument"
-args = [451, 425, 451, 457]
+args = [440, 425, 440, 457]
 tag = "PT-102D"
 
 [[sheets.elements]]
@@ -544,11 +551,19 @@ args = [663, 474, "H-202", 11, "#147689", true, "middle"]
 
 [[sheets.elements]]
 kind = "text"
-args = [380, 366, "CIRCUIT  B", 12, "#546772", true, "start"]
+args = [337, 365, "CIRCUIT B    /    ${equipment.P-102.head_m:.2f} m", 12, "#173345", true, "start"]
 
 [[sheets.elements]]
 kind = "text"
-args = [380, 383, "${equipment.P-102.electrical_kw:.0f} kW electric", 11, "#546772", false, "start"]
+args = [337, 383, "${equipment.P-102.pressure_rise_kPa:.1f} kPa   /   ${equipment.P-102.electrical_kw:.0f} kW", 11, "#546772", false, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [440, 400, "${equipment.P-102.discharge_pressure_bar_g:.2f} bar(g)", 10, "#147689", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [616, 392, "${equipment.P-102.suction_pressure_bar_g:.2f} bar(g)", 10, "#147689", true, "middle"]
 
 [[sheets.elements]]
 kind = "line"
@@ -826,7 +841,7 @@ tag = "TT-103C"
 
 [[sheets.elements]]
 kind = "instrument"
-args = [451, 609, 451, 641]
+args = [440, 609, 440, 641]
 tag = "PT-103D"
 
 [[sheets.elements]]
@@ -840,11 +855,19 @@ args = [663, 658, "H-203", 11, "#147689", true, "middle"]
 
 [[sheets.elements]]
 kind = "text"
-args = [380, 550, "CIRCUIT  C", 12, "#546772", true, "start"]
+args = [337, 549, "CIRCUIT C    /    ${equipment.P-103.head_m:.2f} m", 12, "#173345", true, "start"]
 
 [[sheets.elements]]
 kind = "text"
-args = [380, 567, "${equipment.P-103.electrical_kw:.0f} kW electric", 11, "#546772", false, "start"]
+args = [337, 567, "${equipment.P-103.pressure_rise_kPa:.1f} kPa   /   ${equipment.P-103.electrical_kw:.0f} kW", 11, "#546772", false, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [440, 584, "${equipment.P-103.discharge_pressure_bar_g:.2f} bar(g)", 10, "#147689", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [616, 576, "${equipment.P-103.suction_pressure_bar_g:.2f} bar(g)", 10, "#147689", true, "middle"]
 
 [[sheets.elements]]
 kind = "line"
@@ -1022,15 +1045,421 @@ args = [48, 740, "Mains and headers   ${lines.L-101.bore_mm:g} mm ID      /     
 
 [[sheets.elements]]
 kind = "text"
-args = [48, 761, "Normal flow   ${basis.total_mass_flow_kg_s:g} kg/s total      /      Mean pump rise   ${basis.pump_rise_kPa:.1f} kPa      /      Three pump motors   ${basis.total_electric_MW:.2f} MW electrical input", 12, "#173345", false, "start"]
+args = [48, 761, "Normal flow   ${basis.total_mass_flow_kg_s:g} kg/s total      /      Mean rise   ${basis.pump_rise_kPa:.1f} kPa   /   ${basis.mean_head_m:.2f} m of salt      /      Mean shaft   ${basis.shaft_MW:.3f} MW per pump      /      Three drives   ${basis.total_electric_MW:.2f} MW electrical", 12, "#173345", false, "start"]
 
 [[sheets.elements]]
 kind = "text"
-args = [48, 780, "Equal heat duty and flow split assumed. A1 through C2 identify units in the Blender gallery. Steam and feedwater arrows mark the power-cycle interface.", 11, "#546772", false, "start"]
+args = [48, 780, "Circuit kW shows electrical input. Port pressures allow for the ${basis.port_lift_m:.2f} m rise through each pump. Equal flow split and ${equipment.SG-101A.gas_top_pressure_bar_g:g} bar(g) at the SG crossovers assumed.", 11, "#546772", false, "start"]
 
 [[sheets]]
 number = 2
-inherit = true
+title = "Coolant storage, transfer and review points"
+subtitle = "Common low-point tee; pressure gas empties TK-401 and then sweeps L-403 back to coolant preparation."
+
+[sheets.ports]
+"R-101.bottom" = [260, 208]
+"P-401.reactor_side" = [608, 316]
+"P-401.storage_side" = [652, 316]
+"TK-401.bottom" = [997, 400]
+"B-401.salt_transfer" = [335, 442]
+"J-401.pump" = [815, 491]
+"J-401.preparation" = [815, 491]
+"J-401.tank" = [815, 491]
+
+[[sheets.elements]]
+kind = "rect"
+args = [35, 165, 225, 90]
+style = {fill = "#edf3f6"}
+
+[[sheets.elements]]
+kind = "text"
+args = [52, 190, "A / TO / FROM R-101 BOTTOM", 13]
+style = {weight = true}
+
+[[sheets.elements]]
+kind = "text"
+args = [52, 213, "Continuation from sheet 1", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [52, 235, "Drain to storage / refill reactor", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "route"
+args = [[[260, 208], [550, 208], [550, 316], [608, 316]], "#274453", 2.7]
+line = "L-401"
+segment = 0
+style = {}
+
+[[sheets.elements]]
+kind = "arrow"
+args = [410, 208]
+line = "L-401"
+style = {}
+
+[[sheets.elements]]
+kind = "arrow"
+args = [550, 299, "down"]
+line = "L-401"
+style = {}
+
+[[sheets.elements]]
+kind = "valve"
+args = [322, 208]
+tag = "V-401"
+style = {}
+
+[[sheets.elements]]
+kind = "instrument"
+args = [450, 161, 450, 208]
+tag = "TT-401"
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [588, 223, "L-401", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [588, 243, "Heated + insulated", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "arrow"
+args = [595, 316]
+line = "L-401"
+style = {}
+
+[[sheets.elements]]
+kind = "pump"
+args = [630, 316]
+tag = "P-401"
+style = {}
+
+[[sheets.elements]]
+kind = "route"
+args = [[[652, 316], [815, 316], [815, 491]], "#274453", 2.7]
+line = "L-402"
+segment = 0
+style = {}
+
+[[sheets.elements]]
+kind = "arrow"
+args = [770, 316]
+line = "L-402"
+style = {}
+
+[[sheets.elements]]
+kind = "arrow"
+args = [815, 458, "down"]
+line = "L-402"
+style = {}
+
+[[sheets.elements]]
+kind = "valve"
+args = [740, 316]
+tag = "V-402"
+style = {}
+
+[[sheets.elements]]
+kind = "instrument"
+args = [691, 269, 691, 316]
+tag = "PT-401D"
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [717, 375, "L-402", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [502, 426, "P-401: reversible positive-displacement pump.", 11, "#546772"]
+style = {}
+
+[[sheets.elements]]
+kind = "rect"
+args = [875, 175, 245, 225]
+style = {fill = "#edf3f6"}
+
+[[sheets.elements]]
+kind = "text"
+args = [997, 208, "${equipment.TK-401.tag}", 19]
+style = {weight = true, anchor = "middle"}
+
+[[sheets.elements]]
+kind = "text"
+args = [997, 234, "Coolant storage", 16]
+style = {weight = true, anchor = "middle"}
+
+[[sheets.elements]]
+kind = "text"
+args = [997, 270, "Insulated tank", 12]
+style = {anchor = "middle"}
+
+[[sheets.elements]]
+kind = "text"
+args = [997, 294, "${equipment.TK-401.radial_insulation_mm:g} mm visual allowance", 11]
+style = {anchor = "middle"}
+
+[[sheets.elements]]
+kind = "text"
+args = [997, 321, "Single bottom branch to J-401", 11]
+style = {anchor = "middle"}
+
+[[sheets.elements]]
+kind = "text"
+args = [997, 343, "Tank duty / usable inventory", 11]
+style = {anchor = "middle"}
+
+[[sheets.elements]]
+kind = "text"
+args = [997, 360, "to be established", 11]
+style = {anchor = "middle"}
+
+[[sheets.elements]]
+kind = "instrument"
+args = [1145, 210, 1120, 240]
+tag = "LT-401"
+style = {}
+
+[[sheets.elements]]
+kind = "instrument"
+args = [1145, 316, 1120, 340]
+tag = "TT-402"
+style = {}
+
+[[sheets.elements]]
+kind = "instrument"
+args = [1000, 139, 1000, 175]
+tag = "PT-402"
+style = {}
+
+[[sheets.elements]]
+kind = "rect"
+args = [35, 385, 300, 79]
+style = {fill = "#edf3f6"}
+
+[[sheets.elements]]
+kind = "text"
+args = [51, 409, "B / COOLANT SALT PREPARATION", 12]
+style = {weight = true}
+
+[[sheets.elements]]
+kind = "text"
+args = [51, 431, "Through shared building service duct", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [51, 450, "Salt supply / return and gas sweep", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "route"
+args = [[[335, 442], [395, 442], [395, 491], [815, 491]], "#274453", 2.7]
+line = "L-403"
+segment = 0
+style = {}
+
+[[sheets.elements]]
+kind = "arrow"
+args = [690, 491]
+line = "L-403"
+style = {}
+
+[[sheets.elements]]
+kind = "valve"
+args = [460, 491]
+tag = "V-403"
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [600, 479, "L-403 | heated salt supply / return", 12]
+style = {anchor = "middle"}
+
+[[sheets.elements]]
+kind = "text"
+args = [35, 291, "L-401/402/403: ${lines.L-401.od_mm:g} mm OD", 14]
+style = {weight = true}
+
+[[sheets.elements]]
+kind = "text"
+args = [35, 315, "${lines.L-401.radial_insulation_mm:g} mm radial insulation: provisional layout allowance.", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [35, 336, "Pump duty, construction and thermal design remain open.", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "rect"
+args = [35, 533, 550, 116]
+style = {fill = "#edf3f6", stroke = "#edf3f6"}
+
+[[sheets.elements]]
+kind = "text"
+args = [47, 555, "DRAWING CONVENTIONS", 13]
+style = {weight = true}
+
+[[sheets.elements]]
+kind = "text"
+args = [47, 577, "Solid pipes: established process connections; arrows show intended flow.", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [47, 594, "Red / blue = hot / return salt; dark = service salt; green = coolant gas.", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [47, 611, "Amber valves and instrument bubbles: proposals for review.", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [47, 628, "Dashed lines: measurement association, not impulse or signal lines.", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "rect"
+args = [610, 533, 555, 116]
+style = {fill = "#edf3f6", stroke = "#edf3f6"}
+
+[[sheets.elements]]
+kind = "text"
+args = [622, 555, "TAG KEY / PROPOSAL LIMITS", 13]
+style = {weight = true}
+
+[[sheets.elements]]
+kind = "text"
+args = [622, 577, "TT temperature; PT pressure; FT flow; LT level (measurement intent).", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [622, 594, "V = isolation valve; type, actuation and fail position unselected.", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [622, 611, "R reactor; SG steam generator; P pump; TK storage; L process line.", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [622, 628, "Pressure-control intent: sheet 3; settings and protection unresolved.", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "rect"
+args = [35, 666, 550, 116]
+style = {fill = "#edf3f6", stroke = "#edf3f6"}
+
+[[sheets.elements]]
+kind = "text"
+args = [47, 688, "OPEN: OPERATING AND MAINTENANCE STATES", 13]
+style = {weight = true}
+
+[[sheets.elements]]
+kind = "text"
+args = [47, 710, "Reactor / SG drainage via P-401; tank / L-403 blowdown via G-402.", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [47, 727, "Establish inventory, tank freeboard, gas space and expansion provision.", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [47, 744, "Coolant-gas connections: sheet 3; agreed states: sheet 4.", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [47, 761, "Check pump suction conditions and shared-plenum flow distribution.", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "rect"
+args = [610, 666, 555, 116]
+style = {fill = "#edf3f6", stroke = "#edf3f6"}
+
+[[sheets.elements]]
+kind = "text"
+args = [622, 688, "OPEN: PRESSURE BOUNDARIES AND PROTECTION", 13]
+style = {weight = true}
+
+[[sheets.elements]]
+kind = "text"
+args = [622, 710, "Establish pressure profile; 1 MPa(g) is only a wall-screening case.", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [622, 727, "Steam leaks to SG air side by design; resolve air-side response.", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [622, 744, "Define vent / relief destinations and trapped-salt thermal protection.", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [622, 761, "Review proposed isolation, measurement technology and remote access.", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "route"
+args = [[[815, 491], [997, 491], [997, 400]], "#274453", 2.7]
+line = "L-404"
+segment = 0
+style = {}
+
+[[sheets.elements]]
+kind = "arrow"
+args = [907, 491]
+line = "L-404"
+style = {}
+
+[[sheets.elements]]
+kind = "arrow"
+args = [997, 431, "up"]
+line = "L-404"
+style = {}
+
+[[sheets.elements]]
+kind = "circle"
+args = [815, 491, 4]
+style = {fill = "#274453"}
+
+[[sheets.elements]]
+kind = "text"
+args = [832, 519, "J-401 / common low-point tee", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [1008, 447, "L-404", 11]
+style = {}
+
+[[sheets.elements]]
+kind = "line"
+args = [[[1075, 175], [1075, 143], [1145, 143]], "#50745e", 2]
+style = {}
+
+[[sheets.elements]]
+kind = "text"
+args = [1105, 132, "G-402 / sheet 3", 9]
+style = {anchor = "middle"}
 
 [[sheets]]
 number = 3
@@ -1647,7 +2076,7 @@ args = [915, 330, "N-603 supplies nitrogen (sheet 6)", 11]
 
 [[sheets.elements]]
 kind = "text"
-args = [915, 357, "SG target ~1 bar(g); band TBD", 11]
+args = [915, 357, "SG target ~${equipment.SG-101A.gas_top_pressure_bar_g:g} bar(g); band TBD", 11]
 
 [[sheets.elements]]
 kind = "text"

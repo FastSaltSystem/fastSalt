@@ -1,13 +1,13 @@
 """Checks for edit mistakes that could make the drawing disagree with its data."""
-import copy, csv, tempfile, unittest
+import copy, csv, json, tempfile, unittest
 from xml.etree import ElementTree
 from pathlib import Path
 import build
 
 class ModelWorkflowTests(unittest.TestCase):
     def setUp(self):
-        self.model=build.load(build.ROOT/'coolant-system.toml')
-        self.layout=build.load(build.ROOT/'layout.toml')
+        self.model=build.load(build.ROOT/'coolant-gallery.toml')
+        self.layout=build.load(build.ROOT/'gallery-layout.toml')
 
     def test_return_cannot_join_clean_nitrogen(self):
         self.model['lines']['G-403']['to']='B-602.nitrogen_makeup'
@@ -62,7 +62,7 @@ class ModelWorkflowTests(unittest.TestCase):
             self.assertEqual(rows['L-102']['temperature_C'],'616.85')
 
     def test_relief_is_dedicated_and_sizing_is_unresolved(self):
-        for i in (101,102,103):
+        for i in (str(n)+x for n in (101,102,103) for x in 'AB'):
             line=self.model['lines'][f'L-{i}R']
             self.assertEqual(line['from'],f'SG-{i}.relief_high')
             self.assertNotEqual(line['from'],self.model['lines'][f'L-{i}G']['from'])
@@ -71,24 +71,24 @@ class ModelWorkflowTests(unittest.TestCase):
         build.validate(self.model,self.layout)
 
     def test_relief_cannot_use_normal_gas_port(self):
-        self.model['lines']['L-101R']['from']='SG-101.gas_top'
+        self.model['lines']['L-101AR']['from']='SG-101A.gas_top'
         with self.assertRaisesRegex(build.ModelError,'dedicated high SG port'):build.validate(self.model,self.layout)
 
     def test_relief_cannot_be_isolated_by_gas_valve(self):
-        self.model['valves']['V-101G']['line']='L-101R'
+        self.model['valves']['V-101AG']['line']='L-101AR'
         with self.assertRaisesRegex(build.ModelError,'isolation valve'):build.validate(self.model,self.layout)
 
     def test_relief_symbol_cannot_disappear(self):
-        self.layout['sheets'][4]['elements']=[e for e in self.layout['sheets'][4]['elements'] if e.get('tag')!='RD-101']
+        self.layout['sheets'][4]['elements']=[e for e in self.layout['sheets'][4]['elements'] if e.get('tag')!='RD-101A']
         with self.assertRaisesRegex(build.ModelError,'Missing or extra drawn relief_devices'):build.validate(self.model,self.layout)
 
     def test_unknown_port_rejected(self):
-        self.model['lines']['L-101']['to']='SG-101.nonexistent'
+        self.model['lines']['L-101']['to']='SG-101A.nonexistent'
         with self.assertRaisesRegex(build.ModelError,'unknown endpoint'):build.validate(self.model,self.layout)
 
     def test_valid_rewire_requires_layout_change(self):
-        self.model['lines']['L-101']['to']='SG-102.salt_inlet'
-        with self.assertRaisesRegex(build.ModelError,'route endpoints'):build.validate(self.model,self.layout)
+        self.model['lines']['L-101']['to']='H-102.main'
+        with self.assertRaisesRegex(build.ModelError,'incorrect gallery path'):build.validate(self.model,self.layout)
 
     def test_measurement_reassignment_requires_correct_tap(self):
         self.model['instruments']['TT-101H']['on']='L-102'
@@ -136,8 +136,12 @@ class GalleryTests(unittest.TestCase):
         counts=build.validate(m,self.layout)
         self.assertEqual(counts,dict(equipment=30,lines=56,instruments=38,valves=22,
                                      relief_devices=6,route_segments=59))
-        self.assertAlmostEqual(m['basis']['total_electric_MW'],2.3244537144)
-        self.assertAlmostEqual(m['basis']['pump_rise_kPa'],159.82141615)
+        profile = json.loads((build.ROOT.parents[2]/'calculations/reactor/coolant-pressure-results.json').read_text())
+        nominal = profile['cases']['Nominal']
+        self.assertAlmostEqual(m['basis']['total_electric_MW'],nominal['total_electrical_MW'])
+        self.assertAlmostEqual(m['basis']['total_electric_MW'],3.11708038)
+        self.assertAlmostEqual(m['basis']['mean_head_m'],13.19522553)
+        self.assertAlmostEqual(m['basis']['pump_rise_kPa'],214.31969046)
         with tempfile.TemporaryDirectory() as tmp:
             out=Path(tmp)
             build.render(m,self.layout,out)
@@ -147,7 +151,19 @@ class GalleryTests(unittest.TestCase):
             for k,letter in enumerate('ABC',1):
                 pump=equipment[f'P-10{k}']
                 self.assertEqual(pump['gallery_id'],'P-'+letter)
-                self.assertEqual(pump['suction_pressure_bar_g'],'')
+                loop = nominal['circuits'][letter]
+                for key, expected in [('head_m',loop['head_m']),
+                                      ('pressure_rise_pa',loop['rise_kPa']*1000),
+                                      ('shaft_kw',loop['shaft_kW']),
+                                      ('electrical_kw',loop['electrical_kW']),
+                                      ('suction_pressure_bar_g',loop['pressures_bar_g']['Suction']),
+                                      ('discharge_pressure_bar_g',loop['pressures_bar_g']['Discharge'])]:
+                    self.assertAlmostEqual(float(pump[key]),expected)
+                self.assertIn(f"{loop['rise_kPa']:.1f} kPa",pages[1])
+                self.assertIn(f"{loop['electrical_kW']:.0f} kW",pages[1])
+                self.assertIn(f"{loop['head_m']:.2f} m",pages[1])
+                for station in ['Suction','Discharge']:
+                    self.assertIn(f"{loop['pressures_bar_g'][station]:.2f} bar(g)",pages[1])
                 self.assertEqual(m['lines'][f'L-20{k}']['via'],[f'P-10{k}'])
                 for j,x in enumerate('AB',1):
                     n=f'10{k}{x}'
@@ -164,7 +180,23 @@ class GalleryTests(unittest.TestCase):
                                       (7,['PT-'+n+'G','LT-'+n+'G','RD-'+n])]:
                         for tag in tags:self.assertIn(tag,pages[page])
             self.assertIn('All six SG gas valves',pages[4])
-            self.assertIn('2.32 MW',pages[1])
+            self.assertIn('3.12 MW',pages[1])
+            self.assertIn('214.3 kPa',pages[1])
+            bottom = sum(v['pressures_bar_g']['Bottom'] for v in nominal['circuits'].values())/3
+            self.assertAlmostEqual(float(equipment['R-101']['bottom_pressure_bar_g']),bottom)
+            self.assertIn(f'{bottom:.2f} bar(g) mean',pages[1])
+
+    def test_gallery_requires_elevation_corrected_port_pressures(self):
+        model = build.shared_coolant.read()
+        circuit = model['gallery']['circuits']['101']
+        circuit['discharge_pressure_bar_g'] = circuit['suction_pressure_bar_g']+circuit['pump_rise_Pa']/1e5
+        with self.assertRaisesRegex(ValueError, 'port pressures'):
+            build.shared_coolant.pid_projection(model)
+
+    def test_pressure_reference_must_agree_with_sheet_three(self):
+        self.model['gas_pressure_control']['bias_pressure_Pa'] = 50000
+        with self.assertRaisesRegex(build.ModelError, 'gas bias'):
+            build.validate(self.model,self.layout)
 
     def test_pump_seal_routes_and_references(self):
         build.validate(self.model, self.layout)
@@ -272,14 +304,21 @@ class GalleryTests(unittest.TestCase):
         with self.assertRaisesRegex(build.ModelError,'incorrect gas or relief'):
             build.validate(self.model,self.layout)
 
-    def test_six_valves_match_original_modes(self):
-        original=build.load(build.ROOT/'coolant-system.toml')
-        for state,row in original['operating_states'].items():
-            new=self.model['operating_states'][state]
-            self.assertEqual(row['pump_P401'],new['pump_P401'])
-            for k,v in row['valves'].items():
-                if k.startswith('V-10'):
-                    for x in 'AB':self.assertEqual(new['valves'][k[:-1]+x+'G'],v)
-                else:self.assertEqual(new['valves'][k],v)
+    def test_storage_modes_and_six_generator_valves(self):
+        modes = self.model['operating_states']
+        expected = {
+            'normal': ('stopped','closed','closed','closed','open','closed'),
+            'drain': ('reactor to storage','open','open','closed','open','open'),
+            'refill': ('storage to reactor','open','open','closed','open','open'),
+            'tank_empty': ('stopped','closed','closed','open','closed','open'),
+        }
+        expected.update(expansion=expected['drain'], contraction=expected['refill'],
+                        gas_sweep=expected['tank_empty'])
+        self.assertEqual(set(modes),set(expected))
+        for key,(pump,inlet,transfer,prep,gas,tank) in expected.items():
+            valves = {'V-401':inlet,'V-402':transfer,'V-403':prep,'V-402G':tank}
+            valves.update({f'V-{i}{x}G':gas for i in (101,102,103) for x in 'AB'})
+            self.assertEqual(modes[key]['pump_P401'],pump,key)
+            self.assertEqual(modes[key]['valves'],valves,key)
 
 if __name__=='__main__':unittest.main()

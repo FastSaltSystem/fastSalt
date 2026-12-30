@@ -5,8 +5,8 @@ schema_version = 2
 id = "CS"
 name = "WISTR main coolant circulation"
 active_case = "normal"
-status = "Preliminary normal hydraulic basis updated under D-063 with counterSG geometry; equipment envelopes retained"
-scope = "Three main legs only. Storage/transfer, instruments and valves remain in the P&ID source."
+status = "D-091. Three circuits serving six modular counterflow generators."
+scope = "SG-101 through SG-103 identify circuit pairs. Each expands into units A and B between two headers. Storage/transfer, instruments and valves remain in the P&ID source."
 
 [sources.motor_envelope]
 path = "calculations/steam-generator/Coolant pump estimate - Hurmet.md"
@@ -24,60 +24,35 @@ sha256 = "bc16a73b29c2a4e1aee974537264e3404ec3334bfc822c29b6c3c7387fe33945"
 role = "Explicitly adopted worksheet values; not automatic Hurmet evaluation"
 
 [sources.generator]
-path = "calculations/steam-generator/sources/counterSG.xlsx"
-sha256 = "2c2bd8716c8bcbb9cbb7790d8d52509bbc4c99c7046f01be323e56c0faeead53"
-role = "D-063 explicitly adopted preliminary results; reviewed source revision"
-
-
-[sources.pump]
-path = "calculations/steam-generator/Itemized coolant pump estimate - Hurmet.md"
-sha256 = "9b3593efaec1c754c2954ee73583590b744f1e1d907e63ee839a8d5a9d643ec1"
-role = "D-063 explicitly adopted preliminary results; reviewed source revision"
+path = "calculations/steam-generator/counterflow/Counterflow sizing - Hurmet.md"
+sha256 = "1dc27961b5b3448167f3b2f366fcba2b0cec000f4f23e4c2c195b4f445f166e6"
+role = "Counterflow generator thermal target per unit"
 
 [sources.core]
 path = "calculations/reactor/Core coolant pressure loss - Hurmet.md"
 sha256 = "71cd922cc723113c844c6e31ea4abcc0b2a4b04eea77f9e54b02152935fb4292"
 role = "D-061 explicitly adopted preliminary results; no automatic worksheet evaluation"
 
-[sources.pressure]
-path = "calculations/reactor/Normal coolant pressure profile - Hurmet.md"
-sha256 = "5e27c4b45e4ccd178e31f0f6049c73ff21c7857b9def9e7cc04cedacc2a60d06"
-role = "D-063 explicitly adopted preliminary results; reviewed source revision"
-
 [cases.normal.total_mass_flow]
 value = 18500
 unit = "kg/s"
 source = "pump"
 status = "adopted_preliminary"
-locator = "TotalMassFlow"
+locator = "PlantFlow"
 
 [cases.normal.mass_flow]
 value = 6166.666666666667
 unit = "kg/s"
 source = "pump"
 status = "adopted_preliminary"
-locator = "LegMassFlow; per leg"
+locator = "LoopMass per circuit"
 
 [cases.normal.cold_density]
-value = 1656.3245000000002
+value = 1656.245
 unit = "kg/m3"
 source = "pump"
 status = "adopted_preliminary"
 locator = "ColdDensity; pump inlet at 810 K"
-
-[cases.normal.generator_tube_friction]
-value = 70490.64449397153
-unit = "Pa"
-source = "pump"
-status = "adopted_preliminary"
-locator = "SGFriction; excludes ends and collectors"
-
-[cases.normal.pump_pressure_rise]
-value = 172162.1429805619
-unit = "Pa"
-source = "pump"
-status = "adopted_preliminary"
-locator = "PumpRise; full itemized loop; no blanket multiplier"
 
 [cases.normal.core_height]
 value = 3.4
@@ -87,11 +62,11 @@ status = "adopted_preliminary"
 locator = "CoreLength; owner correction of UM typo"
 
 [cases.normal.core_pressure_drop]
-value = 62713.56607891116
+value = 62816.926969712
 unit = "Pa"
-source = "core"
+source = "pump"
 status = "adopted_preliminary"
-locator = "TotalLoss; active core, reflectors and end losses"
+locator = "CoreLoss including reflector extensions and end losses"
 
 [cases.normal.pump_efficiency]
 value = 0.8
@@ -119,49 +94,35 @@ value = 890.0
 unit = "K"
 source = "pump"
 status = "adopted_preliminary"
-locator = "HotTemperature"
+locator = "HotTemp"
 
 [cases.normal.cold_temperature]
 value = 810.0
 unit = "K"
 source = "pump"
 status = "adopted_preliminary"
-locator = "ColdTemperature"
+locator = "ColdTemp"
 
 [cases.normal.gas_top_pressure]
 value = 100000.0
 unit = "Pa_g"
 source = "pressure"
 status = "adopted_preliminary"
-locator = "TopPressure; 1 bar gauge at SG tops"
-
-[cases.normal.pump_suction_pressure]
-value = 224562.27051696135
-unit = "Pa_g"
-source = "pressure"
-status = "adopted_preliminary"
-locator = "BaseSuction; mean-density normal screen"
-
-[cases.normal.pump_discharge_pressure]
-value = 382304.6736592608
-unit = "Pa_g"
-source = "pressure"
-status = "adopted_preliminary"
-locator = "BaseDischarge; mean-density normal screen"
+locator = "TopPressure at the generator crossovers"
 
 [cases.normal.reactor_bottom_pressure]
-value = 425359.3632822734
+value = 490926.8596716308
 unit = "Pa_g"
 source = "pressure"
 status = "adopted_preliminary"
-locator = "BaseBottom; bottom-plenum midpoint"
+locator = "MeanBottom at bottom-plenum midpoint"
 
 [cases.normal.generator_duty]
-value = 500
+value = 250
 unit = "MW"
 source = "generator"
 status = "design_target"
-locator = "counter!AC2; 500 MW target; segmented workbook length verified, performance provisional"
+locator = "Duty per generator, two generators per circuit"
 
 [cases.normal.secondary_pressure]
 value = 24
@@ -228,7 +189,7 @@ parent = "CS"
 
 [components.SG-101]
 type = "heat_exchanger"
-name = "Steam generator 1"
+name = "Steam generator pair 1"
 ports = ["salt_inlet", "salt_outlet", "gas_top", "relief_high"]
 status = "Established concept; duty is a target"
 parent = "CS"
@@ -242,7 +203,7 @@ parent = "CS"
 
 [components.SG-102]
 type = "heat_exchanger"
-name = "Steam generator 2"
+name = "Steam generator pair 2"
 ports = ["salt_inlet", "salt_outlet", "gas_top", "relief_high"]
 status = "Established concept; duty is a target"
 parent = "CS"
@@ -256,7 +217,7 @@ parent = "CS"
 
 [components.SG-103]
 type = "heat_exchanger"
-name = "Steam generator 3"
+name = "Steam generator pair 3"
 ports = ["salt_inlet", "salt_outlet", "gas_top", "relief_high"]
 status = "Established concept; duty is a target"
 parent = "CS"
@@ -315,38 +276,56 @@ path = "calculations/steam-generator/Gallery branches - Hurmet.md"
 sha256 = "7e28791ebdf7008afef9b66f5da633effc5f131e2ce8ae3a73228721fc98557c"
 role = "Paired gallery only. Checked 28 December 2026."
 
-[sources.gallery_reflow]
-path = "calculations/steam-generator/Gallery reflow - Hurmet.md"
-sha256 = "0131e2067d4d76ef6417f479481e41acb71dd575e86581684652986ad8489b14"
-role = "Paired gallery only. Checked 28 December 2026."
+[sources.pump]
+path = "calculations/steam-generator/Modular coolant pumps - Hurmet.md"
+sha256 = "696236a212eb4666948ba7b29403b32036bfad35ca84972bb3bf3ace8b70537d"
+role = "D-091 modular gallery only. Normal operation, 30 December 2026."
+
+[sources.pressure]
+path = "calculations/reactor/Normal coolant pressure profile - Hurmet.md"
+sha256 = "e283432bc13da187ca3b6a832ecbc29b5ff566b772f3971adc278099dd636cd9"
+role = "D-091 modular gallery only. Normal operation, 30 December 2026."
+
+[sources.gallery_results]
+path = "calculations/reactor/coolant-pressure-results.json"
+sha256 = "e7c254e1669d937284d1fcaf7dab0a5cf303b8db8a41a15cfe4dd05eb6c53ca5"
+role = "D-091 modular gallery only. Normal operation, 30 December 2026."
 
 # Gallery variant. Each existing 500 MW circuit now serves two equal target loads.
 [gallery]
+# D-091. Locations above the reactor building floor. Pressure values are gauge.
+gravity_m_s2 = 9.80665
+suction_z_m = 4.97
+discharge_z_m = 5.87
 # Installed seal service connections in fastSaltModels, separate from salt.
 pump_gas_ports = ["seal_supply", "seal_return"]
-pump_model_commit = "FastSaltSystem/fastSaltModels@034019b"
+pump_model_commit = "FastSaltSystem/fastSaltModels@c2833be"
 branch_bore_mm = 1000
-cold_density_kg_m3 = 1656.245
-core_loss_kPa = 62.816926969712
-model_commit = "FastSaltSystem/fastSaltModels@5cae7a8"
+model_commit = "FastSaltSystem/fastSaltModels@64fcd9f"
 
 [gallery.circuits."101"]
 pair = "A"
 units = ["SG-101A", "SG-101B"]
 hot_header = "H-101"
 cold_header = "H-201"
-pump_rise_Pa = 160100.77379560412
+pump_rise_Pa = 214620.34012886675
+suction_pressure_bar_g = 2.2345306305872628
+discharge_pressure_bar_g = 4.234554096612681
 
 [gallery.circuits."102"]
 pair = "B"
 units = ["SG-102A", "SG-102B"]
 hot_header = "H-102"
 cold_header = "H-202"
-pump_rise_Pa = 159284.66863739566
+pump_rise_Pa = 213707.5606967285
+suction_pressure_bar_g = 2.2350767189725884
+discharge_pressure_bar_g = 4.225972390676624
 
 [gallery.circuits."103"]
 pair = "C"
 units = ["SG-103A", "SG-103B"]
 hot_header = "H-103"
 cold_header = "H-203"
-pump_rise_Pa = 160078.80602509272
+pump_rise_Pa = 214631.17055227095
+suction_pressure_bar_g = 2.233458423670438
+discharge_pressure_bar_g = 4.233590193929897
