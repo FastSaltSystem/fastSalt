@@ -2,7 +2,7 @@
 
 30 December 2026 · [Base model 5bd4b5b](https://github.com/FastSaltSystem/fastSaltModels/tree/5bd4b5b92e5f39a9117207b0d898a23ed434f711) · [Calculation baseline 13f804d](https://github.com/FastSaltSystem/fastSalt/tree/13f804d) · [Decision D-092](../decisions/index.md#d-092--installed-geometry-and-calculation-basis)
 
-**TK-401 still fits the calculated charge, with 11.6 m³ left.** [D-093](../decisions/index.md#d-093--generator-ends-and-reactor-covers) revises the insulation over the installed geometry. The tube restraints, local heat paths and lifting loads still need review. Earlier calculation studies and the dated review package retain their original assumptions.
+**TK-401 still fits the calculated charge, with 11.6 m³ left.** [D-093](../decisions/index.md#d-093--generator-ends-and-reactor-covers) revises the insulation over the installed geometry. The tube restraints, local heat paths and lifting loads still need review. The [December review package](../results/2026-12-30/README.md) summarizes this revision. Earlier studies retain their original assumptions.
 
 | Quantity | Previous calculation | Installed basis |
 |---|---:|---:|

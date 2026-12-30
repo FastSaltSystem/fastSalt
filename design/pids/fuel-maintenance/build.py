@@ -186,7 +186,7 @@ d.text(998,1013,high_point_source,15,bold=True)
 d.text(998,1037,'No separate high-point gas connection.',14)
 d.text(998,1060,'Sustained gas break unverified. See Sheet 4.',13,color=MUTED)
 d.text(42,1071,'US = ultrasonic sensor',11,color=MUTED)
-d.text(W-42,1071,'Tank cooling air on Sheet 2',11,anchor='end',color=MUTED)
+d.text(W-42,1071,'Tank cooling on Sheet 2',11,anchor='end',color=MUTED)
 d.footer()
 
 # Sheet 2: gas service train, removal/addition pumps and cooling-air interfaces.
@@ -243,12 +243,9 @@ for y,tag,label,leftref,rightref in [(740,E['add_pump'],'Add fuel displacement p
   d.text(200,y-18,'Fuel source / tie-in TBD',12);d.text(1160,y-18,'To R5/R6 storage (01)',12)
  else:
   d.text(200,y-18,'From R1/R2 core fuel line (01)',12);d.text(1160,y-18,'Removed fuel destination TBD',12)
-d.text(45,1033,'COOLING AIR',12,bold=True)
-d.line([(230,1028),(500,1028)],width=2);d.arrow(450,1028)
-d.text(240,1014,'Fresh-air connection',11)
-d.rect(500,1000,500,54);d.text(750,1023,'TK-FM-01 cooling enclosure',13,bold=True,anchor='middle');d.text(750,1043,'Common enclosure for storage regions A / B / C',11,anchor='middle')
-d.line([(1000,1028),(1420,1028)],width=2);d.arrow(1350,1028);d.text(1090,1014,'Exhaust-air connection',11)
-d.text(45,1072,'Air connections retained from reference; detailed dampers, cooling internals and external air-header tags remain TBD.',11,color=MUTED)
+d.text(45,1020,'TANK COOLING',13,bold=True)
+d.text(230,1020,M['tank_cooling']['layout'],14,bold=True)
+d.text(230,1045,M['tank_cooling']['review'],13,color=MUTED)
 d.footer()
 
 # Sheets 3 and 4 distinguish selector commands from inventory objectives.

@@ -1,5 +1,9 @@
 # Calculations
 
+[WISTR v0.1 worksheet register](../results/2026-12-30/worksheets.md) · [Offline review ZIP](../results/WISTR-review-v0.1.zip)
+
+Extract the ZIP and open **index.html** for searchable, static previews. The register includes earlier studies and four archived versions. Check the applicable geometry before comparing results.
+
 [Current geometry, calculations and outstanding differences](geometry-reconciliation.md)
 
 **Hurmet Markdown (`.md`) is the preferred official format for Fast Salt System calculation results wherever practical.** This convention is recorded in [D-003](../decisions/index.md#d-003--prefer-hurmet-for-official-calculation-results).

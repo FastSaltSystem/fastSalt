@@ -1,6 +1,6 @@
 # WISTR coolant system: preliminary P&ID
 
-**Public drawing:** [15 October review snapshot](../../../results/2026-10-15/README.md#coolant). Links into `outputs/` below refer to local builds and are not hosted on GitHub.
+[30 December review PDF](../../../results/2026-12-30/drawings/WISTR-coolant-PID.pdf) · [15 October review snapshot](../../../results/2026-10-15/README.md#coolant). Links into `outputs/` below refer to local builds and are not hosted on GitHub.
 
 ## Normal pump duty
 

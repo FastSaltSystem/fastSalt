@@ -1,0 +1,65 @@
+--- a/design/pids/fuel-maintenance/build.py
++++ b/design/pids/fuel-maintenance/build.py
+@@ -186,7 +186,7 @@
+ d.text(998,1037,'No separate high-point gas connection.',14)
+ d.text(998,1060,'Sustained gas break unverified. See Sheet 4.',13,color=MUTED)
+ d.text(42,1071,'US = ultrasonic sensor',11,color=MUTED)
+-d.text(W-42,1071,'Tank cooling air on Sheet 2',11,anchor='end',color=MUTED)
++d.text(W-42,1071,'Tank cooling on Sheet 2',11,anchor='end',color=MUTED)
+ d.footer()
+
+ # Sheet 2: gas service train, removal/addition pumps and cooling-air interfaces.
+@@ -243,12 +243,9 @@
+   d.text(200,y-18,'Fuel source / tie-in TBD',12);d.text(1160,y-18,'To R5/R6 storage (01)',12)
+  else:
+   d.text(200,y-18,'From R1/R2 core fuel line (01)',12);d.text(1160,y-18,'Removed fuel destination TBD',12)
+-d.text(45,1033,'COOLING AIR',12,bold=True)
+-d.line([(230,1028),(500,1028)],width=2);d.arrow(450,1028)
+-d.text(240,1014,'Fresh-air connection',11)
+-d.rect(500,1000,500,54);d.text(750,1023,'TK-FM-01 cooling enclosure',13,bold=True,anchor='middle');d.text(750,1043,'Common enclosure for storage regions A / B / C',11,anchor='middle')
+-d.line([(1000,1028),(1420,1028)],width=2);d.arrow(1350,1028);d.text(1090,1014,'Exhaust-air connection',11)
+-d.text(45,1072,'Air connections retained from reference; detailed dampers, cooling internals and external air-header tags remain TBD.',11,color=MUTED)
++d.text(45,1020,'TANK COOLING',13,bold=True)
++d.text(230,1020,M['tank_cooling']['layout'],14,bold=True)
++d.text(230,1045,M['tank_cooling']['review'],13,color=MUTED)
+ d.footer()
+
+ # Sheets 3 and 4 distinguish selector commands from inventory objectives.
+--- a/design/pids/fuel-maintenance/pid.toml
++++ b/design/pids/fuel-maintenance/pid.toml
+@@ -1,7 +1,7 @@
+ schema_version = 1
+ basis = "fuel-maintenance.toml"
+-revision = "C-working"
+-date = "2026-12-26"
++revision = "D-working"
++date = "2026-12-30"
+ title = "WISTR fuel maintenance"
+ status = "PRELIMINARY - FOR REVIEW"
+ representative_sector = 1
+@@ -22,6 +22,10 @@
+ offgas_header = "H-O"
+ addition = "F-ADD"
+ removal = "F-REM"
++
++[tank_cooling]
++layout = "Six vessel-mounted tanks inside the reactor well. No separate tank air ducts."
++review = "The model shows 12 vertical air tubes per tank. Heat removal, airflow control and freeze protection remain under review."
+
+ [identification]
+ storage_tank = "TK-FM-{sector:02d}"
+--- a/design/pids/fuel-maintenance/test_build.py
++++ b/design/pids/fuel-maintenance/test_build.py
+@@ -31,6 +31,12 @@
+         self.assertEqual(self.data['sheet_count'], 4)
+         for n, page in enumerate(self.pages, 1):
+             self.assertIn(f'SHEET {n} OF 4', page)
++
++    def test_curved_tank_cooling_note(self):
++        self.assertIn('No separate tank air ducts', self.pages[1])
++        self.assertIn('12 vertical air tubes per tank', self.pages[1])
++        self.assertNotIn('Fresh-air connection', self.pages[1])
++        self.assertNotIn('Exhaust-air connection', self.pages[1])
+
+     def test_selector_and_mode_distinction(self):
+         with (self.out / 'operating-modes.csv').open(newline='') as f:

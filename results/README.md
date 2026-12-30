@@ -1,8 +1,18 @@
 # Viewable results
 
-[Project starting page](../README.md) · [Model gallery](https://github.com/FastSaltSystem/fastSaltModels/blob/aebdd36c7e7e6599c538882262847f7253aa5afb/results/README.md) · [Calculation sources](../calculations/README.md)
+[Project starting page](../README.md) · [Current model views](2026-12-30/README.md#views-of-the-installed-model) · [Calculation sources](../calculations/README.md)
 
 Selected drawings and previews are preserved here so they can be read on GitHub without running a builder. Open a PDF to use GitHub's preview, or download it if the preview is unavailable. The SVG sheet links provide individual scalable drawings.
+
+## WISTR design review v0.1 - 30 December 2026
+
+[One-page overview](2026-12-30/WISTR-review.pdf) · [Review guide](2026-12-30/README.md) · [Offline review ZIP](WISTR-review-v0.1.zip) · [Worksheet register](2026-12-30/worksheets.md)
+
+The [December review](2026-12-30/README.md#questions-for-independent-review) asks reviewers to check tube support, coolant inventory and which university analyses apply to this geometry. The [calculation comparison](../calculations/geometry-reconciliation.md) explains the changes through D-093.
+
+The [16 drawing sheets](2026-12-30/README.md#drawings-in-this-review) cover coolant, absorbers and fuel maintenance. [Fuel Sheet 2](2026-12-30/fuel-revision.md) records the vessel-mounted tanks and their vertical air tubes. The October drawings remain available below.
+
+On GitHub, choose **Download raw file** on the ZIP page. Extract all files and open **index.html** to browse six views, the drawings and 71 worksheet previews offline. Record findings in [review-comments.csv](2026-12-30/review-comments.csv).
 
 ## Auxiliary Brayton cooling study - 19 October 2026
 
@@ -30,14 +40,14 @@ The motor-driven boiler-feed-pump alternative, with temperatures, pressures and 
 
 ## Read the calculations
 
-Hurmet Markdown remains the editable calculation format. GitHub shows its source text; interactive evaluation requires Hurmet. These links are source worksheets, not a claim that GitHub recalculates them:
+The [December register](2026-12-30/worksheets.md) links to the editable Hurmet Markdown. Use Hurmet to recalculate the studies. Selected source worksheets follow.
 
 - [Core coolant pressure loss](../calculations/reactor/Core%20coolant%20pressure%20loss%20-%20Hurmet.md)
 - [Itemized coolant pump estimate](../calculations/steam-generator/Itemized%20coolant%20pump%20estimate%20-%20Hurmet.md)
 - [Normal coolant pressure profile](../calculations/reactor/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md)
 - [Boiler-feed-pump drive comparison](../calculations/power-cycle/BFP%20drive%20comparison%20-%20Hurmet.md)
 
-Rendered calculation views remain local at present. The university publication index also contains local reference paths; those documents have not been republished in this results collection.
+The December ZIP includes 67 worksheet previews and four archived revisions. The register identifies older assumptions. The university publication index also contains local reference paths; those documents have not been republished in this results collection.
 
 ## Refreshing published results
 

@@ -1222,6 +1222,14 @@ The owner removed the GD-FM bottom-line detectors from the working P&ID. The ear
 
 The owner consolidated bulk transfer to storage under Empty Core. Sheet 3 lists six modes and retains Remove Fuel for metered withdrawal. Sheet 4 keeps [potential emergency use of Empty Core](../design/pids/fuel-maintenance/emergency-removal-review.md) as a review topic. This change to the mode list assigns no emergency procedure or safety credit.
 
+## D-085 — Vessel-mounted tank air connections
+
+27 December 2026. The project owner requested removal of separate tank cooling ducts following relocation of the six maintenance tanks inside the vessel air baffle. The [curved well model](../../fastSaltModels/docs/storage-well.md#tank-cooling-in-the-curved-layout) drops the twelve old branches and closes their header openings. The working [fuel maintenance Sheet 2](../design/pids/fuel-maintenance/README.md) and [IF-004](../design/interfaces.md#if-004-equipment-cooling-air-and-installation-headers) reflect this layout. Earlier rectangular-tank drawings remain historical references.
+
+The [capacity worksheet](../calculations/reactor/Maintenance%20fuel%20tank%20capacity%20-%20Hurmet.md) reserved half of the rectangular tank volume for cooling pipes. That allowance provides no passage geometry or heat-transfer result. The project still needs to assess both heat removal and freeze protection. No airflow device or through-tank cooling arrangement has been selected.
+
+**30 December review.** The [curved tank study](../calculations/geometry-reconciliation.md#fuel-maintenance) accounts for four vertical air tubes per compartment. [D-working, Sheet 2](../results/2026-12-30/fuel-revision.md) records this geometry. The thermal performance and airflow controls remain open.
+
 ## D-086 — Separate insulation at the collector outlet
 
 28 December 2026. The owner requested separate exhaust-side insulation and revised pickups without a thickness change. In the earlier building scene, cover 2 met the catwalk beam after about 206 mm of vertical lift. In the [working model](../../fastSaltModels/docs/tank-air.md#removable-covers), the projecting piece stays on the collector when cover 2 lifts. The change concerns the [cover interface](../design/interfaces.md#removable-cover-interface-with-the-rim-collector). Joint and seating details remain illustrative. Thermal and lifting calculations are unchanged.

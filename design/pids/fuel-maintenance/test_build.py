@@ -32,6 +32,12 @@ class FuelDrawingTests(unittest.TestCase):
         for n, page in enumerate(self.pages, 1):
             self.assertIn(f'SHEET {n} OF 4', page)
 
+    def test_curved_tank_cooling_note(self):
+        self.assertIn('No separate tank air ducts', self.pages[1])
+        self.assertIn('12 vertical air tubes per tank', self.pages[1])
+        self.assertNotIn('Fresh-air connection', self.pages[1])
+        self.assertNotIn('Exhaust-air connection', self.pages[1])
+
     def test_selector_and_mode_distinction(self):
         with (self.out / 'operating-modes.csv').open(newline='') as f:
             modes = {r['mode']: r for r in csv.DictReader(f)}
