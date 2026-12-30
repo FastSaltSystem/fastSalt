@@ -1251,3 +1251,7 @@ The owner chose an 11.5 m bare diameter and retained the 16 m height. This super
 ## D-090 — Mechanical pump seal regulation
 
 30 December 2026. The owner selected one self-operated mechanical differential-pressure regulator per pump for the [coolant P&ID](../design/pids/coolant-system/README.md#coolant-pump-seal-gas). Each compares downstream nitrogen pressure with local coolant pressure at its own pump. D-089 routing remains unchanged. Reference hardware, setpoints, leakage response and analysis of running, stopped and transient conditions are deferred. The regulators govern makeup only.
+
+## D-091 — Modular gallery pump duty and pressures
+
+30 December 2026. Use the [checked modular duty](../calculations/steam-generator/modular-pump/README.md) and [station pressures](../calculations/reactor/coolant-pressure-check.md) for the working gallery [P&ID](../design/pids/coolant-system/README.md#normal-pump-duty). At 18,500 kg/s the mean pump rise is 214.32 kPa or 13.20 m of return salt. Three drives draw 3.117 MW. Retain 1 bar(g) at the generator tops, represented by the crossovers pending liquid levels. Retire the compact D-063 generator layout. Maintain one pressure profile and one seven-sheet P&ID for the six modular generators. [Git history](https://github.com/FastSaltSystem/fastSalt/tree/df7c564/design/pids/coolant-system) preserves the earlier files. The D-087 topology, motor envelopes, protection functions and unresolved D-090 setpoints are unchanged.

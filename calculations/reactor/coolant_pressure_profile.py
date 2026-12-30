@@ -1,148 +1,266 @@
-"""Publish the itemized normal coolant pressure profile; no Blender required."""
-
-# Shared Hurmet publication style; calculation inputs retain full precision.
-import sys as _hurmet_sys
-from pathlib import Path as _HurmetPath
-_hurmet_sys.path.insert(0, str(_HurmetPath(__file__).resolve().parents[1]))
-from hurmet_style import write_worksheet
-
+"""Normal modular-gallery pressures. Use the reviewed pump study at the same flow."""
+import hashlib
+import json
+import math
 from pathlib import Path
-import argparse,hashlib,json,sys,tomllib
-HERE=Path(__file__).resolve().parent
+import runpy
+import sys
+import tomllib
+from types import SimpleNamespace
 
-def publish(hub,models,out):
-    sys.path[:0]=[str(models/'src'),str(models/'models')]
-    import wistr_installation as layout,coolant_assembly
-    from textual_graphics.assembly_model import document
-    source=hub/'calculations/steam-generator/coolant-pump-itemized-results.json'
-    budget=json.loads(source.read_text());b=budget['hurmet_checks'];bi={k:v['value'] for k,v in budget['inputs'].items()}
-    # Stop if an upstream input changed without regenerating its loss budget.
-    for s in budget['sources']:
-        assert hashlib.sha256((hub/s['path']).read_bytes()).hexdigest()==s['sha256'],s['path']
-    doc=document(coolant_assembly.build_model(layout,coolant_assembly.reactor_interface(layout,models),models))
-    report_path=models/layout.REACTOR['baseline']/'reactor-study-report.json'
-    report=json.loads(report_path.read_text())
-    def z(port):return doc['ports'][port]['world_position_m'][2]-layout.FLOOR_Z
-    pressure_path=hub/'design/pids/coolant-system/coolant-system.toml'
-    pressure=tomllib.loads(pressure_path.read_text())['gas_pressure_control']
-    assert pressure['bias_pressure_reference']=='gauge'
-    routes={r['name']:r for r in budget['routes']}
-    suction=routes['leg_1.cold_suction'];cold_return=routes['leg_1.cold_inlet'];hot=routes['leg_1.hot_outlet']
-    inp={
-        'TopPressure':(pressure['bias_pressure_Pa'],'Pa'),
-        'Density':(b['MeanDensity'],'kg/m3'),'Gravity':(bi['Gravity'],'m/s2'),
-        'TopZ':(layout.STEAM_GENERATORS['casing_bottom']+layout.STEAM_GENERATORS['height']-layout.FLOOR_Z,'m'),
-        'SGInZ':(z('leg_1.generator.salt_inlet'),'m'),'SGOutZ':(z('leg_1.generator.salt_outlet'),'m'),
-        'SuctionZ':(z('leg_1.pump.suction'),'m'),'DischargeZ':(z('leg_1.pump.discharge'),'m'),
-        'ReactorInZ':(z('reactor.cold_inlet_1'),'m'),
-        'BottomZ':(layout.REACTOR['origin_z']-layout.FLOOR_Z+report['derived_dimensions']['bottom_reflector_z']/2,'m'),
-        'ReactorOutZ':(z('reactor.hot_outlet_1'),'m'),
-        'SuctionLengthFraction':(suction['length_m']/(suction['length_m']+cold_return['length_m']),''),
-        'SuctionBends':(len(suction['bend_angles_deg']),''),'ReturnBends':(len(cold_return['bend_angles_deg']),''),'HotBends':(len(hot['bend_angles_deg']),''),
-        'CorePassageLoss':(bi['CorePassageLoss'],'Pa'),
-    }
-    for n in ['SGFriction','SGDynamic','HotDynamic','ColdDynamic','HotStraight','ColdStraight','HotNozzleDynamic','ColdNozzleDynamic','HotNozzleFriction','ColdNozzleFriction','DownFriction','DownDynamic']:
-        inp[n]=(b[n]*1000,'Pa')
-    v={n:x for n,(x,u) in inp.items()};checks={};md=[]
-    def text(s):md.append(s.strip())
-    def C(n,expr,u='',scale=1):
-        x=eval(expr,{'__builtins__':{}},v);v[n]=x;checks[n]=x/scale
-        text(f'¢??` {n} = {expr} = 〔{x/scale:.10g}〕 {u} `')
-    text('''---------------
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+SG = HERE.parent / 'steam-generator'
+PUMP = SG / 'modular-pump'
+PID = ROOT / 'design/pids/coolant-system/coolant-gallery.toml'
+OUT = HERE / 'outputs/coolant-pressure'
+NAME = 'Normal coolant pressure profile - Hurmet.md'
+
+
+def check(x, y):
+    if not math.isclose(x, y, abs_tol=1e-9, rel_tol=1e-10):
+        raise ValueError(f'Pressure balance mismatch {x} vs {y}')
+
+
+def load_pump():
+    # Rebuild sizing and check all 38 pump results against the versioned worksheet.
+    if len(sys.argv) != 1 or not __debug__:
+        sys.exit('Run python3 -B coolant_pressure_profile.py without arguments')
+    p = SimpleNamespace(**runpy.run_path(str(PUMP/'study.py'), init_globals={'STUDY_OUTPUT': OUT/'pump'}))
+    file = 'Modular coolant pumps - Hurmet.md'
+    if (p.OUT/file).read_bytes() != (SG/file).read_bytes():
+        raise ValueError('Review changed modular duty before publishing pressures')
+    return p
+
+
+def geometry(p):
+    # Modular bank datum -6.210 m and crossover +14.006 m relative to bank.
+    # Original floor -9.100 m. All heights here are above this floor.
+    floor = -9.10
+    z = dict(TopZ=-6.21+14.006-floor, BottomZ=.78+.75/2,
+             HeatingZ=p.prev.c.core_z, CoolingZ=float(p.zmean))
+    for k in 'ABC':
+        for key, path, end in [
+            ('SGInZ', '1 hot tie', 0), ('SGOutZ', '1 cold tie', 0),
+            ('SGInZ', '2 hot tie', 0), ('SGOutZ', '2 cold tie', 0),
+            ('SuctionZ', ' suction', 1), ('DischargeZ', ' cold', 1),
+            ('ReactorInZ', ' cold', 0), ('ReactorOutZ', ' hot supply', 0)
+        ]:
+            height = round(p.routes[k+path]['ends'][end][2]-floor, 6)
+            check(z.setdefault(key, height), height)
+    check(z['SGInZ'], z['SGOutZ'])
+    check(z['DischargeZ']-z['SuctionZ'], .90)
+    return z
+
+
+def cold_leg(p, z):
+    """Split the formed-leg friction and the hydrostatic integral at the crossover."""
+    s = p.s
+    # The upstream profile runs from the lower cold outlet to the upper
+    # crossover and then back to the hot inlet. Split the straddling cell.
+    x = s.v['X'] / s.v['leg']
+    t = s.v['S']
+    mid = (t[1:]+t[:-1])/2
+    diameter = 4*s.sa/s.sp
+    cold_length = 10*np.diff(np.minimum(x, 1))
+    def drag(length):
+        return float(np.sum(s.resist(p.m/s.ns, s.density(mid), mid, s.sa, diameter, length)))
+    check(drag(10*np.diff(x)), s.formed)
+    # Normalize the small mismatch between the 809.95 K thermal outlet and
+    # 810 K duty. Use the same temperature-weighted elevations as study.py.
+    weights = np.diff(t) / (t[-1]-t[0])
+    fraction = cold_length / (10*np.diff(x))
+    zm = (p.z[1:]+p.z[:-1])/2
+    check(float(weights @ zm), z['CoolingZ'])
+    # Express cold-side descent as cold density over the full height minus
+    # the integrated density reduction above each temperature increment.
+    correction_m = float((weights*fraction) @ (z['TopZ']-zm))
+    return drag(cold_length), correction_m
+
+
+def cold_generator_loss(p, formed, scale):
+    s = p.s
+    ends = s.ends(p.m/s.ns, s.cold).mean()
+    fittings = sum(s.resist(p.m/s.ns, s.density(s.cold), s.cold, area, d, k=k)
+                   for area, d, k in [(s.A,s.D,1.5),(s.oval,.016,1)])
+    drop = p.loss(p.m/10,p.cold,.325,2.204,2*scale)
+    return float(formed + ends + scale*fittings + p.header(p.cold,scale) + drop
+                 + p.chamber(.358,10,p.cold,scale) + p.chamber(.362,30,p.cross,scale))
+
+
+def pipes(p, k, scale, loop):
+    def route(name):
+        return p.routes[k+name]
+    def main(name, temp):
+        return p.loss(p.flow,temp,1.425,route(name)['length'])
+    def branch(side, temp):
+        return sum(p.loss(p.m,temp,1.,route(j+' '+side+' tie')['length'],1.5*scale)
+                   for j in '12')/2
+    # Provisional split of the combined main K. The straight losses retain
+    # the exact lengths, diameters, flow weights and temperatures in study.py.
+    local = p.loss(p.flow,850,1.425,K=3.1)
+    discharge = main(' cold',p.cold) + local/4
+    suction = main(' suction',p.cold) + local/4
+    datum = route(' suction')['ends'][0][1]
+    ys = [route(j+' cold tie')['ends'][1][1] for j in '12']
+    span = sorted(ys+[datum])
+    for a,b in zip(span,span[1:]):
+        n = sum(min(y,datum)<(a+b)/2<max(y,datum) for y in ys)
+        suction += n/2*p.loss(p.m*n,p.cold,1.425,b-a)
+    hot = loop['mains']-suction-discharge
+    assert hot >= main(' hot supply',p.hot)+local/2-1e-9
+    check(branch('hot',p.hot)+branch('cold',p.cold),loop['branches'])
+    return dict(SuctionLoss=suction+branch('cold',p.cold), ReturnLoss=discharge,
+                HotLoss=hot+branch('hot',p.hot))
+
+
+def calculate(p):
+    gas = tomllib.loads(PID.read_text())['gas_pressure_control']
+    assert gas['bias_pressure_reference']=='gauge'
+    top = gas['bias_pressure_Pa']/1000
+    z = geometry(p)
+    formed, correction = cold_leg(p,z)
+    cold, hot = p.rho(p.cold), p.rho(p.hot)
+    gc, gh = cold*p.g/1000, hot*p.g/1000
+    descend = gc*(z['TopZ']-z['SGOutZ']) - (gc-gh)*correction
+    climb = descend-(gc-gh)*(z['CoolingZ']-z['SGInZ'])
+    check(descend-climb+(gc-gh)*(z['SGInZ']-z['HeatingZ']), p.lift)
+    result = dict(revision='D-091', date='2026-12-30', elevations_m=z,
+                  top_pressure_kPa_g=top, cold_density_kg_m3=cold, hot_density_kg_m3=hot,
+                  gravity_m_s2=p.g, flow_m3_s=p.Q, pump_efficiency=p.ep, motor_efficiency=p.em,
+                  cold_correction_m=correction, buoyancy_kPa=p.lift, cases={})
+    for case, scale in [('Nominal',1),('Half',.5),('Double',2)]:
+        budget = p.cases[case]
+        core, nozzles = budget['common']['core'], budget['common']['nozzles']
+        cold_sg = cold_generator_loss(p,formed,scale) + budget['bank']['crossover']/2
+        hot_sg = budget['sg']-cold_sg
+        row = dict(cold_sg_kPa=cold_sg, hot_sg_kPa=hot_sg, core_kPa=core,
+                   nozzles_kPa=nozzles, total_electrical_MW=budget['total']/1000, circuits={})
+        for k, loop in budget['loops'].items():
+            loss = pipes(p,k,scale,loop)
+            check(sum(loss.values())+core+nozzles+budget['sg']-p.lift, loop['rise'])
+            # Pressure in kPa(g), elevations in m, friction losses in kPa.
+            sgout = top + descend - cold_sg
+            suction = sgout + gc*(z['SGOutZ']-z['SuctionZ']) - loss['SuctionLoss']
+            discharge = suction + loop['rise'] - gc*(z['DischargeZ']-z['SuctionZ'])
+            inlet = discharge + gc*(z['DischargeZ']-z['ReactorInZ']) - loss['ReturnLoss']
+            bottom = inlet + gc*(z['ReactorInZ']-z['BottomZ']) - nozzles/2
+            outlet = (bottom - gc*(z['HeatingZ']-z['BottomZ'])
+                      - gh*(z['ReactorOutZ']-z['HeatingZ']) - core - nozzles/2)
+            sgin = outlet + gh*(z['ReactorOutZ']-z['SGInZ']) - loss['HotLoss']
+            closure = sgin - hot_sg - climb - top
+            check(closure,0)
+            stations = dict(SGOut=sgout,Suction=suction,Discharge=discharge,ReactorIn=inlet,
+                            Bottom=bottom,ReactorOut=outlet,SGIn=sgin)
+            row['circuits'][k] = dict(rise_kPa=loop['rise'],head_m=loop['head'],
+                shaft_kW=loop['shaft'],electrical_kW=loop['electric'],losses_kPa=loss,
+                pressures_bar_g={key:x/100 for key,x in stations.items()},closure_Pa=closure*1000)
+        result['cases'][case]=row
+    return result
+
+
+def worksheet(d):
+    lines = ['''---------------
 decimalFormat: 1,000,000.
 fontSize: 12
 pageSize: letter
 dateFormat: yyyy-mm-dd
-saveDate: 2026-10-14
+saveDate: 2026-12-30
 ---------------
 
-# Normal coolant pressure profile
+# Normal coolant pressure profile''', '¢` format = "h3" `']
+    add = lines.append
+    checks = {}
+    def val(name, x, unit=''):
+        add(f'¢` {name} = {x:.15g} {unit}'.rstrip()+' `')
+    def eq(name, expression, unit, ref):
+        add(f'¢` {name} = {expression} = %% {unit} `')
+        checks[name] = ref
 
-**Itemized revision, 14 October 2026.** Replaces the earlier 50%-allowance pressure envelope, preserved in `revisions/pressure-before-itemized-2026-10-14/`. All pressures are gauge. Reference: **1 bar(g) at the SG tops**, provisionally 17 m above floor.
+    add('D-091 · Six modular generators, three pumps and 18,500 kg/s. Each pump serves two equally loaded generators. Station pressures are gauge. The pump rise is a differential including the head needed to lift the salt between the ports.')
+    add('The crossover centerline represents the gas reference until the liquid level is defined. All elevations are above the reactor building floor. Python supplies the losses and thermal profile from the modular pump study. Rebuild for changes in flow or geometry.')
+    add('## Reference and thermal head')
+    val('TopPressure',d['top_pressure_kPa_g']/100,'bar')
+    for name, height in d['elevations_m'].items():
+        val(name,height,'m')
+    val('ColdDensity',d['cold_density_kg_m3'],'kg/m3')
+    val('HotDensity',d['hot_density_kg_m3'],'kg/m3')
+    val('Gravity',d['gravity_m_s2'],'m/s2')
+    val('VolumeRate',d['flow_m3_s'],'m3/s')
+    val('PumpEfficiency',d['pump_efficiency'])
+    val('MotorEfficiency',d['motor_efficiency'])
+    val('ColdCorrection',d['cold_correction_m'],'m')
+    add('ColdCorrection is the temperature-weighted height correction for the descending generator leg. Both lower salt ports have the same elevation. Buoyancy is already included in each imported pump rise.')
+    gc = d['cold_density_kg_m3']*d['gravity_m_s2']/1000
+    gh = d['hot_density_kg_m3']*d['gravity_m_s2']/1000
+    z = d['elevations_m']
+    descent = gc*(z['TopZ']-z['SGOutZ'])-(gc-gh)*d['cold_correction_m']
+    eq('ColdGradient','ColdDensity * Gravity','kPa/m',gc)
+    eq('HotGradient','HotDensity * Gravity','kPa/m',gh)
+    eq('Descent','ColdGradient * (TopZ - SGOutZ) - (ColdGradient - HotGradient) * ColdCorrection','kPa',descent)
+    eq('Climb','Descent - (ColdGradient - HotGradient) * (CoolingZ - SGInZ)','kPa',descent-(gc-gh)*(z['CoolingZ']-z['SGInZ']))
+    eq('Buoyancy','(ColdGradient - HotGradient) * (CoolingZ - HeatingZ)','kPa',d['buoyancy_kPa'])
+    eq('PortLift','ColdGradient * (DischargeZ - SuctionZ)','kPa',gc*(z['DischargeZ']-z['SuctionZ']))
+    base = d['cases']['Nominal']
+    val('ColdSG',base['cold_sg_kPa'],'kPa')
+    val('HotSG',base['hot_sg_kPa'],'kPa')
+    val('CoreLoss',base['core_kPa'],'kPa')
+    val('Nozzles',base['nozzles_kPa'],'kPa')
+    eq('SGOut','TopPressure + Descent - ColdSG','bar',base['circuits']['A']['pressures_bar_g']['SGOut'])
+    add('The paths start at the shared pressure datum, pass through the cold leg, pump and reactor, then return through the hot leg. Half the combined vessel nozzle loss is assigned to each side. The cold descent to the bottom includes no extra downcomer allowance.')
+    for i,(k,loop) in enumerate(base['circuits'].items(),101):
+        add(f'## P-{i} · Circuit {k}')
+        for name,x in loop['losses_kPa'].items():
+            val(name+k,x,'kPa')
+        val('Rise'+k,loop['rise_kPa'],'kPa')
+        def station(name,expr):
+            eq(name+k,expr.replace('@',k),'bar',loop['pressures_bar_g'][name])
+        station('Suction','SGOut + ColdGradient * (SGOutZ - SuctionZ) - SuctionLoss@')
+        station('Discharge','Suction@ + Rise@ - PortLift')
+        station('ReactorIn','Discharge@ + ColdGradient * (DischargeZ - ReactorInZ) - ReturnLoss@')
+        station('Bottom','ReactorIn@ + ColdGradient * (ReactorInZ - BottomZ) - Nozzles / 2')
+        station('ReactorOut','Bottom@ - ColdGradient * (HeatingZ - BottomZ) - HotGradient * (ReactorOutZ - HeatingZ) - CoreLoss - Nozzles / 2')
+        station('SGIn','ReactorOut@ + HotGradient * (ReactorOutZ - SGInZ) - HotLoss@')
+        eq('ReturnTop'+k,f'SGIn{k} - Climb - HotSG','bar',d['top_pressure_kPa_g']/100)
+        eq('Head'+k,f'Rise{k} / ColdGradient','m',loop['head_m'])
+        eq('Shaft'+k,f'Rise{k} * VolumeRate / PumpEfficiency','kW',loop['shaft_kW'])
+        eq('Input'+k,f'Shaft{k} / MotorEfficiency','kW',loop['electrical_kW'])
+    add('## Three pumps in service')
+    eq('MeanRise','(RiseA + RiseB + RiseC) / 3','kPa',sum(x['rise_kPa'] for x in base['circuits'].values())/3)
+    eq('MeanBottom','(BottomA + BottomB + BottomC) / 3','bar',sum(x['pressures_bar_g']['Bottom'] for x in base['circuits'].values())/3)
+    eq('TotalShaft','ShaftA + ShaftB + ShaftC','MW',sum(x['shaft_kW'] for x in base['circuits'].values())/1000)
+    eq('TotalInput','InputA + InputB + InputC','MW',base['total_electrical_MW'])
+    add('## Fitting sensitivity')
+    add('The half and double cases scale the local generator and 1 m branch coefficients only. The imported loss allocations change together. These comparisons use the mean circuit at fixed flow.')
+    for name in ('Half','Double'):
+        case = d['cases'][name]
+        loops = list(case['circuits'].values())
+        val('ColdSG'+name,case['cold_sg_kPa'],'kPa')
+        val('SuctionLoss'+name,sum(o['losses_kPa']['SuctionLoss'] for o in loops)/3,'kPa')
+        val('Rise'+name,sum(o['rise_kPa'] for o in loops)/3,'kPa')
+        for tag,expr in [('Suction','TopPressure + Descent - ColdSG@ + ColdGradient * (SGOutZ - SuctionZ) - SuctionLoss@'),
+                         ('Discharge','Suction@ + Rise@ - PortLift')]:
+            eq(tag+name,expr.replace('@',name),'bar',sum(o['pressures_bar_g'][tag] for o in loops)/3)
+        eq('Input'+name,f'3 * Rise{name} * VolumeRate / (PumpEfficiency * MotorEfficiency)','MW',case['total_electrical_MW'])
+    add('## Interpretation')
+    add('Each return to the crossover should reproduce the pressure reference. The small spread at the common bottom plenum measures the inconsistency of imposed equal flows. Use its mean for the drawing. Changing the gas reference shifts gauge pressures equally without changing pump power.')
+    add('Velocity-head changes, gas space levels, detailed flow sharing, suction margin and transients remain open. TK-401 is isolated in this calculation. Pressure ratings, protection settings and motor selection are separate decisions. See coolant-pressure-check.md for allocations, sources and verification.')
+    d['hurmet_checks'] = checks
+    return '\n\n'.join(lines)+'\n'
 
-Use the checked [itemized pump estimate](../steam-generator/Itemized%20coolant%20pump%20estimate%20-%20Hurmet.md): total flow 18,500 kg/s, three equal legs, 810–890 K, and the required pump pressure rise shown below in the base case. D-063 replaces the earlier SG geometry with the counterSG workbook's 4,902 salt tubes, 20 mm bore and 11.920866 m straight hydraulic length. Its individual loss terms are explicitly imported; this sheet allocates them and calculates station pressures. D-063 adopts this revised case into the shared graphics/P&ID records; this calculation continues to import the checked itemized budget directly.
 
-This remains a mean-density hydraulic-grade screen. Use 1633.7825 kg/m³ (850 K) for elevation effects, retaining hot/cold properties already used for the upstream loss calculation. Neglect local velocity-head changes, acceleration and thermosiphon credit. No pressure rating, relief setting, pump curve or NPSH qualification is established.
-
-## Loss locations
-
-- **SG hot connection → SG cold connection:** SG tube friction, tube entrance/exit, both collector/distribution allowances.
-- **SG cold connection → pump suction:** Suction share of cold straight-pipe friction and two bends.
-- **Pump discharge → reactor cold-nozzle outer connection:** Remaining cold-pipe friction, two bends and the cold isolation-valve allowance.
-- **Reactor cold connection → bottom-plenum midpoint:** Cold nozzle friction/discharge, downcomer friction and bulk-turn allowance.
-- **Bottom-plenum midpoint → reactor hot-nozzle outer connection:** Core/reflector passage with its end losses, hot nozzle entrance and friction.
-- **Reactor hot connection → SG hot connection:** Hot-pipe friction, three bends and hot isolation-valve allowance.
-
-The isolation valves are downstream of the pump and in the hot return respectively, consistent with the draft P&ID. Both SG collector allowances are grouped across the SG. The top pressure reference is related hydrostatically to the hot connection; its exact gas tap/free-surface relationship to the collector remains unresolved. These are schematic allocations, not detailed internal pressure profiles.
-
-The bottom point is the **bottom-plenum midpoint**, not the lowest vessel wall or the maximum pressure anywhere. Tube-entry pressures and local nozzle velocities are not resolved. Core height stays 3.4 m, as corrected by the owner.
-
-## Imported inputs and geometry
-
-Elevations are current visual-layout values. Suction straight loss is split by route length; bend counts come from the three-leg assembly. Actual accumulator salt level is not yet modeled, so casing-top height is provisional.
-''')
-    text('¢` format = "h7" `')
-    for n,(x,u) in inp.items():text(f'¢` {n} = {x:.12g} {u} `')
-    C('Gradient','Density * Gravity',"'bar/m'",1e5)
-    C('SuctionStraight','ColdStraight * SuctionLengthFraction','kPa',1000)
-    C('ReturnStraight','ColdStraight - SuctionStraight','kPa',1000)
-    # Tuple order: SG end, bend, collector, reactor entry, reactor exit, valve, bulk turn.
-    cases={'Base':(1.5,.3,1.,1.,.5,.2,2.),'Low':(1.,.15,.5,.5,.25,.05,1.),'High':(2.,.6,2.,2.,1.,1.,5.)}
-    for case,ks in cases.items():
-        text(f'## {case} fitting-loss case')
-        if case=='Base':text('This is the current working profile. The segment losses must sum to the independently published itemized pump rise.')
-        else:text('Sensitivity only: change the same local coefficients as the itemized pump worksheet. Each case has its own required pump head at fixed flow. This is not operation on one unchanged pump curve or a statistical confidence bound. Core passage loss and SG friction stay fixed.')
-        for suffix,x in zip(['SGEndK','BendK','CollectorK','ReactorEntryK','ReactorExitK','ValveK','BulkK'],ks):
-            n=case+suffix;v[n]=x;text(f'¢` {n} = {x:g} `')
-        expressions={
-          'SGSegment':f'SGFriction + {case}SGEndK * SGDynamic + {case}CollectorK * (HotDynamic + ColdDynamic)',
-          'SuctionSegment':f'SuctionStraight + SuctionBends * {case}BendK * ColdDynamic',
-          'ReturnSegment':f'ReturnStraight + ReturnBends * {case}BendK * ColdDynamic + {case}ValveK * ColdDynamic',
-          'DownSegment':f'ColdNozzleFriction + {case}ReactorEntryK * ColdNozzleDynamic + DownFriction + {case}BulkK * DownDynamic',
-          'UpSegment':f'CorePassageLoss + HotNozzleFriction + {case}ReactorExitK * HotNozzleDynamic',
-          'HotSegment':f'HotStraight + HotBends * {case}BendK * HotDynamic + {case}ValveK * HotDynamic',
-        }
-        for suffix,e in expressions.items():C(case+suffix,e,'kPa',1000)
-        C(case+'PumpRise',' + '.join(case+n for n in expressions),'kPa',1000)
-        C(case+'SGIn','TopPressure + Density * Gravity * (TopZ - SGInZ)','bar',1e5)
-        C(case+'SGOut',f'{case}SGIn + Density * Gravity * (SGInZ - SGOutZ) - {case}SGSegment','bar',1e5)
-        C(case+'Suction',f'{case}SGOut + Density * Gravity * (SGOutZ - SuctionZ) - {case}SuctionSegment','bar',1e5)
-        C(case+'Discharge',f'{case}Suction + Density * Gravity * (SuctionZ - DischargeZ) + {case}PumpRise','bar',1e5)
-        C(case+'ReactorIn',f'{case}Discharge + Density * Gravity * (DischargeZ - ReactorInZ) - {case}ReturnSegment','bar',1e5)
-        C(case+'Bottom',f'{case}ReactorIn + Density * Gravity * (ReactorInZ - BottomZ) - {case}DownSegment','bar',1e5)
-        C(case+'ReactorOut',f'{case}Bottom + Density * Gravity * (BottomZ - ReactorOutZ) - {case}UpSegment','bar',1e5)
-        C(case+'ReturnToSG',f'{case}ReactorOut + Density * Gravity * (ReactorOutZ - SGInZ) - {case}HotSegment','bar',1e5)
-        C(case+'ClosureError',f'{case}ReturnToSG - {case}SGIn','Pa')
-        assert abs(v[case+'ClosureError'])<1e-7
-        expected=b['PumpRise' if case=='Base' else case+'Rise']*1000
-        assert abs(v[case+'PumpRise']-expected)<1e-6
-    text('''## Lower bias comparison and interpretation
-
-Keeping all losses, density and duty fixed, lowering SG-top pressure from 1 to 0.5 bar(g) shifts every station downward by exactly 0.5 bar. This comparison is not an adopted operating target. The previous broad suction interval came from allowing all unlocated resistance to sit in the suction line; it is superseded by the itemized suction resistance here.
-''')
-    text('¢` LowerTopPressure = 50000 Pa `');v['LowerTopPressure']=50000
-    C('LowerBiasSuction','BaseSuction + LowerTopPressure - TopPressure','bar',1e5)
-    C('LowerBiasBottom','BaseBottom + LowerTopPressure - TopPressure','bar',1e5)
-    text('''## Limits and verification
-
-- Mean-density hydrostatics close the base loop exactly with the itemized pump rise. A true variable-density network changes the required pump head through buoyancy and pressure/energy conversion. This revision does not claim that analysis.
-- Main-pipe velocity pressure is roughly 0.045–0.046 bar and nozzle values are roughly 0.06 bar. Neglected velocity changes and unresolved collector/reference geometry limit interpretation of hundredths of a bar.
-- A 1 m change in the assumed top liquid reference shifts station pressures about 0.160 bar. Uniform hot/cold density perturbations check hydrostatic sensitivity only; they do not recalculate friction or model thermal stratification.
-- Low/high fitting cases are correlated. A lower SG resistance raises pump suction, while higher downstream resistance raises required discharge pressure. They are not independently selectable station limits.
-- TK-401 stays separate while transfer valves are closed; its pressure is not assigned the SG reference. Gas-vessel physical level, detailed suction conditions, pump curve, piping restrictions and flow maldistribution remain unresolved.
-- No SG failure, relief sizing, motor selection, building change or Blender regeneration is included. D-063 adopts the revised normal duty and station-pressure basis into the shared P&ID/graphics records, with existing motor envelopes retained.
-
-Sources: the checked itemized pump results, current assembly ports, D-059 pressure reference and D-060 flow/temperature/height basis. Original source hashes and loss-budget inputs are retained upstream; this sheet records hashes of what it imports. General method: [DOE Fluid Flow handbook](https://www.energy.gov/ehss/articles/doe-hdbk-10123-92), extended pressure/elevation/pump/loss balance.
-
-Run `python calculations/reactor/coolant_pressure_profile.py`, then `node calculations/reactor/check_coolant_pressure.cjs` with the Hurmet bundles configured. Python checks source hashes, loss-budget closure and each pressure loop; Hurmet recalculates, saves/reopens and exercises pressure-datum, elevation and hydrostatic-density sensitivities. The earlier broad-range calculation is preserved as a historical snapshot, not a parallel active calculation.
-''')
-    sources=[source,pressure_path,models/'models/wistr_installation.py',models/'models/coolant_assembly.py',report_path]
-    data={'date':'2026-10-14','revision':'itemized','status':'Preliminary mean-density station pressures; no relief or SG-failure analysis','inputs':{n:{'value':x,'unit':u} for n,(x,u) in inp.items()},'hurmet_checks':checks,'cases':{case:{'coefficients':list(ks),'pump_rise_kPa':v[case+'PumpRise']/1000,'pressures_bar_g':{n:v[case+n]/1e5 for n in ['SGIn','SGOut','Suction','Discharge','ReactorIn','Bottom','ReactorOut']},'segments_kPa':{n:v[case+n]/1000 for n in ['SGSegment','SuctionSegment','ReturnSegment','DownSegment','UpSegment','HotSegment']},'closure_error_Pa':v[case+'ClosureError']} for case,ks in cases.items()},'sources':[{'path':str(p.relative_to(hub)) if p.is_relative_to(hub) else '../fastSaltModels/'+str(p.relative_to(models)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sources]}
-    out.mkdir(parents=True,exist_ok=True)
-    write_worksheet(out/'Normal coolant pressure profile - Hurmet.md', '\n\n'.join(md)+'\n')
-    (out/'coolant-pressure-results.json').write_text(json.dumps(data,indent=2)+'\n')
-    print(json.dumps(data['cases'],indent=2))
-
-if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--hub',type=Path,default=HERE.parents[1]);p.add_argument('--models',type=Path);p.add_argument('--output',type=Path,default=HERE)
-    a=p.parse_args();publish(a.hub.resolve(),(a.models or a.hub.parent/'fastSaltModels').resolve(),a.output.resolve())
+if __name__ == '__main__':
+    p = load_pump()
+    data = calculate(p)
+    files = [PUMP/'study.py', PUMP/'routes.json', SG/'Modular coolant pumps - Hurmet.md',
+             SG/'gallery_coupled.py', SG/'counterflow/counterflow-sizing/study.py',
+             SG/'counterflow/counterflow-sizing/thermal.py', SG/'counterflow/counterflow-sizing/water.csv',
+             SG/'counterflow/straight-support-stability/inputs.json', SG/'gallery_pumped.py',
+             SG/'gallery_reflow.py', Path(__file__)]
+    data['sources'] = {str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
+    OUT.mkdir(parents=True,exist_ok=True)
+    (OUT/NAME).write_text(worksheet(data))
+    (OUT/'coolant-pressure-results.json').write_text(json.dumps(data,indent=2,allow_nan=False)+'\n')
+    print(json.dumps(data['cases']['Nominal'],indent=2))

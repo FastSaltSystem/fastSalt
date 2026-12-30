@@ -2,13 +2,11 @@
 
 **D-088 · Gallery storage.** The [six-generator balance](../../calculations/reactor/coolant-inventory-check.md) supersedes the compact inventory and tank sizes below. TK-401 is 11.5 m in diameter and 16 m high with 1,227.9 m³ of working capacity.
 
-**Gallery view, 28 December 2026.** The [current P&ID](../pids/coolant-system/coolant-gallery.toml) selects the gallery variant. The shared `gallery.circuits` entries map three compact legs to six units and their headers. The adapter inherits main dimensions, temperatures, efficiencies and circuit flows. Gallery-specific bores, pump rises, inlet density and core loss come from the branch and reflow worksheets. The pump powers use the new differential head. The compact pressure profile, inventory and old 3D coverage counts do not apply to the gallery.
+**Gallery view, 30 December 2026.** [D-091](../../decisions/index.md#d-091--modular-gallery-pump-duty-and-pressures) applies the [modular duty](../../calculations/steam-generator/modular-pump/README.md) and [normal pressures](../../calculations/reactor/coolant-pressure-check.md) to the six-generator P&ID. The shared gallery record pins both worksheets and the pressure results. Each circuit supplies its own rise and port pressures. The adapter checks the 0.90 m lift, calculates head and powers, and retains the 2 MW motor envelope.
 
-## Compact layout
+## Modular gallery
 
-13 October 2026 — D-053. The main coolant system now has one engineering source consumed by the P&ID and graphics. This is the first shared system, not a whole-plant or solver model.
-
-Start with [coolant-system.toml](coolant-system.toml). Its seven components, named ports and six process connections describe R-101, SG-101–103 and P-101–103. Cold connections include pump suction and discharge; the graphics expands each into two physical pipe segments. Stable tags identify the same equipment across views.
+[The shared model](coolant-system.toml) defines three circulation pairs. SG-101, SG-102 and SG-103 are group identifiers for the site builder. Each group expands into two 250 MWth units and their hot and cold headers. The resolved main circulation P&ID contains six generators, six headers, three pumps and one reactor, with 18 salt lines. Each pump receives its own circuit duty. The three preliminary site footprints only locate the pairs during assembly.
 
 ```mermaid
 flowchart TD
@@ -27,11 +25,11 @@ flowchart TD
 | --- | --- |
 | Main coolant equipment IDs, ports and process connections | This TOML's `components` and `connections` tables |
 | Adopted bore, wall and insulation allowances | `specifications.hot` and `specifications.cold` |
-| Adopted normal hydraulics, temperatures, flow/pump inputs and target generator duty | `cases.normal` |
+| Adopted normal hydraulics, temperatures, flow/pump inputs and target generator duty | `cases.normal` and `gallery.circuits` |
 | Conditional pressure used for wall screening | `cases.wall_screening`; deliberately separate from operating conditions |
 | Calculation equations and published results | Referenced Hurmet worksheets in `calculations/steam-generator/` |
-| P&ID instrumentation, candidate valves, storage/transfer and review metadata | [P&ID view](../pids/coolant-system/coolant-system.toml) |
-| Drawing positions and schematic routes | [P&ID layout](../pids/coolant-system/layout.toml) |
+| P&ID instrumentation, candidate valves, storage/transfer and review metadata | [P&ID view](../pids/coolant-system/coolant-gallery.toml) |
+| Drawing positions and schematic routes | [P&ID layout](../pids/coolant-system/gallery-layout.toml) |
 | Equipment shapes, placements and geometric routes | [Graphics Python](../../../fastSaltModels/models/coolant_assembly.py) and [installation layout](../../../fastSaltModels/models/wistr_installation.py) |
 
 Each shared quantity records `value`, `unit`, `status`, `source` and a worksheet `locator`. A compact example of its meaning is:
@@ -78,13 +76,13 @@ From `fastSaltModels`:
 
 ```sh
 python3 scripts/resolve_coolant.py \
-  --pid-model ../fastSalt/design/pids/coolant-system/coolant-system.toml
+  --pid-model ../fastSalt/design/pids/coolant-system/coolant-gallery.toml
 python3 -m unittest discover -s tests -p test_shared_coolant.py -v
 ```
 
 The shared module is [fast_salt_engineering/coolant.py](fast_salt_engineering/coolant.py). `read()` validates inputs and provenance, `pid_projection()` supplies the diagram schema, and `graphics_legs()` supplies the graph consumed by the 3D author. P&ID local overrides of migrated engineering fields are rejected. Graphics placement tags bind generators to their existing locations independent of TOML table order. Unsupported topology requires an adapter/layout change and fails explicitly.
 
-## Scope and checks
+## Historical checks and superseded designs
 
 The initial D-053 migration retained the then-existing numerical values; D-061 below replaces the normal hydraulic case. At that initial migration, The rebuilt P&ID PDF, SVGs and registers are byte-identical to the preceding working draft. Resolved graphics components, ports and connections are unchanged. Eight assembly tests, eleven P&ID tests, six cross-view tests and the Blender direct/TOML check pass. A complete installation build also passes with 4,332 meshes. Cross-view tests change one source wall dimension in a temporary project and confirm both the P&ID and all nine graphics pipe segments update, then check ordering independence, forbidden overrides, units/ports, unsupported topology and changed worksheet hashes.
 
@@ -110,7 +108,7 @@ Adoption verification (14 October 2026): 62 pump and 53 pressure Hurmet comparis
 
 Each shared SG now includes a `relief_high` semantic port, distinct from `gas_top`. The emergency lines, rupture discs and unresolved receiving boundary are in the P&ID view. The three-leg circulation graph and hydraulic case are unchanged. These ports have no assigned 3D positions yet.
 
-## D-063 — Updated steam-generator and normal hydraulic basis
+## D-063 — Retired compact generator and hydraulic basis
 
 D-063 adopts the newer `counterSG.xlsx` geometry: **4,902 salt tubes per SG, 20 mm ID / 24 mm OD and 11.920866 m calculated active length**, provisionally used as straight hydraulic length. The 6,536 steam tubes are a separate bank. The 17 m casing, 18,500 kg/s total flow, 810–890 K temperatures and 3.4 m active core remain unchanged. Salt inlet/outlet labels were corrected to 890/810 K; numeric cells and formulas are unchanged.
 

@@ -75,7 +75,7 @@ The prior shared source hashes referred to worksheets from before the [Hurmet di
 
 ## E-working / paired gallery — 28 December 2026
 
-D-087 applies the paired gallery to Sheets 1, 3, 4, 5 and 7. Six generators have twelve process branches, six gas vessels and six relief terminations. The original storage and nitrogen connections remain. Rebuild the compact model using its original model and layout arguments. The working exports remain local.
+D-087 applies the paired gallery to Sheets 1, 3, 4, 5 and 7. Six generators have twelve process branches, six gas vessels and six relief terminations. The original storage and nitrogen connections remain. The working exports remain local.
 
 The 28 December instrumentation update adds six individual cold salt outlet temperature measurements on Sheets 1 and 7. Each pair retains its common flowmeter and mixed return temperature measurement. The seven operating states are unchanged.
 
@@ -86,3 +86,7 @@ D-089 adds two seal connections per pump on Sheet 1 and the nitrogen tee, distri
 ## G-working / mechanical pump seal regulation — 30 December 2026
 
 Sheet 6 adds PDCV-604A, PDCV-604B and PDCV-604C on their respective nitrogen branches. Sheet 7 records local differential-pressure control. Reference hardware, settings and start/stop performance remain open. Sheet 4 and the existing leakage returns are unchanged.
+
+## H-working / modular gallery pressures — 30 December 2026
+
+D-091 updates the pump duties and normal port pressures on Sheet 1 and adds head in metres to the gallery equipment register. The common bottom pressure is an average at fixed flow. The modular gallery is the only working design. Sheet 2 now lives in the gallery layout. Gas connections, regulator settings, motor selection and operating states are unchanged.

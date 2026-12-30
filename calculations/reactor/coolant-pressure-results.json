@@ -1,288 +1,305 @@
 {
-  "date": "2026-10-14",
-  "revision": "itemized",
-  "status": "Preliminary mean-density station pressures; no relief or SG-failure analysis",
-  "inputs": {
-    "TopPressure": {
-      "value": 100000,
-      "unit": "Pa"
+  "revision": "D-091",
+  "date": "2026-12-30",
+  "elevations_m": {
+    "TopZ": 16.896,
+    "BottomZ": 1.155,
+    "HeatingZ": 3.5300000000000002,
+    "CoolingZ": 10.34110256304713,
+    "SGInZ": 5.0,
+    "SGOutZ": 5.0,
+    "SuctionZ": 4.97,
+    "DischargeZ": 5.87,
+    "ReactorInZ": 4.51,
+    "ReactorOutZ": 6.28
+  },
+  "top_pressure_kPa_g": 100.0,
+  "cold_density_kg_m3": 1656.245,
+  "hot_density_kg_m3": 1611.165,
+  "gravity_m_s2": 9.80665,
+  "flow_m3_s": 3.7232816803472115,
+  "pump_efficiency": 0.8,
+  "motor_efficiency": 0.96,
+  "cold_correction_m": 4.797038533241222,
+  "buoyancy_kPa": 3.0110779806617636,
+  "cases": {
+    "Nominal": {
+      "cold_sg_kPa": 57.046188308825435,
+      "hot_sg_kPa": 57.49576921133058,
+      "core_kPa": 62.816926969712,
+      "nozzles_kPa": 9.257311248831888,
+      "total_electrical_MW": 3.117080379784198,
+      "circuits": {
+        "A": {
+          "rise_kPa": 214.62034012886676,
+          "head_m": 13.213735918553288,
+          "shaft_kW": 998.8649757896213,
+          "electrical_kW": 1040.4843497808556,
+          "losses_kPa": {
+            "SuctionLoss": 11.084712134108747,
+            "ReturnLoss": 4.396948951835807,
+            "HotLoss": 15.533561284884067
+          },
+          "pressures_bar_g": {
+            "SGOut": 2.340505087419575,
+            "Suction": 2.2345306305872628,
+            "Discharge": 4.234554096612681,
+            "ReactorIn": 4.411478731492123,
+            "Bottom": 4.9101184894793,
+            "ReactorOut": 3.4154064472939583,
+            "SGIn": 3.4623125144099176
+          },
+          "closure_Pa": -5.6843418860808015e-11
+        },
+        "B": {
+          "rise_kPa": 213.7075606967285,
+          "head_m": 13.15753795352854,
+          "shaft_kW": 994.6168071172738,
+          "electrical_kW": 1036.0591740804934,
+          "losses_kPa": {
+            "SuctionLoss": 11.030103295576211,
+            "ReturnLoss": 3.8907417718722765,
+            "HotLoss": 15.181597871241882
+          },
+          "pressures_bar_g": {
+            "SGOut": 2.340505087419575,
+            "Suction": 2.2350767189725884,
+            "Discharge": 4.225972390676624,
+            "ReactorIn": 4.407959097355701,
+            "Bottom": 4.906598855342879,
+            "ReactorOut": 3.411886813157537,
+            "SGIn": 3.462312514409918
+          },
+          "closure_Pa": 0.0
+        },
+        "C": {
+          "rise_kPa": 214.63117055227096,
+          "head_m": 13.214402725598061,
+          "shaft_kW": 998.9153816859354,
+          "electrical_kW": 1040.5368559228493,
+          "losses_kPa": {
+            "SuctionLoss": 11.19193282579123,
+            "ReturnLoss": 4.203563098812917,
+            "HotLoss": 15.630556869628663
+          },
+          "pressures_bar_g": {
+            "SGOut": 2.340505087419575,
+            "Suction": 2.233458423670438,
+            "Discharge": 4.233590193929897,
+            "ReactorIn": 4.412448687339568,
+            "Bottom": 4.911088445326746,
+            "ReactorOut": 3.4163764031414043,
+            "SGIn": 3.4623125144099176
+          },
+          "closure_Pa": -5.6843418860808015e-11
+        }
+      }
     },
-    "Density": {
-      "value": 1633.7825000000003,
-      "unit": "kg/m3"
+    "Half": {
+      "cold_sg_kPa": 43.56371907406866,
+      "hot_sg_kPa": 43.70938026041907,
+      "core_kPa": 62.816926969712,
+      "nozzles_kPa": 9.257311248831888,
+      "total_electrical_MW": 2.61755604107566,
+      "circuits": {
+        "A": {
+          "rise_kPa": 180.27477036325595,
+          "head_m": 11.099149348694489,
+          "shaft_kW": 839.0171874028891,
+          "electrical_kW": 873.9762368780096,
+          "losses_kPa": {
+            "SuctionLoss": 7.595174545407587,
+            "ReturnLoss": 4.396948951835807,
+            "HotLoss": 11.94638729364273
+          },
+          "pressures_bar_g": {
+            "SGOut": 2.4753297797671427,
+            "Suction": 2.404250698821842,
+            "Discharge": 4.060818467191152,
+            "ReactorIn": 4.237743102070594,
+            "Bottom": 4.7363828600577715,
+            "ReactorOut": 3.24167081787243,
+            "SGIn": 3.3244486249008025
+          },
+          "closure_Pa": 0.0
+        },
+        "B": {
+          "rise_kPa": 179.3619909311177,
+          "head_m": 11.04295138366974,
+          "shaft_kW": 834.7690187305416,
+          "electrical_kW": 869.5510611776475,
+          "losses_kPa": {
+            "SuctionLoss": 7.540565706875051,
+            "ReturnLoss": 3.8907417718722765,
+            "HotLoss": 11.594423880000544
+          },
+          "pressures_bar_g": {
+            "SGOut": 2.4753297797671427,
+            "Suction": 2.4047967872071676,
+            "Discharge": 4.052236761255094,
+            "ReactorIn": 4.2342234679341715,
+            "Bottom": 4.732863225921349,
+            "ReactorOut": 3.2381511837360075,
+            "SGIn": 3.324448624900802
+          },
+          "closure_Pa": -1.1368683772161603e-10
+        },
+        "C": {
+          "rise_kPa": 180.28560078666015,
+          "head_m": 11.099816155739262,
+          "shaft_kW": 839.0675932992032,
+          "electrical_kW": 874.0287430200033,
+          "losses_kPa": {
+            "SuctionLoss": 7.702395237090071,
+            "ReturnLoss": 4.203563098812917,
+            "HotLoss": 12.043382878387323
+          },
+          "pressures_bar_g": {
+            "SGOut": 2.4753297797671427,
+            "Suction": 2.403178491905017,
+            "Discharge": 4.059854564508369,
+            "ReactorIn": 4.238713057918039,
+            "Bottom": 4.737352815905217,
+            "ReactorOut": 3.2426407737198746,
+            "SGIn": 3.3244486249008016
+          },
+          "closure_Pa": -1.1368683772161603e-10
+        }
+      }
     },
-    "Gravity": {
-      "value": 9.80665,
-      "unit": "m/s2"
-    },
-    "TopZ": {
-      "value": 17.0,
-      "unit": "m"
-    },
-    "SGInZ": {
-      "value": 15.5,
-      "unit": "m"
-    },
-    "SGOutZ": {
-      "value": 1.9000000000000004,
-      "unit": "m"
-    },
-    "SuctionZ": {
-      "value": 3.6099999999999994,
-      "unit": "m"
-    },
-    "DischargeZ": {
-      "value": 4.51,
-      "unit": "m"
-    },
-    "ReactorInZ": {
-      "value": 4.509999999999999,
-      "unit": "m"
-    },
-    "BottomZ": {
-      "value": 1.1549999999999994,
-      "unit": "m"
-    },
-    "ReactorOutZ": {
-      "value": 6.279999999999999,
-      "unit": "m"
-    },
-    "SuctionLengthFraction": {
-      "value": 0.47582067744446793,
-      "unit": ""
-    },
-    "SuctionBends": {
-      "value": 2,
-      "unit": ""
-    },
-    "ReturnBends": {
-      "value": 2,
-      "unit": ""
-    },
-    "HotBends": {
-      "value": 3,
-      "unit": ""
-    },
-    "CorePassageLoss": {
-      "value": 62713.56607891116,
-      "unit": "Pa"
-    },
-    "SGFriction": {
-      "value": 70490.64449397153,
-      "unit": "Pa"
-    },
-    "SGDynamic": {
-      "value": 4907.161514596229,
-      "unit": "Pa"
-    },
-    "HotDynamic": {
-      "value": 4639.501952809517,
-      "unit": "Pa"
-    },
-    "ColdDynamic": {
-      "value": 4513.217938994312,
-      "unit": "Pa"
-    },
-    "HotStraight": {
-      "value": 533.902742743882,
-      "unit": "Pa"
-    },
-    "ColdStraight": {
-      "value": 545.1150008952678,
-      "unit": "Pa"
-    },
-    "HotNozzleDynamic": {
-      "value": 6113.983401733183,
-      "unit": "Pa"
-    },
-    "ColdNozzleDynamic": {
-      "value": 5947.565029195834,
-      "unit": "Pa"
-    },
-    "HotNozzleFriction": {
-      "value": 83.91979247314418,
-      "unit": "Pa"
-    },
-    "ColdNozzleFriction": {
-      "value": 129.56578416159937,
-      "unit": "Pa"
-    },
-    "DownFriction": {
-      "value": 7.475544453865635,
-      "unit": "Pa"
-    },
-    "DownDynamic": {
-      "value": 358.9886932541978,
-      "unit": "Pa"
+    "Double": {
+      "cold_sg_kPa": 84.01112677833898,
+      "hot_sg_kPa": 85.0685471131536,
+      "core_kPa": 62.816926969712,
+      "nozzles_kPa": 9.257311248831888,
+      "total_electrical_MW": 4.116129057201275,
+      "circuits": {
+        "A": {
+          "rise_kPa": 283.31147966008837,
+          "head_m": 17.44290905827089,
+          "shaft_kW": 1318.5605525630858,
+          "electrical_kW": 1373.5005755865477,
+          "losses_kPa": {
+            "SuctionLoss": 18.063787311511064,
+            "ReturnLoss": 4.396948951835807,
+            "HotLoss": 22.707909267366745
+          },
+          "pressures_bar_g": {
+            "SGOut": 2.07085570272444,
+            "Suction": 1.8950904941181046,
+            "Discharge": 4.582025355455738,
+            "ReactorIn": 4.75894999033518,
+            "Bottom": 5.257589748322358,
+            "ReactorOut": 3.762877706137016,
+            "SGIn": 3.7380402934281483
+          },
+          "closure_Pa": 0.0
+        },
+        "B": {
+          "rise_kPa": 282.3987002279501,
+          "head_m": 17.386711093246138,
+          "shaft_kW": 1314.312383890738,
+          "electrical_kW": 1369.0753998861853,
+          "losses_kPa": {
+            "SuctionLoss": 18.00917847297853,
+            "ReturnLoss": 3.8907417718722765,
+            "HotLoss": 22.35594585372456
+          },
+          "pressures_bar_g": {
+            "SGOut": 2.07085570272444,
+            "Suction": 1.8956365825034296,
+            "Discharge": 4.57344364951968,
+            "ReactorIn": 4.755430356198757,
+            "Bottom": 5.254070114185936,
+            "ReactorOut": 3.7593580720005932,
+            "SGIn": 3.738040293428148
+          },
+          "closure_Pa": -5.6843418860808015e-11
+        },
+        "C": {
+          "rise_kPa": 283.32231008349254,
+          "head_m": 17.443575865315662,
+          "shaft_kW": 1318.6109584593999,
+          "electrical_kW": 1373.5530817285417,
+          "losses_kPa": {
+            "SuctionLoss": 18.17100800319355,
+            "ReturnLoss": 4.203563098812917,
+            "HotLoss": 22.804904852111342
+          },
+          "pressures_bar_g": {
+            "SGOut": 2.07085570272444,
+            "Suction": 1.8940182872012796,
+            "Discharge": 4.581061452772954,
+            "ReactorIn": 4.759919946182626,
+            "Bottom": 5.258559704169803,
+            "ReactorOut": 3.7638476619844607,
+            "SGIn": 3.7380402934281474
+          },
+          "closure_Pa": -1.1368683772161603e-10
+        }
+      }
     }
+  },
+  "sources": {
+    "calculations/steam-generator/modular-pump/study.py": "466e17ff491d9a3177a757fb0793829dc59cdca5a0630307b74f2927dab2a2d6",
+    "calculations/steam-generator/modular-pump/routes.json": "b0d020d33f166af4f70e6334d21e60613c1139c51908078bdf57596864d52a13",
+    "calculations/steam-generator/Modular coolant pumps - Hurmet.md": "696236a212eb4666948ba7b29403b32036bfad35ca84972bb3bf3ace8b70537d",
+    "calculations/steam-generator/gallery_coupled.py": "df21ed734b5804e83e09ba48d15eeb2f3a5301eb50a87bcf2dfeacda17446732",
+    "calculations/steam-generator/counterflow/counterflow-sizing/study.py": "40b94a4d13f42455be2f56cd1ea89ccd0882ebe17829a10d3e3a870b7d042c08",
+    "calculations/steam-generator/counterflow/counterflow-sizing/thermal.py": "7ad5bc529c7309a05df1ec5c06222493aac01239551edcc3886782339088e716",
+    "calculations/steam-generator/counterflow/counterflow-sizing/water.csv": "6f7eea50fd2be644a7ca16ad1e3b3608cbea0a8600f91d79a42f7addf3948904",
+    "calculations/steam-generator/counterflow/straight-support-stability/inputs.json": "b334c38d0def66a5c61faf2fccd40cf27802ebb9c5f92ef7a1039b504dbe9b8d",
+    "calculations/steam-generator/gallery_pumped.py": "b460eebae788ab818a34c9d5c171a162a897cbfcf190246d90012974c8ec0576",
+    "calculations/steam-generator/gallery_reflow.py": "2d65cdd1100127f2f9795d87fa8dcee1fa33eb9d077f14ee3e5e3f7379036923",
+    "calculations/reactor/coolant_pressure_profile.py": "410785a52d2da3c3777df5ee018f921361089a89c9492ec398761942dbef8eb2"
   },
   "hurmet_checks": {
-    "Gradient": 0.16021933153625,
-    "SuctionStraight": 0.2593769890111281,
-    "ReturnStraight": 0.2857380118841397,
-    "BaseSGSegment": 87.00410665766971,
-    "BaseSuctionSegment": 2.967307752407715,
-    "BaseReturnSegment": 3.8963123630795895,
-    "BaseDownSegment": 6.802583744319694,
-    "BaseUpSegment": 65.85447757225089,
-    "BaseHotSegment": 5.637354890834351,
-    "BasePumpRise": 172.16214298056195,
-    "BaseSGIn": 1.240328997304375,
-    "BaseSGOut": 2.549270839620678,
-    "BaseSuction": 2.2456227051696134,
-    "BaseDischarge": 3.823046736592608,
-    "BaseReactorIn": 3.7840836129618123,
-    "BaseBottom": 4.253593632822734,
-    "BaseReactorOut": 2.7739247829769442,
-    "BaseReturnToSG": 1.2403289973043754,
-    "BaseClosureError": 4.3655745685100555e-11,
-    "LowSGSegment": 79.97416595446967,
-    "LowSuctionSegment": 1.6133423707094217,
-    "LowReturnSegment": 1.865364290532149,
-    "LowDownSegment": 3.4698125364675794,
-    "LowUpSegment": 64.3259817218176,
-    "LowHotSegment": 2.85365371914864,
-    "LowPumpRise": 154.10232059314504,
-    "LowSGIn": 1.240328997304375,
-    "LowSGOut": 2.6195702466526782,
-    "LowSuction": 2.3294617660185963,
-    "LowDischarge": 3.7262875735674217,
-    "LowReactorIn": 3.7076339306621002,
-    "LowBottom": 4.2104716626015435,
-    "LowReactorOut": 2.7460877712600866,
-    "LowReturnToSG": 1.2403289973043747,
-    "LowClosureError": -1.4551915228366852e-11,
-    "HighSGSegment": 98.61040730677163,
-    "HighSuctionSegment": 5.675238515804303,
-    "HighReturnSegment": 10.214817477671627,
-    "HighDownSegment": 13.827114853278122,
-    "HighUpSegment": 68.91146927311749,
-    "HighHotSegment": 13.524508210610529,
-    "HighPumpRise": 210.76355563725372,
-    "HighSGIn": 1.240328997304375,
-    "HighSGOut": 2.4332078331296585,
-    "HighSuction": 2.102480391044628,
-    "HighDischarge": 4.06591854903454,
-    "HighReactorIn": 3.9637703742578245,
-    "HighBottom": 4.363035083029162,
-    "HighReactorOut": 2.852796316174706,
-    "HighReturnToSG": 1.2403289973043754,
-    "HighClosureError": 4.3655745685100555e-11,
-    "LowerBiasSuction": 1.7456227051696134,
-    "LowerBiasBottom": 3.753593632822734
-  },
-  "cases": {
-    "Base": {
-      "coefficients": [
-        1.5,
-        0.3,
-        1.0,
-        1.0,
-        0.5,
-        0.2,
-        2.0
-      ],
-      "pump_rise_kPa": 172.16214298056195,
-      "pressures_bar_g": {
-        "SGIn": 1.240328997304375,
-        "SGOut": 2.549270839620678,
-        "Suction": 2.2456227051696134,
-        "Discharge": 3.823046736592608,
-        "ReactorIn": 3.7840836129618123,
-        "Bottom": 4.253593632822734,
-        "ReactorOut": 2.7739247829769442
-      },
-      "segments_kPa": {
-        "SGSegment": 87.00410665766971,
-        "SuctionSegment": 2.967307752407715,
-        "ReturnSegment": 3.8963123630795895,
-        "DownSegment": 6.802583744319694,
-        "UpSegment": 65.85447757225089,
-        "HotSegment": 5.637354890834351
-      },
-      "closure_error_Pa": 4.3655745685100555e-11
-    },
-    "Low": {
-      "coefficients": [
-        1.0,
-        0.15,
-        0.5,
-        0.5,
-        0.25,
-        0.05,
-        1.0
-      ],
-      "pump_rise_kPa": 154.10232059314504,
-      "pressures_bar_g": {
-        "SGIn": 1.240328997304375,
-        "SGOut": 2.6195702466526782,
-        "Suction": 2.3294617660185963,
-        "Discharge": 3.7262875735674217,
-        "ReactorIn": 3.7076339306621002,
-        "Bottom": 4.2104716626015435,
-        "ReactorOut": 2.7460877712600866
-      },
-      "segments_kPa": {
-        "SGSegment": 79.97416595446967,
-        "SuctionSegment": 1.6133423707094217,
-        "ReturnSegment": 1.865364290532149,
-        "DownSegment": 3.4698125364675794,
-        "UpSegment": 64.3259817218176,
-        "HotSegment": 2.85365371914864
-      },
-      "closure_error_Pa": -1.4551915228366852e-11
-    },
-    "High": {
-      "coefficients": [
-        2.0,
-        0.6,
-        2.0,
-        2.0,
-        1.0,
-        1.0,
-        5.0
-      ],
-      "pump_rise_kPa": 210.76355563725372,
-      "pressures_bar_g": {
-        "SGIn": 1.240328997304375,
-        "SGOut": 2.4332078331296585,
-        "Suction": 2.102480391044628,
-        "Discharge": 4.06591854903454,
-        "ReactorIn": 3.9637703742578245,
-        "Bottom": 4.363035083029162,
-        "ReactorOut": 2.852796316174706
-      },
-      "segments_kPa": {
-        "SGSegment": 98.61040730677163,
-        "SuctionSegment": 5.675238515804303,
-        "ReturnSegment": 10.214817477671627,
-        "DownSegment": 13.827114853278122,
-        "UpSegment": 68.91146927311749,
-        "HotSegment": 13.524508210610529
-      },
-      "closure_error_Pa": 4.3655745685100555e-11
-    }
-  },
-  "sources": [
-    {
-      "path": "calculations/steam-generator/coolant-pump-itemized-results.json",
-      "sha256": "5bfa2f27300f83d65a4da9804f7975a6b6b60de3808031d3d1f12d696f7dceef"
-    },
-    {
-      "path": "design/pids/coolant-system/coolant-system.toml",
-      "sha256": "1a961e57a7fbce9e1c37d884b374d12bf9ba54a2824e97336160e375b9e631c1"
-    },
-    {
-      "path": "../fastSaltModels/models/wistr_installation.py",
-      "sha256": "be731b71b2fd48a6f29f81ad1c5833617b4d71007ab28adf207a01f2d09f4b95"
-    },
-    {
-      "path": "../fastSaltModels/models/coolant_assembly.py",
-      "sha256": "364a7c3a756e9d6759fcc2d0f0a7bd58162f7f4b4907c87f61dfa20b35c6f092"
-    },
-    {
-      "path": "../fastSaltModels/outputs/reactor-study/reactor-study-report.json",
-      "sha256": "f27928dfb336d85473d7707dd4e3fc7121c74fb71d9a08642427d149bb73466a"
-    }
-  ]
+    "ColdGradient": 16.242215029249998,
+    "HotGradient": 15.800131247249999,
+    "Descent": 191.09669705078298,
+    "Climb": 188.73548222966122,
+    "Buoyancy": 3.0110779806617636,
+    "PortLift": 14.617993526325003,
+    "SGOut": 2.340505087419575,
+    "SuctionA": 2.2345306305872628,
+    "DischargeA": 4.234554096612681,
+    "ReactorInA": 4.411478731492123,
+    "BottomA": 4.9101184894793,
+    "ReactorOutA": 3.4154064472939583,
+    "SGInA": 3.4623125144099176,
+    "ReturnTopA": 1.0,
+    "HeadA": 13.213735918553288,
+    "ShaftA": 998.8649757896213,
+    "InputA": 1040.4843497808556,
+    "SuctionB": 2.2350767189725884,
+    "DischargeB": 4.225972390676624,
+    "ReactorInB": 4.407959097355701,
+    "BottomB": 4.906598855342879,
+    "ReactorOutB": 3.411886813157537,
+    "SGInB": 3.462312514409918,
+    "ReturnTopB": 1.0,
+    "HeadB": 13.15753795352854,
+    "ShaftB": 994.6168071172738,
+    "InputB": 1036.0591740804934,
+    "SuctionC": 2.233458423670438,
+    "DischargeC": 4.233590193929897,
+    "ReactorInC": 4.412448687339568,
+    "BottomC": 4.911088445326746,
+    "ReactorOutC": 3.4163764031414043,
+    "SGInC": 3.4623125144099176,
+    "ReturnTopC": 1.0,
+    "HeadC": 13.214402725598061,
+    "ShaftC": 998.9153816859354,
+    "InputC": 1040.5368559228493,
+    "MeanRise": 214.31969045928875,
+    "MeanBottom": 4.909268596716308,
+    "TotalShaft": 2.9923971645928304,
+    "TotalInput": 3.117080379784198,
+    "SuctionHalf": 2.404075325978009,
+    "DischargeHalf": 4.0576365976515385,
+    "InputHalf": 2.61755604107566,
+    "SuctionDouble": 1.8949151212742714,
+    "DischargeDouble": 4.578843485916124,
+    "InputDouble": 4.116129057201275
+  }
 }

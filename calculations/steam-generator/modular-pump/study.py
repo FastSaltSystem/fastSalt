@@ -10,7 +10,7 @@ import numpy as np
 HERE=Path(__file__).resolve().parent
 SG=HERE.parent
 CF=SG/'counterflow'
-OUT=SG/'outputs'/'modular-pump'
+OUT=globals().get('STUDY_OUTPUT', SG/'outputs'/'modular-pump')
 OUT.mkdir(parents=True,exist_ok=True)
 for name in ('study.py','thermal.py','gallery.json','previous.json','model.json','water.csv'):
     shutil.copyfile(CF/'counterflow-sizing'/name,OUT/('sizing.py' if name=='study.py' else name))
@@ -264,4 +264,7 @@ The stepped headers, lower connections and chambers add {sum(list(a['bank'].valu
 <p>Model 64fcd9f · 10 m legs · ten modules per generator · 30 crossovers · 20 lower connections.
 <a href="https://datatool.pumps.org/fluid-flow-iii/fr-loss-water">Fitting loss method</a> ·
 <a href="https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf">Pump power method</a></p></html>"""
+if 'STUDY_OUTPUT' in globals():
+    page = page.replace('<a href="../gallery-reflow/index.html">Earlier estimate</a>',
+                        '<a href="../coolant-pressure.html">Station pressures</a>')
 (OUT/'index.html').write_text(page)
