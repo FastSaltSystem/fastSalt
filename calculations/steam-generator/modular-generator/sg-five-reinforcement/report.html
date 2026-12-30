@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five-section module · Side opening reinforcement</title>
+<style>
+body{margin:2em auto; padding:0 4%;max-width:1100px;background:#f7fafc;color:#18334b;font:17px/1.5 system-ui}header,main{display:flex;gap:1.6em;align-items:center;justify-content:space-between;flex-wrap:wrap}header{border-bottom:1px solid #b8cbd9;padding-bottom:.55em;color:#12635e}a{color:#006862}h1{line-height:1.15;font-size:clamp(25px,3vw,38px)}h2{font-size:1.22em}main>*{flex:1 1 405px;min-width:0}img{width:100%;height:auto}figure{margin:0}figcaption,footer{font-size:.9em;color:#445b68}table{width:100%;border-collapse:collapse;font-size:.94em;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:.48em .25em;border-bottom:1px solid #d1dfe5}th:first-child,td:first-child{text-align:left}th:nth-child(2){color:#07659d}th:nth-child(3){color:#aa4415}button{background:#e6f0f3;border:0;font:inherit;padding:.36em .8em;color:#1d4554;cursor:pointer}button[aria-pressed=true]{color:white;background:#155463}footer{border-top:1px solid #b8cbd9;margin-top:1.6em;padding-top:1em}</style>
+<header><b>WISTR &nbsp; / &nbsp; Five-section steam generator</b><nav><a href="worksheet.html">Calculation</a> &nbsp; <a href="Side%20opening%20reinforcement%20-%20Hurmet.md">Hurmet file</a></nav></header>
+<h1>Reinforcement at the curved manifold walls</h1>
+<p>Four tapered bosses add <strong>36 kg per module</strong>. The steam connection has just <strong>15.4 mm</strong> of straight length left before its bend. A single formed or machined transition is worth evaluating there.</p>
+<main><figure><button aria-pressed="true">Connections</button><button aria-pressed="false">With braces</button>
+<a id="large" href="01.png"><img id="pic" src="01.png" alt="Tapered bosses on feedwater and steam manifolds, seen from below"></a>
+<figcaption>The four small gold rings show the added metal. The large gold end covers remain in place. Select the image for full size.</figcaption></figure>
+<section><table><tr><th>Per opening</th><th>Feedwater</th><th>Steam</th></tr>
+<tr><td>Bore / outside (mm)</td><td>65 / 90</td><td>75 / 116</td></tr>
+<tr><td>Shell wall (mm)</td><td>44.4</td><td>73.7</td></tr>
+<tr><td>Removed area (mm²)</td><td>2,886</td><td>5,528</td></tr>
+<tr><td>Boss base Ø (mm)</td><td>176</td><td>250</td></tr>
+<tr><td>Boss top Ø (mm)</td><td>144</td><td>206</td></tr>
+<tr><td>Equal-area height (mm)</td><td>41.2</td><td>49.4</td></tr>
+<tr><td><b>Trial height (mm)</b></td><td><b>45</b></td><td><b>55</b></td></tr>
+<tr><td>Added area (mm²)</td><td>3,150</td><td>6,160</td></tr>
+<tr><td>Length to bend (mm)</td><td>90.3</td><td>15.4</td></tr>
+<tr><td>Added mass (kg)</td><td>4.88</td><td>13.1</td></tr></table></section></main>
+<h2>What the estimate covers</h2>
+<p>At 30 MPa gauge, the earlier full-cylinder approximation uses essentially the entire wall thickness at assumed stresses of 120 MPa for feedwater at 325 °C and 80 MPa for steam at 600 °C. The estimate replaces the full longitudinal section removed by the bore. It credits only the added material outside the pipe diameter. All boss heights run parallel to the local nozzle axis.</p>
+<p>In the five-section Blender model, none of the four boss envelopes intersects another part outside its own nozzle and shell. The geometry check uses bare, stationary meshes. It excludes blends, welds, insulation, fabrication access and thermal movement.</p>
+<p>The area comparison cannot establish code adequacy. Check which material can be credited under the applicable rules, then assess the half-shell, flat sheet, boss and elbow together under pressure, temperature gradients and attached piping loads. Review creep and fatigue at the steam connection.</p>
+<footer><a href="fit.json">Geometry checks</a> · <a href="refs.json">Independent arithmetic</a> · <a href="../../../Twin%20semicircular%20manifolds%20-%20Hurmet.md">Pressure basis</a> · <a href="https://www.pveng.com/using-nozzle-f-factor/">Opening area method</a></footer>
+<script>const tabs=document.querySelectorAll('button');tabs.forEach((b,i)=>b.onclick=()=>{document.querySelector('#large').href=document.querySelector('#pic').src=i?'03.png':'01.png';tabs.forEach(t=>t.setAttribute('aria-pressed',t===b))})</script></html>

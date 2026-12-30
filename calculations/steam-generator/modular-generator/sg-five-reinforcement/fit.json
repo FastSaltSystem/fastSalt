@@ -1,0 +1,18 @@
+{
+  "Feedwater inner": {
+    "mass_kg": 4.877700625592636,
+    "other_intersections": []
+  },
+  "Feedwater outer": {
+    "mass_kg": 4.877700732603481,
+    "other_intersections": []
+  },
+  "Steam inner": {
+    "mass_kg": 13.116233337075286,
+    "other_intersections": []
+  },
+  "Steam outer": {
+    "mass_kg": 13.116232945720352,
+    "other_intersections": []
+  }
+}

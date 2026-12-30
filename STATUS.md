@@ -1,5 +1,9 @@
 # Project status and next work
 
+## Modular steam generator studies — 30 December 2026
+
+[Three historical studies](calculations/steam-generator/modular-generator/README.md) preserve the shipping comparison, side-opening reinforcement and open-plenum supports. They document earlier layouts. The solid ends, vertical inspection tees and later bracing still need review against the study assumptions.
+
 ## Coolant pump studies — 30 December 2026
 
 [Six pump studies](calculations/steam-generator/modular-pump/README.md) now supply the [normal pressure profile](calculations/reactor/coolant-pressure-check.md) and [coolant P&ID H-working](design/pids/coolant-system/README.md#normal-pump-duty). The modular gallery is the sole current steam generator design. It requires 214.3 kPa mean pump rise and 3.12 MW total electrical input under D-091. At the provisional 1 bar(g) crossover reference, mean suction and discharge are 2.23 and 4.23 bar(g). Review actual gas levels, branch flow sharing and adverse bearing cooling.
