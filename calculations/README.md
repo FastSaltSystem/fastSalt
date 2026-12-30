@@ -55,6 +55,12 @@ read the current results; these outputs are not committed to Git.
 
 The 30 December 2026 studies cover duty, impeller comparison, shaft bending, the seal gas cushion, bearing cooling, the pedestal thermal break and [pump coastdown](steam-generator/modular-pump/README.md#pump-coastdown-after-loss-of-power). Estimated electrical demand for three pump drives is 3.12 MW. The 96-fin lower bearing seat reaches 66.1 °C nominally and 98.0 °C in the combined adverse case. D-091 applies the hydraulic duty to the gallery pressure profile and P&ID.
 
+## Modular steam generator studies
+
+[Study guide and source files](steam-generator/modular-generator/README.md) · [Local report index](steam-generator/outputs/modular-generator/index.html)
+
+The 30 December 2026 studies compare [shipping five or ten sections](steam-generator/modular-generator/Steam%20generator%20shipping%20modules%20-%20Hurmet.md), [reinforcing side openings](steam-generator/modular-generator/Side%20opening%20reinforcement%20-%20Hurmet.md) and [supporting a generator over the air plenum](steam-generator/modular-generator/Open%20plenum%20supports%20-%20Hurmet.md). The guide distinguishes each historical calculation from subsequent changes to the manifold ends, inspection tees and frame bracing.
+
 ## Counterflow steam generators
 
 [Study guide and results](steam-generator/counterflow/README.md) · [Enclosure insulation](steam-generator/counterflow/Enclosure%20insulation%20-%20Hurmet.md) · [Local report index](steam-generator/outputs/counterflow/index.html)
