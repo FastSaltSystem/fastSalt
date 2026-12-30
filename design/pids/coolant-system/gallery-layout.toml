@@ -182,6 +182,34 @@ args = [521, 273]
 tag = "P-101"
 
 [[sheets.elements]]
+kind = "text"
+args = [521, 196, "Seal gas / sheet 6", 10, "#546772", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [511, 214, "N-604A", 10, "#216595", true, "end"]
+
+[[sheets.elements]]
+kind = "text"
+args = [531, 214, "G-404A", 10, "#8A376F", true]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[511, 222], [511, 253]], "#216595", 1.8]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [511, 247, "down", "#216595"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[531, 253], [531, 222]], "#8A376F", 1.8]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [531, 222, "up", "#8A376F"]
+
+[[sheets.elements]]
 kind = "valve"
 args = [247, 273]
 tag = "V-101C"
@@ -448,6 +476,34 @@ args = [205, 457, "left", "#147689"]
 kind = "pump"
 args = [521, 457]
 tag = "P-102"
+
+[[sheets.elements]]
+kind = "text"
+args = [521, 380, "Seal gas / sheet 6", 10, "#546772", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [511, 398, "N-604B", 10, "#216595", true, "end"]
+
+[[sheets.elements]]
+kind = "text"
+args = [531, 398, "G-404B", 10, "#8A376F", true]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[511, 406], [511, 437]], "#216595", 1.8]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [511, 431, "down", "#216595"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[531, 437], [531, 406]], "#8A376F", 1.8]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [531, 406, "up", "#8A376F"]
 
 [[sheets.elements]]
 kind = "valve"
@@ -718,6 +774,34 @@ args = [521, 641]
 tag = "P-103"
 
 [[sheets.elements]]
+kind = "text"
+args = [521, 564, "Seal gas / sheet 6", 10, "#546772", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [511, 582, "N-604C", 10, "#216595", true, "end"]
+
+[[sheets.elements]]
+kind = "text"
+args = [531, 582, "G-404C", 10, "#8A376F", true]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[511, 590], [511, 621]], "#216595", 1.8]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [511, 615, "down", "#216595"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[531, 621], [531, 590]], "#8A376F", 1.8]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [531, 590, "up", "#8A376F"]
+
+[[sheets.elements]]
 kind = "valve"
 args = [247, 641]
 tag = "V-103C"
@@ -926,7 +1010,7 @@ args = [1087, 587, "Feedwater", 10, "#173345", false, "middle"]
 
 [[sheets.elements]]
 kind = "text"
-args = [560, 704, "Gas vessels on sheet 3   /   Relief on sheet 5   /   Amber marks proposed equipment.", 11, "#546772", false, "start"]
+args = [560, 704, "Gas vessels  3    /    Relief  5    /    Pump seals  6    /    Amber marks proposed equipment.", 11, "#546772", false, "start"]
 
 [[sheets.elements]]
 kind = "rect"
@@ -1606,11 +1690,11 @@ args = [914, 573, "${boundaries.B-404.name}", 12, "#173345", true]
 
 [[sheets.elements]]
 kind = "text"
-args = [914, 599, "Dedicated receiving point", 11]
+args = [914, 599, "G-403 from coolant preparation", 11]
 
 [[sheets.elements]]
 kind = "text"
-args = [914, 623, "Treatment and recovery TBD", 11]
+args = [914, 623, "G-404 uses a separate inlet on sheet 6", 11]
 
 [[sheets.elements]]
 kind = "text"
@@ -2368,7 +2452,567 @@ style = {weight = false}
 
 [[sheets]]
 number = 6
-inherit = true
+title = "Nitrogen distribution and coolant pump seal gas"
+subtitle = "J-600 takes nitrogen from the vaporizer outlet before the three room branches. Pump seal leakage returns separately to the Gas Management and Treatment Building."
+
+[sheets.ports]
+"B-601.gas_supply" = [185, 184]
+"J-600.inlet" = [270, 184]
+"J-600.rooms" = [270, 184]
+"H-601.supply" = [396, 184]
+"H-601.offgas" = [493, 184]
+"B-602.nitrogen_makeup" = [493, 322]
+"H-601.fuel" = [755, 184]
+"B-603.nitrogen_makeup" = [755, 322]
+"H-601.coolant" = [1017, 184]
+"B-401.nitrogen_makeup" = [1017, 322]
+"J-600.pumps" = [270, 184]
+"H-604.inlet" = [270, 468]
+"H-604.A" = [270, 498]
+"P-101.seal_supply" = [453, 498]
+"P-101.seal_return" = [705, 498]
+"H-404.A" = [888, 498]
+"H-604.B" = [270, 588]
+"P-102.seal_supply" = [453, 588]
+"P-102.seal_return" = [705, 588]
+"H-404.B" = [888, 588]
+"H-604.C" = [270, 678]
+"P-103.seal_supply" = [453, 678]
+"P-103.seal_return" = [705, 678]
+"H-404.C" = [888, 678]
+"H-404.outlet" = [888, 498]
+"B-404.pump_seal_return" = [990, 498]
+
+[[sheets.elements]]
+kind = "rect"
+args = [35, 146, 150, 73, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [50, 168, "B-601", 14, "#173345", true, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [50, 188, "Nitrogen tank", 12, "#173345", false, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [50, 205, "and vaporizer", 12, "#173345", false, "start"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[185, 184], [270, 184]], "#216595", 2.5]
+line = "N-600"
+segment = 0
+
+[[sheets.elements]]
+kind = "text"
+args = [205, 171, "N-600", 12, "#216595", true, "start"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [240, 184, "right", "#216595"]
+
+[[sheets.elements]]
+kind = "circle"
+args = [270, 184, 4, "#216595", "#216595"]
+
+[[sheets.elements]]
+kind = "text"
+args = [270, 156, "J-600", 12, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[270, 184], [396, 184]], "#216595", 2.5]
+line = "N-600A"
+segment = 0
+
+[[sheets.elements]]
+kind = "text"
+args = [312, 171, "N-600A", 12, "#216595", true, "start"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [370, 184, "right", "#216595"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[396, 184], [1150, 184]], "#216595", 4]
+
+[[sheets.elements]]
+kind = "text"
+args = [396, 161, "H-601   /   Exterior nitrogen header", 15, "#216595", true, "start"]
+
+[[sheets.elements]]
+kind = "circle"
+args = [493, 184, 4, "#216595", "#216595"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[493, 184], [493, 322]], "#216595", 2.5]
+line = "N-601"
+segment = 0
+
+[[sheets.elements]]
+kind = "text"
+args = [477, 219, "N-601", 12, "#216595", true, "end"]
+
+[[sheets.elements]]
+kind = "valve"
+args = [493, 215]
+tag = "V-601N"
+style = { vertical = true }
+
+[[sheets.elements]]
+kind = "rect"
+args = [387, 243, 212, 43, "#f5f8fa", "#546772"]
+
+[[sheets.elements]]
+kind = "text"
+args = [493, 261, "Regulation and backflow protection", 11, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [493, 277, "Hardware to be selected", 10, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [493, 313, "down", "#216595"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [372, 322, 242, 58, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [493, 344, "B-602   /   Gas management and treatment", 11, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [493, 365, "Clean nitrogen distribution", 11, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "circle"
+args = [755, 184, 4, "#216595", "#216595"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[755, 184], [755, 322]], "#216595", 2.5]
+line = "N-602"
+segment = 0
+
+[[sheets.elements]]
+kind = "text"
+args = [739, 219, "N-602", 12, "#216595", true, "end"]
+
+[[sheets.elements]]
+kind = "valve"
+args = [755, 215]
+tag = "V-602N"
+style = { vertical = true }
+
+[[sheets.elements]]
+kind = "rect"
+args = [649, 243, 212, 43, "#f5f8fa", "#546772"]
+
+[[sheets.elements]]
+kind = "text"
+args = [755, 261, "Regulation and backflow protection", 11, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [755, 277, "Hardware to be selected", 10, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [755, 313, "down", "#216595"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [634, 322, 242, 58, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [755, 344, "B-603   /   Fuel refining and recycling", 11, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [755, 365, "Clean nitrogen distribution", 11, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "circle"
+args = [1017, 184, 4, "#216595", "#216595"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[1017, 184], [1017, 322]], "#216595", 2.5]
+line = "N-603"
+segment = 0
+
+[[sheets.elements]]
+kind = "text"
+args = [1001, 219, "N-603", 12, "#216595", true, "end"]
+
+[[sheets.elements]]
+kind = "valve"
+args = [1017, 215]
+tag = "V-603N"
+style = { vertical = true }
+
+[[sheets.elements]]
+kind = "rect"
+args = [911, 243, 212, 43, "#f5f8fa", "#546772"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1017, 261, "Regulation and backflow protection", 11, "#173345", false, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1017, 277, "Hardware to be selected", 10, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [1017, 313, "down", "#216595"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [896, 322, 242, 58, "#edf3f6", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1017, 344, "B-401   /   Coolant preparation", 11, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1017, 365, "Makeup to pressure station  /  sheet 3", 11, "#546772", false, "middle"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[270, 184], [270, 468]], "#216595", 2.5]
+line = "N-604"
+segment = 0
+
+[[sheets.elements]]
+kind = "text"
+args = [254, 277, "N-604", 14, "#216595", true, "end"]
+
+[[sheets.elements]]
+kind = "text"
+args = [254, 297, "Pump seal supply", 12, "#173345", false, "end"]
+
+[[sheets.elements]]
+kind = "text"
+args = [254, 316, "Upstream of H-601", 11, "#546772", false, "end"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [270, 348, "down", "#216595"]
+
+[[sheets.elements]]
+kind = "text"
+args = [35, 433, "Pump seals", 17, "#173345", true, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [35, 454, "Circulation on sheet 1", 12, "#546772", false, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [285, 447, "H-604   /   Clean nitrogen", 15, "#216595", true, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [888, 447, "H-404   /   Seal leakage", 15, "#8A376F", true, "end"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[270, 468], [270, 678]], "#216595", 4]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[888, 498], [888, 678]], "#8A376F", 4]
+
+[[sheets.elements]]
+kind = "text"
+args = [35, 495, "PDCV", 14, "#173345", true]
+
+[[sheets.elements]]
+kind = "text"
+args = [35, 516, "Self-operated differential", 12, "#173345", false]
+
+[[sheets.elements]]
+kind = "text"
+args = [35, 533, "pressure regulator", 12, "#173345", false]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[35, 566], [78, 566]], "#546772", 1.4, true]
+
+[[sheets.elements]]
+kind = "text"
+args = [35, 588, "Pressure sensing connections", 12, "#546772", false]
+
+[[sheets.elements]]
+kind = "text"
+args = [35, 606, "Pump coolant and outlet nitrogen", 12, "#546772", false]
+
+[[sheets.elements]]
+kind = "text"
+args = [35, 642, "Setpoint to be determined", 12, "#546772", false]
+
+[[sheets.elements]]
+kind = "rect"
+args = [453, 457, 252, 62, "#f6f9fa", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [579, 479, "P-101    /    Circuit A", 14, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [515, 502, "Below seal", 12, "#216595", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [645, 502, "Above seal", 12, "#8A376F", true, "middle"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[579, 488], [579, 510]], "#546772", 1]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[270, 498], [453, 498]], "#216595", 2.5]
+line = "N-604A"
+segment = 0
+
+[[sheets.elements]]
+kind = "route"
+args = [[[705, 498], [888, 498]], "#8A376F", 2.5]
+line = "G-404A"
+segment = 0
+
+[[sheets.elements]]
+kind = "circle"
+args = [270, 498, 4, "#216595", "#216595"]
+
+[[sheets.elements]]
+kind = "circle"
+args = [888, 498, 4, "#8A376F", "#8A376F"]
+
+[[sheets.elements]]
+kind = "text"
+args = [310, 489, "N-604A", 12, "#216595", true, "middle"]
+
+[[sheets.elements]]
+kind = "valve"
+tag = "PDCV-604A"
+args = [365, 498]
+
+[[sheets.elements]]
+kind = "text"
+args = [797, 486, "G-404A", 13, "#8A376F", true, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [432, 498, "right", "#216595"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [864, 498, "right", "#8A376F"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [453, 547, 252, 62, "#f6f9fa", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [579, 569, "P-102    /    Circuit B", 14, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [515, 592, "Below seal", 12, "#216595", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [645, 592, "Above seal", 12, "#8A376F", true, "middle"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[579, 578], [579, 600]], "#546772", 1]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[270, 588], [453, 588]], "#216595", 2.5]
+line = "N-604B"
+segment = 0
+
+[[sheets.elements]]
+kind = "route"
+args = [[[705, 588], [888, 588]], "#8A376F", 2.5]
+line = "G-404B"
+segment = 0
+
+[[sheets.elements]]
+kind = "circle"
+args = [270, 588, 4, "#216595", "#216595"]
+
+[[sheets.elements]]
+kind = "circle"
+args = [888, 588, 4, "#8A376F", "#8A376F"]
+
+[[sheets.elements]]
+kind = "text"
+args = [310, 579, "N-604B", 12, "#216595", true, "middle"]
+
+[[sheets.elements]]
+kind = "valve"
+tag = "PDCV-604B"
+args = [365, 588]
+
+[[sheets.elements]]
+kind = "text"
+args = [797, 576, "G-404B", 13, "#8A376F", true, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [432, 588, "right", "#216595"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [864, 588, "right", "#8A376F"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [453, 637, 252, 62, "#f6f9fa", "#173345"]
+
+[[sheets.elements]]
+kind = "text"
+args = [579, 659, "P-103    /    Circuit C", 14, "#173345", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [515, 682, "Below seal", 12, "#216595", true, "middle"]
+
+[[sheets.elements]]
+kind = "text"
+args = [645, 682, "Above seal", 12, "#8A376F", true, "middle"]
+
+[[sheets.elements]]
+kind = "line"
+args = [[[579, 668], [579, 690]], "#546772", 1]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[270, 678], [453, 678]], "#216595", 2.5]
+line = "N-604C"
+segment = 0
+
+[[sheets.elements]]
+kind = "route"
+args = [[[705, 678], [888, 678]], "#8A376F", 2.5]
+line = "G-404C"
+segment = 0
+
+[[sheets.elements]]
+kind = "circle"
+args = [270, 678, 4, "#216595", "#216595"]
+
+[[sheets.elements]]
+kind = "circle"
+args = [888, 678, 4, "#8A376F", "#8A376F"]
+
+[[sheets.elements]]
+kind = "text"
+args = [310, 669, "N-604C", 12, "#216595", true, "middle"]
+
+[[sheets.elements]]
+kind = "valve"
+tag = "PDCV-604C"
+args = [365, 678]
+
+[[sheets.elements]]
+kind = "text"
+args = [797, 666, "G-404C", 13, "#8A376F", true, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [432, 678, "right", "#216595"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [864, 678, "right", "#8A376F"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [888, 551, "up", "#8A376F"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [888, 630, "up", "#8A376F"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [270, 553, "down", "#216595"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [270, 643, "down", "#216595"]
+
+[[sheets.elements]]
+kind = "route"
+args = [[[888, 498], [990, 498]], "#8A376F", 2.5]
+line = "G-404"
+segment = 0
+
+[[sheets.elements]]
+kind = "text"
+args = [939, 483, "G-404", 13, "#8A376F", true, "middle"]
+
+[[sheets.elements]]
+kind = "arrow"
+args = [976, 498, "right", "#8A376F"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [990, 462, 174, 140, "#fbf3f8", "#8A376F"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1005, 487, "B-404", 15, "#8A376F", true, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1005, 510, "Gas management", 12, "#173345", false, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1005, 527, "and treatment", 12, "#173345", false, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1005, 552, "Pump seal inlet", 12, "#8A376F", true, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1005, 573, "Separate from G-403", 11, "#546772", false, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [1005, 589, "on sheet 3", 11, "#546772", false, "start"]
+
+[[sheets.elements]]
+kind = "rect"
+args = [35, 722, 1130, 63, "#edf3f6", "#edf3f6"]
+
+[[sheets.elements]]
+kind = "text"
+args = [49, 746, "Nitrogen feeds the cushion below each graphite seal. The space above the seal collects leakage for return to B-404.", 13, "#173345", true, "start"]
+
+[[sheets.elements]]
+kind = "text"
+args = [49, 769, "Model dimensions only   /   N-604 and G-404   ${lines.N-604.od_mm} mm OD     /     Pump branches   ${lines.N-604A.od_mm} mm OD     /     Setpoints, flow capacity and isolation remain open.", 12, "#173345", false, "start"]
 
 [[sheets]]
 number = 7
@@ -2380,7 +3024,7 @@ ports = {}
 kind = "control_review"
 args = []
 monitor_y = 145
-control_y = 346
+control_y = 330
 protection_y = 674
 monitor_widths = [75, 76, 145, 160, 151, 159, 354]
 state_widths = [263, 245, 612]

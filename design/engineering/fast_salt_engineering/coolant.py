@@ -189,6 +189,7 @@ def gallery_projection(model, shared):
     for n, pair in sorted(circuits.items()):
         original = eq.pop('SG-'+n)
         pump = eq['P-'+n]
+        pump['ports'] = pump['ports'] + gallery['pump_gas_ports']
         pump.pop('suction_pressure_bar_g')
         pump.pop('discharge_pressure_bar_g')
         rise = pair['pump_rise_Pa']

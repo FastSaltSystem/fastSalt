@@ -1,5 +1,9 @@
 # Project status and next work
 
+## Coolant pump seal gas — 30 December 2026
+
+[Revision G-working](design/pids/coolant-system/README.md#coolant-pump-seal-gas) shows three mechanical differential-pressure regulators on Sheet 6 and their control function on Sheet 7. G-404 and G-403 use separate B-404 inlets. Setpoints, reference hardware and pump start/stop analysis remain open.
+
 ## Coolant storage for the six-generator gallery
 
 The [inventory check](calculations/reactor/coolant-inventory-check.md) gives 1,021.5 m³ and 1,189.2 m³ required working capacity. The revised 11.5 m × 16 m TK-401 provides 1,227.9 m³. The widened silo retains its original roof elevation.

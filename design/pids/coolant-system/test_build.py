@@ -1,5 +1,6 @@
 """Checks for edit mistakes that could make the drawing disagree with its data."""
 import copy, csv, tempfile, unittest
+from xml.etree import ElementTree
 from pathlib import Path
 import build
 
@@ -133,8 +134,8 @@ class GalleryTests(unittest.TestCase):
     def test_pairs_and_registers(self):
         m=self.model
         counts=build.validate(m,self.layout)
-        self.assertEqual(counts,dict(equipment=27,lines=47,instruments=38,valves=19,
-                                     relief_devices=6,route_segments=50))
+        self.assertEqual(counts,dict(equipment=30,lines=56,instruments=38,valves=22,
+                                     relief_devices=6,route_segments=59))
         self.assertAlmostEqual(m['basis']['total_electric_MW'],2.3244537144)
         self.assertAlmostEqual(m['basis']['pump_rise_kPa'],159.82141615)
         with tempfile.TemporaryDirectory() as tmp:
@@ -164,6 +165,66 @@ class GalleryTests(unittest.TestCase):
                         for tag in tags:self.assertIn(tag,pages[page])
             self.assertIn('All six SG gas valves',pages[4])
             self.assertIn('2.32 MW',pages[1])
+
+    def test_pump_seal_routes_and_references(self):
+        build.validate(self.model, self.layout)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            build.render(self.model, self.layout, out)
+            with (out/'lines.csv').open() as f:
+                lines = {row['tag']: row for row in csv.DictReader(f)}
+            pages = {i: (out/f'FS-CS-00{i}.svg').read_text() for i in (1, 3, 6, 7)}
+            for i, x in enumerate('ABC', 1):
+                pump = f'P-10{i}'
+                self.assertIn(pump, pages[6])
+                for tag, start, end in (
+                    ('N-604'+x, 'H-604.'+x, pump+'.seal_supply'),
+                    ('G-404'+x, pump+'.seal_return', 'H-404.'+x)):
+                    line = lines[tag]
+                    self.assertEqual((line['from'], line['to'], line['od_mm']), (start, end, '25'))
+                    for sheet in (1, 6):
+                        self.assertIn(tag, pages[sheet])
+            for tag in ('N-604', 'G-404'):
+                self.assertEqual(lines[tag]['od_mm'], '50')
+            for sheet in (3, 6, 7):
+                self.assertIn('G-404', pages[sheet])
+            self.assertNotEqual(lines['G-403']['to'], lines['G-404']['to'])
+
+    def test_mechanical_seal_regulators(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            build.validate(self.model, self.layout)
+            build.render(self.model, self.layout, out)
+            with (out/'valves.csv').open() as f:
+                valves = {r['tag']: r for r in csv.DictReader(f)}
+            sheet = (out/'FS-CS-006.svg').read_text()
+            for i, suffix in enumerate('ABC', 1):
+                tag = 'PDCV-604'+suffix
+                self.assertIn(tag, sheet)
+                self.assertEqual(valves[tag]['line'], 'N-604'+suffix)
+                self.assertEqual(valves[tag]['reference_pump'], f'P-10{i}')
+                self.assertEqual(valves[tag]['differential_setpoint_kPa'], 'TBD')
+            controls = ElementTree.parse(out/'FS-CS-007.svg')
+            self.assertIn(self.model['control_review']['seal_gas'], controls.getroot().itertext())
+
+    def test_regulators_require_own_pump_and_supply(self):
+        for key, value in [('reference_pump','P-102'), ('line','G-404A')]:
+            m = copy.deepcopy(self.model)
+            m['valves']['PDCV-604A'][key] = value
+            with self.assertRaisesRegex(build.ModelError, 'PDCV-604A'):
+                build.validate(m, self.layout)
+
+    def test_seal_services_cannot_cross_or_reverse(self):
+        for tag, key, value in [('N-604A', 'to', 'P-102.seal_supply'),
+                                ('G-404C', 'from', 'P-103.seal_supply'),
+                                ('G-404', 'to', 'B-404.coolant_return'),
+                                ('N-604', 'from', 'H-601.coolant'),
+                                ('G-404B', 'flow_direction', 'bidirectional')]:
+            with self.subTest(tag=tag):
+                model = copy.deepcopy(self.model)
+                model['lines'][tag][key] = value
+                with self.assertRaisesRegex(build.ModelError, tag):
+                    build.validate(model, self.layout)
 
     def test_outlet_temperatures_and_common_flow(self):
         with tempfile.TemporaryDirectory() as tmp:
