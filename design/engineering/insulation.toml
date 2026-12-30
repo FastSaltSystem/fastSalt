@@ -1,0 +1,19 @@
+# Installed geometry and flat-field comparison. Dimensions in millimetres.
+[generator]
+end_wool_mm = 450
+end_facings_total_mm = 6
+side_wool_mm = 400
+wool_density_kg_m3 = 145
+conductivity_W_mK = 0.080
+
+[cover]
+calcium_silicate_mm = 500
+rise_mm = 260
+conductivity_W_mK = 0.085
+
+[comparison]
+hot_K = 890
+room_K = 313.15
+target_K = 333.15
+convection_W_m2K = 4.0
+emissivity = 0.2

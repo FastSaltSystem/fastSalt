@@ -6,7 +6,7 @@
 
 **Revision H-working, 30 December 2026.** [Sheet 1](outputs/current/FS-CS-001.svg) · [Seven-sheet PDF](outputs/current/WISTR-coolant-PID.pdf) · [Equipment register](outputs/current/equipment.csv) · [D-091](../../../decisions/index.md#d-091--modular-gallery-pump-duty-and-pressures)
 
-The [modular study](../../../calculations/steam-generator/modular-pump/README.md) gives a mean 214.3 kPa rise, 13.20 m head and 3.12 MW electrical input across the three drives. Sheet 1 gives each circuit's head, differential and electrical input. Values beside the pressure transmitters are normal gauge estimates from the [pressure balance](../../../calculations/reactor/coolant-pressure-check.md). The 0.90 m lift consumes 14.62 kPa of the rise. The bottom-plenum label is the mean of the three paths. Flow split and the 1 bar(g) crossover reference are assumed. Operating states, protection settings and the 2 MW motor space allowance remain unchanged.
+The [modular study](../../../calculations/steam-generator/modular-pump/README.md) gives a mean 214.4 kPa rise, 13.20 m head and 3.12 MW electrical input across the three drives. Sheet 1 gives each circuit's head, differential and electrical input. Values beside the pressure transmitters are normal gauge estimates from the [pressure balance](../../../calculations/reactor/coolant-pressure-check.md). The 0.90 m lift consumes 14.62 kPa of the rise. The bottom-plenum label is the mean of the three paths. Flow split and the 1 bar(g) crossover reference are assumed. Operating states, protection settings and the 2 MW motor space allowance remain unchanged.
 
 ## Coolant pump seal gas
 

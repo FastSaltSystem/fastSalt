@@ -1,5 +1,9 @@
 # Design basis and current assumptions
 
+**D-093 · [Insulation](engineering/insulation.toml).** Use 450 mm of wool at generator ends, 400 mm on the sides and 500 mm of calcium silicate above vessel service channels. See the [surface temperature comparison](../calculations/geometry-reconciliation.md#generator-end-insulation).
+
+**D-092 · [Installed geometry review](../calculations/geometry-reconciliation.md).** Use 75.407 m³ per modular generator and 1,044.8 m³ total coolant space. The revised working requirement is 1,216.3 m³. The running duty uses 5.448 m of vessel nozzles per circuit.
+
 **D-088 · Gallery storage.** The [six-generator balance](../calculations/reactor/coolant-inventory-check.md) supersedes the compact inventory and tank sizes below. TK-401 is 11.5 m in diameter and 16 m high with 1,227.9 m³ of working capacity.
 
 **D-091 · Steam generators.** The [modular gallery](pids/coolant-system/README.md#normal-pump-duty) is the sole current design. Each of three coolant circuits serves two 250 MWth generators. Each generator comprises ten five-section modules. Use the [modular pressure profile](../calculations/reactor/coolant-pressure-check.md) for normal operation.

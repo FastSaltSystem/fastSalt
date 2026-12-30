@@ -32,15 +32,18 @@ def spread(m,t):
     D=4*A/W
     dp=f(m/A*D/mu(t))*q(m,A,t)/D
     return sum(np.diff(z)*(dp[:-1]+dp[1:])/2)
-def openings(m,side,k=1.5,t=air_in,active=1.,fixed=None):
+def openings(m,side,k=1.5,t=air_in,active=1.,fixed=None,modular=False):
     # Three slots carry parallel paths. Resolve the individual flows at equal drop.
     steam=side=='steam'
     gap=np.array(bottom[side]['clear_widths_mm'])*.001
     sa=bank*gap*active
     # Only the outer path turns under the outer shell, then crosses the web openings.
     depth=.2846 if steam else .2144
-    gap_under=.65-(.5108 if steam else .4113)
+    gap_under=(.79 if modular else .65)-(.5108 if steam else .4113)
     web_area=(bank-50*.120-.110)*(.605-depth-.14)
+    if modular:
+        # Original web clearance plus the lower 140 mm course with wider risers.
+        web_area=(bank-50*.120)*(.605-depth-.14)+(bank-50*.095)*.140
     # Approximate gap run length by the depth of the vertical faces. The outer skirt
     # diverges 27 mm below the sheet. Use a 27 mm land there.
     lands=np.array([depth,depth,.027])

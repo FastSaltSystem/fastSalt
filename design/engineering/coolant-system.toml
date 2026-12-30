@@ -111,7 +111,7 @@ status = "adopted_preliminary"
 locator = "TopPressure at the generator crossovers"
 
 [cases.normal.reactor_bottom_pressure]
-value = 490926.8596716308
+value = 490948.393850626
 unit = "Pa_g"
 source = "pressure"
 status = "adopted_preliminary"
@@ -278,17 +278,17 @@ role = "Paired gallery only. Checked 28 December 2026."
 
 [sources.pump]
 path = "calculations/steam-generator/Modular coolant pumps - Hurmet.md"
-sha256 = "696236a212eb4666948ba7b29403b32036bfad35ca84972bb3bf3ace8b70537d"
+sha256 = "cb0b5f1d8dc0e86561f739e6fd753c23ac6f28b7429ab773d3e5fa4ed954c8eb"
 role = "D-091 modular gallery only. Normal operation, 30 December 2026."
 
 [sources.pressure]
 path = "calculations/reactor/Normal coolant pressure profile - Hurmet.md"
-sha256 = "e283432bc13da187ca3b6a832ecbc29b5ff566b772f3971adc278099dd636cd9"
+sha256 = "77cf8de28fd37a1c561eb920ba16aca01562091360bbd6731e462ed7c14f7c86"
 role = "D-091 modular gallery only. Normal operation, 30 December 2026."
 
 [sources.gallery_results]
 path = "calculations/reactor/coolant-pressure-results.json"
-sha256 = "e7c254e1669d937284d1fcaf7dab0a5cf303b8db8a41a15cfe4dd05eb6c53ca5"
+sha256 = "da592d516a20ebb44aac4db6cb244ca0275b6faf602a2fb0ad88db9c961afca2"
 role = "D-091 modular gallery only. Normal operation, 30 December 2026."
 
 # Gallery variant. Each existing 500 MW circuit now serves two equal target loads.
@@ -308,24 +308,24 @@ pair = "A"
 units = ["SG-101A", "SG-101B"]
 hot_header = "H-101"
 cold_header = "H-201"
-pump_rise_Pa = 214620.34012886675
+pump_rise_Pa = 214663.40848685705
 suction_pressure_bar_g = 2.2345306305872628
-discharge_pressure_bar_g = 4.234554096612681
+discharge_pressure_bar_g = 4.234984780192583
 
 [gallery.circuits."102"]
 pair = "B"
 units = ["SG-102A", "SG-102B"]
 hot_header = "H-102"
 cold_header = "H-202"
-pump_rise_Pa = 213707.5606967285
+pump_rise_Pa = 213750.6290547188
 suction_pressure_bar_g = 2.2350767189725884
-discharge_pressure_bar_g = 4.225972390676624
+discharge_pressure_bar_g = 4.226403074256527
 
 [gallery.circuits."103"]
 pair = "C"
 units = ["SG-103A", "SG-103B"]
 hot_header = "H-103"
 cold_header = "H-203"
-pump_rise_Pa = 214631.17055227095
+pump_rise_Pa = 214674.23891026125
 suction_pressure_bar_g = 2.233458423670438
-discharge_pressure_bar_g = 4.233590193929897
+discharge_pressure_bar_g = 4.234020877509801

@@ -14,7 +14,7 @@ Outputs expected from the component study: calculation basis, performance estima
 
 **28 December 2026.** [D-087](../decisions/index.md#d-087--paired-steam-generator-gallery) keeps the three reactor legs and places two steam generators in parallel on each. Each pair connects to its own 1,425 mm ID headers by four 1,000 mm ID branches. A single pump receives both returns. The 250 MWth per unit is a target under an equal split. See the [gallery tag map](pids/coolant-system/README.md#six-steam-generators-in-three-circuits).
 
-[D-091](../decisions/index.md#d-091--modular-gallery-pump-duty-and-pressures) applies the modular gallery [normal pressure profile](../calculations/reactor/coolant-pressure-check.md). Three drives draw 3.117 MW at a mean rise of 214.32 kPa. With the crossover reference at 1 bar(g), suction averages 2.234 bar(g) and discharge 4.231 bar(g). The 0.90 m port lift accounts for the difference between static pressure change and pump rise.
+[D-091](../decisions/index.md#d-091--modular-gallery-pump-duty-and-pressures) applies the modular gallery [normal pressure profile](../calculations/reactor/coolant-pressure-check.md). [D-092](../calculations/geometry-reconciliation.md) updates the nozzle lengths. Three drives draw 3.118 MW at a mean rise of 214.36 kPa. With the crossover reference at 1 bar(g), suction averages 2.234 bar(g) and discharge 4.232 bar(g). The 0.90 m port lift accounts for the difference between static pressure change and pump rise.
 
 ### Historical interfaces for the retired compact layout
 
@@ -391,6 +391,10 @@ checks do not qualify the full maintenance/operating sequence. Isolated reactor,
 cover study and site snapshots are not automatically refreshed. D-037 remains
 historical; its boxes and elevations are superseded by this decision.
 See the [installation guide](../../fastSaltModels/docs/installation.md).
+
+### Removable cover interface with the rim collector
+
+In the [current building model](../../fastSaltModels/docs/tank-air.md#removable-covers), all six covers lift within a radius of 4.390 m. The outlet insulation stays on the collector. The 750 mm two-bar interface and 40 mm pickup travel remain. [D-093](../calculations/geometry-reconciliation.md#removable-vessel-covers) raises the six moving tops by 260 mm, leaving 514 mm over the highest service recess. The pickup shoulders sit above the skin. The D-038 raised strips and extended guides describe an earlier installation. The standalone T-grid weight and thermal results require reassessment for the installed shapes.
 
 ## D-039 — Add stair access to the reactor catwalk
 

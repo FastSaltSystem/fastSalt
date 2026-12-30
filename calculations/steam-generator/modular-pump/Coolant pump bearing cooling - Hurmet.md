@@ -67,7 +67,7 @@ airflow, loads or resistances requires solving the temperatures again.
 The motor efficiency comes from the duty worksheet. Motor loss is excluded from
 the pedestal balance. No motor ventilation or heat split is specified.
 
-¢` ShaftPower = 997.46572153094 kW `
+¢` ShaftPower = 997.66616606633 kW `
 
 ¢` MotorEfficiency = 0.96 `
 

@@ -14,7 +14,7 @@ from pathlib import Path
 import argparse,hashlib,json,math,sys,tomllib
 ROOT=Path(__file__).resolve().parent
 
-def generator():
+def leg_volume():
     # Match counterflow-sizing/study.py inventory(10) without a SciPy dependency.
     data=json.loads(PROFILES.read_text())['salt']
     assert len(data)==18
@@ -23,35 +23,54 @@ def generator():
         for a,b in zip(path,path[1:]):
             total+=math.dist(a[:2],b[:2])*(a[3]+b[3])/2e9
     leg=total/len(data)+3*.0004908636913235592+.060*math.pi*.020**2/4
-    area=lambda d: math.pi*d*d/4
-    diam=[1,.90,.80,.65,.45]
-    headers=2*sum(area(d)*2.214*m for d,m in zip(diam,[1.5,2,2,2,2.5]))
-    for d,e in zip(diam,diam[1:]):
-        headers+=2*(.30*(area(d)-area(e))+.40*(math.pi*(d*d+d*e+e*e)/12-area(e)))
-    drops=4*area(.325)*sum(2.110-.248-.310-d/2+.31*math.pi/2-.029 for d in diam)
-    return leg,headers,drops
+    return leg
+
+
+def modular_headers():
+    # Ten stations symmetric about zero. Reducers centered between pairs.
+    stations=[(i-4.5)*2.36 for i in range(10)]
+    cuts=[(stations[i-1]+stations[i])/2 for i in (2,4,6,8)]
+    bores=[1.,.90,.80,.65,.45]
+    starts=[-11.65]+[v+.20 for v in cuts]
+    ends=[v-.20 for v in cuts]+[11.65]
+    runs=[b-a for a,b in zip(starts,ends)]
+    assert math.isclose(sum(runs)+4*.40,23.30)
+    barrels=sum(math.pi*d*d*l/4 for d,l in zip(bores,runs))
+    reducers=sum(.40*math.pi*(a*a+a*b+b*b)/12 for a,b in zip(bores,bores[1:]))
+    return 2*(barrels+reducers),sum(bores)/len(bores)
 
 
 PROFILES=ROOT.parent/'steam-generator/counterflow/straight-support-stability/inputs.json'
-ROUTES=ROOT/'coolant-inventory-routes.json'
+SG=ROOT.parent/'steam-generator'
+ROUTES=SG/'modular-pump/routes.json'
+SUPPORT=SG/'modular-generator/sg-open-plenum/expected.json'
 
 
 def extract(models,hub):
     sys.path[:0]=[str(models/'src'),str(models/'models')]
     import wistr_reactor as reactor
-    routes=json.loads(ROUTES.read_text())
+    routes={name:dict(length_m=r['length'],start_m=r['ends'][0],end_m=r['ends'][1],
+                      bore_m=1. if name.endswith(' tie') else 1.425)
+            for name,r in json.loads(ROUTES.read_text()).items()}
     assert len(routes)==27
     for k in 'ABC':
         for suffix in [' hot supply',' cold',' suction',' hot collector',' cold collector',
                        '1 hot tie','1 cold tie','2 hot tie','2 cold tie']:
             q=routes[k+suffix]
-            assert q['bore_m']==(1 if 'tie' in suffix else 1.425) and q['length_m']>0
+            assert q['length_m']+.0001>=math.dist(q['start_m'],q['end_m'])
+            if 'tie' in suffix:
+                x,y,z=q['start_m']
+                assert abs(x-(-38.8692+11.65))<.0001 and abs(z-(-6.21+2.11))<.0001
+        discharge=routes[k+' cold']['end_m']
+        inlet=routes[k+' suction']['end_m']
+        assert math.dist(discharge,[inlet[0]+1.18,inlet[1],inlet[2]+.90])<.0001
     def length(hot,tie):
         return sum(q['length_m'] for n,q in routes.items()
                    if ('hot' in n)==hot and ('tie' in n)==tie)
     ends=[math.hypot(*routes[k+t]['start_m'][:2]) for k in 'ABC' for t in [' hot supply',' cold']]
     assert max(ends)-min(ends)<.001
-    leg,headers,drops=generator()
+    leg=leg_volume()
+    headers,mean_bore=modular_headers()
     d=reactor.dimensions();p=reactor.PRESENTATION;ly=reactor.LAYERS
     storagepath=hub/'design/engineering/coolant-storage.toml'
     storage=tomllib.loads(storagepath.read_text())
@@ -64,17 +83,19 @@ def extract(models,hub):
       'HotHeight':(ly['hot_plenum'],'m'),'CoreHeight':(reactor.CORE['height'],'m'),
       'LowerReflector':(ly['bottom_reflector'],'m'),'UpperReflector':(ly['top_reflector'],'m'),
       'CoreFlowArea':(24576*math.pi*.014**2/4,'m2'),
-      'UnitsPerLoop':(2,''),'SaltLegs':(7200,''),'LegVolume':(leg,'m3'),
-      'SheetLength':(22.14,'m'),'UpperRadius':(.181,'m'),'LowerChamberRadius':(.179,'m'),
-      'CrossCount':(25,''),'CrossBore':(.2,'m'),'CrossLength':(.144+math.pi*.165+.2098,'m'),
-      'HeaderPair':(headers,'m3'),'DropBank':(drops,'m3'),
+      'UnitsPerLoop':(2,''),'ModuleCount':(10,''),'LegsPerModule':(720,''),'LegVolume':(leg,'m3'),
+      'ActiveSpan':(2.214,'m'),'UpperRadius':(.181,'m'),'LowerChamberRadius':(.179,'m'),
+      'BridgesPerModule':(3,''),'CrossBore':(.2,'m'),'CrossSpan':(.5398,'m'),
+      'CrossRise':(14.006-13.58,'m'),'PlugReach':(.104,'m'),
+      'HeaderPair':(headers,'m3'),'MeanHeaderBore':(mean_bore,'m'),
+      'DropBore':(.325,'m'),'DropRise':(2.11-.247,'m'),'DropAllowance':(.50,'m'),
       'MainBore':(1.425,'m'),'BranchBore':(1,'m'),
       'HotLength':(length(True,False),'m'),'ColdLength':(length(False,False),'m'),
       'HotTies':(length(True,True),'m'),'ColdTies':(length(False,True),'m'),
       'NozzleBore':(reactor.CONNECTIONS['pipe_diameter']-2*.035,'m'),
       'EndRadius':(sum(ends)/len(ends),'m'),
-      'PumpDiameter':(2.8,'m'),'PumpHeight':(1.8,'m'),
-      'PumpVoidFraction':(.5,''),'ServiceVolume':(2,'m3'),
+      'CollectorID':(2*1.075,'m'),'CollectorHeight':(.836+.780,'m'),
+      'InletLength':(.120,'m'),'OutletReach':(1.18,'m'),'ServiceVolume':(2,'m3'),
       'TankOD':(tank['bare_diameter_m'],'m'),'TankHeight':(tank['bare_height_m'],'m'),
       'OldDiameter':(8.2,'m'),'OldHeight':(16,'m'),
       'Jacket':(tank['radial_insulation_m']+tank['cladding_m'],'m'),
@@ -84,7 +105,9 @@ def extract(models,hub):
       'HotTemperature':(890,'K'),'ColdTemperature':(810,'K'),
       'DensityIntercept':(2112.68,"'kg/m3'"),'DensitySlope':(.5635,"'kg.m-3.K-1'"),
     }
-    sources=[PROFILES,ROUTES,storagepath,models/'models/wistr_reactor.py',
+    sources=[PROFILES,ROUTES,SUPPORT,storagepath,models/'models/wistr_reactor.py',
+             *[models/'scripts'/f'build_{n}.py' for n in
+               ('sg_five','sg_ten','sg_upper_tees','sg_salt_tees','sg_modular_gallery','salt_pump')],
              ROOT.parent/'steam-generator/counterflow/counterflow-sizing/study.py']
     return inputs,routes,sources,dict(end_radii_m=ends,nominal_leg_height_m=10)
 
@@ -127,25 +150,35 @@ Use 24,576 × 14 mm reactor channels, giving **3.78318 m²**, consistently with 
     C('ReactorVolume','BottomVolume + DownVolume + HotVolume + ChannelVolume','m3')
     text('''### Steam generators
 
-Each generator has 400 rows of nine paths with two salt legs each. Leg volume integrates the 18 exported profiles with the additional 3 m straight length and end penetrations. Two upper and two lower half chambers, 25 crossovers, two stepped headers and 20 drops follow the counterflow sizing study. Header and drop volumes are estimates.''')
-    for n in ['UnitsPerLoop','SaltLegs','LegVolume','SheetLength','UpperRadius','LowerChamberRadius','CrossCount','CrossBore','CrossLength','HeaderPair','DropBank']:inp(n)
+Each module has five sections of 144 salt legs. Leg volume integrates 18 profiles with 3 m additional straight length and end penetrations. The active chamber length excludes solid ends and assembly gaps. Two stepped headers span 23.30 m each with four 400 mm tapered sections apiece.
+
+Use the flooded support study convention. Count crossover bores to the plug noses and the full transverse passage. Lower drops end at the header bore and include a 500 mm horizontal allowance. Overlap at the tees and chambers is retained. Hydraulic lengths for friction exclude blind pockets.''')
+    for n in ['UnitsPerLoop','ModuleCount','LegsPerModule','LegVolume','ActiveSpan','UpperRadius','LowerChamberRadius','BridgesPerModule','CrossBore','CrossSpan','CrossRise','PlugReach','HeaderPair','MeanHeaderBore','DropBore','DropRise','DropAllowance']:inp(n)
+    C('SaltLegs','ModuleCount * LegsPerModule')
+    C('SheetLength','ModuleCount * ActiveSpan','m')
+    C('CrossCount','ModuleCount * BridgesPerModule')
+    C('CrossLength','CrossSpan + 2 * (CrossRise + PlugReach)','m')
+    C('DropBank','2 * ModuleCount * pi * DropBore^2 * (DropRise - MeanHeaderBore / 2 + DropAllowance) / 4','m3')
     C('Generators','Legs * UnitsPerLoop')
     C('TubeBank','SaltLegs * LegVolume','m3')
     C('Chambers','pi * SheetLength * (UpperRadius^2 + LowerChamberRadius^2)','m3')
     C('Crossovers','CrossCount * pi * CrossBore^2 * CrossLength / 4','m3')
     C('SGVolumeEach','TubeBank + Chambers + Crossovers + HeaderPair + DropBank','m3')
     C('SGVolume','Generators * SGVolumeEach','m3')
+    # Independent cold flooded salt mass in the historical gravity study.
+    assert math.isclose(values['SGVolumeEach']*(2112.68-.5635*723.15),
+                        json.loads(SUPPORT.read_text())['Salt'],rel_tol=1e-9)
     text('''### Piping, pumps and services
 
-The insulated gallery export counts nine routes per circuit, including both common collectors and all four ties. Centerline lengths use fluid bores. Tee overlaps are retained. Vessel nozzles extend from the inner walls to the modeled line starts, retaining the earlier 1.33 m bore pending transition details. Pump cavities use half the volute envelopes. Small services carry a combined allowance.''')
-    for n in ['MainBore','BranchBore','HotLength','ColdLength','HotTies','ColdTies','NozzleBore','EndRadius','PumpDiameter','PumpHeight','PumpVoidFraction','ServiceVolume']:inp(n)
+The modular pump route export counts nine routes per circuit, including both common collectors and all four ties. Centerline lengths use fluid bores. Tee overlaps are retained. Vessel nozzles extend from the inner walls to the modeled line starts, retaining the earlier 1.33 m bore pending transition details. Use the full collector bore to its cover, inlet neck and a bounding outlet length from the shortest intersection radius to the discharge face. Omit rotor and diffuser deductions. The service allowance covers small internal spaces including the seal throat. Small services carry a combined allowance.''')
+    for n in ['MainBore','BranchBore','HotLength','ColdLength','HotTies','ColdTies','NozzleBore','EndRadius','CollectorID','CollectorHeight','InletLength','OutletReach','ServiceVolume']:inp(n)
     C('HotPipeVolume','pi * (MainBore^2 * HotLength + BranchBore^2 * HotTies) / 4','m3')
     C('ColdPipeVolume','pi * (MainBore^2 * ColdLength + BranchBore^2 * ColdTies) / 4','m3')
     C('HotNozzleVolume','Legs * pi * NozzleBore^2 * (EndRadius - HotRadius) / 4','m3')
     C('ColdNozzleVolume','Legs * pi * NozzleBore^2 * (EndRadius - LowerRadius) / 4','m3')
     C('PipeVolume','HotPipeVolume + ColdPipeVolume + HotNozzleVolume + ColdNozzleVolume','m3')
-    C('PumpEnvelopeVolume','Legs * pi * PumpDiameter^2 * PumpHeight / 4','m3')
-    C('PumpVolume','PumpEnvelopeVolume * PumpVoidFraction','m3')
+    C('OutletLength','OutletReach - sqrt(CollectorID^2 - MainBore^2) / 2','m')
+    C('PumpVolume','Legs * pi * (CollectorID^2 * CollectorHeight + MainBore^2 * (InletLength + OutletLength)) / 4','m3')
     C('LoopVolume','ReactorVolume + SGVolume + PipeVolume + PumpVolume + ServiceVolume','m3')
     text('''## Fixed charge and expansion
 
@@ -191,7 +224,7 @@ Reserve 20% of internal cylinder volume for freeboard and 5% for a heel. Apply 1
     for temp in (698.15,723.15,773.15,810):
         rho=2112.68-.5635*temp;mass=values['LoopVolume']*rho
         sensitivity.append(dict(fill_temperature_K=temp,normal_expansion_m3=(mass-values['NormalLoopMass'])/values['StoreDensity'],hot_drain_m3=mass/values['HotDensity']))
-    results={'status':'Counterflow six-generator gallery, preliminary capacity','inputs':{n:{'value':v,'unit':u} for n,(v,u) in inputs.items()},'routes':routes,'geometry_notes':extra,'hurmet_checks':checks,'fill_temperature_sensitivity':sensitivity,'sources':[{ 'path':str(p.relative_to(hub)) if p.is_relative_to(hub) else '../fastSaltModels/'+str(p.relative_to(models)), 'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sources]}
+    results={'status':'Modular six-generator gallery, gross cavity allowances','inputs':{n:{'value':v,'unit':u} for n,(v,u) in inputs.items()},'routes':routes,'geometry_notes':extra,'hurmet_checks':checks,'fill_temperature_sensitivity':sensitivity,'sources':[{ 'path':str(p.relative_to(hub)) if p.is_relative_to(hub) else '../fastSaltModels/'+str(p.relative_to(models)), 'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sources]}
     write_worksheet(out/'Coolant inventory and storage capacity - Hurmet.md', '\n\n'.join(md)+'\n')
     (out/'coolant-inventory-results.json').write_text(json.dumps(results,indent=2)+'\n')
     for n in ['ReactorVolume','SGVolume','LoopVolume','NormalExpansionVolume','AllHotExpansionVolume','FullDrainHot','TankWorking','RequiredInternal','EquivalentOD','RequiredWorking','WorkingSurplus','SGVolumeEach','PipeVolume','ChargeMass']:print(f'{n}: {values[n]:.4f}')

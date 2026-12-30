@@ -1,5 +1,7 @@
 # Counterflow steam generator studies
 
+**Study history.** The [modular gallery review](../../geometry-reconciliation.md#steam-generator-gallery) updates the routes, 30 crossovers, intake openings, insulation area and 10 m bundle restraint estimates. The comparisons below retain their earlier geometry.
+
 29 December 2026 · Six generators in three pairs · [Model revision 145d7ba](https://github.com/FastSaltSystem/fastSaltModels/tree/145d7ba0f14697bd8bf2f8e032f2c956744e58e7)
 
 The proposed 50-section generator has 10 m of active height and a 22.14 m bank. At 250 MW per unit the calculated requirement is **9.61 m** with the assumed contact conductance of 3,700 W/(m² K). At 2,000 W/(m² K) it rises to **11.30 m**. The tube contact assumption can therefore change whether the proposed height works.
@@ -15,7 +17,7 @@ The proposed 50-section generator has 10 m of active height and a 22.14 m bank. 
 | [Natural circulation](Counterflow%20natural%20circulation%20-%20Hurmet.md) | The original 2.02 × 1.12 m ducts give 641.5 kg/s salt, 31.17 kg/s air and 18.37 MW across six units with fans, pumps and steam duty off. | [Coupled solver](counterflow-natural/circulation.py) |
 | [Exhaust duct area](Exhaust%20duct%20area%20-%20Hurmet.md) | Doubling area at the same aspect ratio gives 20.59 MW. The added 2.13 m square case gives 20.60 MW with 664.0 kg/s salt and 35.17 kg/s air. | [Fourteen cases](counterflow-duct-area/study.py) |
 
-The natural circulation comparison uses 890 K entering salt, 25 °C intake air, flooded paths, open louvres and a 45 m stack. The square case changes the section only. All cases retain the earlier gallery routes, including 11.85, 22.85 and 33.85 m duct lengths. Revisit the paths, elbows and intake after widening the gallery to 43.5 m. The steady calculation does not establish transient cooling performance. The casing heat loss below has a different boundary condition and should not be added to these results.
+The natural circulation comparison uses 890 K entering salt, 25 °C intake air, flooded paths, open louvres and a 45 m stack. The square case changes the section only. All cases retain the earlier gallery routes, including 11.85, 22.85 and 33.85 m duct lengths. The modular review uses the 43.5 m gallery. The steady calculation does not establish transient cooling performance. The casing heat loss below has a different boundary condition and should not be added to these results.
 
 ## Insulation and handling
 

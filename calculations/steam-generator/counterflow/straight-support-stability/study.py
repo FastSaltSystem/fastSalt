@@ -126,7 +126,7 @@ def solve(case='closed',last=False,step=180,scope='both',spring=None,extra=0,hea
         if len(pts):m[pts,:2]=m[pts[0],:2]
     # Apply air tubes, bands and strips as dead weight shared uniformly
     # among water legs at the bands. No credit for air tube stiffness.
-    burden=hardware(last)*g/(5*28*(nr+1)) if hangers and scope!='salt' else 0.
+    burden=hardware(last)*g/(len(levels)*28*(nr+1)) if hangers and scope!='salt' else 0.
     at=[]
     for j,h in enumerate(levels):
         pts=np.where(abs(z-h)<.001)[0]
@@ -153,7 +153,7 @@ def solve(case='closed',last=False,step=180,scope='both',spring=None,extra=0,hea
     def guide(axis):
         S=sp.csc_matrix((size,size))
         if case in ('closed','first','highest','top2','bottom2'):
-            sel={'closed':np.arange(5),'first':[0],'highest':[4],'top2':[3,4],'bottom2':[0,1]}[case]
+            sel={'closed':np.arange(len(levels)),'first':[0],'highest':[-1],'top2':[-2,-1],'bottom2':[0,1]}[case]
             C=compliance(last,axis)[np.ix_(sel,sel)]/support
             if spring:C+=np.eye(len(sel))/spring
             S=assemble(np.linalg.inv(C)[None,:,:],stations[sel][None,:],size)
@@ -163,10 +163,11 @@ def solve(case='closed',last=False,step=180,scope='both',spring=None,extra=0,hea
     np.add.at(F,ix,np.einsum('nji,nj->ni',T,f)*mult[:,None])
     U=np.zeros(size); U[free]=splu(sub(kin)).solve(F[free])
     if side_gap:
+        assert len(levels)==5, "Gap study is specific to five bands"
         # First-order static seating across the narrow direction under gravity.
         # Solve frictionless unilateral contact at each band. Update tube
         # compression before checking the other direction. No tangential friction.
-        assert case=='open'
+        assert case=='open' and len(levels)==5
         lu=splu(sub(kin))
         seat=np.searchsorted(free,stations)
         influence=lu.solve(np.asarray(
@@ -196,7 +197,7 @@ def solve(case='closed',last=False,step=180,scope='both',spring=None,extra=0,hea
     if contact:
         # Eliminate internal DOFs from the unrestrained gravity tangent
         # at 1x load. Solve a 5-coordinate unilateral gap problem.
-        assert case=='open'
+        assert case=='open' and len(levels)==5
         tg=sub(mat(ko)-mat(go*comp[:,None,None]))
         st=np.searchsorted(free,stations)
         assert np.all(free[st]==stations)
@@ -219,7 +220,7 @@ def hardware(last):
     section=air[0][2]
     air_kg=section*(air[-1][1]-air[0][1])*n*8*rho*1e-9
     perimeter=2*(883.6+depth+4*9.5)-(8-2*pi)*19.5
-    band_kg=5*(perimeter*54*3+2*(863.6+depth-20)*96*8)*rho*1e-9
+    band_kg=len(levels)*(perimeter*54*3+2*(863.6+depth-20)*96*8)*rho*1e-9
     return air_kg+band_kg
 def gap_solve(last=False,k=1e9,step=180,gap=1.5,side_gap=True):
     D,across=solve('open',last=last,step=step,contact=True,side_gap=side_gap)

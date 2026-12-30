@@ -76,7 +76,7 @@ def distribute(m,t):
         tot+=dp(m/(2*n),t,dh,gal['bank_m']/(6*n),1.,ar(dia)/2)
     return tot+drop
 def solve(hot=890.,tin=298.15,pump=5.,crown=2.,film=1.,bridge=2000.,flat=100.,slotK=1.5,
-          manifold=1.,transition=(2300.,4000.),contact_arc=34.03,fric=1.,n=128,seed=None,heat_z=3.53,ratio=1.,fixed=0.,aspect="similar"):
+          manifold=1.,transition=(2300.,4000.),contact_arc=34.03,fric=1.,n=128,seed=None,heat_z=3.53,ratio=1.,fixed=0.,aspect="similar",gallery=None):
     assert ratio>0 and 0<=fixed<=1
     area=2.02*1.12*ratio
     width={"similar":2.02*np.sqrt(ratio),"wider":2.02*ratio,"taller":2.02,"square":np.sqrt(area)}[aspect]
@@ -85,7 +85,8 @@ def solve(hot=890.,tin=298.15,pump=5.,crown=2.,film=1.,bridge=2000.,flat=100.,sl
     central=np.array([11.,0.,-11.])
     mains=np.array(old['mains'])
     dz=L/n
-    z=z0+(np.arange(n)+.5)*dz
+    base=z0 if gallery is None else gallery.active_base
+    z=base+(np.arange(n)+.5)*dz
     # Order is steam (up-going hot salt), feedwater (down-going return salt).
     # Each of the 6 modeled air paths represents one bank in both identical units of a pair.
     def state(x,detail=False):
@@ -128,33 +129,40 @@ def solve(hot=890.,tin=298.15,pump=5.,crown=2.,film=1.,bridge=2000.,flat=100.,sl
         cold=cooled(hot,Q/m)
         ret=cooled(hot,2*Q.sum()/loop.sum())
         tm=(hot+cold)/2
-        center=z0+dz*(ts[:,0]-ts[:,1]).sum(axis=1)/(hot-cold)
+        center=base+dz*(ts[:,0]-ts[:,1]).sum(axis=1)/(hot-cold)
         head=g*.5635*((hot-cold)*(center-heat_z)+(ret-cold)*(heat_z-1.83))
         flux=m[:,None,None]/(Ns*A)
         ReS=flux*D/visc(ts)
         straight=(64/ReS*dz/D*flux**2/(2*density(ts))).sum(axis=(1,2))
         common=dp(loop.sum(),(hot+ret)/2,.014,3.95,1.5,24576*ar(.014))
+        if gallery is not None:
+            distribution=gallery.distribution(loop,hot,cold,cross,manifold,dp)
+        else:
+            distribution=dict(crossover=manifold*dp(m/25,cross,.2,.144+pi*.165+.2098,3.),
+                headers=manifold*(distribute(m,hot)+distribute(m,cold)),
+                mains=dp(loop,tm,1.425,mains,3.1)+dp(loop,tm,1.33,4.53,1.5)+dp(m,tm,1.,connection,3.)+dp(m,tm,1.425,9.,0.))
         salt=dict(core=common+np.zeros(3),straight=straight,ends=ends(m/Ns,(hot+cross)/2)+ends(m/Ns,(cross+cold)/2),
-             crossover=manifold*dp(m/25,cross,.2,.144+pi*.165+.2098,3.),
-             headers=manifold*(distribute(m,hot)+distribute(m,cold)),
-             mains=dp(loop,tm,1.425,mains,3.1)+dp(loop,tm,1.33,4.53,1.5)+dp(m,tm,1.,connection,3.)+dp(m,tm,1.425,9.,0.),
+             **distribution,
              stopped=dp(loop,cold,1.425,0.,pump))
         ao=out[:,:,-1]
         mix=mixed((af*H(ao)).sum(axis=1)/af.sum(axis=1))
         fpair=2*af.sum(axis=1)
         ri=rho(tin)
-        airhead=g*(dz*(ri-rho(ta)).sum(axis=2)+(ri-rho(ao))*(airLength-L)+(ri-rho(mix[:,None]))*(45-z0-airLength))
+        airhead=g*(dz*(ri-rho(ta)).sum(axis=2)+(ri-rho(ao))*(airLength-L)+(ri-rho(mix[:,None]))*(45-base-airLength))
         qi=G[:,:,0]**2/(2*ri)
         qo=G[:,:,0]**2/(2*rho(ao))
         friction=fric*((f*dz/D*G**2/(2*rho(ta))).sum(axis=2)+f[:,:,-1]*(airLength-L)/D*qo)
         intake=fpair.sum()**2/ri*(1/15.556162**2+1/(16.9572*1.14)**2+1/(21.94*2.30)**2)
         # fixed is the fraction of the local K charged at the original duct velocity.
         local=2.5*((1-fixed)+fixed*ratio**2)
-        duct=(local+.02*(22.85-central)/dh)*(fpair/area)**2/(2*rho(mix))
-        flue=(1+.02*(45-19.184)/2.03)*(fpair/2.03**2)**2/(2*rho(mix))
-        slots=np.array([[inlet.openings(y,side,slotK,tin)[0] for y,side in zip(row,('steam','feedwater'))] for row in af])
+        runs=22.85-central if gallery is None else gallery.trunks
+        turn=19.184 if gallery is None else gallery.turn
+        duct=(local+.02*runs/dh)*(fpair/area)**2/(2*rho(mix))
+        flue=(1+.02*(45-turn)/2.03)*(fpair/2.03**2)**2/(2*rho(mix))
+        slots=np.array([[inlet.openings(y,side,slotK,tin,modular=gallery is not None)[0] for y,side in zip(row,('steam','feedwater'))] for row in af])
         approach=np.array([[inlet.spread(y,tin) for y in row] for row in af])+inlet.q(af,inlet.geo['approach'][-1]['inside'],tin)
-        air=dict(intake=np.full_like(af,intake),bottom=slots+approach+2*inlet.q(af,inlet.deck,tin)+.5*qi,
+        deck=2*inlet.q(af,inlet.deck,tin) if gallery is None else gallery.entry(af,ri)
+        air=dict(intake=np.full_like(af,intake),bottom=slots+approach+deck+.5*qi,
                  friction=friction,acceleration=qo-qi,exit=qo,crown=crown*qo,
                  duct=duct[:,None]+np.zeros_like(af),flue=flue[:,None]+np.zeros_like(af))
         residual=np.r_[head-sum(salt.values()),(airhead-sum(air.values())).ravel()]

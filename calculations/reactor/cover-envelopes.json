@@ -1,0 +1,48 @@
+{
+  "Exhaust | separate insulation.outlet jacket": {
+    "envelope_m3": 0.452938,
+    "height_m": 0.624
+  },
+  "Insulation 1 | recessed underside": {
+    "envelope_m3": 8.178791,
+    "height_m": 0.974,
+    "highest_recess_m": -1.29,
+    "min_vertical_depth_mm": 514.0,
+    "top_m": -0.776
+  },
+  "Insulation 2 | recessed underside": {
+    "envelope_m3": 8.171867,
+    "height_m": 0.974,
+    "highest_recess_m": -1.29,
+    "min_vertical_depth_mm": 514.0,
+    "top_m": -0.776
+  },
+  "Insulation 3 | recessed underside": {
+    "envelope_m3": 8.178788,
+    "height_m": 0.974,
+    "highest_recess_m": -1.29,
+    "min_vertical_depth_mm": 514.0,
+    "top_m": -0.776
+  },
+  "Insulation 4 | recessed underside": {
+    "envelope_m3": 8.178792,
+    "height_m": 0.974,
+    "highest_recess_m": -1.29,
+    "min_vertical_depth_mm": 514.0,
+    "top_m": -0.776
+  },
+  "Insulation 5 | recessed underside": {
+    "envelope_m3": 8.171865,
+    "height_m": 0.974,
+    "highest_recess_m": -1.29,
+    "min_vertical_depth_mm": 514.0,
+    "top_m": -0.776
+  },
+  "Insulation 6 | recessed underside": {
+    "envelope_m3": 8.178793,
+    "height_m": 0.974,
+    "highest_recess_m": -1.29,
+    "min_vertical_depth_mm": 514.0,
+    "top_m": -0.776
+  }
+}

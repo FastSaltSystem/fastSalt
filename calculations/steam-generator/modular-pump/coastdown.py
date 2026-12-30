@@ -21,7 +21,7 @@ Q=p['flow_m3_s']
 dp=np.mean([o['rise_kPa'] for o in circuits.values()])*1000
 P=dp*Q/p['pump_efficiency']
 eta=p['pump_efficiency']
-assert abs(P-997466)<1
+assert abs(P-997666)<1
 # Source: fastSaltModels c2833be scripts/build_salt_pump.py. Dimensions in m.
 # Exact solids of revolution by horizontal section. Neglect bevels, blade root overlap and rolling elements.
 steel=7850.
@@ -93,7 +93,7 @@ def loop(k):
         for a,b in zip(span,span[1:]):
             f=sum(min(x,datum)<(a+b)/2<max(x,datum) for x in branch)/2
             mains+=f*f*(b-a)/A(1.425)
-    return dict(mains=mains,ties=ties,nozzles=4.53/A(1.33),core=3*3.95/(24576*A(.014)),tubes=tubes,
+    return dict(mains=mains,ties=ties,nozzles=p['nozzle_length_m']/A(1.33),core=3*3.95/(24576*A(.014)),tubes=tubes,
                 headers=header(),drops=2*group(10,.325,2.204),crossover=group(30,.2,1.0298),
                 chambers=sum(2*group(2*n,d,22.14/(6*n))*2 for d,n in [(.358,10),(.362,30)]))
 L={k:sum(loop(k).values()) for k in circuits}
@@ -178,7 +178,7 @@ with (out/'coastdown.csv').open('w') as g:
         if t in (0,.5,1,2,2.5,3,5,7.5,10,15):print(np.round(row[:5],4))
 
 # Guard the rounded D-091 times quoted in the report and study guide.
-assert np.allclose(summary[0][6:], [.89892, 2.49796, 7.28011, 10.05927, 2.67403, 2.18280, 2.67962],
+assert np.allclose(summary[0][6:], [.89970, 2.51373, 7.32944, 10.12808, 2.68968, 2.19856, 2.69527],
                    rtol=0, atol=.000005)
 # Render the two calculated quantities on one common percentage scale.
 svg=['<svg viewBox="0 0 880 370" role="img" aria-label="Speed reaches half at 0.9 seconds and flow at 2.5 seconds" xmlns="http://www.w3.org/2000/svg" font-size="14" fill="#263f50">']
@@ -204,17 +204,17 @@ rows=''.join(f'<tr><td>{row[0]}</td>'+''.join(f'<td>{row[i]:.2f}</td>' for i in 
 <style>body{font:17px/1.54 system-ui;color:#1c3546;max-width:910px;margin:4% auto;padding:0 3%}h1,h2{line-height:1.2;color:#132c3f}h1{font-size:2.15em;margin:.3em 0}h2{font-size:1.3em;margin-top:1.7em}small,a{color:#00688a}table{font-size:.9em;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:6px;border-bottom:1px solid #ccd8df;text-align:right}th:first-child,td:first-child{text-align:left}th{color:#305771}tbody tr:first-child{background:#e8f4f7}svg{width:100%}div{overflow:auto}code{white-space:normal}summary{cursor:pointer;font-weight:bold}details{margin:1.3em 0}@media print{table,svg{break-inside:avoid}}</style>
 <small>WISTR &nbsp; / &nbsp; MODULAR GALLERY &nbsp; / &nbsp; PRELIMINARY TRANSIENT ESTIMATE</small>
 <h1>Coolant pump coastdown after a blackout</h1>
-<p>With all three drives disconnected at full flow, the shafts reach half speed in <b>0.9 s</b> and the salt reaches half flow in <b>2.5 s</b>. At 1 s, about 75% of the starting flow remains. The moving salt stores about 0.85 MJ per circuit compared with 0.39 MJ in each rotating assembly.</p>
+<p>With all three drives disconnected at full flow, the shafts reach half speed in <b>0.9 s</b> and the salt reaches half flow in <b>2.51 s</b>. At 1 s, about 75% of the starting flow remains. The moving salt stores about 0.86 MJ per circuit compared with 0.39 MJ in each rotating assembly.</p>
 """ + ''.join(svg) + """
 <p><a href="coastdown.csv">Time series by circuit (CSV, 0.05 s)</a> &nbsp; · &nbsp; <a href="sensitivity.csv">Case results (CSV)</a> &nbsp; · &nbsp; <a href="../../modular-pump/coastdown.py">Python calculation</a></p>
 <h2>Effect of individual assumptions</h2>
 <p>Times in seconds to reach the indicated percentage of the initial speed or flow. Each row changes one assumption relative to the first row. These cases do not establish upper or lower safety limits.</p>
 <div><table><thead><tr><th>Case</th><th>J (kg·m²)</th><th>Speed 50%</th><th>Flow 50%</th><th>Flow 25%</th><th>Flow 20%</th></tr></thead><tbody>"""+rows+"""</tbody></table></div>
 <h2>What to use in a station blackout study</h2>
-<p>The early transient assumes an immediate loss of motor torque, free rotation, no added flywheel, no drive braking and all three paths open. The middle circuit has less piping and falls to half flow at 2.18 s, compared with 2.67 and 2.68 s in the two outer circuits.</p>
+<p>The early transient assumes an immediate loss of motor torque, free rotation, no added flywheel, no drive braking and all three paths open. The middle circuit has less piping and falls to half flow at 2.20 s, compared with 2.69 and 2.70 s in the two outer circuits.</p>
 <p>Use the traces for comparison only. In a model that already solves fluid momentum, prescribing this flow trace alongside a pump coastdown would count the same effect twice. Obtain the installed rotor inertia, trip behavior and head and torque maps through free rotation. Let the thermal model calculate changing buoyancy. The fixed 3.01 kPa initial buoyancy and simplified drag make the later points increasingly uncertain. Neither standstill nor sustained natural circulation is predicted.</p>
 <details open><summary>Calculation basis and reproducibility</summary>
-<p><a href="../../modular-pump/README.md">Pump studies</a> and <a href="../../../reactor/coolant-pressure-check.md">D-091</a> give 18,500 kg/s, 460 rpm, mean 214.32 kPa rise and 997.5 kW shaft load per pump. The 2 MW motor envelope is a space reservation. The <a href="https://github.com/FastSaltSystem/fastSaltModels/blob/c2833be/scripts/build_salt_pump.py">rotor geometry</a> gives about 60 kg·m² at an assumed steel density of 7,850 kg/m³. Stationary parts and rolling elements are excluded. Allow half of the estimated 45 kg·m² for salt if the whole runner passage rotated rigidly, plus 251 kg·m² for the motor, rounded to 335 kg·m² total. The <a href="https://d3pcsg2wjq9izr.cloudfront.net/files/53589/download/792899/0-1-2.pdf#page=18">KONČAR 12-pole table</a> gives reference inertias of 195, 251 and 467 kg·m² for 1,000, 1,250 and 2,000 kW machines near 495 rpm. They are examples only. The light and heavy cases combine these with zero and full passage entrainment, respectively.</p>
+<p><a href="../../modular-pump/README.md">Pump studies</a> and <a href="../../../reactor/coolant-pressure-check.md">D-091</a> give 18,500 kg/s, 460 rpm, mean 214.36 kPa rise and 997.7 kW shaft load per pump. The 2 MW motor envelope is a space reservation. The <a href="https://github.com/FastSaltSystem/fastSaltModels/blob/c2833be/scripts/build_salt_pump.py">rotor geometry</a> gives about 60 kg·m² at an assumed steel density of 7,850 kg/m³. Stationary parts and rolling elements are excluded. Allow half of the estimated 45 kg·m² for salt if the whole runner passage rotated rigidly, plus 251 kg·m² for the motor, rounded to 335 kg·m² total. The <a href="https://d3pcsg2wjq9izr.cloudfront.net/files/53589/download/792899/0-1-2.pdf#page=18">KONČAR 12-pole table</a> gives reference inertias of 195, 251 and 467 kg·m² for 1,000, 1,250 and 2,000 kW machines near 495 rpm. They are examples only. The light and heavy cases combine these with zero and full passage entrainment, respectively.</p>
 <p>The model solves three angular momentum balances and three coupled liquid momentum balances. <a href="https://www.sciencedirect.com/science/article/abs/pii/S002954931000631X">Published coastdown work</a> motivates separating the two inertias. The following pump map is an assumption for this estimate. With normalized speed n and flow q, let u = (0.9 + c)n − cq. Normalized torque is (0.1 − b)n² + uq + b, and head is (un − 0.1q²)/0.8. The bearing term b is 31.25 N·m divided by rated torque. The slope parameter c is 0.9, tested at 0.3 and 1.5. A separate speed-only check with torque proportional to n² gives Jω₀²/P₀ = 0.78 s to half speed.</p>
 <p>Mean flow sets the shared core loss and acceleration term. Local losses scale as q². Effective liquid inertia uses 1,656 kg/m³ times the sum of length divided by flow area, weighted by squared circuit flow shares. The three effective sums are 79.8, 62.7 and 80.0 m⁻¹. Large plenums and internal pump through-flow are omitted. The zero-buoyancy case rescales resistance to preserve initial equilibrium. The numerical step check compares 0.05 s and 0.01 s maximum steps.</p>
 <p>Run <code>python3 -B calculations/steam-generator/modular-pump/coastdown.py</code> from the fastSalt root with NumPy and SciPy. Based on fastSalt 8a769fc and fastSaltModels 5bd4b5b.</p></details></html>""",encoding='utf8')

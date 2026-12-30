@@ -15,7 +15,7 @@ Blender shaft. The trial 50 kN transverse force at the discharge datum uses the
 scale of the support study. It is independent of the bearing friction inputs.
 Actual impeller force and its center are unknown.
 
-¢` ShaftPower = 997.46572153094 kW `
+¢` ShaftPower = 997.66616606633 kW `
 
 ¢` Speed = 460 rpm `
 
@@ -61,7 +61,7 @@ reaction opposes the lower reaction. Values below give magnitudes.
 
 ¢%%` Bending = Moment * Outside / (2 * Inertia) = 〔44.9〕 MPa `
 
-¢%%` Torsion = Torque * Outside / (4 * Inertia) = 〔7.75〕 MPa `
+¢%%` Torsion = Torque * Outside / (4 * Inertia) = 〔7.76〕 MPa `
 
 ¢%%` Equivalent = sqrt(Bending^2 + 3 * Torsion^2) = 〔46.9〕 MPa `
 
