@@ -1,6 +1,6 @@
 # Modular steam generator studies
 
-**Preferred five-section module.** D-095 adds [removable lower covers with integral elbows and bolts](../../../decisions/index.md#d-095--removable-lower-salt-manifold-covers). D-094 retains [upper covers with studs](upper-covers/README.md). The installed bank calculations below still describe the earlier upper and lower connections.
+**Preferred five-section module.** D-096 retains [welded water and steam manifolds with two extra inspection ports each](../secondary-access/README.md). D-095 adds [removable lower covers with integral elbows and bolts](../../../decisions/index.md#d-095--removable-lower-salt-manifold-covers). D-094 retains [upper covers with studs](upper-covers/README.md). The installed bank calculations below still describe the earlier connections and access provisions.
 
 D-093 uses the [shared insulation inputs](../../../design/engineering/insulation.toml) for both end panels, their additional gravity load and the six removable reactor covers.
 

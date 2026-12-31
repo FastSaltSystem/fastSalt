@@ -1,0 +1,1682 @@
+[
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 1 / Spread | 1 | Feed inner sheet.001",
+  "volume_m3": 0.03095527334132217,
+  "nonmanifold": 0,
+  "dim": [
+   0.3938000202178955,
+   0.44279998540878296,
+   0.21439999341964722
+  ],
+  "xmin": 0.13809999823570251,
+  "xmax": 0.5318999886512756
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 2 / Spread | 1 | Feed inner sheet.001",
+  "volume_m3": 0.03095526481395745,
+  "nonmanifold": 0,
+  "dim": [
+   0.3938000202178955,
+   0.44279998540878296,
+   0.21439999341964722
+  ],
+  "xmin": 0.13809999823570251,
+  "xmax": 0.5318999886512756
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 3 / Spread | 1 | Feed inner sheet.001",
+  "volume_m3": 0.030955267017352153,
+  "nonmanifold": 0,
+  "dim": [
+   0.3938000202178955,
+   0.44279998540878296,
+   0.21439999341964722
+  ],
+  "xmin": 0.13809999823570251,
+  "xmax": 0.5318999886512756
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 4 / Spread | 1 | Feed inner sheet.001",
+  "volume_m3": 0.030955264813957377,
+  "nonmanifold": 0,
+  "dim": [
+   0.3938000202178955,
+   0.44279998540878296,
+   0.21439999341964722
+  ],
+  "xmin": 0.13809999823570251,
+  "xmax": 0.5318999886512756
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 5 / Spread | 1 | Feed inner sheet.001",
+  "volume_m3": 0.03095527334132172,
+  "nonmanifold": 0,
+  "dim": [
+   0.3938000202178955,
+   0.44279998540878296,
+   0.21439999341964722
+  ],
+  "xmin": 0.13809999823570251,
+  "xmax": 0.5318999886512756
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 1 / Spread | 1 | Feed outer sheet.001",
+  "volume_m3": 0.03095528278634337,
+  "nonmanifold": 0,
+  "dim": [
+   0.3938000202178955,
+   0.44279998540878296,
+   0.21439999341964722
+  ],
+  "xmin": 0.6180999875068665,
+  "xmax": 1.0119000673294067
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 2 / Spread | 1 | Feed outer sheet.001",
+  "volume_m3": 0.030955274258975048,
+  "nonmanifold": 0,
+  "dim": [
+   0.3938000202178955,
+   0.44279998540878296,
+   0.21439999341964722
+  ],
+  "xmin": 0.6180999875068665,
+  "xmax": 1.0119000673294067
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 3 / Spread | 1 | Feed outer sheet.001",
+  "volume_m3": 0.030955276462369438,
+  "nonmanifold": 0,
+  "dim": [
+   0.3938000202178955,
+   0.44279998540878296,
+   0.21439999341964722
+  ],
+  "xmin": 0.6180999875068665,
+  "xmax": 1.0119000673294067
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 4 / Spread | 1 | Feed outer sheet.001",
+  "volume_m3": 0.03095527425897483,
+  "nonmanifold": 0,
+  "dim": [
+   0.3938000202178955,
+   0.44279998540878296,
+   0.21439999341964722
+  ],
+  "xmin": 0.6180999875068665,
+  "xmax": 1.0119000673294067
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 5 / Spread | 1 | Feed outer sheet.001",
+  "volume_m3": 0.030955282786342804,
+  "nonmanifold": 0,
+  "dim": [
+   0.3938000202178955,
+   0.44279998540878296,
+   0.21439999341964722
+  ],
+  "xmin": 0.6180999875068665,
+  "xmax": 1.0119000673294067
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 1 / Spread | 1 | Steam inner sheet.001",
+  "volume_m3": 0.04847564390833634,
+  "nonmanifold": 0,
+  "dim": [
+   0.45239999890327454,
+   0.44279998540878296,
+   0.28459998965263367
+  ],
+  "xmin": 0.1087999939918518,
+  "xmax": 0.5612000226974487
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 2 / Spread | 1 | Steam inner sheet.001",
+  "volume_m3": 0.04847563109780606,
+  "nonmanifold": 0,
+  "dim": [
+   0.45239999890327454,
+   0.44279998540878296,
+   0.28459998965263367
+  ],
+  "xmin": 0.1087999939918518,
+  "xmax": 0.5612000226974487
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 3 / Spread | 1 | Steam inner sheet.001",
+  "volume_m3": 0.04847563451967801,
+  "nonmanifold": 0,
+  "dim": [
+   0.45239999890327454,
+   0.44279998540878296,
+   0.28459998965263367
+  ],
+  "xmin": 0.1087999939918518,
+  "xmax": 0.5612000226974487
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 4 / Spread | 1 | Steam inner sheet.001",
+  "volume_m3": 0.04847563109780558,
+  "nonmanifold": 0,
+  "dim": [
+   0.45239999890327454,
+   0.44279998540878296,
+   0.28459998965263367
+  ],
+  "xmin": 0.1087999939918518,
+  "xmax": 0.5612000226974487
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 5 / Spread | 1 | Steam inner sheet.001",
+  "volume_m3": 0.04847564390833655,
+  "nonmanifold": 0,
+  "dim": [
+   0.45239999890327454,
+   0.44279998540878296,
+   0.28459998965263367
+  ],
+  "xmin": 0.1087999939918518,
+  "xmax": 0.5612000226974487
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 1 / Spread | 1 | Steam outer sheet.001",
+  "volume_m3": 0.04847564517875199,
+  "nonmanifold": 0,
+  "dim": [
+   0.45239996910095215,
+   0.44279998540878296,
+   0.28459998965263367
+  ],
+  "xmin": 0.5888000130653381,
+  "xmax": 1.041200041770935
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 2 / Spread | 1 | Steam outer sheet.001",
+  "volume_m3": 0.04847563236821865,
+  "nonmanifold": 0,
+  "dim": [
+   0.45239996910095215,
+   0.44279998540878296,
+   0.28459998965263367
+  ],
+  "xmin": 0.5888000130653381,
+  "xmax": 1.041200041770935
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 3 / Spread | 1 | Steam outer sheet.001",
+  "volume_m3": 0.048475635790089684,
+  "nonmanifold": 0,
+  "dim": [
+   0.45239996910095215,
+   0.44279998540878296,
+   0.28459998965263367
+  ],
+  "xmin": 0.5888000130653381,
+  "xmax": 1.041200041770935
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 4 / Spread | 1 | Steam outer sheet.001",
+  "volume_m3": 0.048475632368218204,
+  "nonmanifold": 0,
+  "dim": [
+   0.45239996910095215,
+   0.44279998540878296,
+   0.28459998965263367
+  ],
+  "xmin": 0.5888000130653381,
+  "xmax": 1.041200041770935
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 5 / Spread | 1 | Steam outer sheet.001",
+  "volume_m3": 0.048475645178752066,
+  "nonmanifold": 0,
+  "dim": [
+   0.45239996910095215,
+   0.44279998540878296,
+   0.28459998965263367
+  ],
+  "xmin": 0.5888000130653381,
+  "xmax": 1.041200041770935
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "02 | Four secondary manifolds",
+  "name": "Feedwater inner half shell",
+  "volume_m3": 0.05379931191463723,
+  "nonmanifold": 0,
+  "dim": [
+   0.39379996061325073,
+   2.2139999866485596,
+   0.19690001010894775
+  ],
+  "xmin": 0.1381000131368637,
+  "xmax": 0.5318999886512756
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "02 | Four secondary manifolds",
+  "name": "Feedwater outer half shell",
+  "volume_m3": 0.053799309585919906,
+  "nonmanifold": 0,
+  "dim": [
+   0.39379996061325073,
+   2.2139999866485596,
+   0.19690001010894775
+  ],
+  "xmin": 0.6180999875068665,
+  "xmax": 1.0118999481201172
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "02 | Four secondary manifolds",
+  "name": "Steam inner half shell",
+  "volume_m3": 0.09672973260711794,
+  "nonmanifold": 0,
+  "dim": [
+   0.4524000287055969,
+   2.2139999866485596,
+   0.22620001435279846
+  ],
+  "xmin": 0.108800008893013,
+  "xmax": 0.5612000226974487
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "02 | Four secondary manifolds",
+  "name": "Steam outer half shell",
+  "volume_m3": 0.09672972395803749,
+  "nonmanifold": 0,
+  "dim": [
+   0.4524000287055969,
+   2.2139999866485596,
+   0.22620001435279846
+  ],
+  "xmin": 0.5888000130653381,
+  "xmax": 1.041200041770935
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "03 | Four vertical tees",
+  "name": "Feedwater inner | integral vertical tee",
+  "volume_m3": 0.005688045648586682,
+  "nonmanifold": 0,
+  "dim": [
+   1.2030000686645508,
+   0.17599999904632568,
+   0.2934591472148895
+  ],
+  "xmin": 0.24700000882148743,
+  "xmax": 1.4500000476837158
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "03 | Four vertical tees",
+  "name": "Feedwater outer | integral vertical tee",
+  "volume_m3": 0.004228247181732304,
+  "nonmanifold": 0,
+  "dim": [
+   0.7230000495910645,
+   0.17599999904632568,
+   0.2934591472148895
+  ],
+  "xmin": 0.7269999980926514,
+  "xmax": 1.4500000476837158
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "03 | Four vertical tees",
+  "name": "Steam inner | integral vertical tee",
+  "volume_m3": 0.01050992840788406,
+  "nonmanifold": 0,
+  "dim": [
+   1.2400000095367432,
+   0.25,
+   0.27087557315826416
+  ],
+  "xmin": 0.21000000834465027,
+  "xmax": 1.4500000476837158
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "03 | Four vertical tees",
+  "name": "Steam outer | integral vertical tee",
+  "volume_m3": 0.007559818733516318,
+  "nonmanifold": 0,
+  "dim": [
+   0.7600000500679016,
+   0.25,
+   0.27087557315826416
+  ],
+  "xmin": 0.6899999976158142,
+  "xmax": 1.4500000476837158
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "04 | Solid manifold ends",
+  "name": "Feedwater inner | solid end near",
+  "volume_m3": 0.0024357709216303886,
+  "nonmanifold": 0,
+  "dim": [
+   0.39379996061325073,
+   0.039999961853027344,
+   0.19690001010894775
+  ],
+  "xmin": 0.1381000131368637,
+  "xmax": 0.5318999886512756
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "04 | Solid manifold ends",
+  "name": "Feedwater inner | solid end far",
+  "volume_m3": 0.002435770921630366,
+  "nonmanifold": 0,
+  "dim": [
+   0.39379996061325073,
+   0.039999961853027344,
+   0.19690001010894775
+  ],
+  "xmin": 0.1381000131368637,
+  "xmax": 0.5318999886512756
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "04 | Solid manifold ends",
+  "name": "Feedwater outer | solid end near",
+  "volume_m3": 0.0024357709592104544,
+  "nonmanifold": 0,
+  "dim": [
+   0.39379996061325073,
+   0.039999961853027344,
+   0.19690001010894775
+  ],
+  "xmin": 0.6180999875068665,
+  "xmax": 1.0118999481201172
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "04 | Solid manifold ends",
+  "name": "Feedwater outer | solid end far",
+  "volume_m3": 0.002435770959210444,
+  "nonmanifold": 0,
+  "dim": [
+   0.39379996061325073,
+   0.039999961853027344,
+   0.19690001010894775
+  ],
+  "xmin": 0.6180999875068665,
+  "xmax": 1.0118999481201172
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "04 | Solid manifold ends",
+  "name": "Steam inner | solid end near",
+  "volume_m3": 0.0032146242348570133,
+  "nonmanifold": 0,
+  "dim": [
+   0.4524000287055969,
+   0.039999961853027344,
+   0.22620001435279846
+  ],
+  "xmin": 0.108800008893013,
+  "xmax": 0.5612000226974487
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "04 | Solid manifold ends",
+  "name": "Steam inner | solid end far",
+  "volume_m3": 0.0032146242348570146,
+  "nonmanifold": 0,
+  "dim": [
+   0.4524000287055969,
+   0.039999961853027344,
+   0.22620001435279846
+  ],
+  "xmin": 0.108800008893013,
+  "xmax": 0.5612000226974487
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "04 | Solid manifold ends",
+  "name": "Steam outer | solid end near",
+  "volume_m3": 0.0032146241449369046,
+  "nonmanifold": 0,
+  "dim": [
+   0.4524000287055969,
+   0.039999961853027344,
+   0.22620001435279846
+  ],
+  "xmin": 0.5888000130653381,
+  "xmax": 1.041200041770935
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "04 | Solid manifold ends",
+  "name": "Steam outer | solid end far",
+  "volume_m3": 0.0032146241449369016,
+  "nonmanifold": 0,
+  "dim": [
+   0.4524000287055969,
+   0.039999961853027344,
+   0.22620001435279846
+  ],
+  "xmin": 0.5888000130653381,
+  "xmax": 1.041200041770935
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "12 | Four inspection plugs",
+  "name": "Feedwater inner | inspection plug",
+  "volume_m3": 0.00027150274123368876,
+  "nonmanifold": 0,
+  "dim": [
+   0.09799998998641968,
+   0.09799998998641968,
+   0.07400000095367432
+  ],
+  "xmin": 0.28600001335144043,
+  "xmax": 0.3840000033378601
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "12 | Four inspection plugs",
+  "name": "Feedwater outer | inspection plug",
+  "volume_m3": 0.00027150267325611976,
+  "nonmanifold": 0,
+  "dim": [
+   0.09800004959106445,
+   0.09799998998641968,
+   0.07400000095367432
+  ],
+  "xmin": 0.765999972820282,
+  "xmax": 0.8640000224113464
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "12 | Four inspection plugs",
+  "name": "Steam inner | inspection plug",
+  "volume_m3": 0.0004098961138346187,
+  "nonmanifold": 0,
+  "dim": [
+   0.12400001287460327,
+   0.12400001287460327,
+   0.07400000095367432
+  ],
+  "xmin": 0.27300000190734863,
+  "xmax": 0.3970000147819519
+ },
+ {
+  "model": "welded",
+  "file": "baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend",
+  "group": "12 | Four inspection plugs",
+  "name": "Steam outer | inspection plug",
+  "volume_m3": 0.0004098961124373773,
+  "nonmanifold": 0,
+  "dim": [
+   0.1239999532699585,
+   0.12400001287460327,
+   0.07400000095367432
+  ],
+  "xmin": 0.753000020980835,
+  "xmax": 0.8769999742507935
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 1 / Spread | 1 | Feed inner sheet.001",
+  "volume_m3": 0.03095527334132217,
+  "nonmanifold": 0,
+  "dim": [
+   0.3938000202178955,
+   0.44279998540878296,
+   0.21439999341964722
+  ],
+  "xmin": 0.13809999823570251,
+  "xmax": 0.5318999886512756
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 2 / Spread | 1 | Feed inner sheet.001",
+  "volume_m3": 0.03095526481395745,
+  "nonmanifold": 0,
+  "dim": [
+   0.3938000202178955,
+   0.44279998540878296,
+   0.21439999341964722
+  ],
+  "xmin": 0.13809999823570251,
+  "xmax": 0.5318999886512756
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 3 / Spread | 1 | Feed inner sheet.001",
+  "volume_m3": 0.030955267017352153,
+  "nonmanifold": 0,
+  "dim": [
+   0.3938000202178955,
+   0.44279998540878296,
+   0.21439999341964722
+  ],
+  "xmin": 0.13809999823570251,
+  "xmax": 0.5318999886512756
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 4 / Spread | 1 | Feed inner sheet.001",
+  "volume_m3": 0.030955264813957377,
+  "nonmanifold": 0,
+  "dim": [
+   0.3938000202178955,
+   0.44279998540878296,
+   0.21439999341964722
+  ],
+  "xmin": 0.13809999823570251,
+  "xmax": 0.5318999886512756
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 5 / Spread | 1 | Feed inner sheet.001",
+  "volume_m3": 0.03095527334132172,
+  "nonmanifold": 0,
+  "dim": [
+   0.3938000202178955,
+   0.44279998540878296,
+   0.21439999341964722
+  ],
+  "xmin": 0.13809999823570251,
+  "xmax": 0.5318999886512756
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 1 / Spread | 1 | Feed outer sheet.001",
+  "volume_m3": 0.03095528278634337,
+  "nonmanifold": 0,
+  "dim": [
+   0.3938000202178955,
+   0.44279998540878296,
+   0.21439999341964722
+  ],
+  "xmin": 0.6180999875068665,
+  "xmax": 1.0119000673294067
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 2 / Spread | 1 | Feed outer sheet.001",
+  "volume_m3": 0.030955274258975048,
+  "nonmanifold": 0,
+  "dim": [
+   0.3938000202178955,
+   0.44279998540878296,
+   0.21439999341964722
+  ],
+  "xmin": 0.6180999875068665,
+  "xmax": 1.0119000673294067
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 3 / Spread | 1 | Feed outer sheet.001",
+  "volume_m3": 0.030955276462369438,
+  "nonmanifold": 0,
+  "dim": [
+   0.3938000202178955,
+   0.44279998540878296,
+   0.21439999341964722
+  ],
+  "xmin": 0.6180999875068665,
+  "xmax": 1.0119000673294067
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 4 / Spread | 1 | Feed outer sheet.001",
+  "volume_m3": 0.03095527425897483,
+  "nonmanifold": 0,
+  "dim": [
+   0.3938000202178955,
+   0.44279998540878296,
+   0.21439999341964722
+  ],
+  "xmin": 0.6180999875068665,
+  "xmax": 1.0119000673294067
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 5 / Spread | 1 | Feed outer sheet.001",
+  "volume_m3": 0.030955282786342804,
+  "nonmanifold": 0,
+  "dim": [
+   0.3938000202178955,
+   0.44279998540878296,
+   0.21439999341964722
+  ],
+  "xmin": 0.6180999875068665,
+  "xmax": 1.0119000673294067
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 1 / Spread | 1 | Steam inner sheet.001",
+  "volume_m3": 0.04847564390833634,
+  "nonmanifold": 0,
+  "dim": [
+   0.45239999890327454,
+   0.44279998540878296,
+   0.28459998965263367
+  ],
+  "xmin": 0.1087999939918518,
+  "xmax": 0.5612000226974487
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 2 / Spread | 1 | Steam inner sheet.001",
+  "volume_m3": 0.04847563109780606,
+  "nonmanifold": 0,
+  "dim": [
+   0.45239999890327454,
+   0.44279998540878296,
+   0.28459998965263367
+  ],
+  "xmin": 0.1087999939918518,
+  "xmax": 0.5612000226974487
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 3 / Spread | 1 | Steam inner sheet.001",
+  "volume_m3": 0.04847563451967801,
+  "nonmanifold": 0,
+  "dim": [
+   0.45239999890327454,
+   0.44279998540878296,
+   0.28459998965263367
+  ],
+  "xmin": 0.1087999939918518,
+  "xmax": 0.5612000226974487
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 4 / Spread | 1 | Steam inner sheet.001",
+  "volume_m3": 0.04847563109780558,
+  "nonmanifold": 0,
+  "dim": [
+   0.45239999890327454,
+   0.44279998540878296,
+   0.28459998965263367
+  ],
+  "xmin": 0.1087999939918518,
+  "xmax": 0.5612000226974487
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 5 / Spread | 1 | Steam inner sheet.001",
+  "volume_m3": 0.04847564390833655,
+  "nonmanifold": 0,
+  "dim": [
+   0.45239999890327454,
+   0.44279998540878296,
+   0.28459998965263367
+  ],
+  "xmin": 0.1087999939918518,
+  "xmax": 0.5612000226974487
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 1 / Spread | 1 | Steam outer sheet.001",
+  "volume_m3": 0.04847564517875199,
+  "nonmanifold": 0,
+  "dim": [
+   0.45239996910095215,
+   0.44279998540878296,
+   0.28459998965263367
+  ],
+  "xmin": 0.5888000130653381,
+  "xmax": 1.041200041770935
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 2 / Spread | 1 | Steam outer sheet.001",
+  "volume_m3": 0.04847563236821865,
+  "nonmanifold": 0,
+  "dim": [
+   0.45239996910095215,
+   0.44279998540878296,
+   0.28459998965263367
+  ],
+  "xmin": 0.5888000130653381,
+  "xmax": 1.041200041770935
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 3 / Spread | 1 | Steam outer sheet.001",
+  "volume_m3": 0.048475635790089684,
+  "nonmanifold": 0,
+  "dim": [
+   0.45239996910095215,
+   0.44279998540878296,
+   0.28459998965263367
+  ],
+  "xmin": 0.5888000130653381,
+  "xmax": 1.041200041770935
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 4 / Spread | 1 | Steam outer sheet.001",
+  "volume_m3": 0.048475632368218204,
+  "nonmanifold": 0,
+  "dim": [
+   0.45239996910095215,
+   0.44279998540878296,
+   0.28459998965263367
+  ],
+  "xmin": 0.5888000130653381,
+  "xmax": 1.041200041770935
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "01 | Drilled fields",
+  "name": "Section 5 / Spread | 1 | Steam outer sheet.001",
+  "volume_m3": 0.048475645178752066,
+  "nonmanifold": 0,
+  "dim": [
+   0.45239996910095215,
+   0.44279998540878296,
+   0.28459998965263367
+  ],
+  "xmin": 0.5888000130653381,
+  "xmax": 1.041200041770935
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "02 | Four secondary manifolds",
+  "name": "Feedwater inner half shell",
+  "volume_m3": 0.053521552598663216,
+  "nonmanifold": 0,
+  "dim": [
+   0.39379996061325073,
+   2.2139999866485596,
+   0.19690001010894775
+  ],
+  "xmin": 0.1381000131368637,
+  "xmax": 0.5318999886512756
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "02 | Four secondary manifolds",
+  "name": "Feedwater outer half shell",
+  "volume_m3": 0.05352155018517211,
+  "nonmanifold": 0,
+  "dim": [
+   0.39379996061325073,
+   2.2139999866485596,
+   0.19690001010894775
+  ],
+  "xmin": 0.6180999875068665,
+  "xmax": 1.0118999481201172
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "02 | Four secondary manifolds",
+  "name": "Steam inner half shell",
+  "volume_m3": 0.09611025080235822,
+  "nonmanifold": 0,
+  "dim": [
+   0.4524000287055969,
+   2.2139999866485596,
+   0.22620001435279846
+  ],
+  "xmin": 0.108800008893013,
+  "xmax": 0.5612000226974487
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "02 | Four secondary manifolds",
+  "name": "Steam outer half shell",
+  "volume_m3": 0.09611024213202646,
+  "nonmanifold": 0,
+  "dim": [
+   0.4524000287055969,
+   2.2139999866485596,
+   0.22620001435279846
+  ],
+  "xmin": 0.5888000130653381,
+  "xmax": 1.041200041770935
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "03 | Four vertical tees",
+  "name": "Feedwater inner | integral vertical tee",
+  "volume_m3": 0.005688045648586682,
+  "nonmanifold": 0,
+  "dim": [
+   1.2030000686645508,
+   0.17599999904632568,
+   0.2934591472148895
+  ],
+  "xmin": 0.24700000882148743,
+  "xmax": 1.4500000476837158
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "03 | Four vertical tees",
+  "name": "Feedwater outer | integral vertical tee",
+  "volume_m3": 0.004228247181732304,
+  "nonmanifold": 0,
+  "dim": [
+   0.7230000495910645,
+   0.17599999904632568,
+   0.2934591472148895
+  ],
+  "xmin": 0.7269999980926514,
+  "xmax": 1.4500000476837158
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "03 | Four vertical tees",
+  "name": "Steam inner | integral vertical tee",
+  "volume_m3": 0.01050992840788406,
+  "nonmanifold": 0,
+  "dim": [
+   1.2400000095367432,
+   0.25,
+   0.27087557315826416
+  ],
+  "xmin": 0.21000000834465027,
+  "xmax": 1.4500000476837158
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "03 | Four vertical tees",
+  "name": "Steam outer | integral vertical tee",
+  "volume_m3": 0.007559818733516318,
+  "nonmanifold": 0,
+  "dim": [
+   0.7600000500679016,
+   0.25,
+   0.27087557315826416
+  ],
+  "xmin": 0.6899999976158142,
+  "xmax": 1.4500000476837158
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "04 | Solid manifold ends",
+  "name": "Feedwater inner | solid end near",
+  "volume_m3": 0.0024357709216303886,
+  "nonmanifold": 0,
+  "dim": [
+   0.39379996061325073,
+   0.039999961853027344,
+   0.19690001010894775
+  ],
+  "xmin": 0.1381000131368637,
+  "xmax": 0.5318999886512756
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "04 | Solid manifold ends",
+  "name": "Feedwater inner | solid end far",
+  "volume_m3": 0.002435770921630366,
+  "nonmanifold": 0,
+  "dim": [
+   0.39379996061325073,
+   0.039999961853027344,
+   0.19690001010894775
+  ],
+  "xmin": 0.1381000131368637,
+  "xmax": 0.5318999886512756
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "04 | Solid manifold ends",
+  "name": "Feedwater outer | solid end near",
+  "volume_m3": 0.0024357709592104544,
+  "nonmanifold": 0,
+  "dim": [
+   0.39379996061325073,
+   0.039999961853027344,
+   0.19690001010894775
+  ],
+  "xmin": 0.6180999875068665,
+  "xmax": 1.0118999481201172
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "04 | Solid manifold ends",
+  "name": "Feedwater outer | solid end far",
+  "volume_m3": 0.002435770959210444,
+  "nonmanifold": 0,
+  "dim": [
+   0.39379996061325073,
+   0.039999961853027344,
+   0.19690001010894775
+  ],
+  "xmin": 0.6180999875068665,
+  "xmax": 1.0118999481201172
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "04 | Solid manifold ends",
+  "name": "Steam inner | solid end near",
+  "volume_m3": 0.0032146242348570133,
+  "nonmanifold": 0,
+  "dim": [
+   0.4524000287055969,
+   0.039999961853027344,
+   0.22620001435279846
+  ],
+  "xmin": 0.108800008893013,
+  "xmax": 0.5612000226974487
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "04 | Solid manifold ends",
+  "name": "Steam inner | solid end far",
+  "volume_m3": 0.0032146242348570146,
+  "nonmanifold": 0,
+  "dim": [
+   0.4524000287055969,
+   0.039999961853027344,
+   0.22620001435279846
+  ],
+  "xmin": 0.108800008893013,
+  "xmax": 0.5612000226974487
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "04 | Solid manifold ends",
+  "name": "Steam outer | solid end near",
+  "volume_m3": 0.0032146241449369046,
+  "nonmanifold": 0,
+  "dim": [
+   0.4524000287055969,
+   0.039999961853027344,
+   0.22620001435279846
+  ],
+  "xmin": 0.5888000130653381,
+  "xmax": 1.041200041770935
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "04 | Solid manifold ends",
+  "name": "Steam outer | solid end far",
+  "volume_m3": 0.0032146241449369016,
+  "nonmanifold": 0,
+  "dim": [
+   0.4524000287055969,
+   0.039999961853027344,
+   0.22620001435279846
+  ],
+  "xmin": 0.5888000130653381,
+  "xmax": 1.041200041770935
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "12 | Four inspection plugs",
+  "name": "Feedwater inner | inspection plug",
+  "volume_m3": 0.00027150274123368876,
+  "nonmanifold": 0,
+  "dim": [
+   0.09799998998641968,
+   0.09799998998641968,
+   0.07400000095367432
+  ],
+  "xmin": 0.28600001335144043,
+  "xmax": 0.3840000033378601
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "12 | Four inspection plugs",
+  "name": "Feedwater outer | inspection plug",
+  "volume_m3": 0.00027150267325611976,
+  "nonmanifold": 0,
+  "dim": [
+   0.09800004959106445,
+   0.09799998998641968,
+   0.07400000095367432
+  ],
+  "xmin": 0.765999972820282,
+  "xmax": 0.8640000224113464
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "12 | Four inspection plugs",
+  "name": "Steam inner | inspection plug",
+  "volume_m3": 0.0004098961138346187,
+  "nonmanifold": 0,
+  "dim": [
+   0.12400001287460327,
+   0.12400001287460327,
+   0.07400000095367432
+  ],
+  "xmin": 0.27300000190734863,
+  "xmax": 0.3970000147819519
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "12 | Four inspection plugs",
+  "name": "Steam outer | inspection plug",
+  "volume_m3": 0.0004098961124373773,
+  "nonmanifold": 0,
+  "dim": [
+   0.1239999532699585,
+   0.12400001287460327,
+   0.07400000095367432
+  ],
+  "xmin": 0.753000020980835,
+  "xmax": 0.8769999742507935
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "Access | Eight removable plugs",
+  "name": "Feedwater inner | negative Y plug",
+  "volume_m3": 0.00027150272407703506,
+  "nonmanifold": 0,
+  "dim": [
+   0.09799998998641968,
+   0.09799998998641968,
+   0.07400000095367432
+  ],
+  "xmin": 0.28600001335144043,
+  "xmax": 0.3840000033378601
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "Access | Eight removable plugs",
+  "name": "Feedwater inner | positive Y plug",
+  "volume_m3": 0.0002715027336556177,
+  "nonmanifold": 0,
+  "dim": [
+   0.09799998998641968,
+   0.09799998998641968,
+   0.07400000095367432
+  ],
+  "xmin": 0.28600001335144043,
+  "xmax": 0.3840000033378601
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "Access | Eight removable plugs",
+  "name": "Feedwater outer | negative Y plug",
+  "volume_m3": 0.0002715026656781682,
+  "nonmanifold": 0,
+  "dim": [
+   0.09800004959106445,
+   0.09799998998641968,
+   0.07400000095367432
+  ],
+  "xmin": 0.765999972820282,
+  "xmax": 0.8640000224113464
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "Access | Eight removable plugs",
+  "name": "Feedwater outer | positive Y plug",
+  "volume_m3": 0.00027150265609964886,
+  "nonmanifold": 0,
+  "dim": [
+   0.09800004959106445,
+   0.09799998998641968,
+   0.07400000095367432
+  ],
+  "xmin": 0.765999972820282,
+  "xmax": 0.8640000224113464
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "Access | Eight removable plugs",
+  "name": "Steam inner | negative Y plug",
+  "volume_m3": 0.0004098961214928639,
+  "nonmanifold": 0,
+  "dim": [
+   0.12400001287460327,
+   0.12400001287460327,
+   0.07400000095367432
+  ],
+  "xmin": 0.27300000190734863,
+  "xmax": 0.3970000147819519
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "Access | Eight removable plugs",
+  "name": "Steam inner | positive Y plug",
+  "volume_m3": 0.0004098961193589738,
+  "nonmanifold": 0,
+  "dim": [
+   0.12400001287460327,
+   0.12400001287460327,
+   0.07400000095367432
+  ],
+  "xmin": 0.27300000190734863,
+  "xmax": 0.3970000147819519
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "Access | Eight removable plugs",
+  "name": "Steam outer | negative Y plug",
+  "volume_m3": 0.0004098961179618729,
+  "nonmanifold": 0,
+  "dim": [
+   0.1239999532699585,
+   0.12400001287460327,
+   0.07400000095367432
+  ],
+  "xmin": 0.753000020980835,
+  "xmax": 0.8769999742507935
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "Access | Eight removable plugs",
+  "name": "Steam outer | positive Y plug",
+  "volume_m3": 0.00040989612009578177,
+  "nonmanifold": 0,
+  "dim": [
+   0.1239999532699585,
+   0.12400001287460327,
+   0.07400000095367432
+  ],
+  "xmin": 0.753000020980835,
+  "xmax": 0.8769999742507935
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "Access | Eight hollow saddles",
+  "name": "Feedwater inner | negative Y saddle",
+  "volume_m3": 0.001045061000293622,
+  "nonmanifold": 0,
+  "dim": [
+   0.17600001394748688,
+   0.17599999904632568,
+   0.09476861357688904
+  ],
+  "xmin": 0.24699999392032623,
+  "xmax": 0.4230000078678131
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "Access | Eight hollow saddles",
+  "name": "Feedwater inner | positive Y saddle",
+  "volume_m3": 0.0010450610002936747,
+  "nonmanifold": 0,
+  "dim": [
+   0.17600001394748688,
+   0.17599999904632568,
+   0.09476861357688904
+  ],
+  "xmin": 0.24699999392032623,
+  "xmax": 0.4230000078678131
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "Access | Eight hollow saddles",
+  "name": "Feedwater outer | negative Y saddle",
+  "volume_m3": 0.0010450609552657036,
+  "nonmanifold": 0,
+  "dim": [
+   0.17599999904632568,
+   0.17599999904632568,
+   0.09476861357688904
+  ],
+  "xmin": 0.7269999980926514,
+  "xmax": 0.902999997138977
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "Access | Eight hollow saddles",
+  "name": "Feedwater outer | positive Y saddle",
+  "volume_m3": 0.001045060955265713,
+  "nonmanifold": 0,
+  "dim": [
+   0.17599999904632568,
+   0.17599999904632568,
+   0.09476861357688904
+  ],
+  "xmin": 0.7269999980926514,
+  "xmax": 0.902999997138977
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "Access | Eight hollow saddles",
+  "name": "Steam inner | negative Y saddle",
+  "volume_m3": 0.002601472785750605,
+  "nonmanifold": 0,
+  "dim": [
+   0.25,
+   0.25,
+   0.12168443202972412
+  ],
+  "xmin": 0.20999999344348907,
+  "xmax": 0.46000000834465027
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "Access | Eight hollow saddles",
+  "name": "Steam inner | positive Y saddle",
+  "volume_m3": 0.0026014727857506565,
+  "nonmanifold": 0,
+  "dim": [
+   0.25,
+   0.25,
+   0.12168443202972412
+  ],
+  "xmin": 0.20999999344348907,
+  "xmax": 0.46000000834465027
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "Access | Eight hollow saddles",
+  "name": "Steam outer | negative Y saddle",
+  "volume_m3": 0.0026014727516587136,
+  "nonmanifold": 0,
+  "dim": [
+   0.25,
+   0.25,
+   0.12168443202972412
+  ],
+  "xmin": 0.6899999976158142,
+  "xmax": 0.9399999976158142
+ },
+ {
+  "model": "access",
+  "file": "baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend",
+  "group": "Access | Eight hollow saddles",
+  "name": "Steam outer | positive Y saddle",
+  "volume_m3": 0.0026014727516587327,
+  "nonmanifold": 0,
+  "dim": [
+   0.25,
+   0.25,
+   0.12168443202972412
+  ],
+  "xmin": 0.6899999976158142,
+  "xmax": 0.9399999976158142
+ },
+ {
+  "model": "round",
+  "file": "outputs/sg-skirtless/WISTR-skirtless.blend",
+  "group": "07 | Drilled circular sheets",
+  "name": "Water | Tube sheet",
+  "volume_m3": 0.31372195342957476,
+  "nonmanifold": 0,
+  "dim": [
+   1.0799999237060547,
+   1.0800000429153442,
+   0.41999998688697815
+  ],
+  "xmin": 0.18000000715255737,
+  "xmax": 1.2599999904632568
+ },
+ {
+  "model": "round",
+  "file": "outputs/sg-skirtless/WISTR-skirtless.blend",
+  "group": "07 | Drilled circular sheets",
+  "name": "Steam | Tube sheet",
+  "volume_m3": 0.48873065139001987,
+  "nonmanifold": 0,
+  "dim": [
+   1.149999976158142,
+   1.149999976158142,
+   0.5699999928474426
+  ],
+  "xmin": 0.14499999582767487,
+  "xmax": 1.2949999570846558
+ },
+ {
+  "model": "round",
+  "file": "outputs/sg-skirtless/WISTR-skirtless.blend",
+  "group": "08 | Hemispherical chambers",
+  "name": "Water | Rim",
+  "volume_m3": 0.09562880170877126,
+  "nonmanifold": 0,
+  "dim": [
+   1.0799999237060547,
+   1.0800000429153442,
+   0.22999998927116394
+  ],
+  "xmin": 0.18000000715255737,
+  "xmax": 1.2599999904632568
+ },
+ {
+  "model": "round",
+  "file": "outputs/sg-skirtless/WISTR-skirtless.blend",
+  "group": "08 | Hemispherical chambers",
+  "name": "Water | Hemisphere with integral elbow",
+  "volume_m3": 0.05915658418885683,
+  "nonmanifold": 0,
+  "dim": [
+   0.9890000224113464,
+   0.7080000042915344,
+   1.0450000762939453
+  ],
+  "xmin": 0.3659999966621399,
+  "xmax": 1.3550000190734863
+ },
+ {
+  "model": "round",
+  "file": "outputs/sg-skirtless/WISTR-skirtless.blend",
+  "group": "08 | Hemispherical chambers",
+  "name": "Water | Integral elbow flange",
+  "volume_m3": 0.002151784490216087,
+  "nonmanifold": 0,
+  "dim": [
+   0.04499995708465576,
+   0.27000001072883606,
+   0.26999998092651367
+  ],
+  "xmin": 1.3550000190734863,
+  "xmax": 1.399999976158142
+ },
+ {
+  "model": "round",
+  "file": "outputs/sg-skirtless/WISTR-skirtless.blend",
+  "group": "08 | Hemispherical chambers",
+  "name": "Steam | Rim",
+  "volume_m3": 0.17366003899155297,
+  "nonmanifold": 0,
+  "dim": [
+   1.149999976158142,
+   1.149999976158142,
+   0.32999998331069946
+  ],
+  "xmin": 0.14499999582767487,
+  "xmax": 1.2949999570846558
+ },
+ {
+  "model": "round",
+  "file": "outputs/sg-skirtless/WISTR-skirtless.blend",
+  "group": "08 | Hemispherical chambers",
+  "name": "Steam | Hemisphere with integral elbow",
+  "volume_m3": 0.09265848845769474,
+  "nonmanifold": 0,
+  "dim": [
+   0.9904223084449768,
+   0.7108445763587952,
+   0.9080000519752502
+  ],
+  "xmin": 0.3645777106285095,
+  "xmax": 1.3550000190734863
+ },
+ {
+  "model": "round",
+  "file": "outputs/sg-skirtless/WISTR-skirtless.blend",
+  "group": "08 | Hemispherical chambers",
+  "name": "Steam | Integral elbow flange",
+  "volume_m3": 0.002102621709901734,
+  "nonmanifold": 0,
+  "dim": [
+   0.04499995708465576,
+   0.27000001072883606,
+   0.26999998092651367
+  ],
+  "xmin": 1.3550000190734863,
+  "xmax": 1.399999976158142
+ },
+ {
+  "model": "round",
+  "file": "outputs/sg-skirtless/WISTR-skirtless.blend",
+  "group": "09 | Peripheral fasteners",
+  "name": "Water | Cover bolts",
+  "volume_m3": 0.08974376191228758,
+  "nonmanifold": 0,
+  "dim": [
+   1.0411750078201294,
+   1.0549999475479126,
+   0.800000011920929
+  ],
+  "xmin": 0.19941246509552002,
+  "xmax": 1.2405874729156494
+ },
+ {
+  "model": "round",
+  "file": "outputs/sg-skirtless/WISTR-skirtless.blend",
+  "group": "09 | Peripheral fasteners",
+  "name": "Steam | Cover bolts",
+  "volume_m3": 0.12456191998647906,
+  "nonmanifold": 0,
+  "dim": [
+   1.1129345893859863,
+   1.1129345893859863,
+   1.0500000715255737
+  ],
+  "xmin": 0.16353271901607513,
+  "xmax": 1.2764673233032227
+ },
+ {
+  "model": "round",
+  "file": "outputs/sg-skirtless/WISTR-skirtless.blend",
+  "group": "10 | Nozzle joints",
+  "name": "Water | Horizontal branch bolts",
+  "volume_m3": 0.0008765562140203339,
+  "nonmanifold": 0,
+  "dim": [
+   0.13499999046325684,
+   0.2434999942779541,
+   0.23371124267578125
+  ],
+  "xmin": 1.3351999521255493,
+  "xmax": 1.4701999425888062
+ },
+ {
+  "model": "round",
+  "file": "outputs/sg-skirtless/WISTR-skirtless.blend",
+  "group": "10 | Nozzle joints",
+  "name": "Steam | Horizontal branch bolts",
+  "volume_m3": 0.0008765563081511436,
+  "nonmanifold": 0,
+  "dim": [
+   0.13499999046325684,
+   0.2434999942779541,
+   0.23371124267578125
+  ],
+  "xmin": 1.3351999521255493,
+  "xmax": 1.4701999425888062
+ },
+ {
+  "model": "round",
+  "file": "outputs/sg-skirtless/WISTR-skirtless.blend",
+  "group": "11 | Fixed branch connections",
+  "name": "Water | Fixed flange",
+  "volume_m3": 0.002151784490216138,
+  "nonmanifold": 0,
+  "dim": [
+   0.04499995708465576,
+   0.27000001072883606,
+   0.26999998092651367
+  ],
+  "xmin": 1.399999976158142,
+  "xmax": 1.4449999332427979
+ },
+ {
+  "model": "round",
+  "file": "outputs/sg-skirtless/WISTR-skirtless.blend",
+  "group": "11 | Fixed branch connections",
+  "name": "Water | Fixed line",
+  "volume_m3": 0.0006997060467501644,
+  "nonmanifold": 0,
+  "dim": [
+   0.23000001907348633,
+   0.09000000357627869,
+   0.08999991416931152
+  ],
+  "xmin": 1.4449999332427979,
+  "xmax": 1.6749999523162842
+ },
+ {
+  "model": "round",
+  "file": "outputs/sg-skirtless/WISTR-skirtless.blend",
+  "group": "11 | Fixed branch connections",
+  "name": "Steam | Fixed flange",
+  "volume_m3": 0.0021026217099018173,
+  "nonmanifold": 0,
+  "dim": [
+   0.04499995708465576,
+   0.27000001072883606,
+   0.26999998092651367
+  ],
+  "xmin": 1.399999976158142,
+  "xmax": 1.4449999332427979
+ },
+ {
+  "model": "round",
+  "file": "outputs/sg-skirtless/WISTR-skirtless.blend",
+  "group": "11 | Fixed branch connections",
+  "name": "Steam | Fixed line",
+  "volume_m3": 0.001414036008633709,
+  "nonmanifold": 0,
+  "dim": [
+   0.23000001907348633,
+   0.11599999666213989,
+   0.11599993705749512
+  ],
+  "xmin": 1.4449999332427979,
+  "xmax": 1.6749999523162842
+ }
+]

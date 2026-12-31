@@ -1,5 +1,7 @@
 # Design basis and current assumptions
 
+**D-096 · [Water and steam manifold access](../calculations/steam-generator/secondary-access/README.md).** Keep the four welded manifolds per standalone module. Each retains its original plugged tee and adds two downward inspection ports at ±615 mm from the module midplane. The feedwater bores are 63 mm and the steam bores are 73 mm. Tool reach and closure design remain open.
+
 **D-095 · [Lower salt covers](../decisions/index.md#d-095--removable-lower-salt-manifold-covers).** Use a removable cover with an integral elbow on each lower salt manifold of the standalone five-section module. Bolt the elbow flange directly to the header drop. Each cover uses 64 removable M18 bolts installed from the aisle after alignment. Retain the fixed tube-sheet support.
 
 **D-094 · [Upper salt covers](../calculations/steam-generator/modular-generator/upper-covers/README.md).** For the standalone five-section module use paired removable covers, three curved crossovers, a fixed side gas header and 64 retained M18 studs per cover. Treat 36 mm as nominal insertion in the 55 mm rim. Effective engagement and hot seal retention remain open.

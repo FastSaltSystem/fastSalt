@@ -1,0 +1,5 @@
+Service,Differential MPa,Clear width mm,Clear length mm,Pressure thrust MN,Nominal share kN per 64-way split,Mean stress MPa over 64 M18 coarse tensile areas,Long edge kN/m assuming equal edges
+Feedwater,23.9,305,2214,16.138953,252.171140625,1313.391357421875,3644.75
+Steam,23.9,305,2214,16.138953,252.171140625,1313.391357421875,3644.75
+Feedwater,30,305,2214,20.2581,316.5328125,1648.6083984375,4575.0
+Steam,30,305,2214,20.2581,316.5328125,1648.6083984375,4575.0
