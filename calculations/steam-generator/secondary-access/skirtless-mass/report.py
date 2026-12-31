@@ -1,0 +1,31 @@
+from compare import *
+p="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Water and steam manifold mass</title><style>
+body{font:17px/1.5 system-ui,sans-serif;color:#16364a;margin:2em auto;padding:0 4%;max-width:970px}h1,h2{line-height:1.18}h2{border-top:1px solid #adc5ce;padding-top:1em;margin-top:1.5em}a{color:#006760}nav{font-size:15px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:7px;border-bottom:1px solid #ccd9e0}th{background:#eef4f6}td:first-child,th:first-child{text-align:left}div{overflow:auto}figure{margin:0}img{width:100%;height:220px;object-fit:contain;background:#f4f8fa}figcaption,small{font-size:.88em}section{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row{display:flex;align-items:center;font-size:15px;gap:.4em;margin:.8em 0}.row span{width:90px}.bar{flex:1;display:flex;height:29px}.key{line-height:2}i{display:inline-block;width:.9em;height:.9em;margin:0 5px 0 12px} @media(max-width:620px){section{grid-template-columns:1fr}table{font-size:14px}}</style>
+<nav>Steam generator studies &nbsp; / &nbsp; <a href="../skirtless/index.html">Skirtless joint sizing</a> &nbsp; / &nbsp; <a href="worksheet.html">Hurmet checks</a> &nbsp; / &nbsp; <a href="parts.csv">Component list</a></nav>
+<h1>Water and steam manifold dry mass</h1>
+<p>The skirtless design adds <strong>47.8 tonnes per five-section module</strong> over the original welded layout and 47.7 tonnes over the preferred D-096 arrangement. The comparison holds the tube count at 630 U-tubes and includes the drilled tube sheets. It covers only the two water and steam manifold systems.</p>
+<section><figure><a href="welded.png"><img src="welded.png" alt="Four welded banks with vertical inspection tees"></a><figcaption>Original welded set. Two water and two steam manifolds span five sections.</figcaption></figure><figure><a href="round.png"><img src="round.png" alt="Circular tube sheets and two skirtless hemispheres"></a><figcaption>Skirtless section. One water and one steam cover repeat five times. Bolts omitted from this view are included in mass.</figcaption></figure></section>
+<h2>What adds weight</h2>"""
+colors=['#193e57','#00857e','#cc7629','#9e9aa2']
+p+='<small class="key">'+''.join(f'<i style="background:{c}"></i>{g}' for c,g in zip(colors,['Tube sheets','Chambers and covers','Cover bolts','Connections']))+'</small>'
+for k in types[:2]:
+ p+='<div class="row"><span>'+names[k]+'</span><div class="bar">'+''.join(f'<div style="width:{100*total(k,item=g)/m1}%;background:{c}"></div>' for g,c in zip(groups,colors))+f'</div><strong>{total(k)/1000:.2f} t</strong></div>'
+def table(header,lines):
+ global p
+ p+='<div><table><tr>'+''.join('<th>'+x+'</th>' for x in header.split('|'))+'</tr>'
+ for row in lines:p+='<tr>'+''.join('<td>'+str(x)+'</td>' for x in row)+'</tr>'
+ p+='</table></div>'
+def row(title,x,y,m=1):
+ return [title,*[f'{a*m/1000:,.3f}' for a in [x,y,y-x]],f'{y/x:.2f}×' if x else '—']
+table('Five sections, tonnes|Welded|Skirtless|Added|Ratio',[row(label,total('welded',item=g),total('round',item=g)) for label,g in zip(['Drilled tube sheets','Chambers and covers','M80 fastener sets','Branch connections'],groups)]+[row('Total',m0,m1)])
+p+='<p>Sheet mass alone rises by 25.26 t. Each of the ten circular sheets includes the wide annulus for the bolt circle. Their thicknesses are 420 and 570 mm, compared with 214.4 and 284.6 mm for the welded sheets. Each removable water cover with its elbow and integral branch flange weighs about 1.23 t. Its steam counterpart weighs 2.11 t, excluding loose fasteners.</p>'
+table('Water and steam hardware, tonnes|Welded|Skirtless|Added|Ratio',[row('Water per module',total('welded','Water'),total('round','Water')),row('Steam per module',total('welded','Steam'),total('round','Steam'))]+[row(l,m0,m1,m) for l,m in [('One section, average',.2),('Five-section module',1),('50-section generator',10),('All six generators',60)]])
+p+=f"""<h2>D-096 · Preferred inspection access</h2>
+<p>Adding two inspection ports to each of the four welded manifolds brings the module total to {m2/1000:.3f} t. The eight collars, plugs and associated openings add {m2-m0:.0f} kg net, or {100*(m2/m0-1):.2f}%. Against the selected welded design, the round assemblies add {m1-m2:.0f} kg per module. The ports provide local access. A removable dome exposes the complete sheet face.</p>
+<h2>Basis and checks</h2>
+<p>The D-095 welded baseline includes four drilled fields, half shells, eight permanent end closures, four vertical tees with side branches and four plugs. In the table, the welded plugs count with the chambers and the tees with the branch connections. The circular covers include their rims, elbows and integral pipe flanges. The mating flanges, small joint fasteners and short stubs count as branch connections. The removable assemblies include 190 M80 fastener sets per module.</p>
+<p>Both layouts stop 1.45 m from the center plane on each side. The circular model extends to 1.675 m. Removing the extra length of straight stubs changes the module mass from {gross['round']/1000:.3f} to {m1/1000:.3f} t. All metal uses 7,850 kg/m³, consistent with the shipping study. Dimensions and fasteners follow the model envelopes. Threads, weld buildup, seals, tube inserts and manufacturing allowances are excluded.</p>
+<p>Blender measured the closed solids once per component, excluding duplicate display geometry. Independent calculations subtract the nominal tube and bolt holes from the gross plate volumes. All drilled sheet results agree within 0.14%. The comparison excludes fluids, heat-transfer tubes, common headers, salt components, insulation, frame and any changes to supports or gallery size. Extrapolation to 50 sections keeps the section count fixed. It assumes no common hardware between circular heads.</p>
+<p><a href="Manifold dry mass - Hurmet.md">Hurmet file</a> · <a href="results.json">Results</a> · <a href="extract.py">Blender extraction</a> · <a href="compare.py">Mass calculation</a> · <a href="worksheet.py">Worksheet builder</a> · <a href="report.py">Report builder</a></p>
+</html>"""
+Path('index.html').write_text(p)

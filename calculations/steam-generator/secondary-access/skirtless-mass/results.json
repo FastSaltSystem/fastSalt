@@ -1,0 +1,308 @@
+{
+ "density_kg_m3": 7850.0,
+ "net_kg_per_module": {
+  "welded": {
+   "Water": {
+    "Sheet": 2429.988960965193,
+    "Chamber": 925.3949788123196,
+    "Fasteners": 0.0,
+    "Connection": 77.84289871800405
+   },
+   "Steam": {
+    "Sheet": 3805.337547015546,
+    "Chamber": 1626.03130257547,
+    "Fasteners": 0.0,
+    "Connection": 141.847515059993
+   }
+  },
+  "round": {
+   "Water": {
+    "Sheet": 12313.586672110809,
+    "Chamber": 6159.783937722885,
+    "Fasteners": 3522.4426550572875,
+    "Connection": 119.4594044311716
+   },
+   "Steam": {
+    "Sheet": 19182.67806705828,
+    "Chamber": 10535.530104496616,
+    "Fasteners": 4889.055359469303,
+    "Connection": 118.13927880290204
+   }
+  },
+  "access": {
+   "Water": {
+    "Sheet": 2429.988960965193,
+    "Chamber": 962.3742562074923,
+    "Fasteners": 0.0,
+    "Connection": 77.84289871800405
+   },
+   "Steam": {
+    "Sheet": 3805.337547015546,
+    "Chamber": 1710.8624211706858,
+    "Fasteners": 0.0,
+    "Connection": 141.847515059993
+   }
+  }
+ },
+ "as_drawn_kg_per_module": {
+  "welded": 9006.443203146526,
+  "round": 56921.83628143887,
+  "access": 9128.253599136917
+ },
+ "ratio": 6.311112411089339,
+ "delta_kg_per_module": 47834.23227600273,
+ "checks_kg": [
+  [
+   "welded",
+   "Section 1 / Spread | 1 | Feed inner sheet.001",
+   242.99889572937903,
+   242.6730529262574
+  ],
+  [
+   "welded",
+   "Section 2 / Spread | 1 | Feed inner sheet.001",
+   242.99882878956598,
+   242.6730529262574
+  ],
+  [
+   "welded",
+   "Section 3 / Spread | 1 | Feed inner sheet.001",
+   242.9988460862144,
+   242.6730529262574
+  ],
+  [
+   "welded",
+   "Section 4 / Spread | 1 | Feed inner sheet.001",
+   242.9988287895654,
+   242.6730529262574
+  ],
+  [
+   "welded",
+   "Section 5 / Spread | 1 | Feed inner sheet.001",
+   242.9988957293755,
+   242.6730529262574
+  ],
+  [
+   "welded",
+   "Section 1 / Spread | 1 | Feed outer sheet.001",
+   242.99896987279544,
+   242.6730529262574
+  ],
+  [
+   "welded",
+   "Section 2 / Spread | 1 | Feed outer sheet.001",
+   242.99890293295414,
+   242.6730529262574
+  ],
+  [
+   "welded",
+   "Section 3 / Spread | 1 | Feed outer sheet.001",
+   242.9989202296001,
+   242.6730529262574
+  ],
+  [
+   "welded",
+   "Section 4 / Spread | 1 | Feed outer sheet.001",
+   242.9989029329524,
+   242.6730529262574
+  ],
+  [
+   "welded",
+   "Section 5 / Spread | 1 | Feed outer sheet.001",
+   242.998969872791,
+   242.6730529262574
+  ],
+  [
+   "welded",
+   "Section 1 / Spread | 1 | Steam inner sheet.001",
+   380.5338046804403,
+   380.1012328390839
+  ],
+  [
+   "welded",
+   "Section 2 / Spread | 1 | Steam inner sheet.001",
+   380.5337041177776,
+   380.1012328390839
+  ],
+  [
+   "welded",
+   "Section 3 / Spread | 1 | Steam inner sheet.001",
+   380.5337309794724,
+   380.1012328390839
+  ],
+  [
+   "welded",
+   "Section 4 / Spread | 1 | Steam inner sheet.001",
+   380.5337041177738,
+   380.1012328390839
+  ],
+  [
+   "welded",
+   "Section 5 / Spread | 1 | Steam inner sheet.001",
+   380.5338046804419,
+   380.1012328390839
+  ],
+  [
+   "welded",
+   "Section 1 / Spread | 1 | Steam outer sheet.001",
+   380.53381465320314,
+   380.1012328390839
+  ],
+  [
+   "welded",
+   "Section 2 / Spread | 1 | Steam outer sheet.001",
+   380.5337140905164,
+   380.1012328390839
+  ],
+  [
+   "welded",
+   "Section 3 / Spread | 1 | Steam outer sheet.001",
+   380.533740952204,
+   380.1012328390839
+  ],
+  [
+   "welded",
+   "Section 4 / Spread | 1 | Steam outer sheet.001",
+   380.5337140905129,
+   380.1012328390839
+  ],
+  [
+   "welded",
+   "Section 5 / Spread | 1 | Steam outer sheet.001",
+   380.5338146532037,
+   380.1012328390839
+  ],
+  [
+   "access",
+   "Section 1 / Spread | 1 | Feed inner sheet.001",
+   242.99889572937903,
+   242.6730529262574
+  ],
+  [
+   "access",
+   "Section 2 / Spread | 1 | Feed inner sheet.001",
+   242.99882878956598,
+   242.6730529262574
+  ],
+  [
+   "access",
+   "Section 3 / Spread | 1 | Feed inner sheet.001",
+   242.9988460862144,
+   242.6730529262574
+  ],
+  [
+   "access",
+   "Section 4 / Spread | 1 | Feed inner sheet.001",
+   242.9988287895654,
+   242.6730529262574
+  ],
+  [
+   "access",
+   "Section 5 / Spread | 1 | Feed inner sheet.001",
+   242.9988957293755,
+   242.6730529262574
+  ],
+  [
+   "access",
+   "Section 1 / Spread | 1 | Feed outer sheet.001",
+   242.99896987279544,
+   242.6730529262574
+  ],
+  [
+   "access",
+   "Section 2 / Spread | 1 | Feed outer sheet.001",
+   242.99890293295414,
+   242.6730529262574
+  ],
+  [
+   "access",
+   "Section 3 / Spread | 1 | Feed outer sheet.001",
+   242.9989202296001,
+   242.6730529262574
+  ],
+  [
+   "access",
+   "Section 4 / Spread | 1 | Feed outer sheet.001",
+   242.9989029329524,
+   242.6730529262574
+  ],
+  [
+   "access",
+   "Section 5 / Spread | 1 | Feed outer sheet.001",
+   242.998969872791,
+   242.6730529262574
+  ],
+  [
+   "access",
+   "Section 1 / Spread | 1 | Steam inner sheet.001",
+   380.5338046804403,
+   380.1012328390839
+  ],
+  [
+   "access",
+   "Section 2 / Spread | 1 | Steam inner sheet.001",
+   380.5337041177776,
+   380.1012328390839
+  ],
+  [
+   "access",
+   "Section 3 / Spread | 1 | Steam inner sheet.001",
+   380.5337309794724,
+   380.1012328390839
+  ],
+  [
+   "access",
+   "Section 4 / Spread | 1 | Steam inner sheet.001",
+   380.5337041177738,
+   380.1012328390839
+  ],
+  [
+   "access",
+   "Section 5 / Spread | 1 | Steam inner sheet.001",
+   380.5338046804419,
+   380.1012328390839
+  ],
+  [
+   "access",
+   "Section 1 / Spread | 1 | Steam outer sheet.001",
+   380.53381465320314,
+   380.1012328390839
+  ],
+  [
+   "access",
+   "Section 2 / Spread | 1 | Steam outer sheet.001",
+   380.5337140905164,
+   380.1012328390839
+  ],
+  [
+   "access",
+   "Section 3 / Spread | 1 | Steam outer sheet.001",
+   380.533740952204,
+   380.1012328390839
+  ],
+  [
+   "access",
+   "Section 4 / Spread | 1 | Steam outer sheet.001",
+   380.5337140905129,
+   380.1012328390839
+  ],
+  [
+   "access",
+   "Section 5 / Spread | 1 | Steam outer sheet.001",
+   380.5338146532037,
+   380.1012328390839
+  ],
+  [
+   "round",
+   "Water | Tube sheet",
+   12313.586672110809,
+   12301.693663903556
+  ],
+  [
+   "round",
+   "Steam | Tube sheet",
+   19182.67806705828,
+   19165.89419230286
+  ]
+ ]
+}

@@ -1,0 +1,475 @@
+{
+  "Feedwater inner": {
+    "inboard": {
+      "rail": [
+        "Frame"
+      ],
+      "nut": {},
+      "socket": {
+        "1": [
+          "Frame"
+        ],
+        "2": [
+          "Frame"
+        ],
+        "3": [
+          "Frame"
+        ],
+        "4": [
+          "Frame"
+        ],
+        "5": [
+          "Frame"
+        ],
+        "6": [
+          "Frame"
+        ],
+        "7": [
+          "Frame"
+        ],
+        "8": [
+          "Frame"
+        ],
+        "9": [
+          "Frame"
+        ],
+        "10": [
+          "Frame"
+        ]
+      }
+    },
+    "outboard": {
+      "rail": [
+        "Feedwater outer half shell",
+        "Frame"
+      ],
+      "nut": {},
+      "socket": {
+        "1": [
+          "Frame"
+        ],
+        "2": [
+          "Frame"
+        ],
+        "3": [
+          "Frame"
+        ],
+        "4": [
+          "Feedwater inner | integral vertical tee",
+          "Frame"
+        ],
+        "5": [
+          "Feedwater inner | integral vertical tee",
+          "Frame"
+        ],
+        "6": [
+          "Frame"
+        ],
+        "7": [
+          "Frame"
+        ],
+        "8": [
+          "Frame"
+        ],
+        "9": [
+          "Frame"
+        ],
+        "10": [
+          "Frame"
+        ]
+      }
+    }
+  },
+  "Feedwater outer": {
+    "inboard": {
+      "rail": [
+        "Feedwater inner half shell",
+        "Frame"
+      ],
+      "nut": {},
+      "socket": {
+        "1": [
+          "Frame"
+        ],
+        "2": [
+          "Frame"
+        ],
+        "3": [
+          "Frame"
+        ],
+        "4": [
+          "Feedwater inner | integral vertical tee",
+          "Frame"
+        ],
+        "5": [
+          "Feedwater inner | integral vertical tee",
+          "Frame"
+        ],
+        "6": [
+          "Frame"
+        ],
+        "7": [
+          "Frame"
+        ],
+        "8": [
+          "Frame"
+        ],
+        "9": [
+          "Frame"
+        ],
+        "10": [
+          "Frame"
+        ]
+      }
+    },
+    "outboard": {
+      "rail": [
+        "Frame"
+      ],
+      "nut": {
+        "1": [
+          "Frame"
+        ],
+        "2": [
+          "Frame"
+        ],
+        "3": [
+          "Frame"
+        ],
+        "4": [
+          "Frame"
+        ],
+        "5": [
+          "Frame"
+        ],
+        "6": [
+          "Frame"
+        ],
+        "7": [
+          "Frame"
+        ],
+        "8": [
+          "Frame"
+        ],
+        "9": [
+          "Frame"
+        ],
+        "10": [
+          "Frame"
+        ]
+      },
+      "socket": {
+        "1": [
+          "Frame"
+        ],
+        "2": [
+          "Frame"
+        ],
+        "3": [
+          "Frame"
+        ],
+        "4": [
+          "Feedwater inner | integral vertical tee",
+          "Frame"
+        ],
+        "5": [
+          "Feedwater inner | integral vertical tee",
+          "Frame"
+        ],
+        "6": [
+          "Feedwater outer | integral vertical tee",
+          "Frame"
+        ],
+        "7": [
+          "Feedwater outer | integral vertical tee",
+          "Frame"
+        ],
+        "8": [
+          "Frame"
+        ],
+        "9": [
+          "Frame"
+        ],
+        "10": [
+          "Frame"
+        ]
+      }
+    }
+  },
+  "Steam inner": {
+    "inboard": {
+      "rail": [
+        "Frame"
+      ],
+      "nut": {
+        "1": [
+          "Frame"
+        ],
+        "2": [
+          "Frame"
+        ],
+        "3": [
+          "Frame"
+        ],
+        "4": [
+          "Frame"
+        ],
+        "5": [
+          "Frame"
+        ],
+        "6": [
+          "Frame"
+        ],
+        "7": [
+          "Frame"
+        ],
+        "8": [
+          "Frame"
+        ],
+        "9": [
+          "Frame"
+        ],
+        "10": [
+          "Frame"
+        ]
+      },
+      "socket": {
+        "1": [
+          "Frame"
+        ],
+        "2": [
+          "Frame"
+        ],
+        "3": [
+          "Frame"
+        ],
+        "4": [
+          "Frame"
+        ],
+        "5": [
+          "Frame"
+        ],
+        "6": [
+          "Frame"
+        ],
+        "7": [
+          "Frame"
+        ],
+        "8": [
+          "Frame"
+        ],
+        "9": [
+          "Frame"
+        ],
+        "10": [
+          "Frame"
+        ]
+      }
+    },
+    "outboard": {
+      "rail": [
+        "Frame",
+        "Steam outer half shell",
+        "Steam outer | integral vertical tee"
+      ],
+      "nut": {
+        "2": [
+          "Frame"
+        ],
+        "4": [
+          "Frame",
+          "Steam inner | integral vertical tee"
+        ],
+        "5": [
+          "Frame",
+          "Steam inner | integral vertical tee"
+        ],
+        "6": [
+          "Frame"
+        ],
+        "7": [
+          "Frame"
+        ],
+        "9": [
+          "Frame"
+        ]
+      },
+      "socket": {
+        "1": [
+          "Frame"
+        ],
+        "2": [
+          "Frame"
+        ],
+        "3": [
+          "Frame"
+        ],
+        "4": [
+          "Frame",
+          "Steam inner | integral vertical tee"
+        ],
+        "5": [
+          "Frame",
+          "Steam inner | integral vertical tee"
+        ],
+        "6": [
+          "Frame"
+        ],
+        "7": [
+          "Frame"
+        ],
+        "8": [
+          "Frame"
+        ],
+        "9": [
+          "Frame"
+        ],
+        "10": [
+          "Frame"
+        ]
+      }
+    }
+  },
+  "Steam outer": {
+    "inboard": {
+      "rail": [
+        "Frame",
+        "Steam inner half shell",
+        "Steam inner | integral vertical tee"
+      ],
+      "nut": {
+        "2": [
+          "Frame"
+        ],
+        "4": [
+          "Frame",
+          "Steam inner | integral vertical tee"
+        ],
+        "5": [
+          "Frame",
+          "Steam inner | integral vertical tee"
+        ],
+        "6": [
+          "Frame"
+        ],
+        "7": [
+          "Frame"
+        ],
+        "9": [
+          "Frame"
+        ]
+      },
+      "socket": {
+        "1": [
+          "Frame"
+        ],
+        "2": [
+          "Frame"
+        ],
+        "3": [
+          "Frame"
+        ],
+        "4": [
+          "Frame",
+          "Steam inner | integral vertical tee"
+        ],
+        "5": [
+          "Frame",
+          "Steam inner | integral vertical tee"
+        ],
+        "6": [
+          "Frame"
+        ],
+        "7": [
+          "Frame"
+        ],
+        "8": [
+          "Frame"
+        ],
+        "9": [
+          "Frame"
+        ],
+        "10": [
+          "Frame"
+        ]
+      }
+    },
+    "outboard": {
+      "rail": [
+        "Frame"
+      ],
+      "nut": {
+        "1": [
+          "Frame"
+        ],
+        "2": [
+          "Frame"
+        ],
+        "3": [
+          "Frame"
+        ],
+        "4": [
+          "Frame",
+          "Steam inner | integral vertical tee"
+        ],
+        "5": [
+          "Frame",
+          "Steam inner | integral vertical tee"
+        ],
+        "6": [
+          "Frame",
+          "Steam outer | integral vertical tee"
+        ],
+        "7": [
+          "Frame",
+          "Steam outer | integral vertical tee"
+        ],
+        "8": [
+          "Frame"
+        ],
+        "9": [
+          "Frame"
+        ],
+        "10": [
+          "Frame"
+        ]
+      },
+      "socket": {
+        "1": [
+          "Frame"
+        ],
+        "2": [
+          "Frame"
+        ],
+        "3": [
+          "Frame"
+        ],
+        "4": [
+          "Frame",
+          "Steam inner | integral vertical tee"
+        ],
+        "5": [
+          "Frame",
+          "Steam inner | integral vertical tee"
+        ],
+        "6": [
+          "Frame",
+          "Steam outer | integral vertical tee"
+        ],
+        "7": [
+          "Frame",
+          "Steam outer | integral vertical tee"
+        ],
+        "8": [
+          "Frame"
+        ],
+        "9": [
+          "Frame"
+        ],
+        "10": [
+          "Frame"
+        ]
+      }
+    }
+  }
+}
