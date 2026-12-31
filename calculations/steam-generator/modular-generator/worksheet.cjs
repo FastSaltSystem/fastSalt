@@ -20,7 +20,7 @@ async function run(){
   }
  }
  // Keep the study date stable when the runtime serializes a new save date.
- const dated = text => text.replace(/^saveDate: .*$/m,'saveDate: 2026-12-30')
+ const dated = text => text.replace(/^saveDate: .*$/m,'saveDate: '+(process.argv[3] || '2026-12-30'))
  const saved=dated(await h.forDisplay(text))
  if(dated(await h.forDisplay(saved)) !== saved) throw Error('Display round trip changed the worksheet')
  let page=await h.hurmet2html(saved)

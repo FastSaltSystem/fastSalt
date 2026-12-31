@@ -1275,3 +1275,9 @@ The owner chose an 11.5 m bare diameter and retained the 16 m height. This super
 ## D-093 — Generator ends and reactor covers
 
 30 December 2026. The [installed comparison](../calculations/geometry-reconciliation.md#generator-end-insulation) found 130 mm generator ends and only 254 mm above the highest vessel service recess. Use the [shared insulation basis](../design/engineering/insulation.toml) for the revised model and worksheet. Allocate 450 mm of wool and 6 mm of facings to the ends. Keep the 400 mm sides pending review of their 60.12 °C estimate. Raise the six cover tops by 260 mm and put the pickup shoulders above the skin to preserve 500 mm of calcium silicate. Keep the stationary outlet, existing service routes and 40 mm pickup stroke. This is a geometric allowance and flat heat balance. Local detailing, handling loads and thermal movement remain open.
+
+## D-094 — Removable upper salt manifold covers
+
+31 December 2026. Prefer the [five-section module with retained studs](../calculations/steam-generator/modular-generator/upper-covers/README.md) in fastSaltModels ed8ed3d. Lift both covers together with the three curved crossovers to expose the tube mouths. Retain the fixed side gas header, three detachable branches and lower inspection tees. The crossovers obstruct top-entry bolts. Tapping 64 M18 studs per cover into the fixed rims avoids loose hardware below and helps locate the covers.
+
+Use the 3/16-inch spring-energized C-ring and reserve 36 mm stud insertion in a 43 mm blind envelope. The [thread comparison](../calculations/steam-generator/modular-generator/upper-covers/Upper%20cover%20studs%20-%20Hurmet.md) leaves long-term hot service unresolved. This decision applies only to the standalone module. The installed assembly and v0.1 review remain unchanged.
