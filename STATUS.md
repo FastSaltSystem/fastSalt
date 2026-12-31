@@ -2,6 +2,8 @@
 
 ## Preferred steam generator module — 31 December 2026
 
+D-095 selects [removable lower salt manifold covers](decisions/index.md#d-095--removable-lower-salt-manifold-covers) with integral elbows and 64 removable M18 bolts per cover. The [saved model and assembly movie](https://github.com/FastSaltSystem/fastSaltModels/tree/90db52498aded8e79af6af9212cc1f122d20e68b/baselines/sg-lower-covers-2026-12-31) show how the covers clear the fixed supports.
+
 D-094 selects [paired removable upper salt covers](calculations/steam-generator/modular-generator/upper-covers/README.md) with retained M18 studs for the five-section module. The long-term tapped joint check remains open. The installed gallery and v0.1 package remain unchanged.
 
 ## Outside review v0.1 — 30 December 2026

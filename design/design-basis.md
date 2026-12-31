@@ -1,5 +1,7 @@
 # Design basis and current assumptions
 
+**D-095 · [Lower salt covers](../decisions/index.md#d-095--removable-lower-salt-manifold-covers).** Use a removable cover with an integral elbow on each lower salt manifold of the standalone five-section module. Bolt the elbow flange directly to the header drop. Each cover uses 64 removable M18 bolts installed from the aisle after alignment. Retain the fixed tube-sheet support.
+
 **D-094 · [Upper salt covers](../calculations/steam-generator/modular-generator/upper-covers/README.md).** For the standalone five-section module use paired removable covers, three curved crossovers, a fixed side gas header and 64 retained M18 studs per cover. Treat 36 mm as nominal insertion in the 55 mm rim. Effective engagement and hot seal retention remain open.
 
 **D-093 · [Insulation](engineering/insulation.toml).** Use 450 mm of wool at generator ends, 400 mm on the sides and 500 mm of calcium silicate above vessel service channels. See the [surface temperature comparison](../calculations/geometry-reconciliation.md#generator-end-insulation).
