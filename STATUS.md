@@ -1,5 +1,9 @@
 # Project status and next work
 
+## Preferred steam generator module — 31 December 2026
+
+D-094 selects [paired removable upper salt covers](calculations/steam-generator/modular-generator/upper-covers/README.md) with retained M18 studs for the five-section module. The long-term tapped joint check remains open. The installed gallery and v0.1 package remain unchanged.
+
 ## Outside review v0.1 — 30 December 2026
 
 [One-page overview](results/2026-12-30/WISTR-review.pdf) · [Review guide](results/2026-12-30/README.md) · [Offline package](results/WISTR-review-v0.1.zip) · [Review log](collaboration/review-log-v0.1.md) · [Next work](#next-work-in-order)

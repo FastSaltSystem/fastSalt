@@ -1,5 +1,7 @@
 # Modular steam generator studies
 
+**D-094 · Preferred five-section module.** See the [removable upper covers and hot thread comparison](upper-covers/README.md). The installed bank calculations below still describe the previous upper connections.
+
 D-093 uses the [shared insulation inputs](../../../design/engineering/insulation.toml) for both end panels, their additional gravity load and the six removable reactor covers.
 
 **Current calculation.** The [installed geometry review](../../geometry-reconciliation.md) and [Hurmet worksheet](Modular%20gallery%20review%20-%20Hurmet.md) cover the ten-module bank, seven-band tube supports, open slots, stepped headers, shipping estimate and insulation. Run `python3 -B calculations/steam-generator/modular-generator/gallery_check.py` from fastSalt to verify this revision. The rebuild below reproduces the three earlier studies.
