@@ -20,6 +20,7 @@ For an offline copy, download **WISTR-review-v0.1.zip** from the [v0.1 release](
 | See or rotate the mechanical models | [Six current views](results/2026-12-30/README.md#views-of-the-installed-model), [installed model guide](https://github.com/FastSaltSystem/fastSaltModels/blob/1560906bcaea5153a8f9470f7dd45b8f07b7514b/docs/insulation-fit.md) and [Blender downloads](https://github.com/FastSaltSystem/fastSaltModels/blob/1560906bcaea5153a8f9470f7dd45b8f07b7514b/README.md#open-a-model) |
 | Inspect calculation assumptions | [Calculation conventions](calculations/README.md) and [worksheet register](results/2026-12-30/worksheets.md) |
 | Find research and project history | [Research studies](research/studies.md), [publication index](publications/index.md), [decision record](decisions/index.md) |
+| Follow review comments and resolutions | [WISTR v0.1 review log](collaboration/review-log-v0.1.md) |
 | Join the work | [Contributing](CONTRIBUTING.md), [responsibilities](collaboration/contributors.md), [MSU steam-generator project](collaboration/steam-generator-project.md) |
 
 The publication index identifies research and source documents; many original-file links refer to the project owner's local collection. It is a bibliography, not a public document-download library. The selected PDFs and images under **Viewable results** are included in these repositories.

@@ -12,7 +12,7 @@ The [December review](2026-12-30/README.md#questions-for-independent-review) ask
 
 The [16 drawing sheets](2026-12-30/README.md#drawings-in-this-review) cover coolant, absorbers and fuel maintenance. [Fuel Sheet 2](2026-12-30/fuel-revision.md) records the vessel-mounted tanks and their vertical air tubes. The October drawings remain available below.
 
-On GitHub, choose **Download raw file** on the ZIP page. Extract all files and open **index.html** to browse six views, the drawings and 71 worksheet previews offline. Record findings in [review-comments.csv](2026-12-30/review-comments.csv).
+On GitHub, choose **Download raw file** on the ZIP page. Extract all files and open **index.html** to browse six views, the drawings and 71 worksheet previews offline. Send comments by email or fill in a copy of [review-comments.csv](2026-12-30/review-comments.csv). Follow responses and changes in the [v0.1 review log](../collaboration/review-log-v0.1.md).
 
 ## Auxiliary Brayton cooling study - 19 October 2026
 

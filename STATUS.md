@@ -2,7 +2,7 @@
 
 ## Outside review v0.1 — 30 December 2026
 
-[One-page overview](results/2026-12-30/WISTR-review.pdf) · [Review guide](results/2026-12-30/README.md) · [Offline package](results/WISTR-review-v0.1.zip) · [Next work](#next-work-in-order)
+[One-page overview](results/2026-12-30/WISTR-review.pdf) · [Review guide](results/2026-12-30/README.md) · [Offline package](results/WISTR-review-v0.1.zip) · [Review log](collaboration/review-log-v0.1.md) · [Next work](#next-work-in-order)
 
 The package follows the D-093 geometry, with six model views, 16 drawing sheets and 71 worksheet previews. [Fuel maintenance D-working](results/2026-12-30/fuel-revision.md) updates the tank cooling notes. The source patch accompanies the drawing.
 
@@ -277,7 +277,7 @@ An exploratory [steam Brayton cooler calculation](calculations/power-cycle/Steam
 
 ## Next work, in order
 
-1. Check tube restraint assumptions, inventory volumes and the applicability of Michigan transient cases. Use the [review questions](results/2026-12-30/README.md#questions-for-independent-review) and log each finding against a drawing sheet or study in the [comment form](results/2026-12-30/review-comments.csv).
+1. Check tube restraint assumptions, inventory volumes and the applicability of Michigan transient cases. Use the [review questions](results/2026-12-30/README.md#questions-for-independent-review) and record feedback from email or the [comment form](results/2026-12-30/review-comments.csv) in the [v0.1 review log](collaboration/review-log-v0.1.md).
 2. Review [remaining differences](calculations/geometry-reconciliation.md), including the maintenance tank fill elevation, tank cooling, insulation details, cover lifting loads and outstanding station loads.
 3. Record accepted changes in the [decision log](decisions/index.md) and update the corresponding drawings, models and studies together. Retain the reviewed versions for comparison.
 
