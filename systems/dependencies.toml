@@ -1,0 +1,181 @@
+# Engineering relationships for D-096. The model pin and stage owners live in
+# subsystems.toml. Build order and builder filenames come from plant_build.py.
+# "after" means a change upstream calls for this check. "inputs" can start
+# a plan directly. Use repository-relative paths prefixed with hub: or models:.
+
+[examples.steam-generator]
+title = "Steam generator tube dimensions"
+files = ["models:scripts/sg_dimensions.py"]
+
+[examples.access]
+title = "Inspection port geometry"
+files = ["models:scripts/build_sg_secondary_access.py"]
+
+[examples.inventory]
+title = "Updated coolant inventory results"
+files = ["hub:calculations/reactor/coolant-inventory-results.json"]
+
+# Additional inputs shared by builders. A builder itself is always detected.
+[build]
+tube-layout = ["models:scripts/sg_dimensions.py", "models:scripts/sg_detail_review.py"]
+five = ["models:scripts/sg_components.py"]
+lower = ["models:scripts/sg_headers.py"]
+bank = ["models:scripts/sg_row.py"]
+gallery-d096 = ["models:scripts/sg_gallery_frame.py", "models:scripts/sg_gallery_air.py",
+ "models:scripts/sg_gallery_services.py", "models:scripts/sg_gallery_views.py",
+ "models:scripts/sg_gallery_checks.py", "models:scripts/sg_bank_geometry.py", "models:scripts/coolant_headers.py"]
+circulation = ["models:scripts/coolant_headers.py", "hub:design/engineering/coolant-system.toml"]
+coolant-storage = ["hub:design/engineering/coolant-storage.toml", "hub:calculations/reactor/coolant-inventory-results.json"]
+insulated-covers = ["hub:design/engineering/insulation.toml"]
+insulation = ["hub:design/engineering/insulation.toml"]
+reactor-site = ["hub:design/pids/coolant-system/coolant-gallery.toml"]
+gas-services = ["hub:design/pids/coolant-system/coolant-gallery.toml"]
+
+[work.profiles]
+owner = "steam-generator"
+action = "Check inputs"
+title = "Tube profiles and installed dimensions"
+record = "calculations/steam-generator/counterflow/straight-support-stability/inputs.json"
+stages = ["tube-layout", "tube-bends", "top-headers", "bundles", "five"]
+why = "Compare the saved profiles with the rebuilt tube paths. Check the 10 m installed legs separately from the 7 m source geometry."
+
+[work.sizing]
+owner = "steam-generator"
+action = "Recalculate"
+title = "Counterflow sizing and heat transfer"
+record = "calculations/steam-generator/counterflow/counterflow-sizing/study.py"
+after = ["profiles"]
+inputs = ["hub:calculations/steam-generator/counterflow/straight-support-stability/inputs.json",
+ "hub:calculations/steam-generator/counterflow/counterflow-sizing/thermal.py",
+ "hub:calculations/steam-generator/counterflow/counterflow-sizing/water.csv",
+ "hub:calculations/steam-generator/counterflow/counterflow-sizing/model.json",
+ "hub:calculations/steam-generator/counterflow/counterflow-sizing/previous.json",
+ "hub:calculations/steam-generator/counterflow/counterflow-sizing/gallery.json"]
+why = "Recheck the flow areas and heat transfer using the revised profiles. Carry the current crossover count into the installed gallery review."
+
+[work.takeoff]
+owner = "steam-generator-gallery"
+action = "Check inputs"
+title = "Installed geometry and pipe routes"
+record = "calculations/steam-generator/modular-generator/installed-geometry.json"
+stages = ["upper", "lower", "bank", "gallery-d096", "circulation"]
+inputs = ["hub:calculations/steam-generator/modular-generator/installed-geometry.json"]
+after = ["profiles"]
+why = "Check the module pitch, headers, branch lengths and openings against the installed bank before reusing the saved geometry and routes."
+
+[work.inventory]
+owner = "coolant-storage"
+action = "Recalculate"
+title = "Coolant inventory and storage allowance"
+record = "calculations/reactor/coolant_inventory.py"
+after = ["takeoff"]
+inputs = ["hub:calculations/steam-generator/modular-pump/routes.json",
+ "hub:calculations/steam-generator/modular-generator/sg-open-plenum/expected.json",
+ "hub:calculations/steam-generator/counterflow/straight-support-stability/inputs.json",
+ "hub:design/engineering/coolant-storage.toml"]
+why = "Recheck the salt volume in all six generators and the total hot charge. Reconcile the saved inputs before publishing the inventory."
+
+[work.tank]
+owner = "coolant-storage"
+action = "Review"
+title = "TK-401 capacity"
+record = "calculations/reactor/coolant-inventory-check.md"
+after = ["inventory"]
+inputs = ["hub:calculations/reactor/coolant-inventory-results.json"]
+why = "Compare the required volume with the working capacity. Rebuild coolant-storage if the inventory results or tank inputs change."
+
+[work.pump]
+owner = "coolant-pump"
+action = "Recalculate"
+title = "Pump head and electrical power"
+record = "calculations/steam-generator/modular-pump/study.py"
+after = ["inventory", "sizing"]
+inputs = ["hub:calculations/reactor/coolant-inventory-results.json",
+ "hub:calculations/steam-generator/gallery_reflow.py"]
+why = "The pump study combines the counterflow model with the routes and inventory. Reconcile its saved pump worksheet before calculating station pressures."
+
+[work.pressure]
+owner = "coolant"
+action = "Recalculate"
+title = "Coolant pressure profile"
+record = "calculations/reactor/coolant_pressure_profile.py"
+after = ["pump"]
+inputs = ["hub:calculations/steam-generator/Modular coolant pumps - Hurmet.md", "hub:design/pids/coolant-system/coolant-gallery.toml"]
+why = "The pressure calculation reruns the pump model and compares its worksheet with the adopted duty."
+
+[work.coastdown]
+owner = "coolant-pump"
+action = "Recalculate"
+title = "Pump coastdown"
+record = "calculations/steam-generator/modular-pump/coastdown.py"
+after = ["pressure"]
+inputs = ["hub:calculations/reactor/coolant-pressure-results.json"]
+why = "The transient starts from the nominal pressure and flow results."
+
+[work.balance]
+owner = "coolant-pump"
+action = "Review"
+title = "Shared coolant inputs and Julia pump report"
+record = "calculations/steam-generator/modular-pump/julia-trial/README.md"
+after = ["pressure"]
+inputs = ["hub:calculations/reactor/coolant-pressure-results.json", "hub:design/engineering/coolant-system.toml",
+ "hub:calculations/steam-generator/modular-pump/julia-trial/PumpPower.jl"]
+why = "Check the adopted values and source hashes in coolant-system.toml before refreshing the Unitful, Quarto and Pluto comparison."
+
+[work.gallery]
+owner = "steam-generator-gallery"
+action = "Recalculate"
+title = "Natural circulation, heat removal and support loads"
+record = "calculations/steam-generator/modular-generator/gallery_check.py"
+after = ["pressure", "takeoff"]
+inputs = ["hub:calculations/reactor/coolant-inventory-results.json", "hub:calculations/reactor/coolant-pressure-results.json",
+ "hub:calculations/steam-generator/modular-generator/installed-geometry.json",
+ "hub:calculations/steam-generator/modular-generator/bundle_check.py",
+ "hub:calculations/steam-generator/counterflow/counterflow-natural/circulation.py",
+ "hub:calculations/steam-generator/counterflow/air-inlet-resistance/resistance.py",
+ "hub:calculations/steam-generator/modular-generator/sg-open-plenum/study.py", "hub:design/engineering/insulation.toml"]
+why = "Use the installed gallery review for the air and salt paths, flooded weight and supports. Keep the earlier studies as historical comparisons."
+
+[work.access]
+owner = "steam-generator-gallery"
+action = "Review"
+title = "Inspection access and frame clearance"
+record = "calculations/steam-generator/secondary-access/README.md"
+stages = ["module", "bank", "gallery-d096"]
+after = ["profiles"]
+why = "Recheck plug travel and tool approach against the frame. D-096 recorded eight conflicts in 80 straight approaches per bank."
+
+[work.pid]
+owner = "coolant"
+action = "Review"
+title = "Coolant P&ID"
+record = "design/pids/coolant-system/README.md"
+after = ["pressure", "takeoff"]
+inputs = ["hub:calculations/reactor/coolant-pressure-results.json", "hub:design/engineering/coolant-system.toml"]
+why = "Compare pump duty, branches, tags and sensing points with the current drawing before editing it."
+
+[work.gas]
+owner = "gas-services"
+action = "Review"
+title = "Gas collection interfaces"
+record = "design/interfaces.md"
+stages = ["upper", "bank", "gallery-d096"]
+after = ["profiles"]
+why = "Check whether the crossover taps or shared gas connections moved."
+
+[work.turbine]
+owner = "power-plant"
+action = "Review"
+title = "Turbine and feedwater interfaces"
+record = "calculations/steam-generator/steam-water-pipe-check.md"
+after = ["sizing", "takeoff"]
+why = "Check the boundary conditions and header connections before deciding whether the turbine model needs changes."
+
+[work.summary]
+owner = "plant"
+action = "Review"
+title = "Design basis and published results"
+record = "calculations/geometry-reconciliation.md"
+after = ["gallery", "access", "balance", "tank", "coastdown", "turbine", "gas", "pid"]
+inputs = ["hub:calculations/steam-generator/modular-generator/gallery-check.json"]
+why = "Compare the current summary with the reviewed results. Preserve dated releases and record any new design decision separately."

@@ -1,7 +1,7 @@
 # Physical responsibilities in the paired repositories. Paths are repository-relative.
 # "review" names direct review recipients after a change. These links may be reciprocal.
 # "stages" partitions the Blender build map. Shared geometry is linked in "models".
-model_revision = "3255d0e4948f1757e5f4027f8d4712841999b82b"
+model_revision = "4fa23aa03a81a505a6604f0e12768f8dc19a322f"
 
 [reactor-core]
 name = "Reactor core"
@@ -37,11 +37,11 @@ review = ["reactor-core", "reactor-vessel", "vessel-cooling", "gas-services", "f
 
 [vessel-cooling]
 name = "Vessel cooling"
-scope = "Vessel cooling owns the upper and lower fin banks, both baffles, bottom divider, annular closure, rim collector, air fittings and ducts. The vessel structure supplies the attachment surfaces. The building supplies the stack and wall openings. Vessel and generator air studies use separate assumptions."
+scope = "Vessel cooling owns the upper and lower fin banks, both baffles, bottom divider, annular closure, rim collector, air fittings and ducts. The vessel structure supplies the attachment surfaces. Site buildings supply the air stack. The reactor building supplies the wall openings. Vessel and generator air studies use separate assumptions."
 hub = {"Air study"="calculations/reactor/vessel-air-check.md", "Options"="calculations/reactor/vessel-air-options.md"}
 models = {"Cooling guide"="docs/vessel-cooling.md", "Builder"="scripts/build_vessel_cooling.py", "Interfaces"="scripts/cooling_interface.py", "Geometry check"="scripts/check_vessel_cooling.py", "Installed structure"="docs/vessel-well.md", "Baffles"="scripts/well_geometry.py", "Fins"="scripts/fin_geometry.py", "Clearance study"="scripts/build_vessel_fins.py"}
 stages = ["vessel-cooling", "well", "baffle", "air-path", "collector", "compact-well", "passages", "fins"]
-review = ["reactor-vessel", "fuel-maintenance", "reactor-building"]
+review = ["reactor-vessel", "fuel-maintenance", "reactor-building", "site"]
 
 [coolant]
 name = "Coolant circuit"
@@ -101,7 +101,7 @@ review = ["fuel-recycling", "site"]
 
 [fuel-recycling]
 name = "Fuel refining and recycling"
-scope = "Refining and return interfaces. Building geometry and service connections share site builders. Internal process equipment has no independent target."
+scope = "Refining and return interfaces. Site buildings supply the shared room. The site connects its services. Internal process equipment has no independent target."
 hub = {"Source review"="design/conversion-refining-review.md", "Interfaces"="design/interfaces.md", "Publications"="publications/index.md"}
 models = {"Buildings"="src/textual_graphics/site_process_buildings.py", "Distribution"="src/textual_graphics/site_salt_distribution.py"}
 stages = []
@@ -109,7 +109,7 @@ review = ["fuel-conversion", "fuel-maintenance", "gas-services", "site"]
 
 [reactor-building]
 name = "Reactor building"
-scope = "The reactor-building target builds the empty shell, floor, stair, catwalk, laydown area and north services in one stage. The reactor-site target combines this structure with vessel-well, vessel-cooling, sector-caps, reactor-core, insulated-covers, absorber-system, fuel-maintenance and 19 shared parts generated directly from Python. The site builds in nine stages without the historical fin study. Scene 05 of the empty building shows the earlier crane for review only."
+scope = "The reactor-building target builds the empty shell, floor, stair, catwalk, laydown area and wall openings in one stage. The reactor-site target combines these 529 objects with site-buildings, vessel-well, vessel-cooling, sector-caps, reactor-core, insulated-covers, absorber-system, fuel-maintenance and 19 shared parts generated directly from Python. The site builds in ten stages without the historical fin study. Scene 05 of the empty building shows the earlier crane for review only."
 hub = {"Interfaces"="design/interfaces.md", "Maintenance envelope"="calculations/geometry-reconciliation.md#removable-vessel-covers"}
 models = {"Structure guide"="docs/reactor-building.md", "Building layout"="models/reactor_building_layout.py", "Structure"="scripts/build_reactor_building.py", "Building interfaces"="scripts/building_interface.py", "Structure comparison"="scripts/check_reactor_building.py", "Site guide"="docs/reactor-site.md", "Site assembly"="scripts/build_reactor_site.py", "Shared services"="scripts/site_services.py", "Site comparison"="scripts/check_reactor_site.py", "Installation"="docs/installation.md", "Layout"="models/wistr_installation.py", "Clearances"="scripts/build_support_clearances.py"}
 stages = ["installation", "clearances", "reactor-building", "reactor-site"]
@@ -124,12 +124,12 @@ stages = ["turbine", "turbine-d096"]
 review = ["steam-generator", "steam-generator-gallery", "coolant-pump", "site"]
 
 [site]
-name = "Site and services buildings"
-scope = "The site target includes the earlier control annex. The current reactor-site assembly retains the shared process building and stacks. The control annex is absent from D-096 and its location needs review."
+name = "Site and service buildings"
+scope = "The site-buildings target builds the shared gas treatment and fuel recycling rooms, partition, roof, receiving apron and both stacks in one stage. All 28 objects matched D-096. The earlier site target includes the control annex. The control annex is absent from D-096 and its location needs review."
 hub = {"Overview"="design/system-overview.md", "Building interfaces"="design/interfaces.md"}
-models = {"Layout"="models/wistr_site.py", "Services"="docs/compact-services-draft.md", "Control annex"="docs/control-annex.md"}
-stages = ["services", "compact-services", "site"]
-review = ["reactor-building", "steam-generator-gallery", "power-plant", "gas-services", "coolant-storage", "fuel-conversion", "fuel-recycling"]
+models = {"Building guide"="docs/site-buildings.md", "Builder"="scripts/build_site_buildings.py", "Collections"="scripts/site_buildings_interface.py", "Comparison"="scripts/check_site_buildings.py", "Layout"="models/wistr_site.py", "Earlier services"="docs/compact-services-draft.md", "Control annex"="docs/control-annex.md"}
+stages = ["site-buildings", "services", "compact-services", "site"]
+review = ["reactor-building", "vessel-cooling", "steam-generator-gallery", "power-plant", "gas-services", "coolant-storage", "fuel-conversion", "fuel-recycling"]
 
 [plant]
 name = "Integrated plant"
