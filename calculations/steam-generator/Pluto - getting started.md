@@ -1,6 +1,6 @@
 # Generator sizing in Pluto
 
-**Comparison experiment retained for reference.** Hurmet is the preferred project worksheet; this notebook is not maintained as a parallel official calculation. See the [calculation conventions](../README.md).
+**Historical comparison.** This generator-sizing notebook records an earlier experiment. See the [current calculation conventions](../README.md) and [pump power example](modular-pump/julia-trial/README.md) for new studies.
 
 This is the same preliminary generator-sizing calculation as the Calca and Hurmet worksheets, converted to Julia with Unitful quantities.
 

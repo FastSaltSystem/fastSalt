@@ -1,5 +1,7 @@
 # Coolant pump studies for the modular gallery
 
+[Pump power in Julia, Quarto and Pluto](julia-trial/README.md) reproduces the D-091 power balance using the published pressure losses. The seven original studies remain below.
+
 [Local review page with all seven worksheets](../outputs/modular-pump/index.html) · [Installed pump model](https://github.com/FastSaltSystem/fastSaltModels/blob/c2833be/docs/gallery-pumps.md) · [Coolant P&ID](../../../design/pids/coolant-system/README.md#coolant-pump-seal-gas)
 
 These preliminary studies cover P-101, P-102 and P-103. Each pump serves two steam generators. The modular estimate is **3.12 MW electrical for all three drives**. D-091 applies this duty to the [gallery pressure profile](../../reactor/coolant-pressure-check.md) and P&ID. No new motor rating, pressure setting or operating limit is selected here.

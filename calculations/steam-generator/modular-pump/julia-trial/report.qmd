@@ -1,0 +1,105 @@
+---
+pagetitle: "Coolant pump power · Fast Salt System"
+format:
+  html:
+    theme: none
+    embed-resources: true
+    html-math-method: mathml
+    toc: false
+    anchor-sections: false
+    include-in-header:
+      text: |
+        <style>
+        *{box-sizing:border-box}
+        body{margin:0 auto;padding:36px 5% 54px;max-width:1020px;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172e44;background:white;font-variant-numeric:tabular-nums}
+        #title-block-header{display:none}
+        .topline,.headline,.mix,.legend,.budget,.scenario{display:flex;align-items:center}
+        .topline{justify-content:space-between;font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;padding-bottom:12px;border-bottom:3px solid #193349;color:#146e6a}
+        h1{font-size:clamp(34px,6vw,52px);letter-spacing:-.047em;margin:22px 0 4px;line-height:1.12}
+        h2{font-size:23px;line-height:1.24;letter-spacing:-.025em;border-top:1px solid #b2c5ce;padding-top:18px;margin:30px 0 10px}
+        p{margin:9px 0 16px}
+        .headline{gap:24px;margin:21px 0 12px}
+        .headline strong{font-size:clamp(38px,6vw,54px);line-height:1;color:#0d736f;letter-spacing:-.04em;white-space:nowrap}
+        .headline div{max-width:480px;font-size:17px}
+        .mix span{height:100%}.mix{height:25px;gap:2px;margin:18px 2px 12px 0}
+        .water{background:#147c76}.pump{background:#d49332}.motor{background:#667c9f}
+        .legend{flex-wrap:wrap;gap:4px 20px;font-size:15px;justify-content:space-between}
+        .legend i{display:inline-block;width:10px;height:10px;margin-right:6px}
+        table{border-collapse:collapse;width:100%;font-size:16px;white-space:nowrap}
+        th,td{padding:9px 7px;text-align:right;border-bottom:1px solid #d9e3e6}
+        th:first-child,td:first-child{text-align:left}
+        th{font-size:13px;color:#355267;background:#edf4f4}
+        .tablewrap{overflow-x:auto}
+        .budget{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:14px 0}
+        .budget div{border-left:3px solid #a3c9c8;padding-left:9px}
+        .budget span{display:block;font-size:14px;color:#476174}
+        .budget b{display:block;font-size:18px}
+        .scenario{gap:18px;font-size:16px;margin:10px 0}
+        .scenario b{width:76px}.scenario strong{text-align:right;width:84px}
+        .track{flex:1;background:#e6eeee}.track div{height:16px;background:#67839a}
+        .scenario:nth-of-type(2) .track div{background:#147c76}
+        .foot{border-top:2px solid #193349;margin-top:28px;padding-top:12px;color:#415b6a;font-size:14px}
+        .foot p{margin:6px 0} math{font-size:1.12em} math[display=block]{margin:18px 0}
+        @media(max-width:720px){.budget{grid-template-columns:repeat(2,1fr)}.headline{align-items:start;flex-direction:column;gap:12px}.topline{font-size:10px}.legend{display:grid}}
+        @media print{body{padding:0;font-size:11pt}h2{break-after:avoid}.mix,.track,.legend,th{print-color-adjust:exact;-webkit-print-color-adjust:exact}.budget,.scenario,.foot,table{break-inside:avoid}}
+        </style>
+---
+
+<div class="topline"><span>Fast Salt System &nbsp; / &nbsp; @@revision@@</span><span>Normal operation · Preliminary estimate</span></div>
+
+# Coolant pump power
+
+<div class="headline"><strong>@@power@@</strong><div>Combined electrical input to three motors at a flow of @@flow@@ m³/s per pump.</div></div>
+
+The shafts transmit **@@shaft@@**. The coolant receives **@@hydraulic@@** of hydraulic power, or **@@eff@@** of the electrical input.
+
+<div class="mix" aria-label="Distribution of electrical power">@@stripbar@@</div>
+<div class="legend">@@legend@@</div>
+
+## Duty by circuit
+
+Each pump feeds two parallel steam generators. Circuit B has slightly lower piping losses, so its motor draws the least power.
+
+::: {.tablewrap}
+
+| Pump · circuit | Rise (kPa) | Head (m) | Hydraulic (kW) | Shaft (kW) | Electrical (kW) |
+|:---|---:|---:|---:|---:|---:|
+@@detail@@
+
+:::
+
+## Where the pressure rise comes from
+
+The mean pump rise is **@@rise@@ kPa**, equivalent to **@@head@@** of cold salt. The balance counts one generator path per circuit. Buoyancy assists circulation, reducing the required rise.
+
+<div class="budget">@@budget@@</div>
+
+## From pressure to power
+
+The three circuits share @@mass@@ kg/s equally. The inlet density is @@rho@@ kg/m³. Pump efficiency is @@pump@@ and motor efficiency is @@motor@@.
+
+$$
+Q=\frac{\dot m_{\mathrm{total}}}{3\rho_{\mathrm{cold}}} \qquad
+H_i=\frac{\Delta p_i}{\rho_{\mathrm{cold}}g}
+$$
+
+$$
+P_{\mathrm{hydraulic},\,i}= Q\,\Delta p_i \qquad
+P_{\mathrm{electric}}=\frac{\sum_i P_{\mathrm{hydraulic},\,i}}{\eta_{\mathrm{pump}}\,\eta_{\mathrm{motor}}}
+$$
+
+## How much do local losses matter?
+
+These cases scale the local loss coefficients in the steam generators and their branches. Flow, core losses, common mains and efficiencies stay fixed.
+
+<div class="plot">@@scenario@@</div>
+
+At nominal losses, raising pump efficiency from @@pump@@ to 85% would reduce the combined electrical input by **@@gain@@** at the same flow and head.
+
+::: {.foot}
+**Calculation check** · @@count@@ comparisons passed. The largest relative difference was @@worst@@. The reference and Julia totals both round to @@total@@ MW at four significant figures.
+
+**Inputs** · The shared coolant TOML supplies mass flow, inlet density, gravity and efficiencies. The D-091 pressure results supply component losses, hot density and elevations. Julia recalculates buoyancy, rise, head and power. The comparison uses the same upstream losses as the Python study. A change in flow or geometry requires new loss estimates.
+
+**Reproduction** · Julia @@julia@@ · Unitful @@unitful@@ · PumpPower.jl · report.jl · Quarto
+:::
