@@ -1,5 +1,9 @@
 # Project status and next work
 
+## Subsystem register — 1 January 2027
+
+The [register](systems/README.md) maps the engineering sources and model build stages across both repositories. Follow the [steam generator](systems/README.md#steam-generator) and [gallery](systems/README.md#steam-generator-gallery) entries together for D-096. Next, build the ten-module bank from the preferred module and compare both installation views. The straight inspection approach remains open at the two end modules.
+
 ## Engineering calculations and reports — 1 January 2027
 
 [D-097](decisions/index.md#d-097--engineering-calculations-and-reports) adopts Julia with Unitful and Quarto for new engineering studies. The [pump power example](calculations/steam-generator/modular-pump/julia-trial/README.md) shows how an optional Pluto notebook shares the calculation with the report. The existing D-091 results and v0.1 review package remain unchanged.

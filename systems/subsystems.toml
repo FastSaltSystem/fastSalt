@@ -1,0 +1,140 @@
+# Physical responsibilities in the paired repositories. Paths are repository-relative.
+# "review" names direct review recipients after a change. These links may be reciprocal.
+# "stages" partitions the Blender build map. Shared geometry is linked in "models".
+model_revision = "af637f869dc005ac4ff2ddc1691710cfdf2725f4"
+
+[reactor-core]
+name = "Reactor core"
+scope = "Fuel sectors, regions and tube field. The reactor stage also builds the vessel."
+hub = {"Design basis"="design/design-basis.md", "Core loss"="calculations/reactor/core-coolant-loss-check.md", "University studies"="research/studies.md"}
+models = {"Layout"="models/wistr_reactor.py", "Tubes"="src/textual_graphics/reactor_tubing.py"}
+stages = ["reactor"]
+review = ["reactor-vessel", "absorber", "fuel-maintenance", "coolant", "coolant-storage"]
+
+[reactor-vessel]
+name = "Reactor vessel"
+scope = "Shell, plenums, spider, removable covers and lifting interfaces. Shell geometry shares the core builder."
+hub = {"Covers"="design/reactor-insulation-cover.md", "Insulation"="design/engineering/insulation.toml", "Lift check"="calculations/geometry-reconciliation.md#removable-vessel-covers"}
+models = {"Vessel"="src/textual_graphics/reactor_geometry.py", "Lifting"="src/textual_graphics/reactor_lifting.py", "Fit"="docs/insulation-fit.md"}
+stages = ["cover", "cassette", "covers", "insulated-covers"]
+review = ["reactor-core", "absorber", "fuel-maintenance", "vessel-cooling", "coolant", "reactor-building"]
+
+[absorber]
+name = "Absorber system"
+scope = "Chambers, reservoirs and individual controls. Use the current plenum model for placement. The October cutaway shows an earlier layout."
+hub = {"Inputs"="design/engineering/absorber-system.toml", "P&ID"="design/pids/absorber-system/README.md", "Capacity"="calculations/reactor/Absorber capacity and gas modules - Hurmet.md"}
+models = {"Reservoirs"="docs/plenum-reservoirs.md", "Services"="docs/absorber-gas.md"}
+stages = ["absorber-layout", "absorbers", "absorber-gas"]
+review = ["reactor-core", "reactor-vessel", "gas-services", "reactor-building"]
+
+[fuel-maintenance]
+name = "Fuel maintenance"
+scope = "Sector storage, pressure units and transfer lines up to the recycling interface. Use the curved-tank study for the vessel-mounted configuration."
+hub = {"P&ID"="design/pids/fuel-maintenance/README.md", "Storage"="calculations/reactor/Curved maintenance tank capacity - Hurmet.md", "Fit review"="calculations/geometry-reconciliation.md#fuel-maintenance"}
+models = {"Tank layout"="docs/tank-air.md", "Connections"="docs/fuel-pairs.md", "Pressure units"="docs/catwalk-pressure.md"}
+stages = ["fuel", "storage", "pressure", "fuel-pairs", "tanks"]
+review = ["reactor-core", "reactor-vessel", "vessel-cooling", "gas-services", "fuel-recycling"]
+
+[vessel-cooling]
+name = "Vessel cooling"
+scope = "Well, baffles, air passages, fins and collector. Vessel and generator air studies use separate assumptions."
+hub = {"Air study"="calculations/reactor/vessel-air-check.md", "Options"="calculations/reactor/vessel-air-options.md"}
+models = {"Well"="scripts/build_compact_well.py", "Baffles"="scripts/build_second_baffle.py", "Fins"="scripts/build_vessel_fins.py"}
+stages = ["well", "baffle", "air-path", "collector", "compact-well", "passages", "fins"]
+review = ["reactor-vessel", "fuel-maintenance", "reactor-building"]
+
+[coolant]
+name = "Coolant circuit"
+scope = "Three circulation loops, headers, branches and shared equipment identities. Each loop serves two generators."
+hub = {"Shared inputs"="design/engineering/coolant-system.toml", "P&ID"="design/pids/coolant-system/README.md", "Pressure"="calculations/reactor/coolant-pressure-check.md"}
+models = {"Assembly"="models/coolant_assembly.py", "Installed routes"="scripts/build_gallery_routes.py", "Branches"="scripts/build_gallery_branches.py"}
+stages = ["coolant-layout", "routes", "branches"]
+review = ["reactor-core", "reactor-vessel", "coolant-pump", "coolant-storage", "steam-generator", "steam-generator-gallery", "gas-services"]
+
+[coolant-storage]
+name = "Coolant preparation and storage"
+scope = "TK-401, transfer connections, preparation space and inventory. Check equipment volume and enclosure fit separately."
+hub = {"Tank inputs"="design/engineering/coolant-storage.toml", "Inventory"="calculations/reactor/coolant-inventory-check.md", "P&ID"="design/pids/coolant-system/README.md"}
+models = {"Tank and silo"="docs/coolant-storage-fit.md", "Builder"="scripts/build_coolant_storage.py"}
+stages = ["tank-bay", "coolant-storage"]
+review = ["coolant", "gas-services", "reactor-building", "site"]
+
+[coolant-pump]
+name = "Coolant pumps"
+scope = "Pump, drive, seal and pedestal. The pump can be built alone. Installed pumps depend on the gallery and gas services."
+hub = {"Studies"="calculations/steam-generator/modular-pump/README.md", "Julia example"="calculations/steam-generator/modular-pump/julia-trial/README.md", "Seal P&ID"="design/pids/coolant-system/README.md#coolant-pump-seal-gas"}
+models = {"Pump"="docs/salt-pump.md", "Installation"="docs/gallery-pumps.md"}
+stages = ["pump", "pumps"]
+review = ["coolant", "steam-generator-gallery", "gas-services", "power-plant"]
+
+[steam-generator]
+name = "Steam generator"
+scope = "Tube bundles, five-section modules, manifolds and ten-module bank. The preferred module builds independently. The bank still starts from the earlier base."
+hub = {"Modular studies"="calculations/steam-generator/modular-generator/README.md", "Upper covers"="calculations/steam-generator/modular-generator/upper-covers/README.md", "Inspection alternatives"="calculations/steam-generator/secondary-access/README.md", "MSU brief"="collaboration/steam-generator-project.md"}
+models = {"Dimensions"="scripts/sg_dimensions.py", "Components"="scripts/sg_components.py", "Headers"="scripts/sg_headers.py", "Current module"="docs/sg-secondary-access.md", "Earlier bank"="docs/sg-ten.md"}
+stages = ["tube-layout", "tube-bends", "top-headers", "bundles", "counterflow", "casing", "inlet", "base", "seats", "panels", "five", "ten", "tees", "upper-tees", "upper", "lower", "module"]
+review = ["coolant", "coolant-storage", "coolant-pump", "steam-generator-gallery", "gas-services", "power-plant"]
+
+[steam-generator-gallery]
+name = "Steam generator gallery"
+scope = "Installed banks, air plenums, fans, exhaust, frames and access. The final plant stage applies the preferred module to all six banks."
+hub = {"Installed review"="calculations/geometry-reconciliation.md#steam-generator-gallery", "Supports"="calculations/steam-generator/modular-generator/Open plenum supports - Hurmet.md", "Insulation"="design/engineering/insulation.toml"}
+models = {"Installed gallery"="docs/sg-gallery-d096.md", "Bracing"="docs/sg-transverse-plenum.md", "Assembly"="scripts/build_sg_modular_gallery.py"}
+stages = ["gallery", "air", "fans", "exhaust", "banks", "plenum", "bracing", "cross-bracing", "frame"]
+review = ["steam-generator", "coolant", "coolant-pump", "reactor-building", "power-plant", "site"]
+
+[gas-services]
+name = "Gas services"
+scope = "Shared supply and service routes, gas treatment and separate returns. Each equipment P&ID owns its local controls."
+hub = {"Interfaces"="design/interfaces.md", "Coolant"="design/pids/coolant-system/README.md", "Absorber"="design/pids/absorber-system/README.md", "Fuel"="design/pids/fuel-maintenance/README.md"}
+models = {"Channel"="docs/catwalk-gas.md", "Coolant return"="scripts/build_coolant_gas_return.py", "Gas services"="docs/absorber-gas.md"}
+stages = ["coolant-gas", "catwalk"]
+review = ["absorber", "fuel-maintenance", "coolant", "coolant-storage", "coolant-pump", "reactor-building", "site"]
+
+[fuel-conversion]
+name = "Fuel conversion"
+scope = "Separate converter building and handoff to refining. The site model reserves space only."
+hub = {"Source review"="design/conversion-refining-review.md", "Publications"="publications/index.md"}
+models = {"Site study"="docs/site-study.md", "Building envelopes"="src/textual_graphics/site_process_buildings.py"}
+stages = []
+review = ["fuel-recycling", "site"]
+
+[fuel-recycling]
+name = "Fuel refining and recycling"
+scope = "Refining and return interfaces. Building geometry and service connections share site builders. Internal process equipment has no independent target."
+hub = {"Source review"="design/conversion-refining-review.md", "Interfaces"="design/interfaces.md", "Publications"="publications/index.md"}
+models = {"Buildings"="src/textual_graphics/site_process_buildings.py", "Distribution"="src/textual_graphics/site_salt_distribution.py"}
+stages = []
+review = ["fuel-conversion", "fuel-maintenance", "gas-services", "site"]
+
+[reactor-building]
+name = "Reactor building"
+scope = "Structure, crane, catwalk, maintenance clearances and interfaces with adjacent rooms."
+hub = {"Interfaces"="design/interfaces.md", "Maintenance envelope"="calculations/geometry-reconciliation.md#removable-vessel-covers"}
+models = {"Installation"="docs/installation.md", "Layout"="models/wistr_installation.py", "Clearances"="scripts/build_support_clearances.py"}
+stages = ["installation", "clearances"]
+review = ["reactor-vessel", "vessel-cooling", "gas-services", "coolant-storage", "steam-generator-gallery", "site"]
+
+[power-plant]
+name = "Steam power plant"
+scope = "Turbine train, feedwater, steam piping and auxiliary loads. Check the cycle revision before reusing equipment estimates."
+hub = {"Cycle"="calculations/power-cycle/README.md", "Power balance"="calculations/geometry-reconciliation.md#power-and-external-evidence", "Steam piping"="calculations/steam-generator/steam-water-pipe-check.md", "Brayton study"="research/auxiliary-brayton-cooling/README.md"}
+models = {"Equipment"="docs/turbine-equipment.md", "Piping"="docs/turbine-piping.md"}
+stages = ["turbine"]
+review = ["steam-generator", "steam-generator-gallery", "coolant-pump", "site"]
+
+[site]
+name = "Site and services buildings"
+scope = "Relative building locations, shared walls, service rooms and control annex. The site target precedes the gallery updates."
+hub = {"Overview"="design/system-overview.md", "Building interfaces"="design/interfaces.md"}
+models = {"Layout"="models/wistr_site.py", "Services"="docs/compact-services-draft.md", "Control annex"="docs/control-annex.md"}
+stages = ["services", "compact-services", "site"]
+review = ["reactor-building", "steam-generator-gallery", "power-plant", "gas-services", "coolant-storage", "fuel-conversion", "fuel-recycling"]
+
+[plant]
+name = "Integrated plant"
+scope = "Cross-system fit, shared insulation and final D-096 assembly. Inspect scene 11 for the complete installation. Both export profiles match D-096 using the existing insulated plant. A clean rebuild through the tank bay and later stages remains open."
+hub = {"Design basis"="design/design-basis.md", "Decisions"="decisions/index.md", "Reconciliation"="calculations/geometry-reconciliation.md", "Review log"="collaboration/review-log-v0.1.md"}
+models = {"Build map"="models/plant_build.py", "Rebuild guide"="docs/plant-rebuild.md", "Reference check"="scripts/check_plant_geometry.py"}
+stages = ["insulation", "plant"]
+review = []
