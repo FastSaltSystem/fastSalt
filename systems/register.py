@@ -85,7 +85,11 @@ def render(data, revision):
         "The `install-gallery` stage connects the gallery to the site. The `plant` stage checks the installed banks.",
         "- **Coolant storage example.** Run `python3 scripts/rebuild_plant.py coolant-storage --run` "
         "from fastSaltModels with the sibling fastSalt inputs. The tank, silo and preparation room build in one stage.",
-        "- **Build map.** The pinned revision covers 52 current plant stages and 14 earlier stages. "
+        "- **Turbine example.** Run `python3 scripts/rebuild_plant.py turbine-d096 --run` "
+        "from fastSaltModels. The [turbine plant](#power-plant) uses the sibling fastSalt sizing file and no Blender inputs.",
+        "- **Coolant circulation example.** Run `python3 scripts/rebuild_plant.py circulation --run` "
+        "from fastSaltModels to build [all three loops](#coolant) and the pump row without the site or gallery.",
+        "- **Build map.** The pinned revision covers 54 current plant stages and 14 earlier stages. "
         "The historical targets are `casing`, `inlet`, `exhaust`, `base`, `seats`, `panels`, "
         "`ten`, `tees`, `upper-tees`, `banks`, `plenum`, `bracing`, `cross-bracing` and `frame`.",
         "- **Open access issue.** The [gallery check](" + REPO + revision +
@@ -145,11 +149,22 @@ def local_view(data, revision, models):
     for key, item in data.items():
         review = " · ".join(map(jump, item["review"])) or "Review the integrated installation"
         stages = " · ".join(f'<code>{s}</code>' for s in item["stages"]) or "Included in site geometry"
+        working = ""
+        if key == "coolant":
+            candidates = {
+                "Standalone model": "outputs/coolant-circulation/WISTR-coolant-circulation.blend",
+                "Plan": "outputs/coolant-circulation/plan.png",
+                "Interface checks": "outputs/coolant-circulation/checks.json",
+                "Build guide": "docs/coolant-circulation.md",
+            }
+            present = {label: path for label, path in candidates.items() if (models / path).is_file()}
+            if present:
+                working = f"<dt>Local circulation</dt><dd>{links(models, present)}</dd>"
         rows.append(f"""<section id="{key}"><h2>{escape(item["name"])}</h2>
 <p>{escape(item["scope"])}</p>
 <dl><dt>Engineering</dt><dd>{links(HUB, item["hub"])}</dd>
 <dt>Geometry</dt><dd>{links(models, item["models"])}</dd>
-<dt>Build stages</dt><dd>{stages}</dd>
+{working}<dt>Build stages</dt><dd>{stages}</dd>
 <dt>Related systems</dt><dd>{review}</dd></dl></section>""")
     text = """<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
