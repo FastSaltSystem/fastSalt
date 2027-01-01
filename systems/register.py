@@ -107,6 +107,8 @@ def render(data, revision, count, earlier):
         "from fastSaltModels to build [all three loops](#coolant) and the pump row without the site or gallery.",
         "- **Reactor building example.** Run `python3 scripts/rebuild_plant.py reactor-building --run` "
         "for the [empty building](#reactor-building). Use `reactor-site` to include its contents without the gallery.",
+        "- **Core example.** Run `python3 scripts/rebuild_plant.py reactor-core --run` to build the "
+        "[six seated sectors](#reactor-core). Scene 05 shows the coolant passages and scene 07 shows the frames installed in D-096.",
         "- **Vessel example.** Run `python3 scripts/rebuild_plant.py vessel-well --run` to build the "
         "[vessel and well](#reactor-vessel) independently. Open scene 06 for a cutaway.",
         "- **Vessel cooling example.** Run `python3 scripts/rebuild_plant.py vessel-cooling --run` to build the "
@@ -117,6 +119,8 @@ def render(data, revision, count, earlier):
         "[absorber system](#absorber). Scene 02 shows the six internal tanks and scene 04 isolates one tank with both reservoirs.",
         "- **Fuel maintenance example.** Run `python3 scripts/rebuild_plant.py fuel-maintenance --run` to build "
         "the [fuel maintenance system](#fuel-maintenance) in one stage. Scene 02 shows all services and scene 04 shows a tank cutaway.",
+        "- **Gas services example.** Run `python3 scripts/rebuild_plant.py gas-services --run` to build "
+        "[shared gas services](#gas-services). Scene 03 identifies the pump connections. Scene 04 adds the two room feeds for review.",
         f"- **Build map.** The pinned revision covers {count} current plant stages and {len(earlier)} earlier stages. "
         + "Historical targets include " + ", ".join(f"`{name}`" for name in earlier) + ".",
         "- **Open access issue.** The [gallery check](" + REPO + revision +
@@ -177,14 +181,28 @@ def local_view(data, revision, models):
         review = " · ".join(map(jump, item["review"])) or "Review the integrated installation"
         stages = " · ".join(f'<code>{s}</code>' for s in item["stages"]) or "Included in site geometry"
         working = ""
-        if key in {"reactor-core", "coolant", "reactor-building", "reactor-vessel", "absorber", "fuel-maintenance", "vessel-cooling"}:
+        if key in {"reactor-core", "gas-services", "coolant", "reactor-building", "reactor-vessel", "absorber", "fuel-maintenance", "vessel-cooling"}:
             candidates = {
+                "Independent core": "outputs/reactor-core/WISTR-reactor-core.blend",
+                "Six sectors": "outputs/reactor-core/sectors.png",
+                "Sector with reflectors": "outputs/reactor-core/sector.png",
+                "Coolant passages": "outputs/reactor-core/plan.png",
+                "Service tubes": "outputs/reactor-core/tubes.png",
+                "Installed frames": "outputs/reactor-core/frames.png",
+                "Core checks": "outputs/reactor-core/checks.json",
+                "Core guide": "docs/reactor-core.md",
                 "Reactor study": "outputs/reactor-study/wistr-reactor-study.blend",
                 "Fuel tank sector supports": "outputs/sector-caps/WISTR-sector-caps.blend",
                 "Support on fuel tank": "outputs/sector-caps/fuel-sector.png",
                 "One support and plug": "outputs/sector-caps/support.png",
                 "Six support frames": "outputs/sector-caps/frames.png",
             } if key == "reactor-core" else {
+                "Gas Services": "outputs/gas-services/WISTR-gas-services.blend",
+                "Annotated plan": "outputs/gas-services/distribution.png",
+                "Room feeds": "outputs/gas-services/rooms.png",
+                "Interfaces": "outputs/gas-services/checks.json",
+                "Build guide": "docs/gas-services.md",
+            } if key == "gas-services" else {
                 "Building structure": "outputs/reactor-building/WISTR-reactor-building.blend",
                 "Structure overview": "outputs/reactor-building/structure.png",
                 "Structure guide": "docs/reactor-building.md",
