@@ -1,11 +1,11 @@
 # Physical responsibilities in the paired repositories. Paths are repository-relative.
 # "review" names direct review recipients after a change. These links may be reciprocal.
 # "stages" partitions the Blender build map. Shared geometry is linked in "models".
-model_revision = "0786af8b5d5f8a8ae18f56b27dc3444d6b319fd6"
+model_revision = "0b7ef33665de0d9af8b2b63d863800a80036425f"
 
 [reactor-core]
 name = "Reactor core"
-scope = "Fuel sectors, regions and tube field. The reactor study includes an earlier vessel. Use vessel-well for the installed D-096 structure."
+scope = "Fuel sectors, regions and tube field. Each fuel tank sector carries its tubing support frame during removal. The reactor study includes an earlier vessel. Use vessel-well for the installed D-096 structure."
 hub = {"Design basis"="design/design-basis.md", "Core loss"="calculations/reactor/core-coolant-loss-check.md", "University studies"="research/studies.md"}
 models = {"Layout"="models/wistr_reactor.py", "Tubes"="src/textual_graphics/reactor_tubing.py"}
 stages = ["reactor"]
@@ -29,10 +29,10 @@ review = ["reactor-core", "reactor-vessel", "gas-services", "reactor-building"]
 
 [fuel-maintenance]
 name = "Fuel maintenance"
-scope = "Sector storage, pressure units and transfer lines up to the recycling interface. Use the curved-tank study for the vessel-mounted configuration."
+scope = "The fuel-maintenance target builds six vessel-mounted tanks, 18 transfer circuits, three pressure units and the distributor with its service connections from Python and the P&ID. The site imports all 1,093 meshes from the Full assembly. Scene 04 shows a cutaway of one tank."
 hub = {"P&ID"="design/pids/fuel-maintenance/README.md", "Storage"="calculations/reactor/Curved maintenance tank capacity - Hurmet.md", "Fit review"="calculations/geometry-reconciliation.md#fuel-maintenance"}
-models = {"Tank layout"="docs/tank-air.md", "Connections"="docs/fuel-pairs.md", "Pressure units"="docs/catwalk-pressure.md"}
-stages = ["fuel", "storage", "pressure", "fuel-pairs", "tanks"]
+models = {"Standalone guide"="docs/fuel-maintenance.md", "Builder"="scripts/build_fuel_system.py", "Comparison"="scripts/check_fuel_system.py", "Tank layout"="docs/tank-air.md", "Connections"="docs/fuel-pairs.md", "Pressure units"="docs/catwalk-pressure.md"}
+stages = ["fuel-maintenance", "fuel", "storage", "pressure", "fuel-pairs", "tanks"]
 review = ["reactor-core", "reactor-vessel", "vessel-cooling", "gas-services", "fuel-recycling"]
 
 [vessel-cooling]
@@ -109,7 +109,7 @@ review = ["fuel-conversion", "fuel-maintenance", "gas-services", "site"]
 
 [reactor-building]
 name = "Reactor building"
-scope = "The reactor-building target builds the empty shell, floor, stair, catwalk, laydown area and north services in one stage. The reactor-site target combines this structure with vessel-well, insulated-covers, absorber-system, fixed equipment and air ducts. Scene 05 of the empty building shows the earlier crane for review only."
+scope = "The reactor-building target builds the empty shell, floor, stair, catwalk, laydown area and north services in one stage. The reactor-site target combines this structure with vessel-well, insulated-covers, absorber-system, fuel-maintenance, fixed equipment and air ducts. Scene 05 of the empty building shows the earlier crane for review only."
 hub = {"Interfaces"="design/interfaces.md", "Maintenance envelope"="calculations/geometry-reconciliation.md#removable-vessel-covers"}
 models = {"Structure guide"="docs/reactor-building.md", "Building layout"="models/reactor_building_layout.py", "Structure"="scripts/build_reactor_building.py", "Building interfaces"="scripts/building_interface.py", "Structure comparison"="scripts/check_reactor_building.py", "Site guide"="docs/reactor-site.md", "Site assembly"="scripts/build_reactor_site.py", "Site comparison"="scripts/check_reactor_site.py", "Installation"="docs/installation.md", "Layout"="models/wistr_installation.py", "Clearances"="scripts/build_support_clearances.py"}
 stages = ["installation", "clearances", "reactor-building", "reactor-site"]

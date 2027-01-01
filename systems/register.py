@@ -113,6 +113,8 @@ def render(data, revision, count, earlier):
         "[six covers and fixed exhaust jacket](#reactor-vessel). Scene 02 shows the lift and scene 05 shows the underside.",
         "- **Absorber example.** Run `python3 scripts/rebuild_plant.py absorber-system --run` for the "
         "[absorber system](#absorber). Scene 02 shows the six internal tanks and scene 04 isolates one tank with both reservoirs.",
+        "- **Fuel maintenance example.** Run `python3 scripts/rebuild_plant.py fuel-maintenance --run` to build "
+        "the [fuel maintenance system](#fuel-maintenance) in one stage. Scene 02 shows all services and scene 04 shows a tank cutaway.",
         f"- **Build map.** The pinned revision covers {count} current plant stages and {len(earlier)} earlier stages. "
         + "Historical targets include " + ", ".join(f"`{name}`" for name in earlier) + ".",
         "- **Open access issue.** The [gallery check](" + REPO + revision +
@@ -173,8 +175,14 @@ def local_view(data, revision, models):
         review = " · ".join(map(jump, item["review"])) or "Review the integrated installation"
         stages = " · ".join(f'<code>{s}</code>' for s in item["stages"]) or "Included in site geometry"
         working = ""
-        if key in {"coolant", "reactor-building", "reactor-vessel", "absorber", "fuel-maintenance"}:
+        if key in {"reactor-core", "coolant", "reactor-building", "reactor-vessel", "absorber", "fuel-maintenance"}:
             candidates = {
+                "Reactor study": "outputs/reactor-study/wistr-reactor-study.blend",
+                "Fuel tank sector supports": "outputs/sector-caps/WISTR-sector-caps.blend",
+                "Support on fuel tank": "outputs/sector-caps/fuel-sector.png",
+                "One support and plug": "outputs/sector-caps/support.png",
+                "Six support frames": "outputs/sector-caps/frames.png",
+            } if key == "reactor-core" else {
                 "Building structure": "outputs/reactor-building/WISTR-reactor-building.blend",
                 "Structure overview": "outputs/reactor-building/structure.png",
                 "Structure guide": "docs/reactor-building.md",
@@ -195,6 +203,13 @@ def local_view(data, revision, models):
                 "Pickup": "outputs/insulated-covers/pickup.png",
                 "Underside": "outputs/insulated-covers/underside.png",
                 "Cover checks": "outputs/insulated-covers/fit.json",
+                "Sector caps and plugs": "outputs/sector-caps/WISTR-sector-caps.blend",
+                "Six caps": "outputs/sector-caps/overview.png",
+                "Caps from below": "outputs/sector-caps/underside.png",
+                "One sector": "outputs/sector-caps/sector.png",
+                "Plug detail": "outputs/sector-caps/plug.png",
+                "Cap checks": "outputs/sector-caps/checks.json",
+                "Cap guide": "docs/sector-caps.md",
             } if key == "reactor-vessel" else {
                 "Standalone model": "outputs/absorber-system/WISTR-absorber-system.blend",
                 "Internal tanks": "outputs/absorber-system/interior.png",
