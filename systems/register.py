@@ -111,6 +111,8 @@ def render(data, revision, count, earlier):
         "[vessel and well](#reactor-vessel) independently. Open scene 06 for a cutaway.",
         "- **Insulation example.** Run `python3 scripts/rebuild_plant.py insulated-covers --run` for the "
         "[six covers and fixed exhaust jacket](#reactor-vessel). Scene 02 shows the lift and scene 05 shows the underside.",
+        "- **Absorber example.** Run `python3 scripts/rebuild_plant.py absorber-system --run` for the "
+        "[absorber system](#absorber). Scene 02 shows the six internal tanks and scene 04 isolates one tank with both reservoirs.",
         f"- **Build map.** The pinned revision covers {count} current plant stages and {len(earlier)} earlier stages. "
         + "Historical targets include " + ", ".join(f"`{name}`" for name in earlier) + ".",
         "- **Open access issue.** The [gallery check](" + REPO + revision +
@@ -171,7 +173,7 @@ def local_view(data, revision, models):
         review = " · ".join(map(jump, item["review"])) or "Review the integrated installation"
         stages = " · ".join(f'<code>{s}</code>' for s in item["stages"]) or "Included in site geometry"
         working = ""
-        if key in {"coolant", "reactor-building", "reactor-vessel"}:
+        if key in {"coolant", "reactor-building", "reactor-vessel", "absorber", "fuel-maintenance"}:
             candidates = {
                 "Building structure": "outputs/reactor-building/WISTR-reactor-building.blend",
                 "Structure overview": "outputs/reactor-building/structure.png",
@@ -194,6 +196,21 @@ def local_view(data, revision, models):
                 "Underside": "outputs/insulated-covers/underside.png",
                 "Cover checks": "outputs/insulated-covers/fit.json",
             } if key == "reactor-vessel" else {
+                "Standalone model": "outputs/absorber-system/WISTR-absorber-system.blend",
+                "Internal tanks": "outputs/absorber-system/interior.png",
+                "One tank": "outputs/absorber-system/station.png",
+                "Services": "outputs/absorber-system/services.png",
+                "Checks": "outputs/absorber-system/checks.json",
+                "Build guide": "docs/absorber-system.md",
+            } if key == "absorber" else {
+                "Standalone model": "outputs/fuel-maintenance/WISTR-fuel-maintenance.blend",
+                "Overview": "outputs/fuel-maintenance/overview.png",
+                "Services": "outputs/fuel-maintenance/services.png",
+                "One tank": "outputs/fuel-maintenance/tank.png",
+                "Tank cutaway": "outputs/fuel-maintenance/cutaway.png",
+                "Checks": "outputs/fuel-maintenance/checks.json",
+                "Build guide": "docs/fuel-maintenance.md",
+            } if key == "fuel-maintenance" else {
                 "Standalone model": "outputs/coolant-circulation/WISTR-coolant-circulation.blend",
                 "Plan": "outputs/coolant-circulation/plan.png",
                 "Interface checks": "outputs/coolant-circulation/checks.json",
