@@ -2,7 +2,7 @@
 
 ## Subsystem register — 1 January 2027
 
-The [register](systems/README.md) maps the engineering sources and model build stages across both repositories. Follow the [steam generator](systems/README.md#steam-generator) and [gallery](systems/README.md#steam-generator-gallery) entries together for D-096. Next, build the ten-module bank from the preferred module and compare both installation views. The straight inspection approach remains open at the two end modules.
+The [register](systems/README.md) maps the engineering sources and model build stages across both repositories. Follow the [steam generator](systems/README.md#steam-generator) and [gallery](systems/README.md#steam-generator-gallery) entries together for D-096. The independent ten-module bank matches D-096 in both installation views. The register covers 58 current plant stages and eight historical studies at fastSaltModels `d1c0d25`. The `gallery-d096` target builds all six generators independently in ten stages. Its 39 gallery collections agree with D-096 within 0.008 mm. The `install-gallery` stage connects the result to the site. The straight inspection approach remains open at the two end modules.
 
 ## Engineering calculations and reports — 1 January 2027
 
