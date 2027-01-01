@@ -109,6 +109,8 @@ def render(data, revision, count, earlier):
         "for the [empty building](#reactor-building). Use `reactor-site` to include its contents without the gallery.",
         "- **Vessel example.** Run `python3 scripts/rebuild_plant.py vessel-well --run` to build the "
         "[vessel and well](#reactor-vessel) independently. Open scene 06 for a cutaway.",
+        "- **Vessel cooling example.** Run `python3 scripts/rebuild_plant.py vessel-cooling --run` to build the "
+        "[cooling system](#vessel-cooling) around the vessel and well. Scene 02 shows the fins, scene 03 the baffles and scene 06 the cooling passages.",
         "- **Insulation example.** Run `python3 scripts/rebuild_plant.py insulated-covers --run` for the "
         "[six covers and fixed exhaust jacket](#reactor-vessel). Scene 02 shows the lift and scene 05 shows the underside.",
         "- **Absorber example.** Run `python3 scripts/rebuild_plant.py absorber-system --run` for the "
@@ -175,7 +177,7 @@ def local_view(data, revision, models):
         review = " · ".join(map(jump, item["review"])) or "Review the integrated installation"
         stages = " · ".join(f'<code>{s}</code>' for s in item["stages"]) or "Included in site geometry"
         working = ""
-        if key in {"reactor-core", "coolant", "reactor-building", "reactor-vessel", "absorber", "fuel-maintenance"}:
+        if key in {"reactor-core", "coolant", "reactor-building", "reactor-vessel", "absorber", "fuel-maintenance", "vessel-cooling"}:
             candidates = {
                 "Reactor study": "outputs/reactor-study/wistr-reactor-study.blend",
                 "Fuel tank sector supports": "outputs/sector-caps/WISTR-sector-caps.blend",
@@ -191,6 +193,16 @@ def local_view(data, revision, models):
                 "Site checks": "outputs/reactor-site/checks.json",
                 "Build guide": "docs/reactor-site.md",
             } if key == "reactor-building" else {
+                "Vessel cooling": "outputs/vessel-cooling/WISTR-vessel-cooling.blend",
+                "Overview": "outputs/vessel-cooling/overview.png",
+                "Fin banks": "outputs/vessel-cooling/fins.png",
+                "Baffles": "outputs/vessel-cooling/baffles.png",
+                "Bottom turn": "outputs/vessel-cooling/bottom.png",
+                "Rim collector": "outputs/vessel-cooling/collector.png",
+                "Section": "outputs/vessel-cooling/section.png",
+                "Geometry counts": "outputs/vessel-cooling/checks.json",
+                "Build guide": "docs/vessel-cooling.md",
+            } if key == "vessel-cooling" else {
                 "Vessel and well": "outputs/vessel-well/WISTR-vessel-well.blend",
                 "Section": "outputs/vessel-well/section.png",
                 "Vessel": "outputs/vessel-well/vessel.png",

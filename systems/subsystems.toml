@@ -1,22 +1,22 @@
 # Physical responsibilities in the paired repositories. Paths are repository-relative.
 # "review" names direct review recipients after a change. These links may be reciprocal.
 # "stages" partitions the Blender build map. Shared geometry is linked in "models".
-model_revision = "0b7ef33665de0d9af8b2b63d863800a80036425f"
+model_revision = "e466ddd31dea472f6e791f66350ef2df5223aba8"
 
 [reactor-core]
 name = "Reactor core"
 scope = "Fuel sectors, regions and tube field. Each fuel tank sector carries its tubing support frame during removal. The reactor study includes an earlier vessel. Use vessel-well for the installed D-096 structure."
 hub = {"Design basis"="design/design-basis.md", "Core loss"="calculations/reactor/core-coolant-loss-check.md", "University studies"="research/studies.md"}
-models = {"Layout"="models/wistr_reactor.py", "Tubes"="src/textual_graphics/reactor_tubing.py"}
+models = {"Sector support frames"="docs/sector-caps.md", "Layout"="models/wistr_reactor.py", "Tubes"="src/textual_graphics/reactor_tubing.py"}
 stages = ["reactor"]
 review = ["reactor-vessel", "absorber", "fuel-maintenance", "coolant", "coolant-storage"]
 
 [reactor-vessel]
 name = "Reactor vessel"
-scope = "The vessel-well target builds the shell, spider, nozzles, supports, fins and well in one stage. Scene 06 shows a cutaway. The insulated-covers target separately builds the six removable covers, lifting gear and fixed exhaust insulation in one stage. The site checks the service crossings and all 24 cap hook positions."
+scope = "The vessel structure includes the shell, spider, nozzles, supports and concrete well. Scene 06 of vessel-well shows a cutaway. The sector-caps target builds six seated cap and plug assemblies and supplies the separate fuel sector support frames. The insulated-covers target separately builds the six removable covers, lifting gear and fixed exhaust insulation in one stage. The site checks the service crossings and all 24 cap hook positions."
 hub = {"Covers"="design/reactor-insulation-cover.md", "Insulation"="design/engineering/insulation.toml", "Lift check"="calculations/geometry-reconciliation.md#removable-vessel-covers"}
-models = {"Vessel and well"="docs/vessel-well.md", "Builder"="scripts/build_vessel_well.py", "Crossings"="models/vessel-crossings.json", "Geometry check"="scripts/check_vessel_well.py", "Vessel"="src/textual_graphics/reactor_geometry.py", "Lifting"="src/textual_graphics/reactor_lifting.py", "Fit"="docs/insulation-fit.md", "Cover builder"="scripts/build_removable_covers.py", "Cover check"="scripts/check_insulated_covers.py"}
-stages = ["vessel-well", "cover", "cassette", "covers", "insulated-covers"]
+models = {"Sector caps"="docs/sector-caps.md", "Cap builder"="scripts/build_sector_caps.py", "Cap check"="scripts/check_sector_caps.py", "Vessel and well"="docs/vessel-well.md", "Builder"="scripts/build_vessel_well.py", "Crossings"="models/vessel-crossings.json", "Geometry check"="scripts/check_vessel_well.py", "Vessel"="src/textual_graphics/reactor_geometry.py", "Lifting"="src/textual_graphics/reactor_lifting.py", "Fit"="docs/insulation-fit.md", "Cover builder"="scripts/build_removable_covers.py", "Cover check"="scripts/check_insulated_covers.py"}
+stages = ["vessel-well", "sector-caps", "cover", "cassette", "covers", "insulated-covers"]
 review = ["reactor-core", "absorber", "fuel-maintenance", "vessel-cooling", "coolant", "reactor-building"]
 
 [absorber]
@@ -37,10 +37,10 @@ review = ["reactor-core", "reactor-vessel", "vessel-cooling", "gas-services", "f
 
 [vessel-cooling]
 name = "Vessel cooling"
-scope = "Well, baffles, air passages, fins and collector. Vessel and generator air studies use separate assumptions."
+scope = "Vessel cooling owns the upper and lower fin banks, both baffles, bottom divider, annular closure, rim collector, air fittings and ducts. The vessel structure supplies the attachment surfaces. The building supplies the stack and wall openings. Vessel and generator air studies use separate assumptions."
 hub = {"Air study"="calculations/reactor/vessel-air-check.md", "Options"="calculations/reactor/vessel-air-options.md"}
-models = {"Installed structure"="docs/vessel-well.md", "Baffles"="scripts/well_geometry.py", "Fins"="scripts/fin_geometry.py", "Clearance study"="scripts/build_vessel_fins.py"}
-stages = ["well", "baffle", "air-path", "collector", "compact-well", "passages", "fins"]
+models = {"Cooling guide"="docs/vessel-cooling.md", "Builder"="scripts/build_vessel_cooling.py", "Interfaces"="scripts/cooling_interface.py", "Geometry check"="scripts/check_vessel_cooling.py", "Installed structure"="docs/vessel-well.md", "Baffles"="scripts/well_geometry.py", "Fins"="scripts/fin_geometry.py", "Clearance study"="scripts/build_vessel_fins.py"}
+stages = ["vessel-cooling", "well", "baffle", "air-path", "collector", "compact-well", "passages", "fins"]
 review = ["reactor-vessel", "fuel-maintenance", "reactor-building"]
 
 [coolant]
@@ -109,7 +109,7 @@ review = ["fuel-conversion", "fuel-maintenance", "gas-services", "site"]
 
 [reactor-building]
 name = "Reactor building"
-scope = "The reactor-building target builds the empty shell, floor, stair, catwalk, laydown area and north services in one stage. The reactor-site target combines this structure with vessel-well, insulated-covers, absorber-system, fuel-maintenance, fixed equipment and air ducts. Scene 05 of the empty building shows the earlier crane for review only."
+scope = "The reactor-building target builds the empty shell, floor, stair, catwalk, laydown area and north services in one stage. The reactor-site target combines this structure with vessel-well, vessel-cooling, sector-caps, insulated-covers, absorber-system, fuel-maintenance and the remaining fixed equipment. Scene 05 of the empty building shows the earlier crane for review only."
 hub = {"Interfaces"="design/interfaces.md", "Maintenance envelope"="calculations/geometry-reconciliation.md#removable-vessel-covers"}
 models = {"Structure guide"="docs/reactor-building.md", "Building layout"="models/reactor_building_layout.py", "Structure"="scripts/build_reactor_building.py", "Building interfaces"="scripts/building_interface.py", "Structure comparison"="scripts/check_reactor_building.py", "Site guide"="docs/reactor-site.md", "Site assembly"="scripts/build_reactor_site.py", "Site comparison"="scripts/check_reactor_site.py", "Installation"="docs/installation.md", "Layout"="models/wistr_installation.py", "Clearances"="scripts/build_support_clearances.py"}
 stages = ["installation", "clearances", "reactor-building", "reactor-site"]
