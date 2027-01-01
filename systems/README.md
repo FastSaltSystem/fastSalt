@@ -3,7 +3,7 @@
 
 Start with a physical subsystem below. Follow its source links to see the design inputs, calculations and Blender geometry. **Review after a change** identifies the first places to check. The author of a change decides which studies need to be rerun.
 
-Working design **D-096** · Model source [`3bfd944`](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/models/plant_build.py) · [Engineering decisions](../decisions/index.md) · [Maintenance instructions](#maintaining-the-register)
+Working design **D-096** · Model source [`3aa08f7`](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/models/plant_build.py) · [Engineering decisions](../decisions/index.md) · [Maintenance instructions](#maintaining-the-register)
 
 The [v0.1 review](../results/2026-12-30/README.md) preserves D-093. Check the revision of each linked study before using it for the current installation.
 
@@ -19,8 +19,9 @@ The [v0.1 review](../results/2026-12-30/README.md) preserves D-093. Check the re
 - **Coolant storage example.** Run `python3 scripts/rebuild_plant.py coolant-storage --run` from fastSaltModels with the sibling fastSalt inputs. The tank, silo and preparation room build in one stage.
 - **Turbine example.** Run `python3 scripts/rebuild_plant.py turbine-d096 --run` from fastSaltModels. The [turbine plant](#power-plant) uses the sibling fastSalt sizing file and no Blender inputs.
 - **Coolant circulation example.** Run `python3 scripts/rebuild_plant.py circulation --run` from fastSaltModels to build [all three loops](#coolant) and the pump row without the site or gallery.
-- **Build map.** The pinned revision covers 54 current plant stages and 14 earlier stages. The historical targets are `casing`, `inlet`, `exhaust`, `base`, `seats`, `panels`, `ten`, `tees`, `upper-tees`, `banks`, `plenum`, `bracing`, `cross-bracing` and `frame`.
-- **Open access issue.** The [gallery check](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/sg-gallery-d096.md#scope-of-checks) found clear plug travel but frame interference on eight of 80 straight tool approaches in the repeated bank. Review the module and support frame together.
+- **Reactor building example.** Run `python3 scripts/rebuild_plant.py reactor-building --run` for the [empty building](#reactor-building). Use `reactor-site` to include its contents without the gallery.
+- **Build map.** The pinned revision covers 50 current plant stages and 20 earlier stages. Historical targets include `gallery`, `routes`, `air`, `fans`, `branches`, `counterflow`, `casing`, `inlet`, `exhaust`, `base`, `seats`, `panels`, `ten`, `tees`, `upper-tees`, `banks`, `plenum`, `bracing`, `cross-bracing`, `frame`.
+- **Open access issue.** The [gallery check](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/sg-gallery-d096.md#scope-of-checks) found clear plug travel but frame interference on eight of 80 straight tool approaches in the repeated bank. Review the module and support frame together.
 - **Shared information.** Keep values in the linked engineering sources. Follow [D-097](../calculations/README.md#new-engineering-studies) for new studies. See the [interface record](../design/interfaces.md) for responsibilities across systems.
 
 <a id="reactor-core"></a>
@@ -32,7 +33,7 @@ Fuel sectors, regions and tube field. The reactor stage also builds the vessel.
 | Record | Where to look |
 | --- | --- |
 | Engineering | [Design basis](../design/design-basis.md) · [Core loss](../calculations/reactor/core-coolant-loss-check.md) · [University studies](../research/studies.md) |
-| Geometry | [Layout](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/models/wistr_reactor.py) · [Tubes](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/src/textual_graphics/reactor_tubing.py) |
+| Geometry | [Layout](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/models/wistr_reactor.py) · [Tubes](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/src/textual_graphics/reactor_tubing.py) |
 | Build stages | `reactor` |
 | Review after a change | [Reactor vessel](#reactor-vessel), [Absorber system](#absorber), [Fuel maintenance](#fuel-maintenance), [Coolant circuit](#coolant), [Coolant preparation and storage](#coolant-storage) |
 
@@ -45,7 +46,7 @@ Shell, plenums, spider, removable covers and lifting interfaces. Shell geometry 
 | Record | Where to look |
 | --- | --- |
 | Engineering | [Covers](../design/reactor-insulation-cover.md) · [Insulation](../design/engineering/insulation.toml) · [Lift check](../calculations/geometry-reconciliation.md#removable-vessel-covers) |
-| Geometry | [Vessel](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/src/textual_graphics/reactor_geometry.py) · [Lifting](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/src/textual_graphics/reactor_lifting.py) · [Fit](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/insulation-fit.md) |
+| Geometry | [Vessel](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/src/textual_graphics/reactor_geometry.py) · [Lifting](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/src/textual_graphics/reactor_lifting.py) · [Fit](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/insulation-fit.md) |
 | Build stages | `cover`, `cassette`, `covers`, `insulated-covers` |
 | Review after a change | [Reactor core](#reactor-core), [Absorber system](#absorber), [Fuel maintenance](#fuel-maintenance), [Vessel cooling](#vessel-cooling), [Coolant circuit](#coolant), [Reactor building](#reactor-building) |
 
@@ -58,7 +59,7 @@ Chambers, reservoirs and individual controls. Use the current plenum model for p
 | Record | Where to look |
 | --- | --- |
 | Engineering | [Inputs](../design/engineering/absorber-system.toml) · [P&ID](../design/pids/absorber-system/README.md) · [Capacity](../calculations/reactor/Absorber%20capacity%20and%20gas%20modules%20-%20Hurmet.md) |
-| Geometry | [Reservoirs](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/plenum-reservoirs.md) · [Services](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/absorber-gas.md) |
+| Geometry | [Reservoirs](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/plenum-reservoirs.md) · [Services](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/absorber-gas.md) |
 | Build stages | `absorber-layout`, `absorbers`, `absorber-gas` |
 | Review after a change | [Reactor core](#reactor-core), [Reactor vessel](#reactor-vessel), [Gas services](#gas-services), [Reactor building](#reactor-building) |
 
@@ -71,7 +72,7 @@ Sector storage, pressure units and transfer lines up to the recycling interface.
 | Record | Where to look |
 | --- | --- |
 | Engineering | [P&ID](../design/pids/fuel-maintenance/README.md) · [Storage](../calculations/reactor/Curved%20maintenance%20tank%20capacity%20-%20Hurmet.md) · [Fit review](../calculations/geometry-reconciliation.md#fuel-maintenance) |
-| Geometry | [Tank layout](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/tank-air.md) · [Connections](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/fuel-pairs.md) · [Pressure units](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/catwalk-pressure.md) |
+| Geometry | [Tank layout](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/tank-air.md) · [Connections](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/fuel-pairs.md) · [Pressure units](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/catwalk-pressure.md) |
 | Build stages | `fuel`, `storage`, `pressure`, `fuel-pairs`, `tanks` |
 | Review after a change | [Reactor core](#reactor-core), [Reactor vessel](#reactor-vessel), [Vessel cooling](#vessel-cooling), [Gas services](#gas-services), [Fuel refining and recycling](#fuel-recycling) |
 
@@ -84,7 +85,7 @@ Well, baffles, air passages, fins and collector. Vessel and generator air studie
 | Record | Where to look |
 | --- | --- |
 | Engineering | [Air study](../calculations/reactor/vessel-air-check.md) · [Options](../calculations/reactor/vessel-air-options.md) |
-| Geometry | [Well](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/build_compact_well.py) · [Baffles](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/build_second_baffle.py) · [Fins](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/build_vessel_fins.py) |
+| Geometry | [Well](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/build_compact_well.py) · [Baffles](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/build_second_baffle.py) · [Fins](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/build_vessel_fins.py) |
 | Build stages | `well`, `baffle`, `air-path`, `collector`, `compact-well`, `passages`, `fins` |
 | Review after a change | [Reactor vessel](#reactor-vessel), [Fuel maintenance](#fuel-maintenance), [Reactor building](#reactor-building) |
 
@@ -97,7 +98,7 @@ The circulation target builds three loops and the pump row from source in two st
 | Record | Where to look |
 | --- | --- |
 | Engineering | [Shared inputs](../design/engineering/coolant-system.toml) · [P&ID](../design/pids/coolant-system/README.md) · [Pressure](../calculations/reactor/coolant-pressure-check.md) |
-| Geometry | [Build guide](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/coolant-circulation.md) · [Assembly](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/build_coolant_circulation.py) · [Routes](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/coolant_routes.py) · [Headers and branches](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/coolant_headers.py) · [Connections](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/coolant_interface.py) · [D-096 comparison](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/check_coolant_circulation.py) · [Earlier assembly](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/models/coolant_assembly.py) · [Earlier routes](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/build_gallery_routes.py) · [Earlier branches](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/build_gallery_branches.py) |
+| Geometry | [Build guide](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/coolant-circulation.md) · [Assembly](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/build_coolant_circulation.py) · [Routes](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/coolant_routes.py) · [Headers and branches](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/coolant_headers.py) · [Connections](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/coolant_interface.py) · [D-096 comparison](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/check_coolant_circulation.py) · [Earlier assembly](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/models/coolant_assembly.py) · [Earlier routes](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/build_gallery_routes.py) · [Earlier branches](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/build_gallery_branches.py) |
 | Build stages | `circulation`, `coolant-layout`, `routes`, `branches` |
 | Review after a change | [Reactor core](#reactor-core), [Reactor vessel](#reactor-vessel), [Coolant pumps](#coolant-pump), [Coolant preparation and storage](#coolant-storage), [Steam generator](#steam-generator), [Steam generator gallery](#steam-generator-gallery), [Gas services](#gas-services) |
 
@@ -110,7 +111,7 @@ TK-401, transfer connections, preparation space and inventory. The tank-bay stag
 | Record | Where to look |
 | --- | --- |
 | Engineering | [Tank inputs](../design/engineering/coolant-storage.toml) · [Inventory](../calculations/reactor/coolant-inventory-check.md) · [P&ID](../design/pids/coolant-system/README.md) |
-| Geometry | [Tank and silo](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/coolant-storage-fit.md) · [Builder](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/build_coolant_storage.py) · [Installation](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/storage_installation.py) · [Storage comparison](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/check_coolant_storage.py) |
+| Geometry | [Tank and silo](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/coolant-storage-fit.md) · [Builder](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/build_coolant_storage.py) · [Installation](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/storage_installation.py) · [Storage comparison](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/check_coolant_storage.py) |
 | Build stages | `tank-bay`, `coolant-storage` |
 | Review after a change | [Coolant circuit](#coolant), [Gas services](#gas-services), [Reactor building](#reactor-building), [Site and services buildings](#site) |
 
@@ -123,7 +124,7 @@ Pump, drive, seal and pedestal. The pump target builds a single pump. The circul
 | Record | Where to look |
 | --- | --- |
 | Engineering | [Studies](../calculations/steam-generator/modular-pump/README.md) · [Julia example](../calculations/steam-generator/modular-pump/julia-trial/README.md) · [Seal P&ID](../design/pids/coolant-system/README.md#coolant-pump-seal-gas) |
-| Geometry | [Pump](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/salt-pump.md) · [Frames and nozzle fit](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/coolant_pump_fit.py) · [Installation](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/gallery-pumps.md) |
+| Geometry | [Pump](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/salt-pump.md) · [Frames and nozzle fit](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/coolant_pump_fit.py) · [Installation](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/gallery-pumps.md) |
 | Build stages | `pump`, `pumps` |
 | Review after a change | [Coolant circuit](#coolant), [Steam generator gallery](#steam-generator-gallery), [Gas services](#gas-services), [Steam power plant](#power-plant) |
 
@@ -136,7 +137,7 @@ Tube bundles, five-section modules, manifolds and ten-module bank. The preferred
 | Record | Where to look |
 | --- | --- |
 | Engineering | [Modular studies](../calculations/steam-generator/modular-generator/README.md) · [Upper covers](../calculations/steam-generator/modular-generator/upper-covers/README.md) · [Inspection alternatives](../calculations/steam-generator/secondary-access/README.md) · [MSU brief](../collaboration/steam-generator-project.md) |
-| Geometry | [Dimensions](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/sg_dimensions.py) · [Components](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/sg_components.py) · [Headers](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/sg_headers.py) · [Current module](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/sg-secondary-access.md) · [Preferred bank](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/sg-bank-d096.md) · [Bank comparison](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/check_sg_bank.py) · [Earlier frame study](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/sg-ten.md) |
+| Geometry | [Dimensions](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/sg_dimensions.py) · [Components](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/sg_components.py) · [Headers](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/sg_headers.py) · [Current module](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/sg-secondary-access.md) · [Preferred bank](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/sg-bank-d096.md) · [Bank comparison](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/check_sg_bank.py) · [Earlier frame study](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/sg-ten.md) |
 | Build stages | `tube-layout`, `tube-bends`, `top-headers`, `bundles`, `counterflow`, `casing`, `inlet`, `base`, `seats`, `panels`, `five`, `ten`, `tees`, `upper-tees`, `upper`, `lower`, `module`, `bank` |
 | Review after a change | [Coolant circuit](#coolant), [Coolant preparation and storage](#coolant-storage), [Coolant pumps](#coolant-pump), [Steam generator gallery](#steam-generator-gallery), [Gas services](#gas-services), [Steam power plant](#power-plant) |
 
@@ -144,12 +145,12 @@ Tube bundles, five-section modules, manifolds and ten-module bank. The preferred
 
 ### Steam generator gallery
 
-The gallery-d096 target builds six preferred generators with frames, insulation, piping, fans, plenums and exhaust. The install-gallery stage joins the gallery to the independent turbine, storage and circulation models and the remaining site. The gallery owns the steam and feedwater cross headers. The earlier banks and plenum studies remain available for comparison.
+The gallery-d096 target builds six preferred generators with frames, insulation, piping, fans, plenums and exhaust. The install-gallery stage joins the gallery to the turbine, storage, circulation and reactor-site models. The gallery owns the steam and feedwater cross headers. The earlier banks and plenum studies remain available for comparison.
 
 | Record | Where to look |
 | --- | --- |
 | Engineering | [Installed review](../calculations/geometry-reconciliation.md#steam-generator-gallery) · [Supports](../calculations/steam-generator/modular-generator/Open%20plenum%20supports%20-%20Hurmet.md) · [Insulation](../design/engineering/insulation.toml) |
-| Geometry | [Build instructions](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/plant-rebuild.md) · [Standalone gallery](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/build_sg_gallery_standalone.py) · [Frame and panels](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/sg_gallery_frame.py) · [Air and enclosure](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/sg_gallery_air.py) · [Piping](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/sg_gallery_services.py) · [Site interfaces](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/install_sg_gallery.py) · [Gallery comparison](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/check_sg_gallery.py) · [Installed gallery](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/sg-gallery-d096.md) · [Final assembly](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/build_sg_gallery_d096.py) · [Earlier bracing](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/sg-transverse-plenum.md) |
+| Geometry | [Build instructions](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/plant-rebuild.md) · [Standalone gallery](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/build_sg_gallery_standalone.py) · [Frame and panels](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/sg_gallery_frame.py) · [Air and enclosure](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/sg_gallery_air.py) · [Piping](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/sg_gallery_services.py) · [Site interfaces](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/install_sg_gallery.py) · [Gallery comparison](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/check_sg_gallery.py) · [Installed gallery](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/sg-gallery-d096.md) · [Final assembly](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/build_sg_gallery_d096.py) · [Earlier bracing](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/sg-transverse-plenum.md) |
 | Build stages | `gallery-d096`, `install-gallery`, `gallery`, `air`, `fans`, `exhaust`, `banks`, `plenum`, `bracing`, `cross-bracing`, `frame` |
 | Review after a change | [Steam generator](#steam-generator), [Coolant circuit](#coolant), [Coolant pumps](#coolant-pump), [Reactor building](#reactor-building), [Steam power plant](#power-plant), [Site and services buildings](#site) |
 
@@ -162,7 +163,7 @@ Shared supply and service routes, gas treatment and separate returns. Each equip
 | Record | Where to look |
 | --- | --- |
 | Engineering | [Interfaces](../design/interfaces.md) · [Coolant](../design/pids/coolant-system/README.md) · [Absorber](../design/pids/absorber-system/README.md) · [Fuel](../design/pids/fuel-maintenance/README.md) |
-| Geometry | [Channel](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/catwalk-gas.md) · [Coolant return](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/build_coolant_gas_return.py) · [Gas services](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/absorber-gas.md) |
+| Geometry | [Channel](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/catwalk-gas.md) · [Coolant return](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/build_coolant_gas_return.py) · [Gas services](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/absorber-gas.md) |
 | Build stages | `coolant-gas`, `catwalk` |
 | Review after a change | [Absorber system](#absorber), [Fuel maintenance](#fuel-maintenance), [Coolant circuit](#coolant), [Coolant preparation and storage](#coolant-storage), [Coolant pumps](#coolant-pump), [Reactor building](#reactor-building), [Site and services buildings](#site) |
 
@@ -175,7 +176,7 @@ Separate converter building and handoff to refining. The site model reserves spa
 | Record | Where to look |
 | --- | --- |
 | Engineering | [Source review](../design/conversion-refining-review.md) · [Publications](../publications/index.md) |
-| Geometry | [Site study](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/site-study.md) · [Building envelopes](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/src/textual_graphics/site_process_buildings.py) |
+| Geometry | [Site study](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/site-study.md) · [Building envelopes](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/src/textual_graphics/site_process_buildings.py) |
 | Build stages | Shared site geometry only |
 | Review after a change | [Fuel refining and recycling](#fuel-recycling), [Site and services buildings](#site) |
 
@@ -188,7 +189,7 @@ Refining and return interfaces. Building geometry and service connections share 
 | Record | Where to look |
 | --- | --- |
 | Engineering | [Source review](../design/conversion-refining-review.md) · [Interfaces](../design/interfaces.md) · [Publications](../publications/index.md) |
-| Geometry | [Buildings](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/src/textual_graphics/site_process_buildings.py) · [Distribution](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/src/textual_graphics/site_salt_distribution.py) |
+| Geometry | [Buildings](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/src/textual_graphics/site_process_buildings.py) · [Distribution](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/src/textual_graphics/site_salt_distribution.py) |
 | Build stages | Shared site geometry only |
 | Review after a change | [Fuel conversion](#fuel-conversion), [Fuel maintenance](#fuel-maintenance), [Gas services](#gas-services), [Site and services buildings](#site) |
 
@@ -196,13 +197,13 @@ Refining and return interfaces. Building geometry and service connections share 
 
 ### Reactor building
 
-Structure, crane, catwalk, maintenance clearances and interfaces with adjacent rooms.
+The reactor-building target builds the empty shell, floor, stair, catwalk, laydown area and north services in one stage. The reactor-site target adds the vessel, well, covers, fixed equipment and air ducts. Scene 05 of the empty building shows the earlier crane for review only.
 
 | Record | Where to look |
 | --- | --- |
 | Engineering | [Interfaces](../design/interfaces.md) · [Maintenance envelope](../calculations/geometry-reconciliation.md#removable-vessel-covers) |
-| Geometry | [Installation](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/installation.md) · [Layout](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/models/wistr_installation.py) · [Clearances](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/build_support_clearances.py) |
-| Build stages | `installation`, `clearances` |
+| Geometry | [Structure guide](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/reactor-building.md) · [Building layout](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/models/reactor_building_layout.py) · [Structure](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/build_reactor_building.py) · [Building interfaces](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/building_interface.py) · [Structure comparison](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/check_reactor_building.py) · [Site guide](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/reactor-site.md) · [Site assembly](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/build_reactor_site.py) · [Site comparison](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/check_reactor_site.py) · [Installation](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/installation.md) · [Layout](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/models/wistr_installation.py) · [Clearances](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/build_support_clearances.py) |
+| Build stages | `installation`, `clearances`, `reactor-building`, `reactor-site` |
 | Review after a change | [Reactor vessel](#reactor-vessel), [Vessel cooling](#vessel-cooling), [Gas services](#gas-services), [Coolant preparation and storage](#coolant-storage), [Steam generator gallery](#steam-generator-gallery), [Site and services buildings](#site) |
 
 <a id="power-plant"></a>
@@ -214,7 +215,7 @@ Use turbine-d096 for the current hall, machinery, 59 pipe routes and two mains t
 | Record | Where to look |
 | --- | --- |
 | Engineering | [Equipment sizing](../calculations/power-cycle/motor-equipment-sizing.json) · [Cycle](../calculations/power-cycle/README.md) · [Power balance](../calculations/geometry-reconciliation.md#power-and-external-evidence) · [Steam piping](../calculations/steam-generator/steam-water-pipe-check.md) · [Brayton study](../research/auxiliary-brayton-cooling/README.md) |
-| Geometry | [Equipment](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/turbine-equipment.md) · [Piping](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/turbine-piping.md) · [Builder](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/build_turbine_plant.py) · [Gallery connections](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/turbine_interface.py) · [Comparison](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/check_turbine_plant.py) |
+| Geometry | [Equipment](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/turbine-equipment.md) · [Piping](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/turbine-piping.md) · [Builder](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/build_turbine_plant.py) · [Gallery connections](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/turbine_interface.py) · [Comparison](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/check_turbine_plant.py) |
 | Build stages | `turbine`, `turbine-d096` |
 | Review after a change | [Steam generator](#steam-generator), [Steam generator gallery](#steam-generator-gallery), [Coolant pumps](#coolant-pump), [Site and services buildings](#site) |
 
@@ -222,12 +223,12 @@ Use turbine-d096 for the current hall, machinery, 59 pipe routes and two mains t
 
 ### Site and services buildings
 
-Relative building locations, shared walls, service rooms and control annex. The site target precedes the gallery updates.
+The site target includes the earlier control annex. The current reactor-site assembly retains the shared process building and stacks. The control annex is absent from D-096 and its location needs review.
 
 | Record | Where to look |
 | --- | --- |
 | Engineering | [Overview](../design/system-overview.md) · [Building interfaces](../design/interfaces.md) |
-| Geometry | [Layout](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/models/wistr_site.py) · [Services](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/compact-services-draft.md) · [Control annex](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/control-annex.md) |
+| Geometry | [Layout](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/models/wistr_site.py) · [Services](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/compact-services-draft.md) · [Control annex](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/control-annex.md) |
 | Build stages | `services`, `compact-services`, `site` |
 | Review after a change | [Reactor building](#reactor-building), [Steam generator gallery](#steam-generator-gallery), [Steam power plant](#power-plant), [Gas services](#gas-services), [Coolant preparation and storage](#coolant-storage), [Fuel conversion](#fuel-conversion), [Fuel refining and recycling](#fuel-recycling) |
 
@@ -235,18 +236,18 @@ Relative building locations, shared walls, service rooms and control annex. The 
 
 ### Integrated plant
 
-Cross-system fit, shared insulation and final D-096 assembly. Inspect scene 11 for the complete installation. The earlier 58-stage build ran from empty outputs, resuming after fixes. Rebuilding the five stages affected by the circulation change in the 54-stage plan matched both geometry fingerprints. Compact and Full retained all 37 scenes, 9,238 objects and 60 installed modules. The pump, gallery and frame reports matched the prior build.
+Cross-system fit, shared insulation and final D-096 assembly. Inspect scene 11 for the complete installation. The earlier 58-stage build ran from empty outputs, resuming after fixes. Rebuilding the six stages starting at reactor-building reproduced both clean-build geometry fingerprints. All 3,196 site objects matched across six collections. Compact and Full retained all 37 scenes, 9,238 objects and 60 installed modules. The pump, insulation, gallery and frame reports matched the prior build.
 
 | Record | Where to look |
 | --- | --- |
 | Engineering | [Design basis](../design/design-basis.md) · [Decisions](../decisions/index.md) · [Reconciliation](../calculations/geometry-reconciliation.md) · [Review log](../collaboration/review-log-v0.1.md) |
-| Geometry | [Build map](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/models/plant_build.py) · [Rebuild guide](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/docs/plant-rebuild.md) · [Geometry fingerprints](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/models/plant-d096-geometry.json) · [Reference check](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/scripts/check_plant_geometry.py) |
+| Geometry | [Build map](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/models/plant_build.py) · [Rebuild guide](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/docs/plant-rebuild.md) · [Geometry fingerprints](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/models/plant-d096-geometry.json) · [Reference check](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/scripts/check_plant_geometry.py) |
 | Build stages | `insulation`, `plant` |
 | Review after a change | Check the integrated views and review package |
 
 ## Maintaining the register
 
-Edit [subsystems.toml](subsystems.toml) and regenerate this page. Each Blender stage appears once under its main responsibility. A stage can build parts of several systems. The [build map](https://github.com/FastSaltSystem/fastSaltModels/blob/3bfd94432ab6f27f54a4921cd900e187ea4664d0/models/plant_build.py) determines actual build order. Review links can run in both directions.
+Edit [subsystems.toml](subsystems.toml) and regenerate this page. Each Blender stage appears once under its main responsibility. A stage can build parts of several systems. The [build map](https://github.com/FastSaltSystem/fastSaltModels/blob/3aa08f78ab71685f2d2066154098c0d3cb098387/models/plant_build.py) determines actual build order. Review links can run in both directions.
 
 Run with Python 3.11 or later from the fastSalt root. The lookup works without Blender or a second checkout. Regeneration and checks use the pinned commit in the sibling fastSaltModels clone.
 
