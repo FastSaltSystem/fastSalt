@@ -26,8 +26,9 @@ def check(data, revision, models):
         raise ValueError("Pin a full fastSaltModels commit ID")
     files = set(git(models, "ls-tree", "-r", "--name-only", revision).splitlines())
     tree = ast.parse(git(models, "show", revision + ":models/plant_build.py"))
-    stages = Counter(n.args[0].value for n in ast.walk(tree) if isinstance(n, ast.Call)
-                     and isinstance(n.func, ast.Name) and n.func.id == "step")
+    calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)
+             and isinstance(n.func, ast.Name) and n.func.id == "step"]
+    stages = Counter(n.args[0].value for n in calls)
     assigned = Counter(stage for item in data.values() for stage in item["stages"])
     if not stages or stages != assigned or any(n != 1 for n in assigned.values()):
         raise ValueError(f"Check build stages. Missing {stages-assigned}, extra {assigned-stages}")
@@ -50,10 +51,25 @@ def check(data, revision, models):
                 if anchor not in {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-")
                                   for h in headings}:
                     raise ValueError(f"{key} missing section {target}")
+    # Read the dependency graph from the same pin as the links, without executing it.
+    dependencies = {}
+    for call in calls:
+        needs = call.args[3] if len(call.args) > 3 else next(
+            (kw.value for kw in call.keywords if kw.arg == "needs"), None)
+        dependencies[call.args[0].value] = ast.literal_eval(needs).split() if needs else []
+    current = set()
+    pending = ["plant"]
+    while pending:
+        name = pending.pop()
+        if name not in current:
+            current.add(name)
+            pending.extend(dependencies[name])
+    earlier = [name for name in dependencies if name not in current]
     print(f"Checked {len(data)-1} subsystems, plant integration and {len(stages)} build stages.")
+    return len(current), earlier
 
 
-def render(data, revision):
+def render(data, revision, count, earlier):
     def related(key):
         return f'[{data[key]["name"]}](#{key})'
 
@@ -89,9 +105,10 @@ def render(data, revision):
         "from fastSaltModels. The [turbine plant](#power-plant) uses the sibling fastSalt sizing file and no Blender inputs.",
         "- **Coolant circulation example.** Run `python3 scripts/rebuild_plant.py circulation --run` "
         "from fastSaltModels to build [all three loops](#coolant) and the pump row without the site or gallery.",
-        "- **Build map.** The pinned revision covers 54 current plant stages and 14 earlier stages. "
-        "The historical targets are `casing`, `inlet`, `exhaust`, `base`, `seats`, `panels`, "
-        "`ten`, `tees`, `upper-tees`, `banks`, `plenum`, `bracing`, `cross-bracing` and `frame`.",
+        "- **Reactor building example.** Run `python3 scripts/rebuild_plant.py reactor-building --run` "
+        "for the [empty building](#reactor-building). Use `reactor-site` to include its contents without the gallery.",
+        f"- **Build map.** The pinned revision covers {count} current plant stages and {len(earlier)} earlier stages. "
+        + "Historical targets include " + ", ".join(f"`{name}`" for name in earlier) + ".",
         "- **Open access issue.** The [gallery check](" + REPO + revision +
         "/docs/sg-gallery-d096.md#scope-of-checks) found clear plug travel but frame interference "
         "on eight of 80 straight tool approaches in the repeated bank. Review the module and support frame together.",
@@ -150,8 +167,16 @@ def local_view(data, revision, models):
         review = " · ".join(map(jump, item["review"])) or "Review the integrated installation"
         stages = " · ".join(f'<code>{s}</code>' for s in item["stages"]) or "Included in site geometry"
         working = ""
-        if key == "coolant":
+        if key in {"coolant", "reactor-building"}:
             candidates = {
+                "Building structure": "outputs/reactor-building/WISTR-reactor-building.blend",
+                "Structure overview": "outputs/reactor-building/structure.png",
+                "Structure guide": "docs/reactor-building.md",
+                "Assembled site": "outputs/reactor-site/WISTR-reactor-site.blend",
+                "Plan": "outputs/reactor-site/plan.png",
+                "Site checks": "outputs/reactor-site/checks.json",
+                "Build guide": "docs/reactor-site.md",
+            } if key == "reactor-building" else {
                 "Standalone model": "outputs/coolant-circulation/WISTR-coolant-circulation.blend",
                 "Plan": "outputs/coolant-circulation/plan.png",
                 "Interface checks": "outputs/coolant-circulation/checks.json",
@@ -159,7 +184,7 @@ def local_view(data, revision, models):
             }
             present = {label: path for label, path in candidates.items() if (models / path).is_file()}
             if present:
-                working = f"<dt>Local circulation</dt><dd>{links(models, present)}</dd>"
+                working = f"<dt>Local files</dt><dd>{links(models, present)}</dd>"
         rows.append(f"""<section id="{key}"><h2>{escape(item["name"])}</h2>
 <p>{escape(item["scope"])}</p>
 <dl><dt>Engineering</dt><dd>{links(HUB, item["hub"])}</dd>
@@ -212,11 +237,11 @@ def main():
             print(f'  {key:26s} {data[key]["name"]}')
         print("Check the integrated plant for changes to shared interfaces or installed geometry.")
         return
-    check(data, revision, args.models)
+    count, earlier = check(data, revision, args.models)
     if args.local:
         local_view(data, revision, args.models.resolve())
         return
-    page = render(data, revision)
+    page = render(data, revision, count, earlier)
     if args.write:
         INDEX.write_text(page)
     elif not INDEX.is_file() or INDEX.read_text() != page:

@@ -1,7 +1,7 @@
 # Physical responsibilities in the paired repositories. Paths are repository-relative.
 # "review" names direct review recipients after a change. These links may be reciprocal.
 # "stages" partitions the Blender build map. Shared geometry is linked in "models".
-model_revision = "3bfd94432ab6f27f54a4921cd900e187ea4664d0"
+model_revision = "3aa08f78ab71685f2d2066154098c0d3cb098387"
 
 [reactor-core]
 name = "Reactor core"
@@ -77,7 +77,7 @@ review = ["coolant", "coolant-storage", "coolant-pump", "steam-generator-gallery
 
 [steam-generator-gallery]
 name = "Steam generator gallery"
-scope = "The gallery-d096 target builds six preferred generators with frames, insulation, piping, fans, plenums and exhaust. The install-gallery stage joins the gallery to the independent turbine, storage and circulation models and the remaining site. The gallery owns the steam and feedwater cross headers. The earlier banks and plenum studies remain available for comparison."
+scope = "The gallery-d096 target builds six preferred generators with frames, insulation, piping, fans, plenums and exhaust. The install-gallery stage joins the gallery to the turbine, storage, circulation and reactor-site models. The gallery owns the steam and feedwater cross headers. The earlier banks and plenum studies remain available for comparison."
 hub = {"Installed review"="calculations/geometry-reconciliation.md#steam-generator-gallery", "Supports"="calculations/steam-generator/modular-generator/Open plenum supports - Hurmet.md", "Insulation"="design/engineering/insulation.toml"}
 models = {"Build instructions"="docs/plant-rebuild.md", "Standalone gallery"="scripts/build_sg_gallery_standalone.py", "Frame and panels"="scripts/sg_gallery_frame.py", "Air and enclosure"="scripts/sg_gallery_air.py", "Piping"="scripts/sg_gallery_services.py", "Site interfaces"="scripts/install_sg_gallery.py", "Gallery comparison"="scripts/check_sg_gallery.py", "Installed gallery"="docs/sg-gallery-d096.md", "Final assembly"="scripts/build_sg_gallery_d096.py", "Earlier bracing"="docs/sg-transverse-plenum.md"}
 stages = ["gallery-d096", "install-gallery", "gallery", "air", "fans", "exhaust", "banks", "plenum", "bracing", "cross-bracing", "frame"]
@@ -109,10 +109,10 @@ review = ["fuel-conversion", "fuel-maintenance", "gas-services", "site"]
 
 [reactor-building]
 name = "Reactor building"
-scope = "Structure, crane, catwalk, maintenance clearances and interfaces with adjacent rooms."
+scope = "The reactor-building target builds the empty shell, floor, stair, catwalk, laydown area and north services in one stage. The reactor-site target adds the vessel, well, covers, fixed equipment and air ducts. Scene 05 of the empty building shows the earlier crane for review only."
 hub = {"Interfaces"="design/interfaces.md", "Maintenance envelope"="calculations/geometry-reconciliation.md#removable-vessel-covers"}
-models = {"Installation"="docs/installation.md", "Layout"="models/wistr_installation.py", "Clearances"="scripts/build_support_clearances.py"}
-stages = ["installation", "clearances"]
+models = {"Structure guide"="docs/reactor-building.md", "Building layout"="models/reactor_building_layout.py", "Structure"="scripts/build_reactor_building.py", "Building interfaces"="scripts/building_interface.py", "Structure comparison"="scripts/check_reactor_building.py", "Site guide"="docs/reactor-site.md", "Site assembly"="scripts/build_reactor_site.py", "Site comparison"="scripts/check_reactor_site.py", "Installation"="docs/installation.md", "Layout"="models/wistr_installation.py", "Clearances"="scripts/build_support_clearances.py"}
+stages = ["installation", "clearances", "reactor-building", "reactor-site"]
 review = ["reactor-vessel", "vessel-cooling", "gas-services", "coolant-storage", "steam-generator-gallery", "site"]
 
 [power-plant]
@@ -125,7 +125,7 @@ review = ["steam-generator", "steam-generator-gallery", "coolant-pump", "site"]
 
 [site]
 name = "Site and services buildings"
-scope = "Relative building locations, shared walls, service rooms and control annex. The site target precedes the gallery updates."
+scope = "The site target includes the earlier control annex. The current reactor-site assembly retains the shared process building and stacks. The control annex is absent from D-096 and its location needs review."
 hub = {"Overview"="design/system-overview.md", "Building interfaces"="design/interfaces.md"}
 models = {"Layout"="models/wistr_site.py", "Services"="docs/compact-services-draft.md", "Control annex"="docs/control-annex.md"}
 stages = ["services", "compact-services", "site"]
@@ -133,7 +133,7 @@ review = ["reactor-building", "steam-generator-gallery", "power-plant", "gas-ser
 
 [plant]
 name = "Integrated plant"
-scope = "Cross-system fit, shared insulation and final D-096 assembly. Inspect scene 11 for the complete installation. The earlier 58-stage build ran from empty outputs, resuming after fixes. Rebuilding the five stages affected by the circulation change in the 54-stage plan matched both geometry fingerprints. Compact and Full retained all 37 scenes, 9,238 objects and 60 installed modules. The pump, gallery and frame reports matched the prior build."
+scope = "Cross-system fit, shared insulation and final D-096 assembly. Inspect scene 11 for the complete installation. The earlier 58-stage build ran from empty outputs, resuming after fixes. Rebuilding the six stages starting at reactor-building reproduced both clean-build geometry fingerprints. All 3,196 site objects matched across six collections. Compact and Full retained all 37 scenes, 9,238 objects and 60 installed modules. The pump, insulation, gallery and frame reports matched the prior build."
 hub = {"Design basis"="design/design-basis.md", "Decisions"="decisions/index.md", "Reconciliation"="calculations/geometry-reconciliation.md", "Review log"="collaboration/review-log-v0.1.md"}
 models = {"Build map"="models/plant_build.py", "Rebuild guide"="docs/plant-rebuild.md", "Geometry fingerprints"="models/plant-d096-geometry.json", "Reference check"="scripts/check_plant_geometry.py"}
 stages = ["insulation", "plant"]
