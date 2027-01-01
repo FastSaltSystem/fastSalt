@@ -1,0 +1,59 @@
+# What changes when a steam generator changes?
+
+[Worked example](steam-generator-impact.md) · [Subsystem register](README.md) · [Rules](dependencies.toml)
+
+Run these commands from fastSalt with Python 3.11 or later and fastSaltModels alongside it. The tracker reads files and Git history. It needs neither Blender nor a calculation environment.
+
+## Start with the local report
+
+```sh
+python3 systems/register.py --local
+```
+
+Open `systems/outputs/impact.html`. Choose a worked example or **Working changes**. Expand the build order for each stage and its trigger. Follow the engineering records in order. Rerun the command to refresh the snapshot after editing either checkout.
+
+| Example | Input | First Blender stage | Engineering question |
+| --- | --- | --- | --- |
+| `steam-generator` | Tube dimensions | `tube-layout` | Which saved profiles, sizing, inventory and pressure results need another look? |
+| `access` | Secondary inspection ports | `module` | Can the tools still reach the ports past the support frame? |
+| `inventory` | Revised inventory results | `coolant-storage` | Does the storage allowance still hold, and do the studies using that inventory agree? |
+
+The [model build map](README.md#maintaining-the-register) gives the actual order. For a change confined to tube dimensions, 14 of 29 stages need rebuilding. The pump **installation** stage reruns to reconnect the gallery. The standalone pump model stays unchanged. Check the effect on pump duty separately.
+
+The inventory is a useful example of the engineering handoff. Changing Blender geometry does not rewrite the stored profiles or routes. Check them first, then rerun the inventory study. If you adopt new inventory results, run the tracker again. The new results trigger the storage build. Shared pressure inputs also carry source hashes that require review before adopting new values.
+
+## Check actual edits or a proposed change
+
+```sh
+python3 systems/register.py impact changes
+python3 systems/register.py impact steam-generator
+python3 systems/register.py impact --file models:scripts/build_sg_secondary_access.py
+python3 systems/register.py impact --file models:scripts/sg_dimensions.py --file hub:calculations/reactor/coolant-inventory-results.json --json
+```
+
+`changes` compares fastSalt against its HEAD and fastSaltModels against the register pin. This includes staged, unstaged and untracked, nonignored files. To check a branch including its commits, supply `--hub-base origin/main` and/or `--models-base origin/main` as appropriate. These options change the comparison only. The dependency graph always comes from the model pin. Use `--models /path/to/fastSaltModels` for a different checkout.
+
+For a proposal, prefix each repository-relative path with `models:` for fastSaltModels or `hub:` for fastSalt. Use repeated `--file` arguments for a combined plan. Include all applicable inputs when editing several aspects together. `--json` returns the ordered build and engineering tasks for other tools.
+
+## Interpret the results
+
+* **Rebuild** follows the current plant's stage dependencies. The report excludes historical targets. For one starting stage, preview the runner's `--from` command and check that the reused inputs are current. Multiple independent branches require checking the full build or coordinating the branches.
+* **Check inputs** identifies saved dimensions and measurements that need comparison with the new model.
+* **Recalculate** identifies studies to rerun if the edit changes their assumptions. **Review** identifies decisions, drawings, reports and interfaces that need judgment. Review source revisions before publishing. In particular, the earlier counterflow studies and installed gallery use different crossover counts.
+* **No rule** or **only build dependencies** means the tracker cannot establish the full effect. Check those files manually. If a registered input is removed, validation can stop with a missing-source error. Update the reference and its rules together.
+
+Coverage is file based. A comment can trigger a review. A port edit that also changes fluid volume requires checking the inventory even if the access example omits it. The tool does not assess numerical changes, certify current results, rewrite drawings or execute the proposed work. The existing `affected SUBSYSTEM` command still lists direct neighboring systems without a model checkout.
+
+## Extend the rules
+
+1. Assign stages to subsystems in [subsystems.toml](subsystems.toml). Every current stage builder is identified from the pinned Python build map. Add shared helpers and cross-repository files under `[build]` in [dependencies.toml](dependencies.toml) at their first affected stages.
+2. Add a work record with an owner, action, title, linked record and reason. Use `stages` for direct geometry edits, `inputs` for individual source files and `after` for upstream engineering actions. The linked script of each recalculation is itself a trigger. Review links between subsystems can be reciprocal. Work dependencies must be acyclic.
+3. Add examples and tests for both expected and unexpected effects. Refresh the generated guide and example, then run the checks.
+
+```sh
+python3 systems/register.py --write
+python3 systems/register.py --check
+python3 -B -m unittest discover -s systems
+```
+
+The planner comparison test runs the model checkout's Python build planner without Blender when the checkout is at the pinned commit. The normal register commands parse the pinned build map without importing or executing it.

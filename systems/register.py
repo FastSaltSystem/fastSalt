@@ -1,12 +1,18 @@
 """Generate the subsystem guide, check its sources or list related systems."""
 import argparse
 import ast
+import json
 from collections import Counter
 from pathlib import Path
 import re
 import subprocess
 import tomllib
 from urllib.parse import quote
+
+if __package__:
+    from . import impact
+else:
+    import impact
 
 HERE = Path(__file__).resolve().parent
 HUB = HERE.parent
@@ -28,7 +34,20 @@ def check(data, revision, models):
     tree = ast.parse(git(models, "show", revision + ":models/plant_build.py"))
     calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)
              and isinstance(n.func, ast.Name) and n.func.id == "step"]
-    stages = Counter(n.args[0].value for n in calls)
+    dependencies = {}
+    builders = {}
+    for call in calls:
+        stage, script = (ast.literal_eval(arg) for arg in call.args[:2])
+        if stage in dependencies:
+            raise ValueError(f"Duplicate model stage {stage}")
+        needs = call.args[3] if len(call.args) > 3 else next(
+            (kw.value for kw in call.keywords if kw.arg == "needs"), None)
+        dependencies[stage] = ast.literal_eval(needs).split() if needs else []
+        builders[stage] = f"scripts/{script}.py"
+        if builders[stage] not in files:
+            raise ValueError(f"Missing builder for {stage}")
+    impact.ordered(dependencies, dependencies)
+    stages = Counter(dependencies.keys())
     assigned = Counter(stage for item in data.values() for stage in item["stages"])
     if not stages or stages != assigned or any(n != 1 for n in assigned.values()):
         raise ValueError(f"Check build stages. Missing {stages-assigned}, extra {assigned-stages}")
@@ -51,22 +70,11 @@ def check(data, revision, models):
                 if anchor not in {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-")
                                   for h in headings}:
                     raise ValueError(f"{key} missing section {target}")
-    # Read the dependency graph from the same pin as the links, without executing it.
-    dependencies = {}
-    for call in calls:
-        needs = call.args[3] if len(call.args) > 3 else next(
-            (kw.value for kw in call.keywords if kw.arg == "needs"), None)
-        dependencies[call.args[0].value] = ast.literal_eval(needs).split() if needs else []
-    current = set()
-    pending = ["plant"]
-    while pending:
-        name = pending.pop()
-        if name not in current:
-            current.add(name)
-            pending.extend(dependencies[name])
+    current = impact.ordered(dependencies, ["plant"])
+    rules = tomllib.loads((HERE / "dependencies.toml").read_text())
+    impact.validate(rules, data, current, files, HUB)
     earlier = [name for name in dependencies if name not in current]
-    print(f"Checked {len(data)-1} subsystems, plant integration and {len(stages)} build stages.")
-    return len(current), earlier
+    return current, earlier, dependencies, builders, rules
 
 
 def render(data, revision, count, earlier):
@@ -96,6 +104,8 @@ def render(data, revision, count, earlier):
         " · ".join([related(k) for k in data][11:]), "",
         "## Where to start",
         "",
+        "- **Change tracking.** [Tube dimension example](steam-generator-impact.md) · [Run the tracker](tracking.md). "
+        "Compare an edit with the pinned model and follow the affected calculations, P&ID and interfaces.",
         "- **Steam generator example.** Build `module` for the five-section unit, `bank` for a ten-module "
         "generator or `gallery-d096` for the six-generator gallery. All three build without the site. "
         "The `install-gallery` stage connects the gallery to the site. The `plant` stage checks the installed banks.",
@@ -107,6 +117,8 @@ def render(data, revision, count, earlier):
         "from fastSaltModels to build [all three loops](#coolant) and the pump row without the site or gallery.",
         "- **Reactor building example.** Run `python3 scripts/rebuild_plant.py reactor-building --run` "
         "for the [empty building](#reactor-building). Use `reactor-site` to include its contents without the gallery.",
+        "- **Site buildings example.** Run `python3 scripts/rebuild_plant.py site-buildings --run` for the "
+        "[service rooms and stacks](#site). Scene 02 exposes the partition and scene 03 shows the shared wall in plan.",
         "- **Core example.** Run `python3 scripts/rebuild_plant.py reactor-core --run` to build the "
         "[six seated sectors](#reactor-core). Scene 05 shows the coolant passages and scene 07 shows the frames installed in D-096.",
         "- **Vessel example.** Run `python3 scripts/rebuild_plant.py vessel-well --run` to build the "
@@ -151,10 +163,11 @@ def render(data, revision, count, earlier):
         "Run with Python 3.11 or later from the fastSalt root. The lookup works without Blender "
         "or a second checkout. Regeneration and checks use the pinned commit in the sibling fastSaltModels clone.",
         "", "```sh", "python3 systems/register.py affected steam-generator",
+        "python3 systems/register.py impact steam-generator", "python3 systems/register.py impact changes",
         "python3 systems/register.py --local", "python3 systems/register.py --write", "python3 systems/register.py --check", "```", "",
-        "Use `--local` to create `systems/outputs/index.html` with links into both local working trees.", "",
+        "Use `--local` to refresh the local register and the change report in `systems/outputs/impact.html` for both working trees.", "",
         "When adopting a new model revision, update `model_revision` and review the affected entries. "
-        "The check verifies paths, stage ownership, review references and this generated page. "
+        "The check verifies paths, stage ownership, review references, [dependency rules](dependencies.toml) and both generated pages. "
         "Engineering applicability and completeness of review links require human review.",
         "",
     ])
@@ -181,8 +194,21 @@ def local_view(data, revision, models):
         review = " · ".join(map(jump, item["review"])) or "Review the integrated installation"
         stages = " · ".join(f'<code>{s}</code>' for s in item["stages"]) or "Included in site geometry"
         working = ""
-        if key in {"reactor-core", "gas-services", "coolant", "reactor-building", "reactor-vessel", "absorber", "fuel-maintenance", "vessel-cooling"}:
+        if key in {"steam-generator", "steam-generator-gallery", "site", "reactor-core", "gas-services", "coolant", "reactor-building", "reactor-vessel", "absorber", "fuel-maintenance", "vessel-cooling"}:
             candidates = {
+                "Five-section module": "outputs/sg-secondary-access/WISTR-secondary-access.blend",
+                "Ten-module bank": "outputs/sg-bank-d096/WISTR-bank-D096.blend",
+            } if key == "steam-generator" else {
+                "Standalone gallery": "outputs/sg-gallery-standalone/WISTR-standalone-gallery.blend",
+                "Installed plant": "outputs/sg-gallery-d096/WISTR-gallery-D096.blend",
+            } if key == "steam-generator-gallery" else {
+                "Site buildings": "outputs/site-buildings/WISTR-site-buildings.blend",
+                "Exterior": "outputs/site-buildings/site.png",
+                "Rooms and partition": "outputs/site-buildings/rooms.png",
+                "Plan": "outputs/site-buildings/plan.png",
+                "Receiving doors": "outputs/site-buildings/doors.png",
+                "Building checks": "outputs/site-buildings/checks.json",
+            } if key == "site" else {
                 "Independent core": "outputs/reactor-core/WISTR-reactor-core.blend",
                 "Six sectors": "outputs/reactor-core/sectors.png",
                 "Sector with reflectors": "outputs/reactor-core/sector.png",
@@ -288,6 +314,7 @@ aside{padding:12px 16px;background:#fff1d6;color:#674413;margin-bottom:4px}
 <p>Follow the source files across both local checkouts. Review links identify related systems that may need attention.</p>
 <small>Model reference @REV@ · Links open local working files</small></header>
 <main><nav aria-label="Subsystems">@NAV@</nav><div>
+<p><strong><a href="impact.html">Change report · Working files and steam generator examples →</a></strong></p>
 <aside><strong>Open gallery issue</strong> · Eight of 80 straight tool approaches intersect the end bracing.
 The plugs clear their travel checks. See the <a href="#steam-generator-gallery">gallery</a> and
 <a href="#steam-generator">module</a> together.</aside>@ROWS@</div></main></html>"""
@@ -305,26 +332,73 @@ def main():
     mode.add_argument("--write", action="store_true")
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--local", action="store_true", help="Build a local browser view")
-    parser.add_argument("action", nargs="?", choices=["affected"])
-    parser.add_argument("key", nargs="?", choices=list(data))
+    parser.add_argument("action", nargs="?", choices=["affected", "impact"])
+    parser.add_argument("key", nargs="?", help="Subsystem for affected, or example name / changes for impact")
+    parser.add_argument("--file", action="append", help="Model or hub path, e.g. models:scripts/sg_dimensions.py")
+    parser.add_argument("--hub-base", default="HEAD", help="fastSalt commit for change detection")
+    parser.add_argument("--models-base", default=revision, help="fastSaltModels commit for change detection")
+    parser.add_argument("--json", action="store_true", help="Print a machine-readable impact plan")
     args = parser.parse_args()
-    if args.action:
-        if not args.key or args.check or args.write or args.local:
-            parser.error("Use affected SUBSYSTEM on its own")
+    if args.action and (args.write or args.local or args.check):
+        parser.error("Use affected or impact on its own")
+    if args.action != "impact" and (args.file or args.json):
+        parser.error("--file and --json require impact")
+    if args.action == "affected":
+        if args.key not in data:
+            parser.error("Choose a subsystem from " + ", ".join(data))
         print(f'Direct review after changes to {data[args.key]["name"]}')
         for key in data[args.key]["review"]:
             print(f'  {key:26s} {data[key]["name"]}')
         print("Check the integrated plant for changes to shared interfaces or installed geometry.")
         return
-    count, earlier = check(data, revision, args.models)
+    current, earlier, deps, builders, rules = check(data, revision, args.models)
+
+    def evaluate(files):
+        return impact.plan(files, current, deps, builders, rules)
+
+    def changed_files():
+        return ({"hub:" + f for f in impact.changed(HUB, args.hub_base)}
+                | {"models:" + f for f in impact.changed(args.models, args.models_base)})
+
+    examples = {}
+    for name, example in rules["examples"].items():
+        plan = evaluate(example["files"])
+        if plan["unmapped"]:
+            raise ValueError(f"Unmapped inputs in {name}")
+        examples[name] = (example["title"], plan)
+    if args.action == "impact":
+        if args.file:
+            if args.key or any(not f.startswith(("models:", "hub:")) for f in args.file):
+                parser.error("Use impact --file models:PATH or --file hub:PATH without a scenario")
+            title, plan = "Selected files", evaluate(args.file)
+        elif args.key in (None, "changes"):
+            title, plan = "Working changes", evaluate(changed_files())
+        elif args.key in examples:
+            title, plan = examples[args.key]
+        else:
+            parser.error("Choose changes or " + ", ".join(examples))
+        if args.json:
+            print(json.dumps(dict(title=title, revision=revision, **plan), indent=2))
+        else:
+            print(impact.report(plan, data, revision, title))
+        return
+    print(f"Checked {len(data)-1} subsystems, plant integration, {len(current)} current and "
+          f"{len(earlier)} historical stages and {len(rules['work'])} engineering actions.")
     if args.local:
         local_view(data, revision, args.models.resolve())
+        plans = {**examples, "changes": ("Working changes", evaluate(changed_files()))}
+        impact.browser(HERE / "outputs" / "impact.html", plans, data, revision, args.models.resolve(),
+                       HUB, args.hub_base, args.models_base)
         return
-    page = render(data, revision, count, earlier)
-    if args.write:
-        INDEX.write_text(page)
-    elif not INDEX.is_file() or INDEX.read_text() != page:
-        parser.error("Register is out of date. Regenerate with --write.")
+    title, example = examples["steam-generator"]
+    pages = {INDEX: render(data, revision, len(current), earlier),
+             HERE / "steam-generator-impact.md": "<!-- Generated by register.py from dependencies.toml -->\n"
+             + impact.report(example, data, revision, title)}
+    for page, content in pages.items():
+        if args.write:
+            page.write_text(content)
+        elif not page.is_file() or page.read_text() != content:
+            parser.error(f"{page.name} is out of date. Regenerate with --write.")
 
 
 if __name__ == "__main__":

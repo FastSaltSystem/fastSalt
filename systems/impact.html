@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change report · Fast Salt System</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1100px;background:#fafbf9;color:#183348;font:16px/1.48 system-ui}
+header{padding:24px 4%;background:#122f46;color:white;border-bottom:4px solid #3eb7ab}
+header a{color:#bcefe4;float:right}
+main,footer{padding:18px 4%}
+h1,h2,h3,p{margin:0 0 10px}
+h1{font-size:clamp(25px,4vw,37px)}h2{font-size:25px}h3{margin-top:24px}
+nav,.counts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 20px}
+button{font:inherit;font-size:14px;font-weight:600;border:1px solid #a3c2c1;background:white;color:#005c53;cursor:pointer;padding:9px 12px;border-radius:4px}
+button[aria-pressed=true],button:hover{background:#00675f;color:white}
+a{color:#00675f;text-underline-offset:3px}a:hover{text-decoration:underline}
+.counts{margin:18px 0;gap:0;background:#e3f2f0}
+.counts div{flex:1 0 155px;padding:10px 14px}
+.counts b{font-size:24px;margin-right:5px;color:#075f58}
+article{display:grid;grid-template-columns:195px 1fr;gap:12px;padding:14px 0;border-top:1px solid #c6d5d9}
+article div:first-child,small{font-size:14px;color:#495f6c}strong{color:#143749}
+small{display:block;margin-top:5px}details,.caution{padding:11px 14px;background:#edf1f4;margin:9px 0}
+summary{cursor:pointer;font-weight:650}li{margin-bottom:7px}.files{padding-left:21px}
+.caution{background:#fff0d4;color:#6d4812}
+footer{border-top:1px solid #c6d5d9;font-size:14px}section,code{overflow-wrap:anywhere}
+@media(max-width:620px){article{grid-template-columns:1fr;gap:4px}header a{display:block;float:none}button{flex:1 0 45%}}
+@media print{nav{display:none}article{break-inside:avoid}header,header a{color:black;background:white}}
+</style></head><body>
+<header><a href="index.html">Subsystem register</a><b>FAST SALT SYSTEM &nbsp; / &nbsp; D-096</b>
+<h1>Change report</h1>Model reference @REV@ &nbsp; · &nbsp; @WHEN@</header>
+<main><nav aria-label="Choose an example or local changes">@TABS@</nav>
+@SECTIONS@
+</main>
+<footer>Plans use file paths and the pinned build graph. Check whether the edit changes an engineering assumption before rerunning a study. No calculations or Blender builds run here.</footer>
+<script>
+const buttons = Array.from(document.querySelectorAll('button[data-panel]'))
+function showPanel(name = location.hash.slice(1)){
+  const selected = buttons.find(b => b.dataset.panel === name) || buttons[0]
+  for(const button of buttons){
+    button.setAttribute('aria-pressed', String(button === selected))
+    document.getElementById(button.dataset.panel).hidden = button !== selected
+  }
+}
+for(const button of buttons) button.onclick = () => showPanel(button.dataset.panel)
+window.addEventListener('hashchange', () => showPanel())
+showPanel()
+</script></body></html>

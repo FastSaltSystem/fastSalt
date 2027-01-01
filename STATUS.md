@@ -2,7 +2,9 @@
 
 ## Subsystem register — 1 January 2027
 
-The [register](systems/README.md) maps the engineering sources and model build stages across both repositories. Follow the [steam generator](systems/README.md#steam-generator) and [gallery](systems/README.md#steam-generator-gallery) entries together for D-096. The independent ten-module bank matches D-096 in both installation views. The register covers 28 current plant stages and 49 earlier stages at fastSaltModels `3255d0e`. The `gallery-d096` target builds all six generators independently in ten stages. Its 39 gallery collections agree with D-096 within 0.008 mm. The `install-gallery` stage connects the result to the site. The straight inspection approach remains open at the two end modules.
+The [register](systems/README.md) maps the engineering sources and model build stages across both repositories. Follow the [steam generator](systems/README.md#steam-generator) and [gallery](systems/README.md#steam-generator-gallery) entries together for D-096. The independent ten-module bank matches D-096 in both installation views. The register covers 29 current plant stages and 49 earlier stages at fastSaltModels `4fa23aa`. The `gallery-d096` target builds all six generators independently in ten stages. Its 39 gallery collections agree with D-096 within 0.008 mm. The `install-gallery` stage connects the result to the site. The straight inspection approach remains open at the two end modules.
+
+The [change tracker](systems/tracking.md) reads both Git checkouts. The [tube dimensions example](systems/steam-generator-impact.md) follows 14 build stages and separates input checks, recalculations and reviews. The engineering rules cover the steam generator and selected interfaces. Run `python3 systems/register.py --local` to refresh the browser report.
 
 The [reactor core](systems/README.md#reactor-core) builds independently from Python. All 228 meshes matched the historical reactor study. D-096 includes only the six tubing support frames from this assembly. All 36 frame parts matched, and the 36 service tube ends aligned with the plug axes within 0.002 mm in plan.
 
@@ -12,7 +14,7 @@ The [insulation covers and lifting hardware](systems/README.md#reactor-vessel) b
 
 The [vessel and well](systems/README.md#reactor-vessel) now build in one stage without attached equipment. All 61 fixed structural objects matched D-096. The site checks the baffle crossings and bracket clearances against the installed equipment. Both plant geometry records matched after rebuilding the six affected stages.
 
-The [reactor building](systems/README.md#reactor-building) now builds in one stage without equipment models. All 557 building objects and all 3,196 assembled site objects matched the D-096 clean build. Rebuilding the six affected stages reproduced both plant geometry fingerprints. D-096 omits the earlier control annex and circular crane. The building guide records the duplicate laydown jambs and openings that need review.
+The [reactor building](systems/README.md#reactor-building) and [site and service buildings](systems/README.md#site) now build independently. Their 529 and 28 objects respectively matched D-096. All 3,370 assembled site objects matched. Rebuilding the six stages affected by a service building change reproduced both plant geometry fingerprints. D-096 omits the earlier control annex and circular crane. The building guide records the duplicate laydown jambs and openings that need review.
 
 The [clean rebuild](systems/README.md#plant) at `eafa77a` completed all 58 stages from empty outputs, resuming after fixes. The TK-401 tank-bay stage took 23 seconds. Compact and Full retained the same 37 scenes and both installation reports matched.
 
