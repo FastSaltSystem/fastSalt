@@ -8,7 +8,8 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 data = {}
-for o in bpy.data.scenes['04   Building | gas connections'].objects:
+scene = bpy.data.scenes.get('01 | Seated covers') or bpy.data.scenes['04   Building | gas connections']
+for o in scene.objects:
     if not (o.name.endswith(' | recessed underside') or o.name.endswith('outlet jacket')):
         continue
     bm = bmesh.new()

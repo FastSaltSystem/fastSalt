@@ -107,6 +107,10 @@ def render(data, revision, count, earlier):
         "from fastSaltModels to build [all three loops](#coolant) and the pump row without the site or gallery.",
         "- **Reactor building example.** Run `python3 scripts/rebuild_plant.py reactor-building --run` "
         "for the [empty building](#reactor-building). Use `reactor-site` to include its contents without the gallery.",
+        "- **Vessel example.** Run `python3 scripts/rebuild_plant.py vessel-well --run` to build the "
+        "[vessel and well](#reactor-vessel) independently. Open scene 06 for a cutaway.",
+        "- **Insulation example.** Run `python3 scripts/rebuild_plant.py insulated-covers --run` for the "
+        "[six covers and fixed exhaust jacket](#reactor-vessel). Scene 02 shows the lift and scene 05 shows the underside.",
         f"- **Build map.** The pinned revision covers {count} current plant stages and {len(earlier)} earlier stages. "
         + "Historical targets include " + ", ".join(f"`{name}`" for name in earlier) + ".",
         "- **Open access issue.** The [gallery check](" + REPO + revision +
@@ -167,7 +171,7 @@ def local_view(data, revision, models):
         review = " · ".join(map(jump, item["review"])) or "Review the integrated installation"
         stages = " · ".join(f'<code>{s}</code>' for s in item["stages"]) or "Included in site geometry"
         working = ""
-        if key in {"coolant", "reactor-building"}:
+        if key in {"coolant", "reactor-building", "reactor-vessel"}:
             candidates = {
                 "Building structure": "outputs/reactor-building/WISTR-reactor-building.blend",
                 "Structure overview": "outputs/reactor-building/structure.png",
@@ -177,6 +181,19 @@ def local_view(data, revision, models):
                 "Site checks": "outputs/reactor-site/checks.json",
                 "Build guide": "docs/reactor-site.md",
             } if key == "reactor-building" else {
+                "Vessel and well": "outputs/vessel-well/WISTR-vessel-well.blend",
+                "Section": "outputs/vessel-well/section.png",
+                "Vessel": "outputs/vessel-well/vessel.png",
+                "Well": "outputs/vessel-well/well.png",
+                "Geometry counts": "outputs/vessel-well/checks.json",
+                "Build guide": "docs/vessel-well.md",
+                "Insulation covers": "outputs/insulated-covers/WISTR-removable-covers.blend",
+                "Lift": "outputs/insulated-covers/lift.png",
+                "Fixed outlet": "outputs/insulated-covers/outlet.png",
+                "Pickup": "outputs/insulated-covers/pickup.png",
+                "Underside": "outputs/insulated-covers/underside.png",
+                "Cover checks": "outputs/insulated-covers/fit.json",
+            } if key == "reactor-vessel" else {
                 "Standalone model": "outputs/coolant-circulation/WISTR-coolant-circulation.blend",
                 "Plan": "outputs/coolant-circulation/plan.png",
                 "Interface checks": "outputs/coolant-circulation/checks.json",
