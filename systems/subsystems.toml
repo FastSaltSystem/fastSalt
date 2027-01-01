@@ -1,7 +1,7 @@
 # Physical responsibilities in the paired repositories. Paths are repository-relative.
 # "review" names direct review recipients after a change. These links may be reciprocal.
 # "stages" partitions the Blender build map. Shared geometry is linked in "models".
-model_revision = "00e80b176b8c1d088305754142916445453e5d4f"
+model_revision = "3bfd94432ab6f27f54a4921cd900e187ea4664d0"
 
 [reactor-core]
 name = "Reactor core"
@@ -45,10 +45,10 @@ review = ["reactor-vessel", "fuel-maintenance", "reactor-building"]
 
 [coolant]
 name = "Coolant circuit"
-scope = "Three circulation loops, headers, branches and shared equipment identities. Each loop serves two generators."
+scope = "The circulation target builds three loops and the pump row from source in two stages. Each loop serves two generators. The gallery and circulation builders share collector and branch geometry."
 hub = {"Shared inputs"="design/engineering/coolant-system.toml", "P&ID"="design/pids/coolant-system/README.md", "Pressure"="calculations/reactor/coolant-pressure-check.md"}
-models = {"Assembly"="models/coolant_assembly.py", "Installed routes"="scripts/build_gallery_routes.py", "Branches"="scripts/build_gallery_branches.py"}
-stages = ["coolant-layout", "routes", "branches"]
+models = {"Build guide"="docs/coolant-circulation.md", "Assembly"="scripts/build_coolant_circulation.py", "Routes"="scripts/coolant_routes.py", "Headers and branches"="scripts/coolant_headers.py", "Connections"="scripts/coolant_interface.py", "D-096 comparison"="scripts/check_coolant_circulation.py", "Earlier assembly"="models/coolant_assembly.py", "Earlier routes"="scripts/build_gallery_routes.py", "Earlier branches"="scripts/build_gallery_branches.py"}
+stages = ["circulation", "coolant-layout", "routes", "branches"]
 review = ["reactor-core", "reactor-vessel", "coolant-pump", "coolant-storage", "steam-generator", "steam-generator-gallery", "gas-services"]
 
 [coolant-storage]
@@ -61,9 +61,9 @@ review = ["coolant", "gas-services", "reactor-building", "site"]
 
 [coolant-pump]
 name = "Coolant pumps"
-scope = "Pump, drive, seal and pedestal. The pump can be built alone. Installed pumps depend on the gallery and gas services."
+scope = "Pump, drive, seal and pedestal. The pump target builds a single pump. The circulation target places three pumps on their frames. The pumps stage connects their gas services after gallery installation."
 hub = {"Studies"="calculations/steam-generator/modular-pump/README.md", "Julia example"="calculations/steam-generator/modular-pump/julia-trial/README.md", "Seal P&ID"="design/pids/coolant-system/README.md#coolant-pump-seal-gas"}
-models = {"Pump"="docs/salt-pump.md", "Installation"="docs/gallery-pumps.md"}
+models = {"Pump"="docs/salt-pump.md", "Frames and nozzle fit"="scripts/coolant_pump_fit.py", "Installation"="docs/gallery-pumps.md"}
 stages = ["pump", "pumps"]
 review = ["coolant", "steam-generator-gallery", "gas-services", "power-plant"]
 
@@ -77,7 +77,7 @@ review = ["coolant", "coolant-storage", "coolant-pump", "steam-generator-gallery
 
 [steam-generator-gallery]
 name = "Steam generator gallery"
-scope = "The gallery-d096 target builds six preferred generators with frames, insulation, piping, fans, plenums and exhaust. The install-gallery stage connects the full gallery to the site. The earlier banks and plenum studies remain available for comparison."
+scope = "The gallery-d096 target builds six preferred generators with frames, insulation, piping, fans, plenums and exhaust. The install-gallery stage joins the gallery to the independent turbine, storage and circulation models and the remaining site. The gallery owns the steam and feedwater cross headers. The earlier banks and plenum studies remain available for comparison."
 hub = {"Installed review"="calculations/geometry-reconciliation.md#steam-generator-gallery", "Supports"="calculations/steam-generator/modular-generator/Open plenum supports - Hurmet.md", "Insulation"="design/engineering/insulation.toml"}
 models = {"Build instructions"="docs/plant-rebuild.md", "Standalone gallery"="scripts/build_sg_gallery_standalone.py", "Frame and panels"="scripts/sg_gallery_frame.py", "Air and enclosure"="scripts/sg_gallery_air.py", "Piping"="scripts/sg_gallery_services.py", "Site interfaces"="scripts/install_sg_gallery.py", "Gallery comparison"="scripts/check_sg_gallery.py", "Installed gallery"="docs/sg-gallery-d096.md", "Final assembly"="scripts/build_sg_gallery_d096.py", "Earlier bracing"="docs/sg-transverse-plenum.md"}
 stages = ["gallery-d096", "install-gallery", "gallery", "air", "fans", "exhaust", "banks", "plenum", "bracing", "cross-bracing", "frame"]
@@ -117,10 +117,10 @@ review = ["reactor-vessel", "vessel-cooling", "gas-services", "coolant-storage",
 
 [power-plant]
 name = "Steam power plant"
-scope = "Turbine train, feedwater, steam piping and auxiliary loads. Check the cycle revision before reusing equipment estimates."
-hub = {"Cycle"="calculations/power-cycle/README.md", "Power balance"="calculations/geometry-reconciliation.md#power-and-external-evidence", "Steam piping"="calculations/steam-generator/steam-water-pipe-check.md", "Brayton study"="research/auxiliary-brayton-cooling/README.md"}
-models = {"Equipment"="docs/turbine-equipment.md", "Piping"="docs/turbine-piping.md"}
-stages = ["turbine"]
+scope = "Use turbine-d096 for the current hall, machinery, 59 pipe routes and two mains to the gallery cross headers. The turbine target builds an earlier site. Check the cycle revision before reusing equipment estimates."
+hub = {"Equipment sizing"="calculations/power-cycle/motor-equipment-sizing.json", "Cycle"="calculations/power-cycle/README.md", "Power balance"="calculations/geometry-reconciliation.md#power-and-external-evidence", "Steam piping"="calculations/steam-generator/steam-water-pipe-check.md", "Brayton study"="research/auxiliary-brayton-cooling/README.md"}
+models = {"Equipment"="docs/turbine-equipment.md", "Piping"="docs/turbine-piping.md", "Builder"="scripts/build_turbine_plant.py", "Gallery connections"="scripts/turbine_interface.py", "Comparison"="scripts/check_turbine_plant.py"}
+stages = ["turbine", "turbine-d096"]
 review = ["steam-generator", "steam-generator-gallery", "coolant-pump", "site"]
 
 [site]
@@ -133,7 +133,7 @@ review = ["reactor-building", "steam-generator-gallery", "power-plant", "gas-ser
 
 [plant]
 name = "Integrated plant"
-scope = "Cross-system fit, shared insulation and final D-096 assembly. Inspect scene 11 for the complete installation. The earlier 58-stage build ran from empty outputs, resuming after fixes. Rebuilding the five affected stages of the 52-stage plan matched both geometry fingerprints. Compact and Full retained all 37 scenes, 9,238 objects and 60 installed modules. Both installation reports matched the prior build."
+scope = "Cross-system fit, shared insulation and final D-096 assembly. Inspect scene 11 for the complete installation. The earlier 58-stage build ran from empty outputs, resuming after fixes. Rebuilding the five stages affected by the circulation change in the 54-stage plan matched both geometry fingerprints. Compact and Full retained all 37 scenes, 9,238 objects and 60 installed modules. The pump, gallery and frame reports matched the prior build."
 hub = {"Design basis"="design/design-basis.md", "Decisions"="decisions/index.md", "Reconciliation"="calculations/geometry-reconciliation.md", "Review log"="collaboration/review-log-v0.1.md"}
 models = {"Build map"="models/plant_build.py", "Rebuild guide"="docs/plant-rebuild.md", "Geometry fingerprints"="models/plant-d096-geometry.json", "Reference check"="scripts/check_plant_geometry.py"}
 stages = ["insulation", "plant"]

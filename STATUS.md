@@ -2,11 +2,15 @@
 
 ## Subsystem register — 1 January 2027
 
-The [register](systems/README.md) maps the engineering sources and model build stages across both repositories. Follow the [steam generator](systems/README.md#steam-generator) and [gallery](systems/README.md#steam-generator-gallery) entries together for D-096. The independent ten-module bank matches D-096 in both installation views. The register covers 52 current plant stages and 14 historical stages at fastSaltModels `00e80b1`. The `gallery-d096` target builds all six generators independently in ten stages. Its 39 gallery collections agree with D-096 within 0.008 mm. The `install-gallery` stage connects the result to the site. The straight inspection approach remains open at the two end modules.
+The [register](systems/README.md) maps the engineering sources and model build stages across both repositories. Follow the [steam generator](systems/README.md#steam-generator) and [gallery](systems/README.md#steam-generator-gallery) entries together for D-096. The independent ten-module bank matches D-096 in both installation views. The register covers 54 current plant stages and 14 historical stages at fastSaltModels `3bfd944`. The `gallery-d096` target builds all six generators independently in ten stages. Its 39 gallery collections agree with D-096 within 0.008 mm. The `install-gallery` stage connects the result to the site. The straight inspection approach remains open at the two end modules.
 
 The [clean rebuild](systems/README.md#plant) at `eafa77a` completed all 58 stages from empty outputs, resuming after fixes. The TK-401 tank-bay stage took 23 seconds. Compact and Full retained the same 37 scenes and both installation reports matched.
 
-The [coolant preparation and storage](systems/README.md#coolant-storage) revision builds TK-401, the silo and the attached room in one stage. Run `python3 scripts/rebuild_plant.py coolant-storage --run` in the updated fastSaltModels checkout. The revised plant plan uses 52 stages. Six former gallery stages remain available for historical comparisons. Rebuilding the five affected stages reproduced both clean-build geometry fingerprints.
+The [coolant preparation and storage](systems/README.md#coolant-storage) revision builds TK-401, the silo and the attached room in one stage. Run `python3 scripts/rebuild_plant.py coolant-storage --run` in the updated fastSaltModels checkout. Six former gallery stages remain available for historical comparisons. Rebuilding the five affected stages reproduced both clean-build geometry fingerprints.
+
+The [turbine plant](systems/README.md#power-plant) builds in one stage with `turbine-d096`. All 863 objects and both gallery connections matched D-096. The five affected stages reproduced the Compact and Full plant geometry fingerprints.
+
+The [coolant circulation system](systems/README.md#coolant) builds from empty outputs in two stages with `circulation`. All 99 assembly objects and 725 shared pump parts matched the D-096 clean build. All 42 interface checks passed. Rebuilding the five affected stages reproduced both plant geometry fingerprints.
 
 ## Engineering calculations and reports — 1 January 2027
 
