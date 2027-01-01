@@ -80,9 +80,11 @@ def render(data, revision):
         " · ".join([related(k) for k in data][11:]), "",
         "## Where to start",
         "",
-        "- **Steam generator example.** Build `module` to see D-096 on its own. "
-        "The `ten` study uses the earlier `five` base. The `plant` stage currently installs "
-        "the preferred covers and ports. Moving that choice into the bank builder is the next separation step.",
+        "- **Steam generator example.** Build `module` for the five-section unit, `bank` for a ten-module "
+        "generator or `gallery-d096` for the six-generator gallery. All three build without the site. "
+        "The `install-gallery` stage connects the gallery to the site. The `plant` stage checks the installed banks.",
+        "- **Build map.** The register covers 58 current plant stages and eight earlier studies. "
+        "The historical targets are `ten`, `tees`, `upper-tees`, `banks`, `plenum`, `bracing`, `cross-bracing` and `frame`.",
         "- **Open access issue.** The [gallery check](" + REPO + revision +
         "/docs/sg-gallery-d096.md#scope-of-checks) found clear plug travel but frame interference "
         "on eight of 80 straight tool approaches in the repeated bank. Review the module and support frame together.",

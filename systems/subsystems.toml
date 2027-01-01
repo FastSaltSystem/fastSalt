@@ -1,7 +1,7 @@
 # Physical responsibilities in the paired repositories. Paths are repository-relative.
 # "review" names direct review recipients after a change. These links may be reciprocal.
 # "stages" partitions the Blender build map. Shared geometry is linked in "models".
-model_revision = "af637f869dc005ac4ff2ddc1691710cfdf2725f4"
+model_revision = "d1c0d25d633a254b4ddfd837d3c56cc86f169f8f"
 
 [reactor-core]
 name = "Reactor core"
@@ -69,18 +69,18 @@ review = ["coolant", "steam-generator-gallery", "gas-services", "power-plant"]
 
 [steam-generator]
 name = "Steam generator"
-scope = "Tube bundles, five-section modules, manifolds and ten-module bank. The preferred module builds independently. The bank still starts from the earlier base."
+scope = "Tube bundles, five-section modules, manifolds and ten-module bank. The preferred bank builds independently from ten instances of the D-096 module."
 hub = {"Modular studies"="calculations/steam-generator/modular-generator/README.md", "Upper covers"="calculations/steam-generator/modular-generator/upper-covers/README.md", "Inspection alternatives"="calculations/steam-generator/secondary-access/README.md", "MSU brief"="collaboration/steam-generator-project.md"}
-models = {"Dimensions"="scripts/sg_dimensions.py", "Components"="scripts/sg_components.py", "Headers"="scripts/sg_headers.py", "Current module"="docs/sg-secondary-access.md", "Earlier bank"="docs/sg-ten.md"}
-stages = ["tube-layout", "tube-bends", "top-headers", "bundles", "counterflow", "casing", "inlet", "base", "seats", "panels", "five", "ten", "tees", "upper-tees", "upper", "lower", "module"]
+models = {"Dimensions"="scripts/sg_dimensions.py", "Components"="scripts/sg_components.py", "Headers"="scripts/sg_headers.py", "Current module"="docs/sg-secondary-access.md", "Preferred bank"="docs/sg-bank-d096.md", "Bank comparison"="scripts/check_sg_bank.py", "Earlier frame study"="docs/sg-ten.md"}
+stages = ["tube-layout", "tube-bends", "top-headers", "bundles", "counterflow", "casing", "inlet", "base", "seats", "panels", "five", "ten", "tees", "upper-tees", "upper", "lower", "module", "bank"]
 review = ["coolant", "coolant-storage", "coolant-pump", "steam-generator-gallery", "gas-services", "power-plant"]
 
 [steam-generator-gallery]
 name = "Steam generator gallery"
-scope = "Installed banks, air plenums, fans, exhaust, frames and access. The final plant stage applies the preferred module to all six banks."
+scope = "The gallery-d096 target builds six preferred generators with frames, insulation, piping, fans, plenums and exhaust. The install-gallery stage connects the full gallery to the site. The earlier banks and plenum studies remain available for comparison."
 hub = {"Installed review"="calculations/geometry-reconciliation.md#steam-generator-gallery", "Supports"="calculations/steam-generator/modular-generator/Open plenum supports - Hurmet.md", "Insulation"="design/engineering/insulation.toml"}
-models = {"Installed gallery"="docs/sg-gallery-d096.md", "Bracing"="docs/sg-transverse-plenum.md", "Assembly"="scripts/build_sg_modular_gallery.py"}
-stages = ["gallery", "air", "fans", "exhaust", "banks", "plenum", "bracing", "cross-bracing", "frame"]
+models = {"Build instructions"="docs/plant-rebuild.md", "Standalone gallery"="scripts/build_sg_gallery_standalone.py", "Frame and panels"="scripts/sg_gallery_frame.py", "Air and enclosure"="scripts/sg_gallery_air.py", "Piping"="scripts/sg_gallery_services.py", "Site interfaces"="scripts/install_sg_gallery.py", "Gallery comparison"="scripts/check_sg_gallery.py", "Installed gallery"="docs/sg-gallery-d096.md", "Final assembly"="scripts/build_sg_gallery_d096.py", "Earlier bracing"="docs/sg-transverse-plenum.md"}
+stages = ["gallery-d096", "install-gallery", "gallery", "air", "fans", "exhaust", "banks", "plenum", "bracing", "cross-bracing", "frame"]
 review = ["steam-generator", "coolant", "coolant-pump", "reactor-building", "power-plant", "site"]
 
 [gas-services]
@@ -133,7 +133,7 @@ review = ["reactor-building", "steam-generator-gallery", "power-plant", "gas-ser
 
 [plant]
 name = "Integrated plant"
-scope = "Cross-system fit, shared insulation and final D-096 assembly. Inspect scene 11 for the complete installation. Both export profiles match D-096 using the existing insulated plant. A clean rebuild through the tank bay and later stages remains open."
+scope = "Cross-system fit, shared insulation and final D-096 assembly. Inspect scene 11 for the complete installation. Compact and Full retained all 37 scenes when the gallery was installed using existing site, pump, gas and cover inputs. A clean rebuild through the tank bay and later stages remains open."
 hub = {"Design basis"="design/design-basis.md", "Decisions"="decisions/index.md", "Reconciliation"="calculations/geometry-reconciliation.md", "Review log"="collaboration/review-log-v0.1.md"}
 models = {"Build map"="models/plant_build.py", "Rebuild guide"="docs/plant-rebuild.md", "Reference check"="scripts/check_plant_geometry.py"}
 stages = ["insulation", "plant"]
