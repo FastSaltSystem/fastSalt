@@ -24,6 +24,8 @@ Consequences: Avoid independently editing duplicate Markdown, JSON, and HTML ver
 
 ## D-003 — Prefer Hurmet for official calculation results
 
+> [D-097](#d-097--engineering-calculations-and-reports) supersedes this choice for new engineering studies as of 1 January 2027.
+
 Date: 2026-10-10
 
 Context: The project owner compared Calca, Hurmet, and Pluto using the same generator-sizing worksheet. Hurmet better fits the preferred workflow for developing and communicating estimates, while its Markdown source can be versioned.
@@ -1293,3 +1295,11 @@ The cover needs to move inward and upward during assembly. Leaving the rim clear
 31 December 2026. Select the [five-section module in fastSaltModels c29088c](https://github.com/FastSaltSystem/fastSaltModels/tree/c29088c6657b6c03cd63c235c77a313741c5eabc/baselines/sg-secondary-access-2026-12-31). Retain the welded half shells, solid ends and existing plugged tees on both water and both steam manifolds. Add two downward inspection ports per manifold at ±615 mm from the module midplane. Keep the D-094 and D-095 removable salt covers.
 
 The [access and mass studies](../calculations/steam-generator/secondary-access/README.md) show the maximum horizontal distance to an inspection entry falling from 1,309.9 to 484.1 mm. The added ports increase dry manifold mass by 122 kg per module. Including the drilled sheets, the selected set weighs 9.13 t versus 56.84 t for the removable skirtless alternative. Confirm plugging-tool access, local reinforcement and closure performance before carrying the change into the installed bank. The gallery and v0.1 review remain unchanged.
+
+## D-097 — Engineering calculations and reports
+
+1 January 2027. Adopt Julia with Unitful for new engineering calculations. Publish the results as self-contained Quarto HTML. Add Pluto when varying inputs helps answer an engineering question. Both views call the same tested Julia functions so a change to an equation reaches both. Reviewers can read the report offline with a browser.
+
+This supersedes [D-003](#d-003--prefer-hurmet-for-official-calculation-results) for new work. Retain existing studies in their original formats until a deliberate migration includes a comparison against the original results. Python remains in use for geometry, P&IDs and automation. Preserve specialist solver inputs and results in their native formats.
+
+See the [calculation conventions](../calculations/README.md) and [pump power example](../calculations/steam-generator/modular-pump/julia-trial/README.md). The example uses the existing D-091 pressure losses and checks the power balance. It leaves the design basis unchanged.

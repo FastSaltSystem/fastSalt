@@ -6,31 +6,35 @@ Extract the ZIP and open **index.html** for searchable, static previews. The reg
 
 [Current geometry, calculations and outstanding differences](geometry-reconciliation.md)
 
-**Hurmet Markdown (`.md`) is the preferred official format for Fast Salt System calculation results wherever practical.** This convention is recorded in [D-003](../decisions/index.md#d-003--prefer-hurmet-for-official-calculation-results).
+## New engineering studies
 
-## Working and publishing
+Use **Julia with Unitful** for the calculation and **Quarto** for a self-contained HTML report. Add **Pluto** when interactive comparisons help the reader. [D-097](../decisions/index.md#d-097--engineering-calculations-and-reports) records this choice. The [coolant pump power example](steam-generator/modular-pump/julia-trial/README.md) includes the source, tests, report template, notebook and commands to reproduce them.
 
-Develop estimates in the tool that suits the work: Calca, Hurmet, Python, Julia, or a specialist solver. For a calculation that fits Hurmet, maintain the published worksheet as editable Hurmet Markdown with its inputs, equations, explanations, units, and calculated results together.
+### Write and check the calculation
 
-When converting a working calculation, compare the results with the source and document discrepancies, changed assumptions, and unit conventions. Recalculate in Hurmet before saving a result revision. Preserve the original calculation's provenance without requiring every exploratory version to remain synchronized.
+1. Put the study alongside its subsystem. In its README, state the question, scope, assumptions and review status. Link the applicable design revision, inputs and upstream studies. Record which drawings or downstream calculations depend on the result.
+2. Put the equations in reusable Julia functions. Read shared inputs from their maintained sources. Attach Unitful units as dimensional values enter the calculation, retain full precision and convert to display units at the end. Label gauge and absolute pressure explicitly.
+3. Keep `Project.toml` and `Manifest.toml` with the study or link its shared environment. Record the tested Julia and Quarto versions and exact commands for setup, tests and rendering.
+4. Test dimensions, a reference case and useful limiting cases. Explain tolerances and identify any inputs shared with the reference. Document the limits of the comparison. Record a design decision separately when a result changes the adopted design.
 
-If Hurmet cannot reasonably represent an analysis, keep the actual calculation in its appropriate tool and repository. Publish a readable result summary with links to the source revision, input data, software environment, and checks. A Hurmet summary may reference those results, but should identify externally calculated values explicitly rather than implying that Hurmet reproduced them.
+### Report and explore
 
-## What a published worksheet should contain
+- Generate tables, figures and results from the tested functions. In the Quarto `.qmd` report, explain the method and show source references, assumptions, checks, limitations and review status. Show units on quantities or column headings. Use readable scales such as kPa or MW and generally three significant figures.
+- Use `embed-resources: true` under `format.html`. Use MathML or embed the math renderer. Open the finished HTML offline to check equations, figures and tables. Readers only need a browser.
+- For sensitivity or trade-off studies, start the Pluto notebook at the report's reference case. Identify what stays fixed as inputs change. Keep the engineering equations in the shared Julia source. Static reports stand on their own without a notebook server.
+- Keep routine renders under ignored `outputs/`. Preserve selected review copies with their source revision and checksums following the [publication guidance](../CONTRIBUTING.md#calculations-and-models).
 
-- Purpose, scope, and preliminary or reviewed status.
-- Inputs with units, assumptions, and source references.
-- Equations or a traceable reference to the external calculation.
-- Recalculated results, relevant software/package versions, and instructions for reproduction.
-- Checks, limitations, unresolved questions, and the source revision used for any imported results.
+### Existing studies and specialist tools
 
-The preferred file format does not establish engineering approval or validation.
+Keep existing studies and published snapshots in their original formats. Migrate a study when there is a reason to revisit it. Compare the same inputs and units, record any differences and identify which version to maintain. A new Julia study needs no parallel Hurmet worksheet.
 
-## Markdown and display
+For specialist analyses, retain the solver inputs, version, execution instructions and result provenance. Identify imported results in the report and link the source revision.
+
+## Reading existing Hurmet worksheets
 
 Hurmet files are text and can be versioned in Git. Their prose is Markdown, with Hurmet extensions for calculation cells and saved results. A generic Markdown viewer does not execute those cells or reproduce all of Hurmet's mathematical typesetting. Open the worksheet in Hurmet for editing and recalculation; generate HTML or PDF snapshots when a broadly viewable presentation is needed. Treat snapshots as outputs of the versioned worksheet, not independently edited sources.
 
-## Worksheet display convention
+## Editing existing Hurmet worksheets
 
 Use `format = "h3"` in a Hurmet calculation cell immediately after the title.
 Use the unit-aware `%%` result selector, which shows the expression and result
@@ -77,7 +81,7 @@ The 29 December 2026 studies cover the tube supports, 50-section thermal sizing,
 
 | Worksheet | Role and status | Checks |
 | --- | --- | --- |
-| [Generator sizing — Hurmet](steam-generator/Generator%20sizing%20-%20Hurmet.md) | Preferred published-format worksheet; preliminary source assumptions retained | [Conversion comparison](steam-generator/conversion-check.md) |
+| [Generator sizing — Hurmet](steam-generator/Generator%20sizing%20-%20Hurmet.md) | Original published worksheet with preliminary inputs | [Conversion comparison](steam-generator/conversion-check.md) |
 | [Generator sizing — Pluto](steam-generator/Generator%20sizing%20-%20Pluto.jl) | Comparison experiment; not a parallel official worksheet to maintain | [Experiment notes](steam-generator/Pluto%20-%20getting%20started.md) |
 
 The source Calca file remains in the project owner's original calculation collection. Its location is recorded in the conversion comparison.

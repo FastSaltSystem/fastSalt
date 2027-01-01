@@ -1,5 +1,9 @@
 # Project status and next work
 
+## Engineering calculations and reports — 1 January 2027
+
+[D-097](decisions/index.md#d-097--engineering-calculations-and-reports) adopts Julia with Unitful and Quarto for new engineering studies. The [pump power example](calculations/steam-generator/modular-pump/julia-trial/README.md) shows how an optional Pluto notebook shares the calculation with the report. The existing D-091 results and v0.1 review package remain unchanged.
+
 ## Preferred steam generator module — 31 December 2026
 
 D-096 retains [welded water and steam manifolds](decisions/index.md#d-096--welded-water-and-steam-manifolds) with two additional inspection ports each. The [comparison studies](calculations/steam-generator/secondary-access/README.md) give 9.13 t per module for this hardware including sheets, versus 56.84 t with removable hemispheres. Tool reach and pressure details remain open.

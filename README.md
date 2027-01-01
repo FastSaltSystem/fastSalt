@@ -51,7 +51,9 @@ git clone https://github.com/FastSaltSystem/fastSaltModels.git
 
 ## Formats and contributions
 
-Markdown is the editable source for project prose. Hurmet Markdown is the preferred format for calculation results wherever practical; GitHub displays the source but does not evaluate it. P&IDs use TOML definitions and Python builders. The [shared coolant model](design/engineering/README.md) supplies selected identities and inputs to the P&ID and 3D views; it is not yet a general export to university solvers.
+Project prose lives in Markdown. For [new engineering studies](calculations/README.md), use **Julia with Unitful** for calculations and **Quarto** for reports that open offline in a browser. Add **Pluto** for interactive studies like the [coolant pump power example](calculations/steam-generator/modular-pump/julia-trial/README.md). Existing Hurmet worksheets remain available.
+
+P&IDs use TOML definitions and Python builders. The [shared coolant model](design/engineering/README.md) supplies selected identities and inputs to the P&ID and 3D views. Export to university solvers remains separate.
 
 `results/` contains selected, dated documents with provenance. Ordinary generated `outputs/` remain local and ignored. Public readers can browse without an invitation; contributors propose changes on branches through pull requests to protected `main`.
 
