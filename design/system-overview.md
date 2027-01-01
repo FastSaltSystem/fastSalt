@@ -1,5 +1,7 @@
 # System overview
 
+The [subsystem register](../systems/README.md) links each physical system to the working design, studies, model sources and related systems to review after a change.
+
 ## Purpose and scope
 
 The Fast Salt System investigates using constituents recovered from spent nuclear fuel as salt fuel for WISTR. Its scope includes SNF conversion, fuel refining and reuse, the reactor, heat transport, steam generation, electricity generation, and associated material handling.

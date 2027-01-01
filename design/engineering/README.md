@@ -47,7 +47,7 @@ The implemented schema uses explicit tables. It does not evaluate expressions in
 
 ## Calculation adoption and change review
 
-Hurmet remains the calculation authoring and publication tool. The shared model contains selected, explicitly adopted values; it does not parse saved Hurmet math or execute calculations. The adapter only converts units and repeats the existing pump arithmetic. In particular, the pressure-screening assumption is not promoted to a system design pressure, and the 17 m visual SG casing does not revise the worksheet's tube length or pressure drop.
+The existing coolant worksheets use Hurmet. [D-097](../../calculations/README.md#new-engineering-studies) sets the workflow for new studies. The [subsystem register](../../systems/README.md#coolant) links the circuit to its related equipment. The shared model contains selected, explicitly adopted values; it does not parse saved Hurmet math or execute calculations. The adapter only converts units and repeats the existing pump arithmetic. In particular, the pressure-screening assumption is not promoted to a system design pressure, and the 17 m visual SG casing does not revise the worksheet's tube length or pressure drop.
 
 Each source entry pins the worksheet's SHA-256 hash. If a worksheet changes, builds stop with a review message. Recalculate and review the worksheet, update the adopted values and their locators/status as appropriate, then update the source hash deliberately. Even a prose-only change requires acknowledgement; the hash detects a revision, not the significance of that revision. Hash agreement establishes traceability, not numerical or engineering qualification. Do not automatically refresh hashes to suppress an error.
 

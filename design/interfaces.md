@@ -1,5 +1,7 @@
 # Component and analysis interfaces
 
+Use the [subsystem register](../systems/README.md) to find the relevant engineering and model sources before changing an interface.
+
 **D-088 · Gallery storage.** The [six-generator balance](../calculations/reactor/coolant-inventory-check.md) supersedes the compact inventory and tank sizes below. TK-401 is 11.5 m in diameter and 16 m high with 1,227.9 m³ of working capacity.
 
 Interface definitions are initial coordination records. No cross-solver exporter or coupled simulation is implemented here.
