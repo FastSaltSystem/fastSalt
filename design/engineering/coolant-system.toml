@@ -5,7 +5,7 @@ schema_version = 3
 id = "CS"
 name = "WISTR main coolant circulation"
 active_case = "normal"
-status = "D-091. Three circuits serving six modular counterflow generators."
+status = "D-103. Three circuits serving six modular counterflow generators."
 scope = "SG-101 through SG-103 identify circuit pairs. Each expands into units A and B between two headers. Storage/transfer, instruments and valves remain in the P&ID source."
 
 [sources.motor_envelope]
@@ -104,7 +104,7 @@ status = "adopted_preliminary"
 locator = "TopPressure at the generator crossovers"
 
 [cases.normal.reactor_bottom_pressure]
-value = 490948.393850626
+value = 490388.71147942747
 unit = "Pa_g"
 source = "pressure"
 status = "adopted_preliminary"
@@ -260,15 +260,20 @@ path = "calculations/steam-generator/Modular coolant pumps - Hurmet.md"
 sha256 = "cb0b5f1d8dc0e86561f739e6fd753c23ac6f28b7429ab773d3e5fa4ed954c8eb"
 role = "D-091 modular gallery only. Normal operation, 30 December 2026."
 
+[sources.tee_reference]
+path = "calculations/reactor/coolant-pressure-tee-reference.json"
+sha256 = "9b9f148ee3c83aab805220be45cd0d75b7821056e55a25eb4833eea1f655d557"
+role = "D-091 reference for installed passage corrections and historical run-down."
+
 [sources.pressure]
 path = "calculations/reactor/Normal coolant pressure profile - Hurmet.md"
-sha256 = "77cf8de28fd37a1c561eb920ba16aca01562091360bbd6731e462ed7c14f7c86"
-role = "D-091 modular gallery only. Normal operation, 30 December 2026."
+sha256 = "7a36b2d4ba880166120fd05274302e11a55a7358612952d004e1e9550f5b4103"
+role = "D-103 full chamber area and curved elbows. Nominal operation, 1 January 2027."
 
 [sources.gallery_results]
 path = "calculations/reactor/coolant-pressure-results.json"
-sha256 = "a7bc74f517b2c3eacb73835990d0d93ec903de64af4e7258a3d50bc713d275bb"
-role = "D-091 modular gallery only. Normal operation, 30 December 2026."
+sha256 = "5de97b441403e6cd4b26bd80938b4554f8990ab3e753b14cc309ef390960747f"
+role = "D-103 full chamber area and curved elbows. Nominal operation, 1 January 2027."
 
 # Gallery variant. Each existing 500 MW circuit now serves two equal target loads.
 # D-091 nominal loss coefficients and linear density in kg/m³ for T in K.
@@ -293,7 +298,7 @@ spacer_pitch_radius_mm = 512
 stud_mm = 24
 
 [gallery]
-# D-091. Locations above the reactor building floor. Pressure values are gauge.
+# D-103. Locations above the reactor building floor. Pressure values are gauge.
 gravity_m_s2 = 9.80665
 suction_z_m = 4.97
 discharge_z_m = 5.87
@@ -308,24 +313,24 @@ pair = "A"
 units = ["SG-101A", "SG-101B"]
 hot_header = "H-101"
 cold_header = "H-201"
-pump_rise_Pa = 214663.40848685705
-suction_pressure_bar_g = 2.2345306305872628
-discharge_pressure_bar_g = 4.234984780192583
+pump_rise_Pa = 209775.32850829384
+suction_pressure_bar_g = 2.2778146066609097
+discharge_pressure_bar_g = 4.229387956480598
 
 [gallery.circuits."102"]
 pair = "B"
 units = ["SG-102A", "SG-102B"]
 hot_header = "H-102"
 cold_header = "H-202"
-pump_rise_Pa = 213750.6290547188
-suction_pressure_bar_g = 2.2350767189725884
-discharge_pressure_bar_g = 4.226403074256527
+pump_rise_Pa = 208862.54907615558
+suction_pressure_bar_g = 2.2783606950462354
+discharge_pressure_bar_g = 4.220806250544541
 
 [gallery.circuits."103"]
 pair = "C"
 units = ["SG-103A", "SG-103B"]
 hot_header = "H-103"
 cold_header = "H-203"
-pump_rise_Pa = 214674.23891026125
-suction_pressure_bar_g = 2.233458423670438
-discharge_pressure_bar_g = 4.234020877509801
+pump_rise_Pa = 209786.15893169804
+suction_pressure_bar_g = 2.276742399744085
+discharge_pressure_bar_g = 4.2284240537978155

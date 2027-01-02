@@ -12,7 +12,13 @@ rows(f,list) = join(map(f,list),"\n")
 comparison(list) = rows(list) do (label,before,after,n)
     row(label,fmt(before,n),fmt(after,n),fmt(after-before,n))
 end
+storage = Installed.record("coolant-storage")
+tank = storage["equipment"]["TK-401"]
+cap = storage["capacity_screen"]
 fields = Dict(
+    "diameter"=>string(tank["bare_diameter_m"]), "height"=>string(tank["bare_height_m"]),
+    "freeboard"=>fmt(100*cap["freeboard_fraction"],0), "heel"=>fmt(100*cap["heel_fraction"],0),
+    "reserve"=>fmt(100*cap["inventory_uncertainty_fraction"],0),
     "volume"=>comparison([
         ("Tubes through both sheets",p.tubes,p.tubes,3),
         ("Stepped headers",p.headers,p.headers,3),

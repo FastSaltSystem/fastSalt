@@ -7,14 +7,14 @@ export readstudy, solve, compare, cases, shown, val, mw, kw, kpa, metres, pct
 const cases = ("Half", "Nominal", "Double")
 const root = normpath(joinpath(@__DIR__, "../../../.."))
 
-"""Read only the D-091 shared definition and its pinned pressure balance."""
-function readstudy()
+"""Read the adopted balance or the original tee baseline for the passage study."""
+function readstudy(; tee=false)
     doc = TOML.parsefile(joinpath(root, "design/engineering/coolant-system.toml"))
-    src = doc["sources"]["gallery_results"]
+    src = doc["sources"][tee ? "tee_reference" : "gallery_results"]
     raw = read(joinpath(root, src["path"]))
     bytes2hex(sha256(raw)) == src["sha256"] || error("Pressure file differs from the shared design record")
     ref = JSON3.read(raw)
-    ref.revision == "D-091" || error("Review new pressure model before using this trial")
+    ref.revision == (tee ? "D-091" : "D-103") || error("Review new pressure model before using this trial")
     normal = doc["cases"]["normal"]
     function param(k, unit)
         normal[k]["unit"] == unit || error("Unexpected units for $k")
@@ -78,7 +78,7 @@ function compare(s)
             check(p.head, t.head_m*u"m")
             check(p.shaft, t.shaft_kW*u"kW")
             check(p.electric, t.electrical_kW*u"kW")
-            case == "Nominal" && check(p.rise,c["pump_rise_Pa"]*u"Pa")
+            case == "Nominal" && s.ref.revision == "D-103" && check(p.rise,c["pump_rise_Pa"]*u"Pa")
         end
     end
     (; count=length(errors), worst=maximum(errors))

@@ -26,7 +26,7 @@ R = SG.parent / 'reactor'
 load = lambda p: json.loads(p.read_text())
 inventory = load(R / 'coolant-inventory-results.json')
 routes = load(SG / 'modular-pump/routes.json')
-nozzles = load(R / 'coolant-pressure-results.json')['nozzle_length_m']
+nozzles = load(R / 'coolant-pressure-tee-reference.json')['nozzle_length_m']
 pi = math.pi
 basis = tomllib.loads((SG.parents[1]/'design/engineering/insulation.toml').read_text())
 sg_ins = basis['generator']
@@ -144,7 +144,7 @@ def circulation():
     return cases
 
 
-def supports(panel):
+def supports(panel, *, flooded_kg=None, upper_kg=None):
     # Keep the original gravity study and its regression outputs intact.
     beam=WORK/'gravity'
     beam.mkdir(exist_ok=True)
@@ -163,6 +163,9 @@ def supports(panel):
     extra=panel['ends_m2']*(sg_ins['end_wool_mm']-sg_ins['side_wool_mm'])/1000
     increment=extra*sg_ins['wool_density_kg_m3']*study['allowance']
     load=parts['gross']-parts['dampers']*study['allowance']+increment
+    if flooded_kg is not None:
+        assert flooded_kg > 0 and upper_kg is not None and upper_kg > 0
+        load = flooded_kg
     results={'end_increment_kg':increment,'flooded_kg':load,'removed_damper_kg':parts['dampers']*study['allowance']}
     for name,width,web,share in [('center',.382,GEN.frame.center_web_mm/1000,.60),('steam',.260,side_web,.416),('feed',.260,side_web,.384)]:
         def run(n):
@@ -175,7 +178,7 @@ def supports(panel):
                            shear_kN=v['V']/1000, shear_limit_kN=study['capacity'](width,web)['Vallow']/1000,
                            peak_reaction_kN=v['R']/1000)
     from bundle_check import bundle
-    return results,bundle(study,inventory['hurmet_checks'])
+    return results,bundle(study,inventory['hurmet_checks'], installed_upper=upper_kg)
 
 
 def panels():

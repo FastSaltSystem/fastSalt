@@ -1,4 +1,4 @@
-"""Compare a full reactor-site build with the six site collections in a D-096 plant."""
+"""Compare a full reactor-site build with the installed site collections in a D-096 plant."""
 import argparse
 from pathlib import Path
 import sys
@@ -12,6 +12,8 @@ from storage_installation import SITE
 # Station service cutters belong to the pump gas installation, not the site.
 SHELL_OPENINGS = {('Lower drum', 'Clean supply sleeve'), ('Lower drum', 'Leakage sleeve')}
 ROOM_OPENINGS = {('site.combined_process.roof.001', 'Return entry'),
+                 ('site.combined_process.north_00.001', 'N-601 opening'),
+                 ('site.combined_process.north_10.001', 'N-602 opening'),
                  ('site.combined_process.north_10.001', 'G-403 entry')}
 OPENINGS = SHELL_OPENINGS | ROOM_OPENINGS
 

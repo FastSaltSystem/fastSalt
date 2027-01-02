@@ -144,15 +144,17 @@ def access_frame(b):
 
 
 sc = win.scene
-react, cut, air, stair, rxshell = groups = [group(name) for name in STRUCTURE]
+react, cut, air, stair, rxshell, lifting = groups = [group(name) for name in STRUCTURE]
 for c in groups:
     sc.collection.children.link(c)
 builder = SiteBuilder()
 palette(builder)
 parts = access_frame(builder)
-crane(builder,layout)
-review = builder.collection('Crane')
-review.name = 'Review only | Earlier circular crane'
+crane(builder, layout, runway_inset=layout.RUNWAY_INSET)
+for ob in builder.collection('Crane').objects:
+    lifting.objects.link(ob)
+    if ob.type == 'MESH':
+        ob.data.name = ob.name
 p = layout.BUILDING
 top = p['total_height']-p['lower_level_depth']-p['dome_rise']
 shell = builder.assembly('building.shell','Formwork')
@@ -163,7 +165,7 @@ for angle in (0,pi):
     ob.matrix_world = Matrix.Rotation(angle,4,'Z')
     rxshell.objects.link(ob)
 for c in list(sc.collection.children):
-    if c not in groups and c != review:
+    if c not in groups:
         sc.collection.children.unlink(c)
 D.orphans_purge(do_recursive=True)
 assign_access_ids(parts)
@@ -247,12 +249,22 @@ for o in list(drum.objects):
         bpy.data.objects.remove(o,do_unlink=True)
 
 counts = {g.name: len(g.objects) for g in groups}
-report = dict(collections=counts,objects=sum(counts.values()),crane_review_only=len(review.objects),
-              scope="D-096 structure and access. Earlier crane excluded from installation.")
+# Bound the parked crane by its outermost corners, allowing for the flat
+# facets of the 280-segment concrete drum. A full rotation preserves radius.
+bpy.context.view_layer.update()
+assert len(lifting.objects) == 17
+outermost = max(math.hypot(point.x, point.y) for ob in lifting.objects if ob.type == 'MESH'
+                for point in (ob.matrix_world @ v.co for v in ob.data.vertices))
+gap = inner*math.cos(pi/280) - outermost
+assert gap > 0, f'Crane overlaps the concrete wall by {-gap:.3f} m'
+report = dict(collections=counts, objects=sum(counts.values()),
+              runway_radius_m=outer-layout.RUNWAY_INSET, runway_z_m=layout.CRANE['runway_height'],
+              crane_wall_clearance_lower_bound_m=gap,
+              scope="Building and parked crane geometry. Lifting capacity and transfer paths unverified.")
 print('STRUCTURE',report,flush=True)
 (out/'checks.json').write_text(json.dumps(report,indent=2)+'\n')
 shots = []
-inside = [react,cut,stair,air]
+inside = [react,cut,stair,air,lifting]
 fitted_view(shots, '01 | Building structure','structure',inside,(-.8,-1,1.1),1600)
 fitted_view(shots, '02 | Plan','plan',inside,(0,0,1),1920)
 fitted_view(shots, '03 | Exterior','exterior',[rxshell,react,stair,air],(-.40,-1,.53),1570)
@@ -260,7 +272,7 @@ fitted_view(shots, '04 | Catwalk and access','access',[react,stair],(.83,-1,.91)
 cam = shots[-1][0].camera
 cam.location = Vector((3,0,-4)) + Vector((.83,-1,.91)).normalized()*145
 cam.data.ortho_scale = 35
-fitted_view(shots, '05 | Earlier crane (review only)','crane',[react,stair,cut,review],(.4,-1,.8),1600)
+fitted_view(shots, '05 | Circular crane','crane',[react,stair,cut,lifting],(.4,-1,.8),1600)
 win.scene = shots[0][0]
 D.scenes.remove(sc)
 D.orphans_purge(do_recursive=True)

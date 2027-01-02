@@ -6,29 +6,31 @@
 [[item]]
 id = "INC-001"
 title = "TK-401 storage allowance"
-status = "Decision"
+status = "Closed"
 systems = ["coolant-storage", "steam-generator", "coolant"]
-finding = "The 1,122.47 m³ hot charge fits. With 10% allowance the target is 1,234.72 m³ against 1,227.89 m³ working capacity. The 6.83 m³ shortfall replaces the earlier 11.56 m³ surplus for geometry comparisons. The tank section still depicts the D-092 case."
-next = "Confirm the fill inventory and displacements. Obtain the owner’s decision on capacity or allowance. Close when the adopted balance, tank section, silo fit and P&ID agree with that decision."
-sources = ["calculations/steam-generator/installed-hydraulics/README.md", "design/engineering/coolant-storage.toml", "geometry/docs/coolant-storage-fit.md"]
+finding = "With the earlier 11.5 m tank, the installed D-096 charge left a 6.83 m³ shortfall against the target with 10% allowance. The former tee inventory showed an 11.56 m³ surplus."
+next = "D-102 adopts 12 m bare diameter at 16 m height. Working capacity is 1,337.47 m³ against a 1,234.72 m³ target, leaving 102.75 m³. The Blender section uses the installed inventory. Both plant exports match the storage assembly and P&ID Sheet 2 uses the same tank record. INC-023 covers local access."
+sources = ["calculations/steam-generator/installed-hydraulics/README.md", "design/engineering/coolant-storage.toml", "geometry/docs/coolant-storage-fit.md", "design/pids/coolant-system/README.md", "decisions/index.md#d-102--tk-401-storage-diameter"]
+closed = 2027-01-01
+evidence = "calculations/steam-generator/installed-hydraulics/test.jl"
 
 [[item]]
 id = "INC-002"
-title = "Pump duty and crossover pressure reference"
-status = "Decision"
+title = "Crossover pressure reference and generator losses"
+status = "Verification"
 systems = ["coolant-pump", "coolant", "steam-generator", "power-plant"]
-finding = "D-091 supplies 214.36 kPa mean rise and 3.118 MW to the working P&ID. D-096 raises the crossover axis from 16.896 to 17.016 m above grade. Demand is 3.047 MW with full chamber flow or 3.114 MW with the earlier effective area. The actual liquid reference and local losses remain uncertain."
-next = "Confirm the pressure datum, effective area and loss assumptions. Record which duty the owner adopts. Check the pressure record, pump schedule, P&ID, run-down and station load balance together."
+finding = "D-103 adopts 3.05 MW for three drives at 209.47 kPa mean rise. The pressure profile and P&ID use the full chamber area and 1 bar(g) at the 17.016 m crossover axis. Retaining the earlier effective area gives 3.114 MW."
+next = "Verify the actual liquid level, effective chamber area and local losses. Recheck the pressure profile, pump schedule, P&ID, run-down and station load balance if those inputs change."
 sources = ["calculations/steam-generator/installed-hydraulics/README.md", "design/pids/coolant-system/README.md#normal-pump-duty", "design/engineering/coolant-system.toml"]
 
 [[item]]
 id = "INC-003"
 title = "Generator mass, shipping and support loads"
-status = "Correction"
+status = "Verification"
 systems = ["steam-generator", "steam-generator-gallery"]
-finding = "The 1,023.7 t flooded bank estimate predates the covers, elbows and additional inspection hardware. Salt alone adds 4.49 t per generator at fill. The secondary hardware comparison covers only part of the metal change."
-next = "The partial metal comparison cannot establish total mass. Before revising support loads, recalculate D-096 dry, shipping and flooded masses with consistent boundaries and temperatures. Reconcile module and bank totals and rerun the bundle, girder, post and brace load checks. Preserve the earlier takeoff."
-sources = ["systems/steam-generator-parameters.md#what-needs-attention-first", "calculations/steam-generator/secondary-access/README.md#dry-mass-comparison", "calculations/geometry-reconciliation.md#tube-supports-and-gravity-loads"]
+finding = "The D-096 takeoff gives 67.91 t per framed shipment and 844.33 t dry or 1,034.43 t flooded per generator. The 1.05% flooded increase includes 4.49 t of additional salt. The hot upper assembly rises from 1.58 to 2.00 t. The girder, post and bundle checks use these updated loads."
+next = "Confirm modeled hardware, panel allowances and actual lifting fixtures. The later plenum braces are envelope geometry only. Establish their sections and connections before checking their mass, load paths and stiffness. Confirm hot post contact under INC-015."
+sources = ["calculations/steam-generator/installed-mass/README.md", "systems/steam-generator-parameters.md#what-needs-attention-first", "calculations/steam-generator/secondary-access/README.md#dry-mass-comparison", "calculations/geometry-reconciliation.md#tube-supports-and-gravity-loads"]
 
 [[item]]
 id = "INC-004"
@@ -42,29 +44,35 @@ sources = ["geometry/docs/sg-gallery-d096.md#scope-of-checks", "calculations/ste
 [[item]]
 id = "INC-005"
 title = "Generator side insulation versus surface target"
-status = "Decision"
+status = "Closed"
 systems = ["steam-generator-gallery", "steam-generator"]
 finding = "The 450 mm ends give 58.0 °C in the comparison. The retained 400 mm sides and shoulders give 60.12 °C against a 60 °C target under the same assumptions."
-next = "Review the surface criterion and uncertainty with the owner. Record the disposition and verify the selected case against the enclosure dimensions, heat-loss estimate and weight."
-sources = ["calculations/geometry-reconciliation.md#generator-end-insulation", "design/engineering/insulation.toml"]
+next = "D-104 retains 400 mm of mineral wool on the sides and shoulders and 450 mm at both ends. The owner accepted the 0.12 °C difference for this thickness decision. The 60 °C comparison target, enclosure dimensions, heat-loss estimate and mass allowance remain unchanged."
+sources = ["calculations/geometry-reconciliation.md#generator-end-insulation", "design/engineering/insulation.toml", "calculations/steam-generator/installed-mass/README.md"]
+closed = 2027-01-01
+evidence = "decisions/index.md#d-104--steam-generator-insulation-thickness"
 
 [[item]]
 id = "INC-006"
 title = "Maintenance tank level versus the earlier elevation objective"
-status = "Decision"
+status = "Closed"
 systems = ["fuel-maintenance", "reactor-core", "reactor-vessel"]
 finding = "The curved tanks meet the assigned volume allowance. The calculated stored surface is 2.08 m above the active core base, while the earlier objective put it below the core."
-next = "Have the owner disposition the elevation objective separately from capacity. Record the applicable storage state and check the tank model, analysis and operating-mode documentation against that decision."
-sources = ["calculations/geometry-reconciliation.md#fuel-maintenance", "design/pids/fuel-maintenance/README.md"]
+next = "D-105 retires the below-core elevation objective for Maintain Storage. Keep the existing curved tanks. Temporary fuel-line plugs apply when a sector tank is removed. INC-024 tracks the separate verification work."
+sources = ["calculations/geometry-reconciliation.md#fuel-maintenance", "geometry/docs/tank-air.md", "design/pids/fuel-maintenance/README.md#operating-modes-and-protection-review"]
+closed = 2027-01-01
+evidence = "decisions/index.md#d-105--fuel-storage-elevation-and-sector-removal"
 
 [[item]]
 id = "INC-007"
 title = "Nitrogen branches missing from the installed site"
-status = "Decision"
+status = "Closed"
 systems = ["gas-services", "site", "fuel-recycling", "coolant"]
-finding = "Sheet 6 includes N-601 for gas treatment and N-602 for fuel recycling. Both appear only in Gas Services scene 04. The installed model includes N-603 to coolant preparation."
-next = "Confirm the installation scope and room interfaces. Verify the selected branches, endpoints and wall openings against the P&ID and the assembled site. Document any intentional omission."
-sources = ["geometry/docs/gas-services.md#where-to-look", "design/pids/coolant-system/coolant-gallery.toml", "decisions/index.md#d-068--exterior-clean-nitrogen-header-and-separate-service-room-branches"]
+finding = "The original D-096 installation included N-603 to coolant preparation. The N-601 and N-602 branches on Sheet 6 appeared only in Gas Services scene 04."
+next = "D-106 restores N-601 to B-602 in gas treatment and N-602 to B-603 in fuel recycling. Both routes, room interfaces and north wall openings passed the installed model checks."
+sources = ["geometry/docs/gas-services.md#where-to-look", "design/pids/coolant-system/coolant-gallery.toml", "decisions/index.md#d-068--exterior-clean-nitrogen-header-and-separate-service-room-branches", "decisions/index.md#d-106--installed-nitrogen-branches"]
+closed = 2027-01-01
+evidence = "geometry/docs/gas-services.md#verification"
 
 [[item]]
 id = "INC-008"
@@ -99,17 +107,17 @@ title = "Inactive service-building openings"
 status = "Verification"
 systems = ["site", "gas-services", "reactor-building"]
 finding = "The original building contains 14 inactive Boolean modifiers with no cutters. Their labels cannot establish which penetrations exist. The assembled pump service cuts are checked separately."
-next = "Compare the required openings with actual cuts in the installed walls. Identify obsolete labels and document each required penetration or approved exclusion, including the disposition of INC-007."
+next = "Compare the required openings with actual cuts in the installed walls. Identify obsolete labels and document each required penetration or approved exclusion, using the verified N-601 and N-602 openings from INC-007 for those two entries."
 sources = ["geometry/docs/site-buildings.md#verification", "geometry/docs/reactor-building.md#assembly-boundary"]
 
 [[item]]
 id = "INC-012"
-title = "Crane and lifting assumptions"
-status = "Decision"
+title = "Crane support and lifting checks"
+status = "Verification"
 systems = ["reactor-building", "reactor-vessel", "site"]
-finding = "The circular crane appears only in the earlier crane scene. D-096 cover checks establish sampled vertical clearance and use envelope volume for the pickup position. They do not establish actual lift mass or the full transfer route."
-next = "Confirm the handling arrangement. Check pickup loads and the complete transfer to the receiving and laydown positions using the selected equipment and installed clearances."
-sources = ["geometry/docs/reactor-building.md#items-preserved-for-review", "geometry/docs/insulation-fit.md#standalone-covers", "calculations/geometry-reconciliation.md#removable-vessel-covers"]
+finding = "D-107 restores the circular crane. Its parked geometry clears the cylindrical wall and the visible equipment checked in scene 11. The cover study uses envelope volume for the pickup position and samples only vertical lift."
+next = "Verify runway supports, actual lift loads, pickup positions and travel to the receiving and laydown positions, including rigging and the moving load."
+sources = ["decisions/index.md#d-107--circular-crane", "geometry/docs/reactor-building.md#circular-crane", "geometry/docs/insulation-fit.md#standalone-covers", "calculations/geometry-reconciliation.md#removable-vessel-covers"]
 
 [[item]]
 id = "INC-013"
@@ -189,7 +197,7 @@ title = "Generator passage geometry in the calculation"
 status = "Closed"
 systems = ["steam-generator", "coolant-storage", "coolant-pump", "steam-generator-gallery"]
 finding = "Earlier studies counted inspection tees and missed the cavities behind the removable covers."
-next = "Reconciled in fastSalt PR 44. The installed study checks passage volumes independently and verifies all three pressure loops. INC-001 and INC-002 track the outstanding design decisions."
+next = "Reconciled in fastSalt PR 44. The installed study checks passage volumes independently and verifies all three pressure loops. D-102 resolved INC-001. INC-002 remains open."
 sources = ["calculations/steam-generator/installed-hydraulics/README.md", "calculations/steam-generator/installed-hydraulics/results.json"]
 closed = 2027-01-01
 evidence = "calculations/steam-generator/installed-hydraulics/test.jl"
@@ -200,7 +208,25 @@ title = "Earlier tee inventory presented as the current estimate"
 status = "Closed"
 systems = ["coolant-storage", "steam-generator", "plant"]
 finding = "The design basis, storage guide and parameter comparison showed the earlier surplus without distinguishing the installed manifold geometry."
-next = "Labeled the historical case and linked the current comparison under D-101. The saved input audit still checks D-092. INC-001 tracks the capacity decision."
+next = "Labeled the historical case and linked the current comparison under D-101. The saved input audit still checks D-092. INC-001 records the capacity decision."
 sources = ["design/design-basis.md", "geometry/docs/coolant-storage-fit.md", "systems/coolant_audit.py"]
 closed = 2027-01-01
 evidence = "systems/test_inconsistencies.py"
+
+[[item]]
+id = "INC-023"
+title = "V-402 actuator access beside TK-401"
+status = "Verification"
+systems = ["coolant-storage", "coolant"]
+finding = "The 12 m tank leaves 56 mm between the illustrated V-402 actuator and the jacket below the lowest band. Geometric separation alone does not establish removal access."
+next = "Compare the actual actuator envelope, tool clearance and removal direction with the insulated tank. Verify access in the assembled layout before fixing the valve location."
+sources = ["geometry/docs/coolant-storage-fit.md", "geometry/scripts/build_coolant_storage.py", "design/pids/coolant-system/coolant-gallery.toml"]
+
+[[item]]
+id = "INC-024"
+title = "Shutdown margin after fuel withdrawal and isolation during sector removal"
+status = "Verification"
+systems = ["fuel-maintenance", "reactor-core", "reactor-vessel"]
+finding = "D-105 assumes that withdrawal leaves the core subcritical and specifies temporary fuel-line plugs when a sector tank is removed. The tank capacity calculation addresses neither shutdown margin nor plug isolation."
+next = "Link the reviewed shutdown-margin assessment for the stored configuration and the evidence for isolation during sector removal. Distinguish these from backflow monitoring with the sector connected."
+sources = ["decisions/index.md#d-105--fuel-storage-elevation-and-sector-removal", "design/pids/fuel-maintenance/README.md#operating-modes-and-protection-review", "calculations/geometry-reconciliation.md#fuel-maintenance"]

@@ -1,0 +1,264 @@
+{
+  "nozzle_length_m": 5.448362464595654,
+  "revision": "D-091",
+  "date": "2026-12-30",
+  "elevations_m": {
+    "TopZ": 16.896,
+    "BottomZ": 1.155,
+    "HeatingZ": 3.5300000000000002,
+    "CoolingZ": 10.34110256304713,
+    "SGInZ": 5.0,
+    "SGOutZ": 5.0,
+    "SuctionZ": 4.97,
+    "DischargeZ": 5.87,
+    "ReactorInZ": 4.51,
+    "ReactorOutZ": 6.28
+  },
+  "top_pressure_kPa_g": 100.0,
+  "cold_density_kg_m3": 1656.245,
+  "hot_density_kg_m3": 1611.165,
+  "gravity_m_s2": 9.80665,
+  "flow_m3_s": 3.7232816803472115,
+  "pump_efficiency": 0.8,
+  "motor_efficiency": 0.96,
+  "cold_correction_m": 4.797038533241222,
+  "buoyancy_kPa": 3.0110779806617636,
+  "cases": {
+    "Nominal": {
+      "cold_sg_kPa": 57.046188308825435,
+      "hot_sg_kPa": 57.49576921133058,
+      "core_kPa": 62.816926969712,
+      "nozzles_kPa": 9.300379606822158,
+      "circuits": {
+        "A": {
+          "rise_kPa": 214.66340848685704,
+          "head_m": 13.216387549375362,
+          "shaft_kW": 999.065420325006,
+          "electrical_kW": 1040.6931461718814,
+          "losses_kPa": {
+            "SuctionLoss": 11.084712134108747,
+            "ReturnLoss": 4.396948951835807,
+            "HotLoss": 15.533561284884067
+          },
+          "pressures_bar_g": {
+            "SGOut": 2.340505087419575,
+            "Suction": 2.2345306305872628,
+            "Discharge": 4.234984780192583,
+            "ReactorIn": 4.411909415072025,
+            "Bottom": 4.910333831269252,
+            "ReactorOut": 3.4154064472939583,
+            "SGIn": 3.4623125144099176
+          },
+          "closure_Pa": -5.6843418860808015e-11
+        },
+        "B": {
+          "rise_kPa": 213.7506290547188,
+          "head_m": 13.160189584350613,
+          "shaft_kW": 994.8172516526586,
+          "electrical_kW": 1036.2679704715194,
+          "losses_kPa": {
+            "SuctionLoss": 11.030103295576211,
+            "ReturnLoss": 3.8907417718722765,
+            "HotLoss": 15.181597871241882
+          },
+          "pressures_bar_g": {
+            "SGOut": 2.340505087419575,
+            "Suction": 2.2350767189725884,
+            "Discharge": 4.226403074256527,
+            "ReactorIn": 4.408389780935604,
+            "Bottom": 4.90681419713283,
+            "ReactorOut": 3.411886813157537,
+            "SGIn": 3.462312514409918
+          },
+          "closure_Pa": 0.0
+        },
+        "C": {
+          "rise_kPa": 214.67423891026124,
+          "head_m": 13.217054356420133,
+          "shaft_kW": 999.1158262213203,
+          "electrical_kW": 1040.7456523138753,
+          "losses_kPa": {
+            "SuctionLoss": 11.19193282579123,
+            "ReturnLoss": 4.203563098812917,
+            "HotLoss": 15.630556869628663
+          },
+          "pressures_bar_g": {
+            "SGOut": 2.340505087419575,
+            "Suction": 2.233458423670438,
+            "Discharge": 4.234020877509801,
+            "ReactorIn": 4.412879370919471,
+            "Bottom": 4.911303787116697,
+            "ReactorOut": 3.4163764031414043,
+            "SGIn": 3.4623125144099176
+          },
+          "closure_Pa": -5.6843418860808015e-11
+        }
+      },
+      "total_electrical_MW": 3.1177067689572757
+    },
+    "Half": {
+      "cold_sg_kPa": 43.56371907406866,
+      "hot_sg_kPa": 43.70938026041907,
+      "core_kPa": 62.816926969712,
+      "nozzles_kPa": 9.300379606822158,
+      "circuits": {
+        "A": {
+          "rise_kPa": 180.31783872124626,
+          "head_m": 11.101800979516563,
+          "shaft_kW": 839.2176319382739,
+          "electrical_kW": 874.1850332690353,
+          "losses_kPa": {
+            "SuctionLoss": 7.595174545407587,
+            "ReturnLoss": 4.396948951835807,
+            "HotLoss": 11.94638729364273
+          },
+          "pressures_bar_g": {
+            "SGOut": 2.4753297797671427,
+            "Suction": 2.404250698821842,
+            "Discharge": 4.061249150771054,
+            "ReactorIn": 4.238173785650497,
+            "Bottom": 4.736598201847723,
+            "ReactorOut": 3.24167081787243,
+            "SGIn": 3.3244486249008025
+          },
+          "closure_Pa": 0.0
+        },
+        "B": {
+          "rise_kPa": 179.405059289108,
+          "head_m": 11.045603014491814,
+          "shaft_kW": 834.9694632659265,
+          "electrical_kW": 869.7598575686735,
+          "losses_kPa": {
+            "SuctionLoss": 7.540565706875051,
+            "ReturnLoss": 3.8907417718722765,
+            "HotLoss": 11.594423880000544
+          },
+          "pressures_bar_g": {
+            "SGOut": 2.4753297797671427,
+            "Suction": 2.4047967872071676,
+            "Discharge": 4.052667444834998,
+            "ReactorIn": 4.234654151514075,
+            "Bottom": 4.733078567711302,
+            "ReactorOut": 3.2381511837360084,
+            "SGIn": 3.324448624900803
+          },
+          "closure_Pa": 0.0
+        },
+        "C": {
+          "rise_kPa": 180.32866914465046,
+          "head_m": 11.102467786561334,
+          "shaft_kW": 839.2680378345882,
+          "electrical_kW": 874.2375394110294,
+          "losses_kPa": {
+            "SuctionLoss": 7.702395237090071,
+            "ReturnLoss": 4.203563098812917,
+            "HotLoss": 12.043382878387323
+          },
+          "pressures_bar_g": {
+            "SGOut": 2.4753297797671427,
+            "Suction": 2.403178491905017,
+            "Discharge": 4.060285248088272,
+            "ReactorIn": 4.239143741497943,
+            "Bottom": 4.737568157695169,
+            "ReactorOut": 3.242640773719876,
+            "SGIn": 3.3244486249008025
+          },
+          "closure_Pa": 0.0
+        }
+      },
+      "total_electrical_MW": 2.6181824302487384
+    },
+    "Double": {
+      "cold_sg_kPa": 84.01112677833898,
+      "hot_sg_kPa": 85.0685471131536,
+      "core_kPa": 62.816926969712,
+      "nozzles_kPa": 9.300379606822158,
+      "circuits": {
+        "A": {
+          "rise_kPa": 283.3545480180786,
+          "head_m": 17.44556068909296,
+          "shaft_kW": 1318.7609970984704,
+          "electrical_kW": 1373.7093719775735,
+          "losses_kPa": {
+            "SuctionLoss": 18.063787311511064,
+            "ReturnLoss": 4.396948951835807,
+            "HotLoss": 22.707909267366745
+          },
+          "pressures_bar_g": {
+            "SGOut": 2.07085570272444,
+            "Suction": 1.8950904941181046,
+            "Discharge": 4.582456039035641,
+            "ReactorIn": 4.759380673915083,
+            "Bottom": 5.25780509011231,
+            "ReactorOut": 3.762877706137016,
+            "SGIn": 3.7380402934281483
+          },
+          "closure_Pa": 0.0
+        },
+        "B": {
+          "rise_kPa": 282.4417685859404,
+          "head_m": 17.389362724068214,
+          "shaft_kW": 1314.512828426123,
+          "electrical_kW": 1369.2841962772115,
+          "losses_kPa": {
+            "SuctionLoss": 18.00917847297853,
+            "ReturnLoss": 3.8907417718722765,
+            "HotLoss": 22.35594585372456
+          },
+          "pressures_bar_g": {
+            "SGOut": 2.07085570272444,
+            "Suction": 1.8956365825034296,
+            "Discharge": 4.573874333099584,
+            "ReactorIn": 4.755861039778662,
+            "Bottom": 5.2542854559758885,
+            "ReactorOut": 3.7593580720005946,
+            "SGIn": 3.7380402934281487
+          },
+          "closure_Pa": 5.6843418860808015e-11
+        },
+        "C": {
+          "rise_kPa": 283.3653784414828,
+          "head_m": 17.44622749613773,
+          "shaft_kW": 1318.8114029947842,
+          "electrical_kW": 1373.761878119567,
+          "losses_kPa": {
+            "SuctionLoss": 18.17100800319355,
+            "ReturnLoss": 4.203563098812917,
+            "HotLoss": 22.804904852111342
+          },
+          "pressures_bar_g": {
+            "SGOut": 2.07085570272444,
+            "Suction": 1.8940182872012796,
+            "Discharge": 4.581492136352857,
+            "ReactorIn": 4.760350629762528,
+            "Bottom": 5.258775045959754,
+            "ReactorOut": 3.7638476619844607,
+            "SGIn": 3.7380402934281474
+          },
+          "closure_Pa": -1.1368683772161603e-10
+        }
+      },
+      "total_electrical_MW": 4.116755446374352
+    }
+  },
+  "circulation_inputs_sha256": "513f951790f1c63a12f48fa75b8cf7e61d03dd01cef83da230e109ff22aef04d",
+  "sources": {
+    "calculations/reactor/coolant-inventory-results.json": "f9e0db9593cd309d13859d25ba73346d057a6161da4b4aa6dbf84983b6728569",
+    "calculations/steam-generator/modular-pump/study.py": "413b7c4f486c0d7aa0280a87eaddeb728ccbad04ad4984de462ba0571e4fc61a",
+    "calculations/steam-generator/modular-pump/routes.json": "b0d020d33f166af4f70e6334d21e60613c1139c51908078bdf57596864d52a13",
+    "calculations/steam-generator/Modular coolant pumps - Hurmet.md": "cb0b5f1d8dc0e86561f739e6fd753c23ac6f28b7429ab773d3e5fa4ed954c8eb",
+    "calculations/steam-generator/gallery_coupled.py": "b2a5f48cec4afeb22ae0f2397bdbf748f89640a5e001c7f6e9d7993667e80700",
+    "calculations/steam-generator/counterflow/counterflow-sizing/study.py": "a9f39aac3f7bedd23866432041c4003403595f213d1a89527acf7145d4847ea4",
+    "calculations/steam-generator/counterflow/counterflow-sizing/thermal.py": "6e24a8f33d707078fe133637987b5f28925e620754cf1e950296accb3e35d3e5",
+    "calculations/steam-generator/counterflow/counterflow-sizing/water.csv": "6f7eea50fd2be644a7ca16ad1e3b3608cbea0a8600f91d79a42f7addf3948904",
+    "calculations/steam-generator/counterflow/straight-support-stability/inputs.json": "b334c38d0def66a5c61faf2fccd40cf27802ebb9c5f92ef7a1039b504dbe9b8d",
+    "calculations/steam-generator/gallery_pumped.py": "ccc49df8c2995f696e2d3d367b29efc1f9f4a8e7a27901dcedd245f53cc08bf6",
+    "calculations/steam-generator/gallery_reflow.py": "656d4da077056a64e18f5941db93a8f96a6e181aa9f98d910d6dcf34fded3559",
+    "calculations/steam-generator/gallery_branches.py": "aa19e8762415de770e62b7f81a337cb0356dabf724fa961a928aec3704519378",
+    "calculations/steam-generator/gallery_air.py": "1eb2adce69aabd703ada591a0e34e77e7927c88c295230ee1ab06641242f4956",
+    "calculations/reactor/coolant_pressure_profile.py": "e2650d1fa699f8081e135e5663cde51b2532419356240ccc9bbf35d092cf5f3b",
+    "design/engineering/fast_salt_engineering/circulation.py": "d18e9c2011127231d8325460c5ee6c44a229a8e9e2a00f898c5aba8bb977efad",
+    "design/engineering/steam-generator.toml": "5e60af6587f1df475c5497a038a960b682f5a3f0e3434d0cb58716201dbc64c8",
+    "design/engineering/fast_salt_engineering/steam_generator.py": "428a0496d4995792cfc2896a5b6f24e5b8a9521f0d2a1e298f4bdc897054228e"
+  }
+}

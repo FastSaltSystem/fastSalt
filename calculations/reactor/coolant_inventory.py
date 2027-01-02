@@ -139,6 +139,8 @@ dateFormat: yyyy-mm-dd
 
 ¢` format = "h3" `
 
+D-092 tee geometry with the D-102 tank. See the installed salt study for the D-096 cover and elbow inventory.
+
 Three circuits serve two 50-section, 10 m counterflow generators apiece. This worksheet counts the full cold fill once, then compares its volume at two temperatures with available storage. Water, steam, fuel, absorber, gas spaces and pipe insulation are excluded.
 
 ### Reactor coolant spaces

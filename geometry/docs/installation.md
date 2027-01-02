@@ -1,6 +1,6 @@
 # Fast Salt System installation
 
-**Gallery storage update.** See the [updated TK-401 layout](coolant-storage-fit.md) for the 11.5 m × 16 m tank and widened silo. The smaller tanks below belong to earlier installations.
+**Gallery storage update.** See the [updated TK-401 layout](coolant-storage-fit.md) for the 12 m × 16 m tank in the existing silo. The smaller tanks below belong to earlier installations.
 
 Latest D-069 draft: [attached control annex, complete site and checks](control-annex.md).
 

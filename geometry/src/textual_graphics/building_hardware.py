@@ -43,9 +43,9 @@ def stacks(b, layout):
         for z in range(3,p['height'],4): b.ring(f'band{z}',root,tube_radius+spec['thickness']+spec['cladding']+.008,base+z,.012,'rail')
 
 
-def crane(b, layout):
+def crane(b, layout, *, runway_inset=1.3):
     p=layout.CRANE; root=b.assembly('building.circular_crane','Crane')
-    radius=layout.BUILDING['diameter']/2-1.3; height=p['runway_height']; y=p['bridge_y']
+    radius=layout.BUILDING['diameter']/2-runway_inset; height=p['runway_height']; y=p['bridge_y']
     b.annulus('runway',root,radius-.16,radius+.16,height-.3,height+.1,'crane',steps=160)
     b.ring('rail',root,radius,height+.17,.06,'rail')
     span=2*math.sqrt(radius**2-y**2)

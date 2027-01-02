@@ -25,7 +25,11 @@ from textual_graphics.static_scene import SiteBuilder
 from wistr_attached_services_draft import NITROGEN_XY, NITROGEN_TANK_DIAMETER, NITROGEN_LIQUID_DIAMETER
 
 D = bpy.data
-ROOMS = ('N-601', 'N-602')
+# Room-side connection envelopes only. Keep B-602 below the B-700N interface.
+ROOMS = {
+    'N-601': ('B-602', (-3.5, 22.2, FLOOR_Z+1.25), (.8, .8, 1.), (-.4, 0, 0)),
+    'N-602': ('B-603', (5., 30.075, FLOOR_Z+1.6), (.65, .45, .8), (0, .225, 0)),
+}
 
 
 def cylinder_ids():
@@ -92,10 +96,14 @@ def stations_and_branches(pid):
     b.assembly('coolant.pid.routes','Coolant gas piping')
     nitrogen_draft.preparation_station(b, data, cfg.GAS['panel'], bind)
     nitrogen_draft.distribution(b, data, cfg, FLOOR_Z, route, bind)
+    for tag, (boundary, center, size, _) in ROOMS.items():
+        root = b.assembly('coolant.pid.'+boundary, pid['lines'][tag]['service'], center)
+        box = b.box('station_envelope', root, size, (0,0,0), 'nitrogen_station', .03)
+        box['pid_boundary'] = boundary
+        box['pid_line'] = tag
     nitrogen_draft.add_return(b, data, cfg, FLOOR_Z, route, bind, rooms=False)
     bpy.context.view_layer.update()
     stations = group(gas.STATIONS)
-    rooms = group('Review only | N-601 and N-602')
     names = cylinder_ids()
     # Match installation order for the downstream contact report.
     parts = (o for o in bpy.context.scene.objects if o.type in {'MESH','CURVE'})
@@ -112,22 +120,21 @@ def stations_and_branches(pid):
             for point in ob.data.splines[0].points:
                 if point.co.y < 27.2 and point.co.x > 14:
                     point.co.y += 2.60
-        target = rooms if ob.get('pid_tag') in ROOMS else stations
-        target.objects.link(ob)
+        stations.objects.link(ob)
     assert not names, names
-    assert len(stations.objects) == 67 and len(rooms.objects) == 2
-    return stations, rooms
+    assert len(stations.objects) == 71
+    return stations
 
 
-def check_interfaces(pid, stations, headers, rooms):
-    """Check the installed centerlines and the two additional room takeoffs."""
+def check_interfaces(pid, stations, headers):
+    """Check the installed centerlines and all three room takeoffs."""
     def points(ob):
         return [ob.matrix_world @ pt.co.xyz for pt in ob.data.splines[0].points]
 
     def contact(point, path):
         return min(segdist(point, point, a, b)[0] for a,b in zip(path, path[1:]))
 
-    routes = {ob['pid_tag']: points(ob) for c in (stations, headers, rooms)
+    routes = {ob['pid_tag']: points(ob) for c in (stations, headers)
               for ob in c.objects if 'pid_tag' in ob}
     offsets = {tag:contact(routes[tag][0], routes['H-601']) for tag in ('N-601','N-602','N-603')}
     offsets['N-600A'] = (routes['N-600'][-1]-routes['H-601'][0]).length
@@ -136,12 +143,17 @@ def check_interfaces(pid, stations, headers, rooms):
     offsets['B-601'] = (routes['N-600'][0]-points(vaporizer)[-1]).length
     prep = stations.objects['coolant.pid.B-401.station_envelope'].matrix_world.translation
     receiver = stations.objects['coolant.pid.B-404.receiving_interface'].matrix_world.translation
+    for tag, (boundary, _, _, port) in ROOMS.items():
+        station = stations.objects['coolant.pid.'+boundary+'.station_envelope']
+        assert pid['lines'][tag]['to'] == boundary+'.nitrogen_makeup'
+        offsets[boundary+' supply'] = (routes[tag][-1]-station.matrix_world @ Vector(port)).length
     offsets['B-401 supply'] = (routes['N-603'][-1]-prep-Vector((0,.225,0))).length
     offsets['B-401 return'] = (routes['G-403'][0]-prep-Vector((0,0,.50))).length
     offsets['B-404 top'] = (routes['G-403'][-1]-receiver-Vector((0,0,.50))).length
     offsets['B-404 side'] = (routes['G-404'][-1]-receiver+Vector((.425,0,-.05))).length
     assert max(offsets.values()) < 1e-5, offsets
-    return dict(installed_parts=len(stations.objects)+len(headers.objects), review_only=ROOMS,
+    return dict(installed_parts=len(stations.objects)+len(headers.objects),
+                installed_room_feeds={k:pid['lines'][k]['to'] for k in (*ROOMS,'N-603')},
                 interface_offsets_m=offsets, pump_ports=gas.check_pid(pid))
 
 
@@ -153,7 +165,7 @@ def annotate_plan(scene, stations, headers, ports):
     supply = mat('Plan | nitrogen', '00669c')
     coolant = mat('Plan | coolant return', 'a11d62')
     leakage = mat('Plan | leakage', '743494')
-    colors = {'N-600': supply, 'H-601': supply, 'N-603': supply,
+    colors = {'N-600': supply, 'H-601': supply, 'N-601': supply, 'N-602': supply, 'N-603': supply,
               'N-604': supply, 'G-403': coolant, 'G-404': leakage}
     for obj in (*stations.objects, *headers.objects):
         tag = obj.get('pid_tag')
@@ -175,13 +187,17 @@ def annotate_plan(scene, stations, headers, ports):
         overlay.objects.link(obj)
 
     label('H-601   Clean nitrogen', -6.8, 32.9, supply)
+    label('N-601   Gas treatment', -4.9, 24.6, supply)
+    label('N-602   Fuel recycling', 4.1, 32.9, supply)
     label('N-603   Coolant preparation', 10.1, 38.3, supply)
-    label('G-403   Coolant return', 3, 29.8, coolant)
+    label('G-403   Coolant return', 3, 28.95, coolant)
     label('B-404   Gas treatment', 3, 27.7)
     label('B-401   Makeup and return', 12, 27.6)
     label('B-601   Nitrogen tank and vaporizer', -13, 18.2)
     label('N-600', -10.2, 20.65, supply)
-    label('J-600', -6.5, 23.25)
+    label('J-600', -9.9, 22.7)
+    label('B-602', -2.8, 22.2)
+    label('B-603', 5.65, 30.1)
     label('Pump headers', -11, 10.2, size=1.05)
     label('H-604   Nitrogen supply', -11, 8.6, supply)
     label('H-404   Seal leakage return', -11, 7.3, leakage)
@@ -197,7 +213,7 @@ def annotate_plan(scene, stations, headers, ports):
     scene.display.shading.show_cavity = False
 
 
-def views(stations, headers, rooms, ports):
+def views(stations, headers, ports):
     def subset(title, prefixes):
         c = group(title)
         for obj in stations.objects:
@@ -206,6 +222,7 @@ def views(stations, headers, rooms, ports):
         return c
     skid = subset('Detail | bulk nitrogen', ('equipment.nitrogen_supply.',))
     north = subset('Detail | room services', ('site.nitrogen_distribution.header_',
+                   'coolant.pid.routes.N-601','coolant.pid.routes.N-602','coolant.pid.B-602.','coolant.pid.B-603.',
                    'coolant.pid.routes.H-601','coolant.pid.routes.N-603','coolant.pid.B-401.',
                    'coolant.pid.B-404.', 'coolant.pid.routes.G-403'))
     shots = []
@@ -213,7 +230,7 @@ def views(stations, headers, rooms, ports):
     fitted_view(shots, '02 | Nitrogen tank and vaporizer', 'source', [skid], (-.65,-1,.48))
     fitted_view(shots, '03 | Distribution and returns', 'distribution', [stations,headers], (0,0,1), 1800, 1880)
     annotate_plan(shots[-1][0], stations, headers, ports)
-    fitted_view(shots, '04 | Room feeds with N-601 and N-602 for review', 'rooms', [north,rooms], (.12,-.45,1.0))
+    fitted_view(shots, '04 | Room feeds', 'rooms', [north], (.12,-.45,1.0))
     return shots
 
 
@@ -228,12 +245,12 @@ def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     win = bpy.context.window
     initial = win.scene
-    stations, rooms = stations_and_branches(pid)
+    stations = stations_and_branches(pid)
     headers = group(gas.HEADERS)
     gas.pump_headers(headers, mat('Nitrogen | supply','1687d9'), mat('Gas | leakage return','9540be'))
     bpy.context.view_layer.update()
-    report = check_interfaces(pid, stations, headers, rooms)
-    shots = views(stations, headers, rooms, report['pump_ports'])
+    report = check_interfaces(pid, stations, headers)
+    shots = views(stations, headers, report['pump_ports'])
     win.scene = shots[0][0]
     D.scenes.remove(initial)
     D.orphans_purge(do_recursive=True)

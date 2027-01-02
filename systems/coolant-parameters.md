@@ -1,6 +1,6 @@
 # Coolant circulation and storage · shared parameters
 
-See the [D-096 generator study](../calculations/steam-generator/installed-hydraulics/README.md) for revised pump and tank estimates. The records below preserve the adopted D-091 and D-092 values.
+See the [D-096 generator study](../calculations/steam-generator/installed-hydraulics/README.md) for revised pump and tank estimates. Use D-102 for the tank, D-096 for the installed inventory and D-103 for adopted pump duty. D-092 supplies the tee comparison.
 
 [Shared coolant record](../design/engineering/coolant-system.toml) · [Input reader](../design/engineering/fast_salt_engineering/circulation.py) · [Pump change](pump-impact.md) · [Routing change](circulation-impact.md) · [Tracker guide](tracking.md)
 
@@ -28,11 +28,11 @@ Edit the three D-096 circulation pumps P-101 through P-103 and their common pipe
 |---|---|---|
 | Channel count and bore | [Core loss results](../calculations/reactor/core-coolant-loss-results.json) from the [core study](../calculations/reactor/core_coolant_loss.py) | Compare the calculated flow area with the saved inventory. |
 | Core and reflector heights, plenums, downcomer and nozzle diameter | `geometry/models/wistr_reactor.py` | The [inventory script](../calculations/reactor/coolant_inventory.py) reads the layout. Check the core and reflector heights against the core study. |
-| Bare dimensions, radial insulation and cladding | [Storage record](../design/engineering/coolant-storage.toml), `equipment.TK-401` | Check the inventory envelope and silo fit. The P&ID reads radial insulation in metres and displays millimetres. |
+| Bare dimensions, radial insulation and cladding | [Storage record](../design/engineering/coolant-storage.toml), `equipment.TK-401` | Check the inventory envelope and silo fit. Sheet 2 reads bare dimensions and radial insulation and reports the working capacity. |
 | Wall, ends, heel, freeboard and uncertainty | Storage record, `capacity_screen` | Compare the working volume with the hot drain including its allowance. Blender divides the total end allowance equally between the ends. |
 | Fill and storage temperature | Storage record, `temperatures.fill_and_storage_K` | Both use the same assumption. The earlier flooded-weight check retains its own reference temperature. |
 
-For a [tank change](storage-impact.md), review the [D-096 installed case](../calculations/steam-generator/installed-hydraulics/README.md) and [INC-001](inconsistencies.md#inc-001). To reproduce the D-092 tee reference, run `python3 calculations/reactor/coolant_inventory.py --output calculations/reactor/outputs/inventory-review`. Compare the trial JSON with the [saved inventory](../calculations/reactor/coolant-inventory-results.json) before adopting results. A capacity allowance alone leaves the physical envelope unchanged. After adopting new results, rebuild the standalone storage model to refresh its section and volume labels. Run the tracker again for the downstream users of the published inventory.
+For a [tank change](storage-impact.md), review the [D-096 installed case](../calculations/steam-generator/installed-hydraulics/README.md) and [INC-001](inconsistencies.md#inc-001). To reproduce the D-092 tee reference, run `python3 calculations/reactor/coolant_inventory.py --output calculations/reactor/outputs/inventory-review`. Compare the trial JSON with the [saved inventory](../calculations/reactor/coolant-inventory-results.json) before adopting results. A capacity allowance alone leaves the physical envelope unchanged. Refresh the pressure source hashes and [installed study](../calculations/steam-generator/installed-hydraulics/README.md#reproduce) before rebuilding the storage section and P&ID. Run the tracker again for the downstream users of the published inventory.
 
 ## Review a change
 

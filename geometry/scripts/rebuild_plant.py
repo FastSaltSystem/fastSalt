@@ -208,7 +208,8 @@ def check_sources(names, root):
         ({"fuel", "fuel-maintenance"}, ["design/pids/fuel-maintenance/pid.toml"]),
         ({"insulation", "insulated-covers"}, ["design/engineering/insulation.toml"]),
         ({"coolant-storage"}, ["design/engineering/coolant-storage.toml",
-                               "calculations/reactor/coolant-inventory-results.json"]),
+                               "calculations/reactor/coolant-inventory-results.json",
+                               "calculations/steam-generator/installed-hydraulics/results.json"]),
     ):
         if stages.intersection(names):
             files.extend(hub / path for path in sources)

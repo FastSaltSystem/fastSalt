@@ -9,16 +9,22 @@ class ModelWorkflowTests(unittest.TestCase):
         self.model=build.load(build.ROOT/'coolant-gallery.toml')
         self.layout=build.load(build.ROOT/'gallery-layout.toml')
 
-    def test_storage_insulation(self):
+    def test_storage_inputs(self):
+        tank=self.model["equipment"]["TK-401"]
+        self.assertEqual((tank["bare_diameter_m"],tank["bare_height_m"]),(12,16))
+        study=build.ROOT.parents[2]/"calculations/steam-generator/installed-hydraulics/results.json"
+        self.assertAlmostEqual(tank["working_m3"],json.loads(study.read_text())["inventory"]["working_m3"])
         self.assertEqual(self.model["equipment"]["TK-401"]["radial_insulation_mm"], 350)
         self.assertIn("storage_sha256", self.model["shared_provenance"])
         view = build.parse((build.ROOT/"coolant-gallery.toml").read_text())
         source = build.shared_coolant.read()
         with tempfile.TemporaryDirectory() as tmp:
             storage = Path(tmp)/"coolant-storage.toml"
-            storage.write_text("[equipment.TK-401]\nradial_insulation_m = 0.360\n")
+            basis = build.ROOT.parents[1]/"engineering/coolant-storage.toml"
+            storage.write_text(basis.read_text().replace("0.350", "0.360").replace("12.0", "12.5"))
             model = build.shared_coolant.merge_pid(view, source, storage)
             self.assertEqual(model["equipment"]["TK-401"]["radial_insulation_mm"], 360)
+            self.assertGreater(model["equipment"]["TK-401"]["working_m3"],tank["working_m3"])
             view["equipment"]["TK-401"]["radial_insulation_mm"] = 350
             with self.assertRaisesRegex(ValueError, "override"):
                 build.shared_coolant.merge_pid(view, source, storage)
@@ -151,11 +157,12 @@ class GalleryTests(unittest.TestCase):
         self.assertEqual(counts,dict(equipment=30,lines=56,instruments=38,valves=22,
                                      relief_devices=6,route_segments=59))
         profile = json.loads((build.ROOT.parents[2]/'calculations/reactor/coolant-pressure-results.json').read_text())
+        self.assertEqual(profile['revision'], 'D-103')
         nominal = profile['cases']['Nominal']
         self.assertAlmostEqual(m['basis']['total_electric_MW'],nominal['total_electrical_MW'])
-        self.assertAlmostEqual(m['basis']['total_electric_MW'],3.11770677)
-        self.assertAlmostEqual(m['basis']['mean_head_m'],13.19787716)
-        self.assertAlmostEqual(m['basis']['pump_rise_kPa'],214.36275882)
+        self.assertAlmostEqual(m['basis']['total_electric_MW'],3.04661420)
+        self.assertAlmostEqual(m['basis']['mean_head_m'],12.89692806)
+        self.assertAlmostEqual(m['basis']['pump_rise_kPa'],209.47467884)
         with tempfile.TemporaryDirectory() as tmp:
             out=Path(tmp)
             build.render(m,self.layout,out)
@@ -194,8 +201,9 @@ class GalleryTests(unittest.TestCase):
                                       (7,['PT-'+n+'G','LT-'+n+'G','RD-'+n])]:
                         for tag in tags:self.assertIn(tag,pages[page])
             self.assertIn('All six SG gas valves',pages[4])
-            self.assertIn('3.12 MW',pages[1])
-            self.assertIn('214.4 kPa',pages[1])
+            self.assertIn('3.05 MW',pages[1])
+            self.assertIn('209.5 kPa',pages[1])
+            self.assertIn('12.90 m of salt',pages[1])
             bottom = sum(v['pressures_bar_g']['Bottom'] for v in nominal['circuits'].values())/3
             self.assertAlmostEqual(float(equipment['R-101']['bottom_pressure_bar_g']),bottom)
             self.assertIn(f'{bottom:.2f} bar(g) mean',pages[1])

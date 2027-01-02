@@ -1,6 +1,6 @@
 # Coolant pump power with Julia and Unitful
 
-This [worked example](../../../README.md#new-engineering-studies) uses one [Julia calculation](PumpPower.jl) for a Quarto report and a live [Pluto notebook](Pump%20power.jl). The [D-091 study](../README.md) and its published worksheets remain unchanged.
+This [worked example](../../../README.md#new-engineering-studies) uses one [Julia calculation](PumpPower.jl) for a Quarto report and a live [Pluto notebook](Pump%20power.jl). The default case is [D-103](../../../reactor/coolant-pressure-check.md), 3.05 MW for three drives. The installed study reads the [D-091 tee comparison](../../../reactor/coolant-pressure-tee-reference.json) separately.
 
 ## View the results
 

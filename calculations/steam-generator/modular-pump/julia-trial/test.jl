@@ -2,10 +2,11 @@ using Test, Unitful
 include("PumpPower.jl")
 using .PumpPower
 s = readstudy()
-@testset "D-091 pump duty" begin
+@testset "D-103 pump duty" begin
     n = solve(s)
     @test compare(s).count == 48
-    @test n.electric ≈ 3.1177067689572757u"MW"
+    @test n.electric ≈ 3.0466141961593993u"MW"
+    @test compare(readstudy(; tee=true)).count == 45
     @test sum(r.hydraulic for r in n.rows) ≈ n.hydraulic
     @test n.hydraulic ≈ s.mass * n.head * s.g
     @test solve(s; pump=1, motor=1).electric ≈ n.hydraulic

@@ -48,7 +48,7 @@ class ImpactTests(unittest.TestCase):
         self.assertTrue({"inventory", "pump", "pressure", "tank"} <= bore["tasks"].keys())
         allowance = self.plan(example("allowance"))
         self.assertFalse(allowance["build"])
-        self.assertEqual(set(allowance["tasks"]), {"tank", "passages", "summary"})
+        self.assertEqual(set(allowance["tasks"]), {"tank", "passages", "summary", "pid"})
         tank = self.plan(example("storage"))
         self.assertEqual(tank["roots"], ["coolant-storage"])
         self.assertIn("storage_fit", tank["tasks"])
@@ -126,6 +126,7 @@ class ImpactTests(unittest.TestCase):
             self.assertTrue({"inventory", "passages", "summary"} <= set(p["tasks"]))
         study = self.plan("hub:calculations/steam-generator/installed-hydraulics/Study.jl")
         self.assertEqual(set(study["tasks"]), {"passages", "summary"})
+        self.assertEqual(self.plan("hub:" + register.coolant_audit.INSTALLED)["roots"], ["coolant-storage"])
 
     def test_module_access_does_not_trigger_hydraulics(self):
         p = self.plan("models:scripts/build_sg_secondary_access.py")
@@ -249,6 +250,7 @@ class ImpactTests(unittest.TestCase):
             pressure = json.loads((register.HUB / "calculations/reactor/coolant-pressure-results.json").read_text())
             paths = {r["path"] for r in basis["sources"].values()} | set(pressure["sources"])
             paths.update(["design/engineering/insulation.toml", register.coolant_audit.CORE, register.coolant_audit.STORAGE,
+                          register.coolant_audit.INSTALLED,
                           register.coolant_audit.BASIS, "design/pids/coolant-system/coolant-gallery.toml",
                           "calculations/reactor/coolant_inventory.py",
                           "calculations/steam-generator/gallery_branches.py",
@@ -265,6 +267,17 @@ class ImpactTests(unittest.TestCase):
             def issues():
                 return {key for key, _, items in register.coolant_audit.compare(hub, models) if items}
             self.assertEqual(issues(), set())
+            result = hub / register.coolant_audit.INSTALLED
+            prior = result.read_text()
+            changed = json.loads(prior)
+            changed["inventory"]["nominal"]["margin_m3"] += 1
+            result.write_text(json.dumps(changed))
+            self.assertEqual(issues(), {"TK-401 storage", "Shared source revisions"})
+            changed = json.loads(prior)
+            changed["hydraulic"]["current"]["electric_MW"] += 0.1
+            result.write_text(json.dumps(changed))
+            self.assertEqual(issues(), {"Pressure references", "Shared source revisions"})
+            result.write_text(prior)
             storage = hub / register.coolant_audit.STORAGE
             original = storage.read_text()
             storage.write_text(original.replace("0.20", "0.30"))

@@ -2,9 +2,9 @@
 
 [D-096 inputs](../../../design/engineering/steam-generator.toml) · [Results](results.json) · [Local Quarto report](outputs/index.html) · [Parameter audit](../../../systems/steam-generator-parameters.md)
 
-Use this study for the removable salt covers, upper crossovers and lower integral elbows in the six-generator gallery. It supersedes the old tee geometry for engineering comparisons. The adopted pressure and pump schedule, tank dimensions, P&ID and dated worksheets retain their original cases.
+Use this study for the removable salt covers, upper crossovers and lower integral elbows in the six-generator gallery. It supersedes the old tee geometry for engineering comparisons. Both inventory columns use the [D-102 tank](../../../decisions/index.md#d-102--tk-401-storage-diameter) to isolate the effect of the generator changes. D-103 adopts the [full-area pressure schedule](../../reactor/coolant-pressure-check.md).
 
-**TK-401 has room for the full hot charge. It falls 6.83 m³ short of the working volume required with the 10% allowance.** Confirm the actual fill inventory and displacements before accepting the tank size. The full-area hydraulic case gives **3.047 MW** for the three drives. Keep the existing pump duty pending confirmation of local losses and effective chamber area.
+**TK-401 provides 1,337.47 m³ working capacity, leaving 102.75 m³ above the target including the 10% allowance.** The 12 m × 16 m tank has 19.15% capacity above the full hot charge. For the colder 698.15 K fill, the margin after the allowance is 92.55 m³. Final fill inventory and internal displacements still need confirmation. The full-area hydraulic case gives **3.047 MW** for the three drives. The P&ID shows 3.05 MW. Local losses and effective chamber area still need confirmation.
 
 | Quantity | Previous tees | D-096 geometry |
 |---|---:|---:|
@@ -15,7 +15,7 @@ Use this study for the removable salt covers, upper crossovers and lower integra
 | Normal expansion into TK-401 (m³) | 43.14 | 43.80 |
 | Full drain at 890 K (m³) | 1,105.76 | 1,122.47 |
 | Target with 10% allowance (m³) | 1,216.33 | 1,234.72 |
-| Margin with 1,227.89 m³ working (m³) | +11.56 | −6.83 |
+| Margin with 1,337.47 m³ working (m³) | +121.14 | +102.75 |
 | Crossover axis above grade (m) | 16.896 | 17.016 |
 | Generator loss (kPa) | 114.54 | 109.65 |
 | Mean pump rise (kPa) | 214.36 | 209.47 |
@@ -31,7 +31,7 @@ Use this study for the removable salt covers, upper crossovers and lower integra
 - Use the nominal fluid boundary. Count neither blind pockets nor a second bore through the flange. Integrate the radial intersections of the passages with both cylinders. The original tube profiles include the tube sheets. The sealed rim outside the opening and the gas service are excluded. Retain the [D-092 balance](../../reactor/coolant-inventory-results.json) for the rest of the circuit and the [TK-401 deductions](../../../design/engineering/coolant-storage.toml) for walls, freeboard and heel.
 - For friction use 0.888 m per bridge and 1.616 m mean per lower passage, measured between inside walls. The earlier lower length ended on the header axis. Charge each junction once through the local coefficient. Apply the 120 mm elevation increase to the existing crossover pressure convention. The gas header and actual liquid level are separate elevations.
 - Keep combined K = 3 for a complete upper bridge and K = 2 for each lower connection pending measurements. Halving and doubling only these coefficients gives 2.852 and 3.436 MW. With the old effective chamber area and the new bends the result is 3.114 MW. The 3.047 MW estimate assumes the whole enlarged cross section participates in distributed flow. The chamber area assumption accounts for 4.64 kPa of the 4.89 kPa change. These are sensitivity cases.
-- The [D-091 pressure balance](../../reactor/coolant-pressure-results.json) supplies unaffected terms. The [gallery](../modular-generator/gallery_check.py) and [coastdown](../modular-pump/coastdown.py) solvers preserve their historical defaults. The new calculation supplies revised passages, inertance and duty. The circulation result assumes a prescribed hot inlet. The transient screen retains the original pump curves and inertia.
+- The [D-091 pressure balance](../../reactor/coolant-pressure-tee-reference.json) supplies unaffected terms. The [gallery](../modular-generator/gallery_check.py) and [coastdown](../modular-pump/coastdown.py) solvers preserve their historical defaults. The new calculation supplies revised passages, inertance and duty. The circulation result assumes a prescribed hot inlet. The transient screen retains the original pump curves and inertia.
 
 ## Reproduce
 

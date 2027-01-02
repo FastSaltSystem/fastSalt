@@ -1045,7 +1045,7 @@ args = [48, 740, "Mains and headers   ${lines.L-101.bore_mm:g} mm ID      /     
 
 [[sheets.elements]]
 kind = "text"
-args = [48, 761, "Normal flow   ${basis.total_mass_flow_kg_s:g} kg/s total      /      Mean rise   ${basis.pump_rise_kPa:.1f} kPa   /   ${basis.mean_head_m:.2f} m of salt      /      Mean shaft   ${basis.shaft_MW:.3f} MW per pump      /      Three drives   ${basis.total_electric_MW:.2f} MW electrical", 12, "#173345", false, "start"]
+args = [48, 761, "Nominal flow   ${basis.total_mass_flow_kg_s:g} kg/s total      /      Mean rise   ${basis.pump_rise_kPa:.1f} kPa   /   ${basis.mean_head_m:.2f} m of salt      /      Mean shaft   ${basis.shaft_MW:.3f} MW per pump      /      Three drives   ${basis.total_electric_MW:.2f} MW electrical", 12, "#173345", false, "start"]
 
 [[sheets.elements]]
 kind = "text"
@@ -1197,7 +1197,7 @@ style = {weight = true, anchor = "middle"}
 
 [[sheets.elements]]
 kind = "text"
-args = [997, 270, "Insulated tank", 12]
+args = [997, 270, "Bare OD ${equipment.TK-401.bare_diameter_m:g} m × ${equipment.TK-401.bare_height_m:g} m high", 12]
 style = {anchor = "middle"}
 
 [[sheets.elements]]
@@ -1212,12 +1212,12 @@ style = {anchor = "middle"}
 
 [[sheets.elements]]
 kind = "text"
-args = [997, 343, "Tank duty / usable inventory", 11]
+args = [997, 343, "Working capacity", 11]
 style = {anchor = "middle"}
 
 [[sheets.elements]]
 kind = "text"
-args = [997, 360, "to be established", 11]
+args = [997, 360, "${equipment.TK-401.working_m3:,.1f} m³", 11]
 style = {anchor = "middle"}
 
 [[sheets.elements]]

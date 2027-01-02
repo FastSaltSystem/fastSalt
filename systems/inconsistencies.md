@@ -3,31 +3,11 @@
 
 [Policy](../decisions/index.md#d-101--resolving-design-inconsistencies) · [Subsystems](README.md) · [Change tracker](tracking.md) · [v0.1 review log](../collaboration/review-log-v0.1.md) · [How to update this register](#maintenance)
 
-**20 open** · [Owner decisions (8)](#owner-decisions-8) · [Corrections to make (3)](#corrections-to-make-3) · [Evidence and checks needed (9)](#evidence-and-checks-needed-9) · [Closed findings (2)](#closed-findings-2)
+**18 open** · [Owner decisions (2)](#owner-decisions-2) · [Corrections to make (2)](#corrections-to-make-2) · [Evidence and checks needed (14)](#evidence-and-checks-needed-14) · [Closed findings (6)](#closed-findings-6)
 
 The initial review covers the D-096 installation and related engineering records as of 1 January 2027. The first subsystem listed leads the follow-up. Verification items identify uncertain assumptions or missing evidence. They do not establish a design defect.
 
-## Owner decisions (8)
-
-### INC-001
-
-**TK-401 storage allowance** · [Coolant preparation and storage](README.md#coolant-storage) · [Steam generator](README.md#steam-generator) · [Coolant circuit](README.md#coolant)
-
-The 1,122.47 m³ hot charge fits. With 10% allowance the target is 1,234.72 m³ against 1,227.89 m³ working capacity. The 6.83 m³ shortfall replaces the earlier 11.56 m³ surplus for geometry comparisons. The tank section still depicts the D-092 case.
-
-Confirm the fill inventory and displacements. Obtain the owner’s decision on capacity or allowance. Close when the adopted balance, tank section, silo fit and P&ID agree with that decision.
-
-[installed-hydraulics](../calculations/steam-generator/installed-hydraulics/README.md) · [coolant-storage.toml](../design/engineering/coolant-storage.toml) · [coolant-storage-fit.md](../geometry/docs/coolant-storage-fit.md)
-
-### INC-002
-
-**Pump duty and crossover pressure reference** · [Coolant pumps](README.md#coolant-pump) · [Coolant circuit](README.md#coolant) · [Steam generator](README.md#steam-generator) · [Steam power plant](README.md#power-plant)
-
-D-091 supplies 214.36 kPa mean rise and 3.118 MW to the working P&ID. D-096 raises the crossover axis from 16.896 to 17.016 m above grade. Demand is 3.047 MW with full chamber flow or 3.114 MW with the earlier effective area. The actual liquid reference and local losses remain uncertain.
-
-Confirm the pressure datum, effective area and loss assumptions. Record which duty the owner adopts. Check the pressure record, pump schedule, P&ID, run-down and station load balance together.
-
-[installed-hydraulics](../calculations/steam-generator/installed-hydraulics/README.md) · [coolant-system](../design/pids/coolant-system/README.md#normal-pump-duty) · [coolant-system.toml](../design/engineering/coolant-system.toml)
+## Owner decisions (2)
 
 ### INC-004
 
@@ -39,36 +19,6 @@ Agree on the access path or a frame revision. Check all 80 approaches and plug t
 
 [sg-gallery-d096.md](../geometry/docs/sg-gallery-d096.md#scope-of-checks) · [secondary-access](../calculations/steam-generator/secondary-access/README.md)
 
-### INC-005
-
-**Generator side insulation versus surface target** · [Steam generator gallery](README.md#steam-generator-gallery) · [Steam generator](README.md#steam-generator)
-
-The 450 mm ends give 58.0 °C in the comparison. The retained 400 mm sides and shoulders give 60.12 °C against a 60 °C target under the same assumptions.
-
-Review the surface criterion and uncertainty with the owner. Record the disposition and verify the selected case against the enclosure dimensions, heat-loss estimate and weight.
-
-[geometry-reconciliation.md](../calculations/geometry-reconciliation.md#generator-end-insulation) · [insulation.toml](../design/engineering/insulation.toml)
-
-### INC-006
-
-**Maintenance tank level versus the earlier elevation objective** · [Fuel maintenance](README.md#fuel-maintenance) · [Reactor core](README.md#reactor-core) · [Reactor vessel](README.md#reactor-vessel)
-
-The curved tanks meet the assigned volume allowance. The calculated stored surface is 2.08 m above the active core base, while the earlier objective put it below the core.
-
-Have the owner disposition the elevation objective separately from capacity. Record the applicable storage state and check the tank model, analysis and operating-mode documentation against that decision.
-
-[geometry-reconciliation.md](../calculations/geometry-reconciliation.md#fuel-maintenance) · [fuel-maintenance](../design/pids/fuel-maintenance/README.md)
-
-### INC-007
-
-**Nitrogen branches missing from the installed site** · [Gas services](README.md#gas-services) · [Site and service buildings](README.md#site) · [Fuel refining and recycling](README.md#fuel-recycling) · [Coolant circuit](README.md#coolant)
-
-Sheet 6 includes N-601 for gas treatment and N-602 for fuel recycling. Both appear only in Gas Services scene 04. The installed model includes N-603 to coolant preparation.
-
-Confirm the installation scope and room interfaces. Verify the selected branches, endpoints and wall openings against the P&ID and the assembled site. Document any intentional omission.
-
-[gas-services.md](../geometry/docs/gas-services.md#where-to-look) · [coolant-gallery.toml](../design/pids/coolant-system/coolant-gallery.toml) · [index.md](../decisions/index.md#d-068--exterior-clean-nitrogen-header-and-separate-service-room-branches)
-
 ### INC-008
 
 **Control annex omitted from D-096** · [Site and service buildings](README.md#site) · [Reactor building](README.md#reactor-building) · [Steam power plant](README.md#power-plant)
@@ -79,27 +29,7 @@ Confirm whether the earlier reservation still applies after the gallery move. Re
 
 [reactor-site.md](../geometry/docs/reactor-site.md#assembly-boundary) · [control-annex.md](../geometry/docs/control-annex.md) · [index.md](../decisions/index.md#d-069--attached-control-annex-at-the-turbine-halls-reactor-facing-end)
 
-### INC-012
-
-**Crane and lifting assumptions** · [Reactor building](README.md#reactor-building) · [Reactor vessel](README.md#reactor-vessel) · [Site and service buildings](README.md#site)
-
-The circular crane appears only in the earlier crane scene. D-096 cover checks establish sampled vertical clearance and use envelope volume for the pickup position. They do not establish actual lift mass or the full transfer route.
-
-Confirm the handling arrangement. Check pickup loads and the complete transfer to the receiving and laydown positions using the selected equipment and installed clearances.
-
-[reactor-building.md](../geometry/docs/reactor-building.md#items-preserved-for-review) · [insulation-fit.md](../geometry/docs/insulation-fit.md#standalone-covers) · [geometry-reconciliation.md](../calculations/geometry-reconciliation.md#removable-vessel-covers)
-
-## Corrections to make (3)
-
-### INC-003
-
-**Generator mass, shipping and support loads** · [Steam generator](README.md#steam-generator) · [Steam generator gallery](README.md#steam-generator-gallery)
-
-The 1,023.7 t flooded bank estimate predates the covers, elbows and additional inspection hardware. Salt alone adds 4.49 t per generator at fill. The secondary hardware comparison covers only part of the metal change.
-
-The partial metal comparison cannot establish total mass. Before revising support loads, recalculate D-096 dry, shipping and flooded masses with consistent boundaries and temperatures. Reconcile module and bank totals and rerun the bundle, girder, post and brace load checks. Preserve the earlier takeoff.
-
-[steam-generator-parameters.md](../systems/steam-generator-parameters.md#what-needs-attention-first) · [secondary-access](../calculations/steam-generator/secondary-access/README.md#dry-mass-comparison) · [geometry-reconciliation.md](../calculations/geometry-reconciliation.md#tube-supports-and-gravity-loads)
+## Corrections to make (2)
 
 ### INC-009
 
@@ -121,7 +51,27 @@ The D-096 object count includes both copies. Count each position once in the mea
 
 [reactor-building.md](../geometry/docs/reactor-building.md#items-preserved-for-review) · [build_reactor_building.py](../geometry/scripts/build_reactor_building.py)
 
-## Evidence and checks needed (9)
+## Evidence and checks needed (14)
+
+### INC-002
+
+**Crossover pressure reference and generator losses** · [Coolant pumps](README.md#coolant-pump) · [Coolant circuit](README.md#coolant) · [Steam generator](README.md#steam-generator) · [Steam power plant](README.md#power-plant)
+
+D-103 adopts 3.05 MW for three drives at 209.47 kPa mean rise. The pressure profile and P&ID use the full chamber area and 1 bar(g) at the 17.016 m crossover axis. Retaining the earlier effective area gives 3.114 MW.
+
+Verify the actual liquid level, effective chamber area and local losses. Recheck the pressure profile, pump schedule, P&ID, run-down and station load balance if those inputs change.
+
+[installed-hydraulics](../calculations/steam-generator/installed-hydraulics/README.md) · [coolant-system](../design/pids/coolant-system/README.md#normal-pump-duty) · [coolant-system.toml](../design/engineering/coolant-system.toml)
+
+### INC-003
+
+**Generator mass, shipping and support loads** · [Steam generator](README.md#steam-generator) · [Steam generator gallery](README.md#steam-generator-gallery)
+
+The D-096 takeoff gives 67.91 t per framed shipment and 844.33 t dry or 1,034.43 t flooded per generator. The 1.05% flooded increase includes 4.49 t of additional salt. The hot upper assembly rises from 1.58 to 2.00 t. The girder, post and bundle checks use these updated loads.
+
+Confirm modeled hardware, panel allowances and actual lifting fixtures. The later plenum braces are envelope geometry only. Establish their sections and connections before checking their mass, load paths and stiffness. Confirm hot post contact under INC-015.
+
+[installed-mass](../calculations/steam-generator/installed-mass/README.md) · [steam-generator-parameters.md](../systems/steam-generator-parameters.md#what-needs-attention-first) · [secondary-access](../calculations/steam-generator/secondary-access/README.md#dry-mass-comparison) · [geometry-reconciliation.md](../calculations/geometry-reconciliation.md#tube-supports-and-gravity-loads)
 
 ### INC-011
 
@@ -129,9 +79,19 @@ The D-096 object count includes both copies. Count each position once in the mea
 
 The original building contains 14 inactive Boolean modifiers with no cutters. Their labels cannot establish which penetrations exist. The assembled pump service cuts are checked separately.
 
-Compare the required openings with actual cuts in the installed walls. Identify obsolete labels and document each required penetration or approved exclusion, including the disposition of INC-007.
+Compare the required openings with actual cuts in the installed walls. Identify obsolete labels and document each required penetration or approved exclusion, using the verified N-601 and N-602 openings from INC-007 for those two entries.
 
 [site-buildings.md](../geometry/docs/site-buildings.md#verification) · [reactor-building.md](../geometry/docs/reactor-building.md#assembly-boundary)
+
+### INC-012
+
+**Crane support and lifting checks** · [Reactor building](README.md#reactor-building) · [Reactor vessel](README.md#reactor-vessel) · [Site and service buildings](README.md#site)
+
+D-107 restores the circular crane. Its parked geometry clears the cylindrical wall and the visible equipment checked in scene 11. The cover study uses envelope volume for the pickup position and samples only vertical lift.
+
+Verify runway supports, actual lift loads, pickup positions and travel to the receiving and laydown positions, including rigging and the moving load.
+
+[index.md](../decisions/index.md#d-107--circular-crane) · [reactor-building.md](../geometry/docs/reactor-building.md#circular-crane) · [insulation-fit.md](../geometry/docs/insulation-fit.md#standalone-covers) · [geometry-reconciliation.md](../calculations/geometry-reconciliation.md#removable-vessel-covers)
 
 ### INC-013
 
@@ -213,7 +173,75 @@ Link the applicable analysis and its reviewed scope to the control-function desc
 
 [absorber-system](../design/pids/absorber-system/README.md#control-and-protection-functions) · [review-log-v0.1.md](../collaboration/review-log-v0.1.md#questions-sent-for-review)
 
-## Closed findings (2)
+### INC-023
+
+**V-402 actuator access beside TK-401** · [Coolant preparation and storage](README.md#coolant-storage) · [Coolant circuit](README.md#coolant)
+
+The 12 m tank leaves 56 mm between the illustrated V-402 actuator and the jacket below the lowest band. Geometric separation alone does not establish removal access.
+
+Compare the actual actuator envelope, tool clearance and removal direction with the insulated tank. Verify access in the assembled layout before fixing the valve location.
+
+[coolant-storage-fit.md](../geometry/docs/coolant-storage-fit.md) · [build_coolant_storage.py](../geometry/scripts/build_coolant_storage.py) · [coolant-gallery.toml](../design/pids/coolant-system/coolant-gallery.toml)
+
+### INC-024
+
+**Shutdown margin after fuel withdrawal and isolation during sector removal** · [Fuel maintenance](README.md#fuel-maintenance) · [Reactor core](README.md#reactor-core) · [Reactor vessel](README.md#reactor-vessel)
+
+D-105 assumes that withdrawal leaves the core subcritical and specifies temporary fuel-line plugs when a sector tank is removed. The tank capacity calculation addresses neither shutdown margin nor plug isolation.
+
+Link the reviewed shutdown-margin assessment for the stored configuration and the evidence for isolation during sector removal. Distinguish these from backflow monitoring with the sector connected.
+
+[index.md](../decisions/index.md#d-105--fuel-storage-elevation-and-sector-removal) · [fuel-maintenance](../design/pids/fuel-maintenance/README.md#operating-modes-and-protection-review) · [geometry-reconciliation.md](../calculations/geometry-reconciliation.md#fuel-maintenance)
+
+## Closed findings (6)
+
+### INC-001
+
+**TK-401 storage allowance** · [Coolant preparation and storage](README.md#coolant-storage) · [Steam generator](README.md#steam-generator) · [Coolant circuit](README.md#coolant)
+
+With the earlier 11.5 m tank, the installed D-096 charge left a 6.83 m³ shortfall against the target with 10% allowance. The former tee inventory showed an 11.56 m³ surplus.
+
+**Closed 2027-01-01** · [Evidence](../calculations/steam-generator/installed-hydraulics/test.jl)
+
+D-102 adopts 12 m bare diameter at 16 m height. Working capacity is 1,337.47 m³ against a 1,234.72 m³ target, leaving 102.75 m³. The Blender section uses the installed inventory. Both plant exports match the storage assembly and P&ID Sheet 2 uses the same tank record. INC-023 covers local access.
+
+[installed-hydraulics](../calculations/steam-generator/installed-hydraulics/README.md) · [coolant-storage.toml](../design/engineering/coolant-storage.toml) · [coolant-storage-fit.md](../geometry/docs/coolant-storage-fit.md) · [coolant-system](../design/pids/coolant-system/README.md) · [index.md](../decisions/index.md#d-102--tk-401-storage-diameter)
+
+### INC-005
+
+**Generator side insulation versus surface target** · [Steam generator gallery](README.md#steam-generator-gallery) · [Steam generator](README.md#steam-generator)
+
+The 450 mm ends give 58.0 °C in the comparison. The retained 400 mm sides and shoulders give 60.12 °C against a 60 °C target under the same assumptions.
+
+**Closed 2027-01-01** · [Evidence](../decisions/index.md#d-104--steam-generator-insulation-thickness)
+
+D-104 retains 400 mm of mineral wool on the sides and shoulders and 450 mm at both ends. The owner accepted the 0.12 °C difference for this thickness decision. The 60 °C comparison target, enclosure dimensions, heat-loss estimate and mass allowance remain unchanged.
+
+[geometry-reconciliation.md](../calculations/geometry-reconciliation.md#generator-end-insulation) · [insulation.toml](../design/engineering/insulation.toml) · [installed-mass](../calculations/steam-generator/installed-mass/README.md)
+
+### INC-006
+
+**Maintenance tank level versus the earlier elevation objective** · [Fuel maintenance](README.md#fuel-maintenance) · [Reactor core](README.md#reactor-core) · [Reactor vessel](README.md#reactor-vessel)
+
+The curved tanks meet the assigned volume allowance. The calculated stored surface is 2.08 m above the active core base, while the earlier objective put it below the core.
+
+**Closed 2027-01-01** · [Evidence](../decisions/index.md#d-105--fuel-storage-elevation-and-sector-removal)
+
+D-105 retires the below-core elevation objective for Maintain Storage. Keep the existing curved tanks. Temporary fuel-line plugs apply when a sector tank is removed. INC-024 tracks the separate verification work.
+
+[geometry-reconciliation.md](../calculations/geometry-reconciliation.md#fuel-maintenance) · [tank-air.md](../geometry/docs/tank-air.md) · [fuel-maintenance](../design/pids/fuel-maintenance/README.md#operating-modes-and-protection-review)
+
+### INC-007
+
+**Nitrogen branches missing from the installed site** · [Gas services](README.md#gas-services) · [Site and service buildings](README.md#site) · [Fuel refining and recycling](README.md#fuel-recycling) · [Coolant circuit](README.md#coolant)
+
+The original D-096 installation included N-603 to coolant preparation. The N-601 and N-602 branches on Sheet 6 appeared only in Gas Services scene 04.
+
+**Closed 2027-01-01** · [Evidence](../geometry/docs/gas-services.md#verification)
+
+D-106 restores N-601 to B-602 in gas treatment and N-602 to B-603 in fuel recycling. Both routes, room interfaces and north wall openings passed the installed model checks.
+
+[gas-services.md](../geometry/docs/gas-services.md#where-to-look) · [coolant-gallery.toml](../design/pids/coolant-system/coolant-gallery.toml) · [index.md](../decisions/index.md#d-068--exterior-clean-nitrogen-header-and-separate-service-room-branches) · [index.md](../decisions/index.md#d-106--installed-nitrogen-branches)
 
 ### INC-021
 
@@ -223,7 +251,7 @@ Earlier studies counted inspection tees and missed the cavities behind the remov
 
 **Closed 2027-01-01** · [Evidence](../calculations/steam-generator/installed-hydraulics/test.jl)
 
-Reconciled in fastSalt PR 44. The installed study checks passage volumes independently and verifies all three pressure loops. INC-001 and INC-002 track the outstanding design decisions.
+Reconciled in fastSalt PR 44. The installed study checks passage volumes independently and verifies all three pressure loops. D-102 resolved INC-001. INC-002 remains open.
 
 [installed-hydraulics](../calculations/steam-generator/installed-hydraulics/README.md) · [results.json](../calculations/steam-generator/installed-hydraulics/results.json)
 
@@ -235,7 +263,7 @@ The design basis, storage guide and parameter comparison showed the earlier surp
 
 **Closed 2027-01-01** · [Evidence](../systems/test_inconsistencies.py)
 
-Labeled the historical case and linked the current comparison under D-101. The saved input audit still checks D-092. INC-001 tracks the capacity decision.
+Labeled the historical case and linked the current comparison under D-101. The saved input audit still checks D-092. INC-001 records the capacity decision.
 
 [design-basis.md](../design/design-basis.md) · [coolant-storage-fit.md](../geometry/docs/coolant-storage-fit.md) · [coolant_audit.py](../systems/coolant_audit.py)
 

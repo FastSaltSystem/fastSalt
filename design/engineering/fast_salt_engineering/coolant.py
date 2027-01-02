@@ -259,10 +259,20 @@ def merge_pid(view, model, storage_path=DEFAULT_MODEL.with_name("coolant-storage
     result['shared_provenance']=deepcopy(model.get('_provenance',{}))
     tank=result['equipment'].get('TK-401', {})
     if tank.pop('shared_insulation', False):
-        if 'radial_insulation_mm' in tank:
-            raise ValueError('TK-401: local override of shared insulation')
+        if {'radial_insulation_mm','bare_diameter_m','bare_height_m','working_m3'} & tank.keys():
+            raise ValueError('TK-401: local override of shared tank data')
         raw=Path(storage_path).read_bytes()
-        radial=tomllib.loads(raw.decode())['equipment']['TK-401']['radial_insulation_m']
+        storage=tomllib.loads(raw.decode())
+        dimensions=storage['equipment']['TK-401']
+        cap=storage['capacity_screen']
+        radial=dimensions['radial_insulation_m']
+        inside=dimensions['bare_diameter_m']-2*cap['radial_wall_allowance_m']
+        clear=dimensions['bare_height_m']-cap['total_end_height_allowance_m']
+        usable=1-cap['freeboard_fraction']-cap['heel_fraction']
+        if not (inside>0 and clear>0 and 0<usable<=1):
+            raise ValueError('TK-401: invalid clear dimensions or usable fraction')
+        tank.update(bare_diameter_m=dimensions['bare_diameter_m'],bare_height_m=dimensions['bare_height_m'],
+                    working_m3=math.pi/4*inside**2*clear*usable)
         if type(radial) not in (int,float) or not math.isfinite(radial) or radial < 0:
             raise ValueError('TK-401: expected nonnegative insulation thickness in metres')
         tank['radial_insulation_mm']=1000*radial

@@ -20,7 +20,11 @@ out.mkdir(parents=True,exist_ok=True)
 spec=tomllib.loads((hub/'design/engineering/coolant-storage.toml').read_text())
 tank=spec['equipment']['TK-401']
 report=json.loads((hub/'calculations/reactor/coolant-inventory-results.json').read_text())
+# The tee worksheet supplies the tank dimensions and deductions. The installed
+# study supplies the full hot charge for the gallery with removable covers.
 v=report['hurmet_checks']
+installed=json.loads((hub/'calculations/steam-generator/installed-hydraulics/results.json').read_text())['inventory']
+charge=installed['nominal']
 inputs=report['inputs']
 cap=spec['capacity_screen']
 # Keep the section and capacity labels on the same basis as the saved study.
@@ -40,7 +44,12 @@ H=tank['bare_height_m']
 jacket=tank['radial_insulation_m']+tank['cladding_m']
 R=D/2+jacket
 assert abs(2*R-v['OutsideDiameter'])<1e-5 and H==report['inputs']['TankHeight']['value']
-assert v['TankWorking']>=v['RequiredWorking']
+assert math.isclose(v['TankWorking'], installed['working_m3'])
+assert math.isclose(v['LoopVolume'], installed['reference']['loop_m3'])
+assert math.isclose(charge['fill_K'], inputs['FillTemperature']['value'])
+assert math.isclose(charge['target_m3'], charge['hot_m3']*(1+cap['inventory_uncertainty_fraction']))
+assert math.isclose(charge['margin_m3'], v['TankWorking']-charge['target_m3'])
+assert charge['margin_m3'] >= 0
 bpy.ops.wm.read_factory_settings(use_empty=True)
 win=bpy.context.window
 def group(n):
@@ -94,8 +103,9 @@ x,y=20.35,20.70
 base=F+.9
 top=base+H
 roof=top+2.6
-ro=R+1.799
-ri=ro-.35
+# Preserve the installed building and B-401 tie when the tank diameter changes.
+ri=7.55
+ro=ri+.35
 theta=math.atan2(y,x)-math.asin(ro/math.hypot(x,y))
 a0=theta-pi/2
 a1=math.acos((13-x)/ro)
@@ -169,7 +179,7 @@ block(prep,'Receiving apron',13,east,36.5,40.5,F-.1,F,slate)
 block(bay,'Entry apron',east-.04,east+2.2,y-1.1,y+1.1,F-.12,F,slate)
 bare=disk(steel,'TK-401 | bare cylinder',D/2,base,top,silver)
 bare['working_volume_m3']=v['TankWorking']
-bare['hot_charge_m3']=v['FullDrainHot']
+bare['hot_charge_m3']=charge['hot_m3']
 disk(body,'TK-401 | insulated envelope',R,base-jacket,top+jacket,blue)
 for i in range(11):
     h=base+H*i/10
@@ -218,9 +228,9 @@ z=base+end_allowance
 ring(inside,'Cut metal',r,D/2,base,top,silver,0,pi)
 ring(inside,'Cut insulation',D/2,R,base,top,wool,0,pi)
 disk(inside,'Floor plate',D/2,base,z,silver)
-for name,V,color in [('Heel',v['Heel'],'667985'),(f"Charge at {inputs['HotTemperature']['value']:g} K",v['FullDrainHot'],'2497aa'),
-                    ('Inventory allowance',v['RequiredWorking']-v['FullDrainHot'],'e59c40'),
-                    ('Working surplus',v['WorkingSurplus'],'a2cfb7')]:
+for name,V,color in [('Heel',v['Heel'],'667985'),(f"Charge at {inputs['HotTemperature']['value']:g} K",charge['hot_m3'],'2497aa'),
+                    ('Inventory allowance',charge['target_m3']-charge['hot_m3'],'e59c40'),
+                    ('Working surplus',charge['margin_m3'],'a2cfb7')]:
     Z=z+V/(pi*r*r)
     slab(partial,name,arc(x,y,r,0,pi),z,Z,mat(name,color))
     z=Z
@@ -228,9 +238,13 @@ assert abs(z+v['Freeboard']/(pi*r*r)-top+end_allowance)<1e-5
 checks=dict(tank_center_m=[x,y],bare_diameter_m=D,bare_height_m=H,insulated_od_m=2*R,
             clearance_to_drum_m=math.hypot(x,y)-21-R-.055,clearance_to_west_m=x-13-R-.055,
             clearance_to_arc_m=ri-R-.055,roof_above_gas_m=roof-top-1.56,
-            tee_above_floor_m=tee[2]-F,working_m3=v['TankWorking'],surplus_m3=v['WorkingSurplus'])
+            tee_above_floor_m=tee[2]-F,working_m3=v['TankWorking'],
+            hot_charge_m3=charge['hot_m3'],target_m3=charge['target_m3'],surplus_m3=charge['margin_m3'],
+            silo_inner_radius_m=ri)
 # Check jacket to floor equipment and make sure pipes miss the support feet.
-assert math.hypot(20.5-x,14.2-y)-.095>R
+# V-402's actuator overlaps the jacket in elevation below the first band.
+checks['actuator_to_jacket_m']=math.hypot(paths['L-402'][1][0]-x,paths['L-402'][1][1]-y)-.095-R
+assert checks['actuator_to_jacket_m']>0
 assert math.hypot(20.5-x,14.025-y)-.18>R
 from mathutils.geometry import intersect_point_line
 for j in range(12):

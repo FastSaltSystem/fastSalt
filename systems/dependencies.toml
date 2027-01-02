@@ -70,7 +70,8 @@ turbine-d096 = ["models:models/wistr_site.py", "models:scripts/turbine_interface
 site-buildings = ["models:models/wistr_site.py"]
 fuel-maintenance = ["models:models/wistr_reactor.py", "models:models/wistr_site.py"]
 pumps = ["models:scripts/storage_installation.py", "models:scripts/gas_interface.py", "models:scripts/coolant_pump_fit.py", "models:scripts/pump_row.py"]
-coolant-storage = ["hub:design/engineering/coolant-storage.toml", "hub:calculations/reactor/coolant-inventory-results.json"]
+coolant-storage = ["hub:design/engineering/coolant-storage.toml", "hub:calculations/reactor/coolant-inventory-results.json",
+ "hub:calculations/steam-generator/installed-hydraulics/results.json"]
 insulated-covers = ["models:models/wistr_reactor.py", "hub:design/engineering/insulation.toml"]
 insulation = ["hub:design/engineering/insulation.toml"]
 reactor-site = ["models:scripts/storage_installation.py", "hub:design/pids/coolant-system/coolant-gallery.toml", "models:scripts/coolant_symbols.py"]
@@ -201,8 +202,10 @@ action = "Recalculate"
 title = "Coolant pressure profile"
 record = "calculations/reactor/coolant_pressure_profile.py"
 after = ["pump"]
-inputs = ["hub:calculations/steam-generator/Modular coolant pumps - Hurmet.md", "hub:design/pids/coolant-system/coolant-gallery.toml"]
-why = "The pressure calculation reruns the pump model and compares its worksheet with the adopted duty."
+inputs = ["hub:calculations/steam-generator/Modular coolant pumps - Hurmet.md",
+ "hub:calculations/steam-generator/installed-hydraulics/results.json",
+ "hub:design/pids/coolant-system/coolant-gallery.toml"]
+why = "Check the tee reference first. Use the published installed losses for D-103 and verify all three circuits against the installed study."
 
 [work.coastdown]
 owner = "coolant-pump"
@@ -286,12 +289,18 @@ why = "Use the installed gallery review for the air and salt paths, flooded weig
 owner = "steam-generator"
 action = "Review"
 title = "Manifold mass and support loads"
-record = "systems/steam-generator-parameters.md"
-stages = ["upper", "lower", "module"]
+record = "calculations/steam-generator/installed-mass/Study.jl"
+stages = ["upper", "lower", "module", "bank"]
 after = ["profiles"]
-inputs = ["hub:calculations/steam-generator/secondary-access/skirtless-mass/compare.py",
+inputs = ["hub:calculations/steam-generator/installed-mass/measured.json",
+ "hub:calculations/steam-generator/installed-mass/reference.json",
+ "hub:calculations/steam-generator/installed-mass/measure.py",
+ "hub:calculations/steam-generator/installed-mass/export.py",
+ "hub:calculations/steam-generator/installed-mass/loads.py",
+ "hub:calculations/steam-generator/installed-hydraulics/results.json",
+ "hub:calculations/steam-generator/secondary-access/skirtless-mass/compare.py",
  "hub:calculations/steam-generator/modular-generator/upper-covers/engagement.py"]
-why = "Compare cover, elbow and access hardware mass to the earlier weight export before accepting support loads."
+why = "Refresh the installed bank measurements after geometry changes. Reconcile module and generator weights and repeat the gravity checks."
 
 [work.access]
 owner = "steam-generator-gallery"
@@ -335,7 +344,8 @@ action = "Recalculate"
 title = "D-096 salt covers, inventory and hydraulic duty"
 record = "calculations/steam-generator/installed-hydraulics/Study.jl"
 after = ["gallery", "coastdown", "tank"]
-inputs = ["hub:calculations/steam-generator/installed-hydraulics/profile.py",
+inputs = ["hub:calculations/reactor/coolant-pressure-tee-reference.json",
+ "hub:calculations/steam-generator/installed-hydraulics/profile.py",
  "hub:calculations/steam-generator/installed-hydraulics/normal.py",
  "hub:calculations/steam-generator/installed-hydraulics/coupled.py",
  "hub:calculations/steam-generator/installed-hydraulics/test.jl",
@@ -375,7 +385,7 @@ tasks = ["tank", "storage_fit", "pid"]
 [[parameters]]
 file = "hub:design/engineering/coolant-storage.toml"
 keys = ["capacity_screen.radial_wall_allowance_m", "capacity_screen.total_end_height_allowance_m", "capacity_screen.freeboard_fraction", "capacity_screen.heel_fraction", "capacity_screen.inventory_uncertainty_fraction"]
-tasks = ["tank"]
+tasks = ["tank", "pid"]
 
 [[parameters]]
 file = "hub:design/engineering/coolant-storage.toml"

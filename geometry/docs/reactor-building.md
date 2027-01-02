@@ -25,13 +25,13 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 | [02 · Plan](../outputs/reactor-building/plan.png) | Gallery opening, equipment entrance and laydown area |
 | [03 · Exterior](../outputs/reactor-building/exterior.png) | Drum, dome, gallery portal and wall openings |
 | [04 · Access](../outputs/reactor-building/access.png) | Three stair flights, bridge, catwalk, railings and laydown pads |
-| [05 · Earlier crane](../outputs/reactor-building/crane.png) | Historical circular crane for comparison only |
+| [05 · Circular crane](../outputs/reactor-building/crane.png) | Runway, bridge, trolley and raised hook above the access platforms |
 
 ## Assembly boundary
 
 The [layout](../models/reactor_building_layout.py) specifies the shell and access dimensions. Six laydown pads use the tray contact points recorded from the earlier equipment study. The [builder](../scripts/build_reactor_building.py) creates the deck openings, module seats and knee braces without loading any equipment. Recheck the pads and deck openings if their mating parts move. The [building interface](../scripts/building_interface.py) defines the collection names and wall crossing coordinates used by the site ducts.
 
-The site imports five collections from the Full model. They contain 273 access and floor objects, 238 stair objects, 12 exterior shell objects, four cutaway wall objects and two hidden air opening tools. The [site buildings](site-buildings.md) supply the 28 north service objects separately. The pump installation adds two openings in the drum and two in the service building. To rebuild the six affected stages with the other inputs already current, run
+The site imports six collections from the Full model. They contain 273 access and floor objects, 238 stair objects, 12 exterior shell objects, four cutaway wall objects, two hidden air opening tools and 17 crane objects. The [site buildings](site-buildings.md) supply the 28 north service objects separately. The pump installation adds two openings in the drum and four in the service building. To rebuild the six affected stages with the other inputs already current, run
 
 ```sh
 python3 scripts/rebuild_plant.py plant --from reactor-building --run
@@ -39,20 +39,31 @@ python3 scripts/rebuild_plant.py plant --from reactor-building --run
 
 ## Verification
 
-Use a preserved Full D-096 plant as an independent reference. Run the comparison before replacing the reference.
+Compare the building with the current plant. For Compact, omit `-full` from both filenames.
 
 ```sh
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_reactor_building.py -- \
   outputs/reactor-building/WISTR-reactor-building-full.blend \
-  /path/to/reference/WISTR-gallery-D096-full.blend
+  outputs/sg-gallery-d096/WISTR-gallery-D096-full.blend
 ```
 
-The [checker](../scripts/check_reactor_building.py) checks scene membership, geometry, object and mesh names, transforms, finishes, visibility, modifiers and the two installation cuts in the drum. Both detail levels matched all 529 reactor building objects in the current D-096 reference.
+The [checker](../scripts/check_reactor_building.py) checks scene membership, geometry, object and mesh names, transforms, finishes, visibility, modifiers and the two installation cuts in the drum. Both detail levels matched all 546 reactor building objects in the installation.
+
+## Circular crane
+
+Open [scene 20](../outputs/gallery-pumps/building.png) in the [installed model](../outputs/sg-gallery-d096/WISTR-gallery-D096.blend) for a cutaway with the pump lines. Scene 11 includes the roof and walls. The crane has its own collection, **Reactor | circular crane**, so it can be hidden without hiding the catwalk.
+
+The original end trucks intersected the cylindrical concrete wall. Moving the runway radius from 19.70 to 19.35 m shortens the bridge to match. The runway elevation stays at 12.605 m in building coordinates. The bridge center remains at Y = 4.40 m and the trolley at X = −2.80 m.
+
+The [building check](../outputs/reactor-building/checks.json) leaves at least 108 mm between the outermost crane mesh corner and the concrete wall, allowing for the flat faces of the modeled cylinder. The parked crane passed the surface intersection check against visible mesh and curve objects in scene 11. The check excludes collection instances and motion under load.
+
+## Earlier comparison
 
 Before separating the service building, the six-stage installation test used unchanged component inputs from a clean build. The site matched all 3,196 objects. Compact and Full matched their existing [plant geometry records](../models/plant-d096-geometry.json). The pump, insulation, gallery and frame reports were byte-identical. These checks establish geometric agreement only.
 
 ## Items preserved for review
 
-- The installed D-096 model omits the circular crane and the older control annex. Scene 05 keeps the 17 crane objects separate from the installation.
+- [INC-012](../../systems/inconsistencies.md#inc-012) covers runway support, lift loads and travel to the laydown area. The runway is shown schematically without its wall supports.
+- The earlier control annex remains outside the installation.
 - The two laydown entrance jambs each occur twice at coincident positions. Count each position once when estimating quantities.
 - The exterior drum has no active cut for the equipment doorway shown in the open view. Check that opening before using the model for access studies.

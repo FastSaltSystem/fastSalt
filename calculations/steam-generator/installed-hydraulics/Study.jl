@@ -191,8 +191,8 @@ function hydraulic(s, sys, sg, geom, profile)
 end
 
 function evaluate()
-    s = PumpPower.readstudy()
-    @assert PumpPower.compare(s).count == 48
+    s = PumpPower.readstudy(; tee=true)
+    @assert PumpPower.compare(s).count == 45
     sys, sg, store = record.(("coolant-system","steam-generator","coolant-storage"))
     profile = JSON3.read(read(joinpath(@__DIR__,"outputs/profile.json")))
     g = geometry(sg,sys,profile)

@@ -53,7 +53,7 @@ review = ["reactor-core", "reactor-vessel", "coolant-pump", "coolant-storage", "
 [coolant-storage]
 name = "Coolant preparation and storage"
 scope = "TK-401, transfer connections, preparation space and inventory. The tank-bay stage models an earlier enclosure. Use coolant-storage for the current tank and silo. This target builds in one step from the tank inputs and inventory results. Site piping and adjacent buildings join at install-gallery."
-hub = {"Parameter register"="systems/coolant-parameters.md", "Inventory source"="calculations/reactor/coolant_inventory.py", "Core channels"="calculations/reactor/core-coolant-loss-results.json", "Tank inputs"="design/engineering/coolant-storage.toml", "Inventory"="calculations/reactor/coolant-inventory-check.md", "P&ID"="design/pids/coolant-system/README.md"}
+hub = {"Parameter register"="systems/coolant-parameters.md", "Inventory source"="calculations/reactor/coolant_inventory.py", "Core channels"="calculations/reactor/core-coolant-loss-results.json", "Tank inputs"="design/engineering/coolant-storage.toml", "Installed inventory"="calculations/steam-generator/installed-hydraulics/README.md", "Inventory"="calculations/reactor/coolant-inventory-check.md", "P&ID"="design/pids/coolant-system/README.md"}
 models = {"Tank and silo"="docs/coolant-storage-fit.md", "Builder"="scripts/build_coolant_storage.py", "Installation"="scripts/storage_installation.py", "Storage comparison"="scripts/check_coolant_storage.py"}
 stages = ["tank-bay", "coolant-storage"]
 review = ["coolant", "gas-services", "reactor-building", "site"]
@@ -84,7 +84,7 @@ review = ["steam-generator", "coolant", "coolant-pump", "reactor-building", "pow
 
 [gas-services]
 name = "Gas services"
-scope = "The gas-services target builds the nitrogen tank, vaporizer, shared distribution, coolant makeup and return, and pump headers in one stage. All 69 shared parts match D-096. The P&ID includes N-601 and N-602. Only the review view shows these two feeds. Equipment subsystems own local controls."
+scope = "The gas-services target builds the nitrogen tank, vaporizer, distribution to gas treatment, fuel recycling and coolant preparation, coolant return and pump headers in one stage. All 73 shared parts match the installed plant. Equipment subsystems own local controls."
 hub = {"Interfaces"="design/interfaces.md", "Coolant"="design/pids/coolant-system/README.md", "Absorber"="design/pids/absorber-system/README.md", "Fuel"="design/pids/fuel-maintenance/README.md"}
 models = {"Gas Services"="docs/gas-services.md", "Builder"="scripts/build_gas_services.py", "Interfaces"="scripts/gas_interface.py", "Comparison"="scripts/check_gas_services.py", "Installed branches"="docs/gallery-pumps.md", "Earlier channel"="docs/catwalk-gas.md", "Earlier coolant return"="scripts/build_coolant_gas_return.py", "Absorber services"="docs/absorber-gas.md"}
 stages = ["gas-services", "coolant-gas", "catwalk"]
@@ -108,7 +108,7 @@ review = ["fuel-conversion", "fuel-maintenance", "gas-services", "site"]
 
 [reactor-building]
 name = "Reactor building"
-scope = "The reactor-building target builds the empty shell, floor, stair, catwalk, laydown area and wall openings in one stage. The reactor-site target combines these 529 objects with site-buildings, vessel-well, vessel-cooling, sector-caps, reactor-core, insulated-covers, absorber-system, fuel-maintenance and 19 shared parts generated directly from Python. The site builds in ten stages without the historical fin study. Scene 05 of the empty building shows the earlier crane for review only."
+scope = "The reactor-building target builds the shell, circular crane, floor, stair, catwalk, laydown area and wall openings in one stage. The reactor-site target combines these 546 objects with site-buildings, vessel-well, vessel-cooling, sector-caps, reactor-core, insulated-covers, absorber-system, fuel-maintenance and 19 shared parts generated directly from Python. The site builds in ten stages without the historical fin study. Scene 05 in the building and scene 20 in the plant show the installed crane."
 hub = {"Interfaces"="design/interfaces.md", "Maintenance envelope"="calculations/geometry-reconciliation.md#removable-vessel-covers"}
 models = {"Structure guide"="docs/reactor-building.md", "Building layout"="models/reactor_building_layout.py", "Structure"="scripts/build_reactor_building.py", "Building interfaces"="scripts/building_interface.py", "Structure comparison"="scripts/check_reactor_building.py", "Site guide"="docs/reactor-site.md", "Site assembly"="scripts/build_reactor_site.py", "Shared services"="scripts/site_services.py", "Site comparison"="scripts/check_reactor_site.py", "Installation"="docs/installation.md", "Layout"="models/wistr_installation.py", "Clearances"="scripts/build_support_clearances.py"}
 stages = ["installation", "clearances", "reactor-building", "reactor-site"]
@@ -132,7 +132,7 @@ review = ["reactor-building", "vessel-cooling", "steam-generator-gallery", "powe
 
 [plant]
 name = "Integrated plant"
-scope = "Cross-system fit, shared insulation and final D-096 assembly. Inspect scene 11 for the complete installation. The site includes 3,370 objects, including 174 internal absorber meshes from the maintenance study. The Compact and Full models each contain 37 scenes, 9,412 objects and 60 installed modules. The clean rebuild matched both current D-096 geometry records, including the internal absorber meshes. The pump, insulation, gallery and frame reports were unchanged."
+scope = "Cross-system fit, shared insulation and final D-096 assembly. Inspect scene 11 for the complete installation and scene 20 for the open reactor building. All 3,387 site objects match in Compact and Full, including 174 internal absorber meshes and 17 crane objects. The plant contains 37 scenes and 60 installed generator modules."
 hub = {"Design basis"="design/design-basis.md", "Decisions"="decisions/index.md", "Reconciliation"="calculations/geometry-reconciliation.md", "Review log"="collaboration/review-log-v0.1.md"}
 models = {"Build map"="models/plant_build.py", "Rebuild guide"="docs/plant-rebuild.md", "Geometry fingerprints"="models/plant-d096-geometry.json", "Reference check"="scripts/check_plant_geometry.py"}
 stages = ["insulation", "plant"]

@@ -90,7 +90,7 @@ $$
 
 ## How much do local losses matter?
 
-These cases scale the local loss coefficients in the steam generators and their branches. Flow, core losses, common mains and efficiencies stay fixed.
+These cases scale only the crossover and lower elbow junction loss coefficients. Flow, core losses, common mains and efficiencies stay fixed.
 
 <div class="plot">@@scenario@@</div>
 
@@ -99,7 +99,7 @@ At nominal losses, raising pump efficiency from @@pump@@ to 85% would reduce the
 ::: {.foot}
 **Calculation check** · @@count@@ comparisons passed. The largest relative difference was @@worst@@. The reference and Julia totals both round to @@total@@ MW at four significant figures.
 
-**Inputs** · The shared coolant TOML supplies mass flow, inlet density, gravity and efficiencies. The D-091 pressure results supply component losses, hot density and elevations. Julia recalculates buoyancy, rise, head and power. The comparison uses the same upstream losses as the Python study. A change in flow or geometry requires new loss estimates.
+**Inputs** · The shared coolant TOML supplies mass flow, inlet density, gravity and efficiencies. The D-103 pressure results supply component losses, hot density and elevations. Julia recalculates buoyancy, rise, head and power. The comparison uses the same upstream losses as the Python study. A change in flow or geometry requires new loss estimates.
 
 **Reproduction** · Julia @@julia@@ · Unitful @@unitful@@ · PumpPower.jl · report.jl · Quarto
 :::

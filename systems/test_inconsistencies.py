@@ -54,11 +54,11 @@ class RegisterTests(unittest.TestCase):
                                .read_text())["inventory"]
         earlier = inventory["reference"]["margin_m3"]
         installed = inventory["nominal"]["margin_m3"]
-        self.assertGreater(earlier, 0)
-        self.assertLess(installed, 0)
+        self.assertGreater(earlier, installed)
+        self.assertGreater(installed, 0)
         record = next(r for r in self.records if r["id"] == "INC-001")
-        for value in (earlier, installed):
-            self.assertIn(f"{abs(value):.2f} m³", record["finding"])
+        self.assertEqual(record["status"], "Closed")
+        self.assertIn(f"{installed:.2f} m³", record["next"])
         for path in ("design/design-basis.md", "geometry/docs/coolant-storage-fit.md"):
             text = (ROOT / path).read_text()
             for label in ("D-092", "D-096", "inconsistencies.md#inc-001",

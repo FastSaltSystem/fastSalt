@@ -90,3 +90,7 @@ Sheet 6 adds PDCV-604A, PDCV-604B and PDCV-604C on their respective nitrogen bra
 ## H-working / modular gallery pressures — 30 December 2026
 
 D-091 updates the pump duties and normal port pressures on Sheet 1 and adds head in metres to the gallery equipment register. The common bottom pressure is an average at fixed flow. The modular gallery is the only working design. Sheet 2 now lives in the gallery layout. Gas connections, regulator settings, motor selection and operating states are unchanged.
+
+## I-working / installed pump duty — 1 January 2027
+
+Sheet 1 uses the [D-103 pressure schedule](../../../calculations/reactor/coolant-pressure-check.md) for all three circuits. Combined electrical input is 3.05 MW at 18,500 kg/s. The mean rise is 209.5 kPa, equivalent to 12.90 m of cold salt. The pressure labels and equipment register use the individual circuit results. Sheet 2 shows the D-102 tank. The control and protection functions are unchanged.

@@ -3,27 +3,27 @@ decimalFormat: 1,000,000.
 fontSize: 12
 pageSize: letter
 dateFormat: yyyy-mm-dd
-saveDate: 2026-12-30
+saveDate: 2027-01-01
 ---------------
 
 # Normal coolant pressure profile
 
 ¢` format = "h3" `
 
-D-091 · Six modular generators, three pumps and 18,500 kg/s. Each pump serves
+D-103 · Six modular generators, three pumps and 18,500 kg/s. Each pump serves
 two equally loaded generators. Station pressures are gauge. The pump rise is a
 differential including the head needed to lift the salt between the ports.
 
 The crossover centerline represents the gas reference until the liquid level is
-defined. All elevations are above the reactor building floor. Python supplies
-the losses and thermal profile from the modular pump study. Rebuild for changes
-in flow or geometry.
+defined. All elevations are above the reactor building floor. The installed
+hydraulic study supplies the generator losses for the full chamber area and
+curved elbows. Rebuild for changes in flow or geometry.
 
 ## Reference and thermal head
 
 ¢` TopPressure = 1 bar `
 
-¢` TopZ = 16.896 m `
+¢` TopZ = 17.016 m `
 
 ¢` BottomZ = 1.155 m `
 
@@ -55,7 +55,7 @@ in flow or geometry.
 
 ¢` MotorEfficiency = 0.96 `
 
-¢` ColdCorrection = 4.79703853324122 m `
+¢` ColdCorrection = 4.87913170081509 m `
 
 ColdCorrection is the temperature-weighted height correction for the descending
 generator leg. Both lower salt ports have the same elevation. Buoyancy is
@@ -66,23 +66,23 @@ already included in each imported pump rise.
 ¢%%` HotGradient = HotDensity * Gravity = 〔15.8〕 kPa/m `
 
 ¢%%` Descent = ColdGradient * (TopZ - SGOutZ) - (ColdGradient - HotGradient) *
-ColdCorrection = 〔191〕 kPa `
+ColdCorrection = 〔193〕 kPa `
 
-¢%%` Climb = Descent - (ColdGradient - HotGradient) * (CoolingZ - SGInZ) = 〔189〕 kPa `
+¢%%` Climb = Descent - (ColdGradient - HotGradient) * (CoolingZ - SGInZ) = 〔191〕 kPa `
 
 ¢%%` Buoyancy = (ColdGradient - HotGradient) * (CoolingZ - HeatingZ) = 〔3.01〕 kPa `
 
 ¢%%` PortLift = ColdGradient * (DischargeZ - SuctionZ) = 〔14.6〕 kPa `
 
-¢` ColdSG = 57.0461883088254 kPa `
+¢` ColdSG = 54.6305644469733 kPa `
 
-¢` HotSG = 57.4957692113306 kPa `
+¢` HotSG = 55.0233130946195 kPa `
 
 ¢` CoreLoss = 62.816926969712 kPa `
 
 ¢` Nozzles = 9.30037960682216 kPa `
 
-¢%%` SGOut = TopPressure + Descent - ColdSG = 〔2.34〕 bar `
+¢%%` SGOut = TopPressure + Descent - ColdSG = 〔2.38〕 bar `
 
 The paths start at the shared pressure datum, pass through the cold leg, pump
 and reactor, then return through the hot leg. Half the combined vessel nozzle
@@ -97,10 +97,10 @@ downcomer allowance.
 
 ¢` HotLossA = 15.5335612848841 kPa `
 
-¢` RiseA = 214.663408486857 kPa `
+¢` RiseA = 209.775328508294 kPa `
 
 ¢%%` SuctionA = SGOut + ColdGradient * (SGOutZ - SuctionZ) - SuctionLossA =
-〔2.23〕 bar `
+〔2.28〕 bar `
 
 ¢%%` DischargeA = SuctionA + RiseA - PortLift = 〔4.23〕 bar `
 
@@ -108,21 +108,21 @@ downcomer allowance.
 ReturnLossA = 〔4.41〕 bar `
 
 ¢%%` BottomA = ReactorInA + ColdGradient * (ReactorInZ - BottomZ) - Nozzles / 2
-= 〔4.91〕 bar `
+= 〔4.9〕 bar `
 
 ¢%%` ReactorOutA = BottomA - ColdGradient * (HeatingZ - BottomZ) - HotGradient *
-(ReactorOutZ - HeatingZ) - CoreLoss - Nozzles / 2 = 〔3.42〕 bar `
+(ReactorOutZ - HeatingZ) - CoreLoss - Nozzles / 2 = 〔3.41〕 bar `
 
 ¢%%` SGInA = ReactorOutA + HotGradient * (ReactorOutZ - SGInZ) - HotLossA =
 〔3.46〕 bar `
 
 ¢%%` ReturnTopA = SGInA - Climb - HotSG = 〔1〕 bar `
 
-¢%%` HeadA = RiseA / ColdGradient = 〔13.2〕 m `
+¢%%` HeadA = RiseA / ColdGradient = 〔12.9〕 m `
 
-¢%%` ShaftA = RiseA * VolumeRate / PumpEfficiency = 〔999〕 kW `
+¢%%` ShaftA = RiseA * VolumeRate / PumpEfficiency = 〔976〕 kW `
 
-¢%%` InputA = ShaftA / MotorEfficiency = 〔1,041〕 kW `
+¢%%` InputA = ShaftA / MotorEfficiency = 〔1,017〕 kW `
 
 ## P-102 · Circuit B
 
@@ -132,18 +132,18 @@ ReturnLossA = 〔4.41〕 bar `
 
 ¢` HotLossB = 15.1815978712419 kPa `
 
-¢` RiseB = 213.750629054719 kPa `
+¢` RiseB = 208.862549076156 kPa `
 
 ¢%%` SuctionB = SGOut + ColdGradient * (SGOutZ - SuctionZ) - SuctionLossB =
-〔2.24〕 bar `
+〔2.28〕 bar `
 
-¢%%` DischargeB = SuctionB + RiseB - PortLift = 〔4.23〕 bar `
+¢%%` DischargeB = SuctionB + RiseB - PortLift = 〔4.22〕 bar `
 
 ¢%%` ReactorInB = DischargeB + ColdGradient * (DischargeZ - ReactorInZ) -
-ReturnLossB = 〔4.41〕 bar `
+ReturnLossB = 〔4.4〕 bar `
 
 ¢%%` BottomB = ReactorInB + ColdGradient * (ReactorInZ - BottomZ) - Nozzles / 2
-= 〔4.91〕 bar `
+= 〔4.9〕 bar `
 
 ¢%%` ReactorOutB = BottomB - ColdGradient * (HeatingZ - BottomZ) - HotGradient *
 (ReactorOutZ - HeatingZ) - CoreLoss - Nozzles / 2 = 〔3.41〕 bar `
@@ -153,11 +153,11 @@ ReturnLossB = 〔4.41〕 bar `
 
 ¢%%` ReturnTopB = SGInB - Climb - HotSG = 〔1〕 bar `
 
-¢%%` HeadB = RiseB / ColdGradient = 〔13.2〕 m `
+¢%%` HeadB = RiseB / ColdGradient = 〔12.9〕 m `
 
-¢%%` ShaftB = RiseB * VolumeRate / PumpEfficiency = 〔995〕 kW `
+¢%%` ShaftB = RiseB * VolumeRate / PumpEfficiency = 〔972〕 kW `
 
-¢%%` InputB = ShaftB / MotorEfficiency = 〔1,036〕 kW `
+¢%%` InputB = ShaftB / MotorEfficiency = 〔1,013〕 kW `
 
 ## P-103 · Circuit C
 
@@ -167,10 +167,10 @@ ReturnLossB = 〔4.41〕 bar `
 
 ¢` HotLossC = 15.6305568696287 kPa `
 
-¢` RiseC = 214.674238910261 kPa `
+¢` RiseC = 209.786158931698 kPa `
 
 ¢%%` SuctionC = SGOut + ColdGradient * (SGOutZ - SuctionZ) - SuctionLossC =
-〔2.23〕 bar `
+〔2.28〕 bar `
 
 ¢%%` DischargeC = SuctionC + RiseC - PortLift = 〔4.23〕 bar `
 
@@ -181,62 +181,61 @@ ReturnLossC = 〔4.41〕 bar `
 = 〔4.91〕 bar `
 
 ¢%%` ReactorOutC = BottomC - ColdGradient * (HeatingZ - BottomZ) - HotGradient *
-(ReactorOutZ - HeatingZ) - CoreLoss - Nozzles / 2 = 〔3.42〕 bar `
+(ReactorOutZ - HeatingZ) - CoreLoss - Nozzles / 2 = 〔3.41〕 bar `
 
 ¢%%` SGInC = ReactorOutC + HotGradient * (ReactorOutZ - SGInZ) - HotLossC =
 〔3.46〕 bar `
 
 ¢%%` ReturnTopC = SGInC - Climb - HotSG = 〔1〕 bar `
 
-¢%%` HeadC = RiseC / ColdGradient = 〔13.2〕 m `
+¢%%` HeadC = RiseC / ColdGradient = 〔12.9〕 m `
 
-¢%%` ShaftC = RiseC * VolumeRate / PumpEfficiency = 〔999〕 kW `
+¢%%` ShaftC = RiseC * VolumeRate / PumpEfficiency = 〔976〕 kW `
 
-¢%%` InputC = ShaftC / MotorEfficiency = 〔1,041〕 kW `
+¢%%` InputC = ShaftC / MotorEfficiency = 〔1,017〕 kW `
 
 ## Three pumps in service
 
-¢%%` MeanRise = (RiseA + RiseB + RiseC) / 3 = 〔214〕 kPa `
+¢%%` MeanRise = (RiseA + RiseB + RiseC) / 3 = 〔209〕 kPa `
 
-¢%%` MeanBottom = (BottomA + BottomB + BottomC) / 3 = 〔4.91〕 bar `
+¢%%` MeanBottom = (BottomA + BottomB + BottomC) / 3 = 〔4.9〕 bar `
 
-¢%%` TotalShaft = ShaftA + ShaftB + ShaftC = 〔2.99〕 MW `
+¢%%` TotalShaft = ShaftA + ShaftB + ShaftC = 〔2.92〕 MW `
 
-¢%%` TotalInput = InputA + InputB + InputC = 〔3.12〕 MW `
+¢%%` TotalInput = InputA + InputB + InputC = 〔3.05〕 MW `
 
 ## Fitting sensitivity
 
-The half and double cases scale the local generator and 1 m branch coefficients
-only. The imported loss allocations change together. These comparisons use the
-mean circuit at fixed flow.
+The half and double cases vary only the crossover and lower elbow junction loss
+coefficients. Branch losses and flow stay fixed.
 
-¢` ColdSGHalf = 43.5637190740687 kPa `
+¢` ColdSGHalf = 47.9909578997716 kPa `
 
-¢` SuctionLossHalf = 7.6127118297909 kPa `
+¢` SuctionLossHalf = 11.1022494184921 kPa `
 
-¢` RiseHalf = 180.017189051668 kPa `
+¢` RiseHalf = 196.07878019852 kPa `
 
 ¢%%` SuctionHalf = TopPressure + Descent - ColdSGHalf + ColdGradient * (SGOutZ -
-SuctionZ) - SuctionLossHalf = 〔2.4〕 bar `
+SuctionZ) - SuctionLossHalf = 〔2.34〕 bar `
 
-¢%%` DischargeHalf = SuctionHalf + RiseHalf - PortLift = 〔4.06〕 bar `
+¢%%` DischargeHalf = SuctionHalf + RiseHalf - PortLift = 〔4.16〕 bar `
 
 ¢%%` InputHalf = 3 * RiseHalf * VolumeRate / (PumpEfficiency * MotorEfficiency)
-= 〔2.62〕 MW `
+= 〔2.85〕 MW `
 
-¢` ColdSGDouble = 84.011126778339 kPa `
+¢` ColdSGDouble = 67.9097775413767 kPa `
 
-¢` SuctionLossDouble = 18.0813245958944 kPa `
+¢` SuctionLossDouble = 11.1022494184921 kPa `
 
-¢` RiseDouble = 283.053898348501 kPa `
+¢` RiseDouble = 236.266476119107 kPa `
 
 ¢%%` SuctionDouble = TopPressure + Descent - ColdSGDouble + ColdGradient *
-(SGOutZ - SuctionZ) - SuctionLossDouble = 〔1.89〕 bar `
+(SGOutZ - SuctionZ) - SuctionLossDouble = 〔2.14〕 bar `
 
-¢%%` DischargeDouble = SuctionDouble + RiseDouble - PortLift = 〔4.58〕 bar `
+¢%%` DischargeDouble = SuctionDouble + RiseDouble - PortLift = 〔4.36〕 bar `
 
 ¢%%` InputDouble = 3 * RiseDouble * VolumeRate / (PumpEfficiency *
-MotorEfficiency) = 〔4.12〕 MW `
+MotorEfficiency) = 〔3.44〕 MW `
 
 ## Interpretation
 
