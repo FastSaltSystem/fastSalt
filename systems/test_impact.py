@@ -47,6 +47,32 @@ class ImpactTests(unittest.TestCase):
         self.assertIn("plant", change["build"])
         self.assertNotIn("bank", change["build"])
 
+    def test_reactor_ownership(self):
+        keys = {key for key, row in self.data.items() if row.get("folder", "").startswith("reactor/")}
+        self.assertEqual(keys, {"reactor-core", "reactor-vessel", "vessel-cooling", "absorber", "fuel-maintenance"})
+        for key in keys:
+            row = self.data[key]
+            for stage, folder in row["first_look"].items():
+                with self.subTest(stage=stage):
+                    for section in ("design", "calculations", "verification"):
+                        self.assertTrue((register.HUB / folder / section / "README.md").read_text().strip())
+                    self.assertTrue(self.builders[stage].startswith(f"hub:{folder}/geometry/"))
+                    self.assertIn("plant", self.plan(self.builders[stage])["build"])
+
+    def test_reactor_inputs_reach_their_consumers(self):
+        for path, stage, task in (
+            ("absorber/design/pid/absorber-system.toml", "absorber-system", "absorber"),
+            ("fuel-maintenance/design/pid/pid.toml", "fuel-maintenance", "fuel_maintenance"),
+            ("vessel-cooling/geometry/fin_geometry.py", "vessel-cooling", "vessel_air"),
+            ("vessel/geometry/vessel-crossings.json", "vessel-well", "vessel_air"),
+        ):
+            with self.subTest(path=path):
+                p = self.plan("hub:reactor/" + path)
+                self.assertIn(stage, p["roots"])
+                self.assertIn("plant", p["build"])
+                self.assertIn(task, p["tasks"])
+        self.assertIn("inventory", self.plan("hub:reactor/core/calculations/core-coolant-loss-results.json")["tasks"])
+
     def test_heat_transport_ownership(self):
         folders = {key: row["folder"] for key, row in self.data.items()
                    if row.get("folder", "").startswith("heat-transport/")}

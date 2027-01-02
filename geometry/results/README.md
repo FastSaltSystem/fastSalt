@@ -34,7 +34,7 @@ Illustrative turbines, generators, reheaters, condensers and motor-driven feed p
 
 ![Cutaway of the removable insulation cassette and its internal support grids](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/wistr-insulated-installation-2026-10-11/cover/tgrid-cover-cutaway.png)
 
-The section shows the block layers and suspended T-grids. [Design notes](../docs/tgrid-insulation-cover.md) · [Preserved checkpoint](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/wistr-insulated-installation-2026-10-11/README.md).
+The section shows the block layers and suspended T-grids. [Design notes](../../reactor/vessel/insulated-covers/geometry/docs/tgrid-insulation-cover.md) · [Preserved checkpoint](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/wistr-insulated-installation-2026-10-11/README.md).
 
 ## Updating the gallery
 

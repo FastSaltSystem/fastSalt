@@ -2,9 +2,9 @@
 
 Open `FirstLook.blend` beside each subsystem README after a [local build](docs/plant-rebuild.md#first-look). The [register](../systems/README.md) links to the guides.
 
-The five [Heat transport subsystems](../heat-transport/README.md) own their model builders and checks. Run shared build commands from this directory. The site collection helper, plant assembly and generated models stay here.
+The [Reactor](../reactor/README.md) and [Heat transport subsystems](../heat-transport/README.md) own their model builders and checks. Run shared build commands from this directory. The site collection helper, plant assembly and generated models stay here.
 
-[Six installed steam generators with D-096 manifolds](../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md) · [D-093 insulation and lifting views](docs/insulation-fit.md)
+[Six installed steam generators with D-096 manifolds](../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md) · [D-093 insulation and lifting views](../reactor/vessel/insulated-covers/geometry/docs/insulation-fit.md)
 
 Build and review the plant from the [fastSalt project](../README.md). Start with the [clean build and D-096 comparison](docs/consolidation.md) or use the [subsystem register](../systems/README.md) to select a smaller build. Run the commands on this page from `geometry/`.
 
@@ -57,19 +57,19 @@ Build the [empty reactor building](docs/reactor-building.md) with `python3 scrip
 
 Build the [site and service buildings](docs/site-buildings.md) with `python3 scripts/rebuild_plant.py site-buildings --run`. Open scene 02 for the two rooms and receiving apron or scene 03 for the curved edge shared with the reactor drum.
 
-Build the [reactor vessel and well](docs/vessel-well.md) with `python3 scripts/rebuild_plant.py vessel-well --run`. This one-stage model omits attached equipment and services. Open scene 02 for the vessel alone or scene 06 for a cutaway.
+Build the [reactor vessel and well](../reactor/vessel/geometry/docs/vessel-well.md) with `python3 scripts/rebuild_plant.py vessel-well --run`. This one-stage model omits attached equipment and services. Open scene 02 for the vessel alone or scene 06 for a cutaway.
 
-Build [vessel cooling](docs/vessel-cooling.md) with `python3 scripts/rebuild_plant.py vessel-cooling --run`. Scene 02 shows the fins, scene 03 separates the baffles in section and scene 06 shows the cooling passages around the vessel.
+Build [vessel cooling](../reactor/vessel-cooling/geometry/docs/vessel-cooling.md) with `python3 scripts/rebuild_plant.py vessel-cooling --run`. Scene 02 shows the fins, scene 03 separates the baffles in section and scene 06 shows the cooling passages around the vessel.
 
-Build the [independent reactor core](docs/reactor-core.md) with `python3 scripts/rebuild_plant.py reactor-core --run`. Scene 01 exposes the six sectors, scene 05 shows the coolant passages and scene 07 shows the tubing supports installed in D-096.
+Build the [independent reactor core](../reactor/core/geometry/docs/reactor-core.md) with `python3 scripts/rebuild_plant.py reactor-core --run`. Scene 01 exposes the six sectors, scene 05 shows the coolant passages and scene 07 shows the tubing supports installed in D-096.
 
-Build the [six sector caps and plugs](docs/sector-caps.md) with `python3 scripts/rebuild_plant.py sector-caps --run`. Scene 04 isolates the plug and fasteners. Scenes 05 and 06 show the fuel tank sector supports separately.
+Build the [six sector caps and plugs](../reactor/vessel/sector-caps/geometry/docs/sector-caps.md) with `python3 scripts/rebuild_plant.py sector-caps --run`. Scene 04 isolates the plug and fasteners. Scenes 05 and 06 show the fuel tank sector supports separately.
 
-Build the [six insulation covers, lifting hardware and fixed exhaust jacket](docs/insulation-fit.md#standalone-covers) with `python3 scripts/rebuild_plant.py insulated-covers --run`. Open scene 02 to see one cover lifted or scene 05 to inspect the underside.
+Build the [six insulation covers, lifting hardware and fixed exhaust jacket](../reactor/vessel/insulated-covers/geometry/docs/insulation-fit.md#standalone-covers) with `python3 scripts/rebuild_plant.py insulated-covers --run`. Open scene 02 to see one cover lifted or scene 05 to inspect the underside.
 
-Build the [absorber system](docs/absorber-system.md) with `python3 scripts/rebuild_plant.py absorber-system --run`. Scene 02 shows the six internal tanks and twelve reservoirs. Scene 04 isolates one tank with its paired connections.
+Build the [absorber system](../reactor/absorber/geometry/docs/absorber-system.md) with `python3 scripts/rebuild_plant.py absorber-system --run`. Scene 02 shows the six internal tanks and twelve reservoirs. Scene 04 isolates one tank with its paired connections.
 
-Build the [fuel maintenance system](docs/fuel-maintenance.md) with `python3 scripts/rebuild_plant.py fuel-maintenance --run`. Scene 02 shows the services and scene 04 cuts away a tank to show its compartments and tubing.
+Build the [fuel maintenance system](../reactor/fuel-maintenance/geometry/docs/fuel-maintenance.md) with `python3 scripts/rebuild_plant.py fuel-maintenance --run`. Scene 02 shows the services and scene 04 cuts away a tank to show its compartments and tubing.
 
 Build the [reactor building and site](docs/reactor-site.md) with `python3 scripts/rebuild_plant.py reactor-site --run`. Open scene 01 for the building interior or scene 04 for the vessel and catwalk.
 
@@ -85,8 +85,8 @@ The current plant starts from source. Historical workflows may require earlier o
 
 | Work | Guide | Editable definition / builder |
 | --- | --- | --- |
-| WISTR reactor, sectors, handling and services | [Reactor study](docs/reactor-study.md) | [Parameters](models/wistr_reactor.py) / [builder](scripts/build_reactor.py) |
-| Current five-level insulation cassette | [T-grid insulation](docs/tgrid-insulation-cover.md) | [Parameters](models/wistr_tgrid_cover.py) / [builder](scripts/build_tgrid_cover.py) |
+| WISTR reactor, sectors, handling and services | [Reactor study](../reactor/core/geometry/docs/reactor-study.md) | [Parameters](models/wistr_reactor.py) / [builder](../reactor/core/geometry/build_reactor.py) |
+| Current five-level insulation cassette | [T-grid insulation](../reactor/vessel/insulated-covers/geometry/docs/tgrid-insulation-cover.md) | [Parameters](models/wistr_tgrid_cover.py) / [builder](../reactor/vessel/insulated-covers/geometry/build_tgrid_cover.py) |
 | Reactor-building installation | [Installation](docs/installation.md) | [Parameters](models/wistr_installation.py) / [builder](scripts/build_wistr.py) |
 | Site and turbine equipment | [Site study](docs/site-study.md), [turbine detail](docs/turbine-equipment.md) | [Site definition](models/wistr_site.py) / [builder](scripts/build_site.py) |
 | Coolant P&ID tags and nitrogen routing | [Coolant coverage](docs/coolant-pid-3d.md) | [Parameters](models/wistr_coolant_pid_draft.py) / [builder](../heat-transport/coolant-circuit/geometry/build_coolant_pid_draft.py) |

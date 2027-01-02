@@ -89,9 +89,14 @@ def check(data, models):
             folder = row["folder"]
             if not (HUB / folder / "README.md").is_file():
                 raise ValueError(f"Missing subsystem guide for {key}")
+            views = row["first_look"]
+            if any(not Path(view).is_relative_to(folder) for view in views.values()):
+                raise ValueError(f"FirstLook outside {folder}")
             for stage in row["stages"]:
-                if not builders[stage].startswith(f"hub:{folder}/geometry/"):
-                    raise ValueError(f"{stage} builder outside {folder}/geometry")
+                # Historical builders can live alongside any of the owner's assemblies.
+                allowed = [views[stage]] if stage in views else views.values()
+                if not any(builders[stage].startswith(f"hub:{path}/geometry/") for path in allowed):
+                    raise ValueError(f"{stage} builder outside the geometry folders for {key}")
         for other in row["review"]:
             if other not in data or other == key:
                 raise ValueError(f"Invalid review reference {key} -> {other}")

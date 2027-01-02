@@ -59,7 +59,7 @@ The selected model checks cover seven common jackets, fourteen continuous heated
 - [Fuel routing plan](../outputs/site-45-bends/site-salt-distribution-draft.png)
 - [Bundle cutaway](../outputs/site-45-bends/site-fuel-bundle-detail.png) — inspection sample generated with the same geometry helper; the installed jackets remain closed.
 - [Current Blender site](../outputs/site-45-bends/fast-salt-site.blend), collection **Salt storage distribution**.
-- Refresh the cutaway with `scripts/render_fuel_bundle_detail.py` using Blender; the existing site and floor-plan renderers show the new jackets.
+- Refresh the cutaway with `../reactor/fuel-maintenance/geometry/render_fuel_bundle_detail.py` using Blender; the existing site and floor-plan renderers show the new jackets.
 
 ## Fuel pressure servers and nitrogen relocation — D-047
 
@@ -76,7 +76,7 @@ Selected checks confirm three servers, six tank connection pairs, six header tee
 - [One server and its tank pair](../outputs/site-45-bends/site-fuel-pressure-detail.png)
 - [Complete gas-routing plan](../outputs/site-45-bends/site-gas-distribution-draft.png)
 - [Current Blender model](../outputs/site-45-bends/fast-salt-site.blend), collections **Fuel pressure servers**, **Fuel pressure gas piping**, and **Nitrogen supply**.
-- [Builder/checks](../src/textual_graphics/site_fuel_pressure.py); run `scripts/render_fuel_pressure.py` with Blender to refresh the two inspection images after building the site.
+- [Builder/checks](../src/textual_graphics/site_fuel_pressure.py); run `../reactor/fuel-maintenance/geometry/render_fuel_pressure.py` with Blender to refresh the two inspection images after building the site.
 
 ## Low insulated salt distribution — D-046
 
@@ -123,7 +123,7 @@ all building/maintenance clashes are outside these checks.
 
 ## Fuel return and horseshoe study — D-044
 
-A reference-only [dimensioned fuel-handling floor plan](fuel-handling-study.md) explores a
+A reference-only [dimensioned fuel-handling floor plan](../../reactor/fuel-maintenance/geometry/docs/fuel-handling-study.md) explores a
 28 m horseshoe with central observation room, outer operating gallery and a
 separate radioactive fuel-return interface. Its 8 m height and 12 × 12 × 5 m
 coolant annex are provisional alternatives. This plan has not yet replaced

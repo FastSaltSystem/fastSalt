@@ -13,7 +13,7 @@ page=subprocess.check_output(['pandoc','-f','gfm','-t','html5','geometry-reconci
 targets={
     '../heat-transport/steam-generator-gallery/calculations/modular-generator/Modular gallery review - Hurmet.md':
         '../heat-transport/steam-generator-gallery/calculations/outputs/geometry-review/worksheet.html',
-    'reactor/Curved maintenance tank capacity - Hurmet.md':'reactor/outputs/curved-tanks/worksheet.html',
+    '../reactor/fuel-maintenance/calculations/Curved maintenance tank capacity - Hurmet.md':'../reactor/fuel-maintenance/calculations/outputs/curved-tanks/worksheet.html',
     '../heat-transport/coolant-storage/calculations/coolant-inventory-check.md':'../heat-transport/coolant-storage/calculations/outputs/coolant-inventory/coolant-inventory.html',
     '../heat-transport/coolant-circuit/calculations/coolant-pressure-check.md':'../heat-transport/coolant-circuit/calculations/outputs/coolant-pressure/coolant-pressure.html',
     '../heat-transport/coolant-pump/calculations/modular-pump/README.md':'../heat-transport/coolant-pump/calculations/outputs/modular-pump/index.html',

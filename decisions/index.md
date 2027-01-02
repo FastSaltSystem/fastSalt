@@ -270,8 +270,8 @@ are provisional model choices. Record stem positions visibly; do not treat them
 as load confirmation. Reactor service penetrations, final seating and replacement
 of the hood cooling circuit remain to be designed. No new repository is created.
 
-[Assembly brief](../design/reactor-insulation-cover.md) and
-[model/checks](../geometry/docs/insulation-cover.md).
+[Assembly brief](../reactor/vessel/insulated-covers/design/reactor-insulation-cover.md) and
+[model/checks](../reactor/vessel/insulated-covers/geometry/docs/insulation-cover.md).
 
 ## D-016 — Zirconia seating with an upper frame and tension hangers
 
@@ -287,10 +287,10 @@ the ceramic. Preserve straight sliding hooks and their 40 mm resting gap.
 
 The draft uses Ø50 × 75 mm ceramic blocks. This is a layout choice, not a
 qualified ceramic specification. Record contact stress and axial conduction in
-[Hurmet](../calculations/reactor/Zirconia%20cover%20supports%20-%20Hurmet.md).
+[Hurmet](../reactor/vessel/insulated-covers/calculations/Zirconia%20cover%20supports%20-%20Hurmet.md).
 Recheck the actual cassette mass, CM and common-tool interface. Lower attachment,
 post insulation, hot properties, contact stresses and complete thermal/structural
-qualification remain open. [Assembly brief](../design/reactor-insulation-cover.md).
+qualification remain open. [Assembly brief](../reactor/vessel/insulated-covers/design/reactor-insulation-cover.md).
 
 ## D-017 — Compare a rigid-block insulation cassette before selecting the cover
 
@@ -303,8 +303,8 @@ with blocks stacked in compression, one bottom retaining tray, distributed ties
 to an upper lifting frame, and the existing common-hook interface. Compare mass,
 envelope and approximate seated/lifted deflection. Do not credit block joints
 with composite bending strength or treat published compression at 5% strain as
-an allowable. [Comparison](../geometry/docs/rigid-insulation-cover.md)
-and [Hurmet](../calculations/reactor/Rigid%20cover%20cassette%20-%20Hurmet.md).
+an allowable. [Comparison](../reactor/vessel/insulated-covers/geometry/docs/rigid-insulation-cover.md)
+and [Hurmet](../reactor/vessel/insulated-covers/calculations/Rigid%20cover%20cassette%20-%20Hurmet.md).
 
 ## D-018 — Develop the recessed T-grid cover with assumed bonded facing
 
@@ -324,8 +324,8 @@ no block/coating composite structural capacity is credited. Keep prior models
 as historical comparisons; their four-post seated solution no longer applies.
 Actual cap hardware reliefs, grid connection details and material qualification
 remain outside this geometry revision.
-[Current model](../geometry/docs/tgrid-insulation-cover.md) and
-[Hurmet worksheet](../calculations/reactor/T-grid%20cover%20-%20Hurmet.md).
+[Current model](../reactor/vessel/insulated-covers/geometry/docs/tgrid-insulation-cover.md) and
+[Hurmet worksheet](../reactor/vessel/insulated-covers/calculations/T-grid%20cover%20-%20Hurmet.md).
 
 ## D-019 — Suspend each rigid insulation layer on its own recessed T-grid
 
@@ -346,8 +346,8 @@ lifting loads by layer. Recalculate added steel mass and cumulative hanger loads
 Rod stretch and thermal expansion require load-sharing assessment; crimp slip, groove breakout and weld capacities
 are unresolved. Open Blender with actual insulation visible to distinguish the
 T-grids from the upper frame and gray sector-cap reference.
-[Model](../geometry/docs/tgrid-insulation-cover.md) and
-[Hurmet](../calculations/reactor/T-grid%20cover%20-%20Hurmet.md).
+[Model](../reactor/vessel/insulated-covers/geometry/docs/tgrid-insulation-cover.md) and
+[Hurmet](../reactor/vessel/insulated-covers/calculations/T-grid%20cover%20-%20Hurmet.md).
 
 ## D-020 — Retain five grids and use plain upper blocks on T-bar flanges
 
@@ -362,7 +362,7 @@ in block joints. Preserve 500 mm total nominal block thickness; four intervening
 by 12 mm. Recalculate mass and load screening. Removal of upper groove lips does
 not establish a quantified strength increase: flat-block spanning, strip-bearing
 compression, crimp capacity and hot properties remain to check.
-[Model](../geometry/docs/tgrid-insulation-cover.md).
+[Model](../reactor/vessel/insulated-covers/geometry/docs/tgrid-insulation-cover.md).
 
 ## D-021 — Replace the reactor hood with six insulation covers and side air plenums
 
@@ -382,7 +382,7 @@ Preserve earlier approved baselines. Operating service extensions, fitted frame
 and insulation strength, local bearing, thermal bridges, draft/pressure drop and
 structural well openings require further design. Do not carry the standalone
 cassette's grillage results or mass into the fitted assembly without recalculation.
-[Reactor guide](../geometry/docs/reactor-study.md#insulation-covers-and-side-air-connections--11-october-2026).
+[Reactor guide](../reactor/core/geometry/docs/reactor-study.md#insulation-covers-and-side-air-connections--11-october-2026).
 
 ### D-021 refinement — Direct floor route for reactor fresh air
 
@@ -879,7 +879,7 @@ process operations are not selected.
 
 The existing D-043 Blender geometry remains current until this plan is
 reviewed and integrated. The reference values, drawings, checks and limitations
-are in the [fuel-handling study](../geometry/docs/fuel-handling-study.md).
+are in the [fuel-handling study](../reactor/fuel-maintenance/geometry/docs/fuel-handling-study.md).
 
 ### D-044 clarification — conversion separate from liquid-salt refining
 
@@ -1030,7 +1030,7 @@ Coolant overpressure return to TK-401 remains a proposal. The existing transfer 
 
 14 October 2026. For the core pressure-loss calculation, the owner instructs use of the UM report's value after being shown the mismatch with the higher current generator flow. Adopt 18,500 kg/s total core coolant flow and its 810–890 K case for this estimate. The owner explicitly confirms the appendix's 3.8 m active height is a typo: use 3.4 m. Current 3.8 m core diameter is unchanged.
 
-Use 24,576 tubes and 14 mm clear bore from the report; exact count/bore area is 3.783 m² versus the appendix's 3.86 m². Record that discrepancy explicitly. The [core worksheet](../calculations/reactor/Core%20coolant%20pressure%20loss%20-%20Hurmet.md) is preliminary; it uses current 0.30/0.25 m reflector thicknesses and an assumed continuous bore. No revised tube count or diameter is adopted.
+Use 24,576 tubes and 14 mm clear bore from the report; exact count/bore area is 3.783 m² versus the appendix's 3.86 m². Record that discrepancy explicitly. The [core worksheet](../reactor/core/calculations/Core%20coolant%20pressure%20loss%20-%20Hurmet.md) is preliminary; it uses current 0.30/0.25 m reflector thicknesses and an assumed continuous bore. No revised tube count or diameter is adopted.
 
 Prior generator, pump and pressure-profile calculations retain their original 22,699 kg/s / 810–875 K basis until coordinated reconciliation. This core result must not be combined silently with those cases. Responsible: project owner; source: explicit conversation instructions. SG failure assessment and layout changes remain deferred.
 
@@ -1134,19 +1134,19 @@ Terminology clarified by owner: six stationary narrow **absorber tanks**, each w
 
 Date: 2026-10-15. The owner confirms one primary and one secondary chamber in each of six radial assemblies, with separate reservoirs and modules. Retain the injection report's 0.1589/0.1938 m³ per-chamber source volumes for the preliminary capacity check. Use current 3D elevations. Route salt externally to chamber bottoms, not through internal dip tubes. Set chamber bottoms at the active-core bottom, excluding the 0.30 m bottom reflector to avoid filling that region before reaching the core.
 
-[Draft P&ID, calculations and source review](../design/pids/absorber-system/README.md). The diagram has separate pressure and surge volumes plus a recovery compressor per circuit; gas-routing hardware, fail position and hold behavior remain unresolved. No new inventory or pressure setting is adopted. The upper region is screened as gas space only. The model's absorber tank bottoms are raised; partitions, supports and external bottom-fed routes remain to detail. Primary/secondary radial placement is unresolved. Historical injection times are not transferred to this geometry.
+[Draft P&ID, calculations and source review](../reactor/absorber/design/pid/README.md). The diagram has separate pressure and surge volumes plus a recovery compressor per circuit; gas-routing hardware, fail position and hold behavior remain unresolved. No new inventory or pressure setting is adopted. The upper region is screened as gas space only. The model's absorber tank bottoms are raised; partitions, supports and external bottom-fed routes remain to detail. Primary/secondary radial placement is unresolved. Historical injection times are not transferred to this geometry.
 
 ## D-071 — Separate absorber-module charging and gas-treatment return
 
 Date: 2026-10-15. The owner requests gas charging from nitrogen and discharge routed to the gas-treatment area, then prefers a pair of lines to each module. Adopt separate charging and discharge headers in the draft P&ID, with independent module isolation on each line and charging-branch nonreturn functions reserved. The treatment return is separate from clean nitrogen and terminates before treatment, with no direct atmospheric discharge specified.
 
-The proposed internal service connection is to each surge vessel, with the existing compressor charging its pressure vessel. That connection, other isolated gas spaces, conditioning, nonreturn hardware, valve actuation/fail states, treatment capacity/backpressure and piping dimensions remain unresolved. Both module service isolations are closed in the draft normal-duty condition. Header volumes are therefore outside the current calculation; added module-side gas volume remains to include. Service discharge is not emergency relief. [P&ID, register and limits](../design/pids/absorber-system/README.md#separate-gas-charging-and-discharge). New service routing in 3D remains pending.
+The proposed internal service connection is to each surge vessel, with the existing compressor charging its pressure vessel. That connection, other isolated gas spaces, conditioning, nonreturn hardware, valve actuation/fail states, treatment capacity/backpressure and piping dimensions remain unresolved. Both module service isolations are closed in the draft normal-duty condition. Header volumes are therefore outside the current calculation; added module-side gas volume remains to include. Service discharge is not emergency relief. [P&ID, register and limits](../reactor/absorber/design/pid/README.md#separate-gas-charging-and-discharge). New service routing in 3D remains pending.
 
 ## D-072 — Fuel regions and maintenance-tank pairing
 
 Date: 2026-10-15. The owner clarifies that each of six core sectors contains six fuel regions. Within each sector, regions R1/R2, R3/R4 and R5/R6 are paired, with one shared valve per pair in each of the two pressure-valve banks shown in the supplied drawing. Their fuel is stored in three corresponding regions in that sector's maintenance tank. There are six associated maintenance tanks; the internal core and storage regions have not yet been represented in the 3D model.
 
-The [source-transcribed draft](../design/pids/fuel-maintenance/README.md) preserves the supplied illustration's connections and records the sector repetition. It does not assign the drawn pressure/surge vessels, compressor or fuel pumps across sectors. Physical 3D F-number associations remain a separate cross-reference. No geometry, new process circuits or operating instructions are adopted by this documentation step.
+The [source-transcribed draft](../reactor/fuel-maintenance/design/pid/README.md) preserves the supplied illustration's connections and records the sector repetition. It does not assign the drawn pressure/surge vessels, compressor or fuel pumps across sectors. Physical 3D F-number associations remain a separate cross-reference. No geometry, new process circuits or operating instructions are adopted by this documentation step.
 
 ## D-073 — Conventional fuel-maintenance P&ID and measured-removal connection
 
@@ -1154,13 +1154,13 @@ Date: 2026-10-15. The owner requests a conventional connected P&ID using the ori
 
 The owner explicitly confirms that the Remove fuel displacement pump draws from the **R1/R2 core fuel line**, rather than its maintenance-storage region. The Add fuel displacement pump feeds the R5/R6 maintenance-storage region as previously described. Each storage region has level and pressure sensing, each bottom transfer line has gas-presence sensing, and pressure/surge vessels have pressure sensing. The regulator is between compressor and surge vessel to set pressure difference; reference and sensing connections remain unspecified. Core selectors have a fourth Vent to off-gas position.
 
-[Current drawing package and editable sources](../design/pids/fuel-maintenance/README.md). The previous source-transcription format is archived. Tags are draft identifiers, not a completed 3D cross-reference. Equipment sharing across sectors and unprovided detailed controls remain open. No numerical analysis or 3D geometry is changed.
+[Current drawing package and editable sources](../reactor/fuel-maintenance/design/pid/README.md). The previous source-transcription format is archived. Tags are draft identifiers, not a completed 3D cross-reference. Equipment sharing across sectors and unprovided detailed controls remain open. No numerical analysis or 3D geometry is changed.
 
 ## D-074 — Compressor pressure-difference control and surge-tank gas supply
 
 Date: 2026-10-15. The owner removes PCV-FM-01 and specifies compressor start/stop control, clarifying that the controlled variable is the pressure difference between the pressure and surge tanks. The P&ID records PDC-FM-01 with inputs from the existing PT-FM-91/PT-FM-92 measurements and a start/stop command to K-FM-01. This supersedes the regulator arrangement in D-073.
 
-Add G-FM-94 as a gas-supply connection into V-FM-02 (surge tank). External source/tie-in and supply details remain TBD. Controller setpoint, switching band, implementation and fail behavior remain unspecified. [Revision B1 drawing package](../design/pids/fuel-maintenance/README.md). No 3D geometry or calculations change.
+Add G-FM-94 as a gas-supply connection into V-FM-02 (surge tank). External source/tie-in and supply details remain TBD. Controller setpoint, switching band, implementation and fail behavior remain unspecified. [Revision B1 drawing package](../reactor/fuel-maintenance/design/pid/README.md). No 3D geometry or calculations change.
 
 ## D-075 — Shared fuel pressure units and existing 3D gas interfaces
 
@@ -1168,13 +1168,13 @@ Date: 2026-10-15. The owner confirms one pressure-tank/controller/surge-tank uni
 
 Retain D-047 pairs: 3D P1 serves F1/F2, P2 serves F3/F4 and P3 serves F5/F6. Retain D-035's provisional sector-to-tank mapping S1→F6, S2→F1, S3→F2, S4→F3, S5→F4, S6→F5. Consequently P&ID unit 3 serves TK-FM-06 and TK-FM-01, and sheet 2 shows this unit to match sheet 1's sector 1. The unit schedule assigns distinct vessel/controller/compressor/sensor tags to all three units.
 
-The gas-supply and off-gas interfaces are existing modeled connections to the off-gas treatment room. Reference `site.fuel_pressure.supply_common`, `site.fuel_pressure.offgas_common`, `site.fuel_pressure.server_N_supply/return` and `site.offgas_gas_supply.enclosure`; retain supply and treatment return as separate lines. Update the [P&ID and cross-reference registers](../design/pids/fuel-maintenance/README.md). No new 3D routes or detailed server internals are created. Metering-pump sharing and detailed interface hardware remain unresolved.
+The gas-supply and off-gas interfaces are existing modeled connections to the off-gas treatment room. Reference `site.fuel_pressure.supply_common`, `site.fuel_pressure.offgas_common`, `site.fuel_pressure.server_N_supply/return` and `site.offgas_gas_supply.enclosure`; retain supply and treatment return as separate lines. Update the [P&ID and cross-reference registers](../reactor/fuel-maintenance/design/pid/README.md). No new 3D routes or detailed server internals are created. Metering-pump sharing and detailed interface hardware remain unresolved.
 
 ## D-076 — Operator-selected storage off-gas position
 
 Date: 2026-10-15. The owner adds an off-gas selection to the surge-connected maintenance-storage selector valves, available only when selected by the operator. Each XV-FM-S selector now has four positions: Add pressure, Maintain, Reduce pressure and Vent to off-gas. Its fourth port connects to the existing H-O treatment-return header. This applies to all 18 storage-region selectors across six maintenance tanks.
 
-Revision B3 of the [fuel-maintenance P&ID](../design/pids/fuel-maintenance/README.md) shows the branches, position schedule and operator-only condition. Existing automatic remove/fill/small-addition sequences do not select this position. Shared pressure units, existing gas-room interfaces and 3D geometry remain unchanged.
+Revision B3 of the [fuel-maintenance P&ID](../reactor/fuel-maintenance/design/pid/README.md) shows the branches, position schedule and operator-only condition. Existing automatic remove/fill/small-addition sequences do not select this position. Shared pressure units, existing gas-room interfaces and 3D geometry remain unchanged.
 
 ## D-077 — Public starting pages and selected review results
 
@@ -1188,11 +1188,11 @@ No new engineering analysis, geometry, university-paper redistribution or licens
 
 26 December 2026. The project owner accepted the [bottom-feed layout in fastSaltModels b5812b2](https://github.com/FastSaltSystem/fastSaltModels/blob/b5812b2/docs/plenum-reservoirs.md). This replaces the external reservoir location and continuous descent preference of D-037 for the absorber review. The twelve gas modules stay on the catwalk. Twelve reservoirs sit inside the vessel beneath the spider. The gas pairs cross the spider and the salt lines remain inside. The final turns into the chamber undersides intentionally leave low points below the core.
 
-[Revision B](../design/pids/absorber-system/README.md) retains the D-070 chamber charges and D-071 gas services. The [Hurmet screen](../calculations/reactor/Absorber%20capacity%20and%20gas%20modules%20-%20Hurmet.md) now uses the measured reservoir elevations and bounding cylinders. The computed combined gas volumes exceed the existing lower cylinder in each case. Module packaging and the thermal assumptions remain open. No new timing result or equipment sizing decision follows from this geometry change.
+[Revision B](../reactor/absorber/design/pid/README.md) retains the D-070 chamber charges and D-071 gas services. The [Hurmet screen](../reactor/absorber/calculations/Absorber%20capacity%20and%20gas%20modules%20-%20Hurmet.md) now uses the measured reservoir elevations and bounding cylinders. The computed combined gas volumes exceed the existing lower cylinder in each case. Module packaging and the thermal assumptions remain open. No new timing result or equipment sizing decision follows from this geometry change.
 
 ## D-079 — Individual absorber salt maintenance connections
 
-26 December 2026. The owner selected separate fill and drain access for major maintenance because the expected quantities are small and servicing is infrequent. [Absorber P&ID Revision C](../design/pids/absorber-system/README.md) adds one bidirectional line per chamber through its spider plug to an external isolation valve and an individual connection port. The twelve ports have no common salt manifold.
+26 December 2026. The owner selected separate fill and drain access for major maintenance because the expected quantities are small and servicing is infrequent. [Absorber P&ID Revision C](../reactor/absorber/design/pid/README.md) adds one bidirectional line per chamber through its spider plug to an external isolation valve and an individual connection port. The twelve ports have no common salt manifold.
 
 This changes the gas-only plug depiction in D-078 for the P&ID. The original reservoir line stays inside the vessel. Normally closed is a drawing assumption. The Blender variant and the Hurmet inventory still reflect Revision B.
 
@@ -1200,11 +1200,11 @@ D-080 supersedes the chamber-bottom location for maintenance.
 
 ## D-080 — Reservoir maintenance connections
 
-26 December 2026. The owner requested separate maintenance connections on the twelve hot-plenum reservoir bottoms in the [P&ID](../design/pids/absorber-system/README.md) and [Blender model](../geometry/docs/plenum-reservoirs.md#individual-maintenance-ports). Each L-M line retains its individual external isolation valve and capped port through the same spider plug. The existing 50 mm lines still connect the reservoirs to the chamber undersides. Revision D removes the extra maintenance sockets at the chambers and their passages in the fixed supports. The capacity screen and operating states are unchanged. Complete drainage remains unverified.
+26 December 2026. The owner requested separate maintenance connections on the twelve hot-plenum reservoir bottoms in the [P&ID](../reactor/absorber/design/pid/README.md) and [Blender model](../reactor/absorber/geometry/docs/plenum-reservoirs.md#individual-maintenance-ports). Each L-M line retains its individual external isolation valve and capped port through the same spider plug. The existing 50 mm lines still connect the reservoirs to the chamber undersides. Revision D removes the extra maintenance sockets at the chambers and their passages in the fixed supports. The capacity screen and operating states are unchanged. Complete drainage remains unverified.
 
 ## D-081 — Absorber temperature switches and control functions
 
-26 December 2026. The owner requested a high-temperature switch for each absorber chamber and a separate control and protection sheet. [Absorber P&ID Revision E](../design/pids/absorber-system/README.md#control-and-protection-functions) shows the proposed switch interrupting power to its corresponding gas-routing valve, with Inject as the intended de-energized position. Sheet 5 distinguishes this trip from supervisory commands and lists the twelve assignments. Reservoir temperature transmitters remain separate. Sensor placement, trip settings, control implementation and verification of response and independence remain open. This revision leaves the piping, capacity calculations and 3D model unchanged.
+26 December 2026. The owner requested a high-temperature switch for each absorber chamber and a separate control and protection sheet. [Absorber P&ID Revision E](../reactor/absorber/design/pid/README.md#control-and-protection-functions) shows the proposed switch interrupting power to its corresponding gas-routing valve, with Inject as the intended de-energized position. Sheet 5 distinguishes this trip from supervisory commands and lists the twelve assignments. Reservoir temperature transmitters remain separate. Sensor placement, trip settings, control implementation and verification of response and independence remain open. This revision leaves the piping, capacity calculations and 3D model unchanged.
 
 ## D-082 — Coolant control and protection sheet
 
@@ -1216,25 +1216,25 @@ D-080 supersedes the chamber-bottom location for maintenance.
 
 ## D-084 — Fuel maintenance operating modes
 
-26 December 2026. At the owner's request, [fuel maintenance Revision C](../design/pids/fuel-maintenance/README.md#operating-modes-and-protection-review) distinguishes the physical Maintain position from the Maintain Operation and Maintain Storage objectives. Sheet 3 records the existing end-of-transfer command on entry to each mode. The sustained position is undecided. The owner specified that all six maintenance tanks are empty during Maintain Operation. Only Add Fuel permits a routine addition. Fill Core covers the separate return from maintenance storage. During Maintain Storage, the proposed anti-siphon function uses a gas break at the high point. The owner removed the separate high-point gas connection from the working P&ID. Sheet 1 retains pressure equalization between each core gas space and the corresponding storage gas space. The current proposal assumes core gas reaches the high point through the fuel transfer line. The high-point ultrasonic sensor remains in place. Sustaining the gas break remains unverified. Protection against backflow and emergency removal performance remain unverified.
+26 December 2026. At the owner's request, [fuel maintenance Revision C](../reactor/fuel-maintenance/design/pid/README.md#operating-modes-and-protection-review) distinguishes the physical Maintain position from the Maintain Operation and Maintain Storage objectives. Sheet 3 records the existing end-of-transfer command on entry to each mode. The sustained position is undecided. The owner specified that all six maintenance tanks are empty during Maintain Operation. Only Add Fuel permits a routine addition. Fill Core covers the separate return from maintenance storage. During Maintain Storage, the proposed anti-siphon function uses a gas break at the high point. The owner removed the separate high-point gas connection from the working P&ID. Sheet 1 retains pressure equalization between each core gas space and the corresponding storage gas space. The current proposal assumes core gas reaches the high point through the fuel transfer line. The high-point ultrasonic sensor remains in place. Sustaining the gas break remains unverified. Protection against backflow and emergency removal performance remain unverified.
 
 The owner deferred the proposed freeze valves because of concern about blockage during emergency fuel removal. The working P&ID omits the valves, dedicated trace heaters, Thaw commands, open verification and blockage diagnostics. The owner requested a high-point ultrasonic sensor on each of the 18 transfer lines. Sheets 1 and 4 show separate flow and local liquid presence indications from the same sensor. Signal loss leaves presence unknown. For Maintain Storage, Sheet 4 pairs each ultrasonic flow direction indication with the level trend in the corresponding maintenance tank compartment. Flow toward the core and a falling level indicate possible backflow. No automatic action is assigned. The process routes and 3D geometry are unchanged.
 
 The owner removed the GD-FM bottom-line detectors from the working P&ID. The earlier LT and GD empty indication and the gas-based completion criteria for Fill Core, Empty Core and Add Fuel are superseded. The high-point measurement describes a different location. Sheet 4 now records the proposed US/LT transfer completion indication for Fill Core, Empty Core and Add Fuel. It pairs high-point flow and liquid presence with the storage level trend for the same circuit. Transfer acceptance criteria remain open. The owner assigned the separate Indicated empty status to each compartment’s existing level transmitter. Sheet 4 requires a valid reading below the empty threshold. The threshold, low-level accuracy and allowable residual inventory remain under review. No automatic action is assigned. The historical statements remain in the source record.
 
-The owner consolidated bulk transfer to storage under Empty Core. Sheet 3 lists six modes and retains Remove Fuel for metered withdrawal. Sheet 4 keeps [potential emergency use of Empty Core](../design/pids/fuel-maintenance/emergency-removal-review.md) as a review topic. This change to the mode list assigns no emergency procedure or safety credit.
+The owner consolidated bulk transfer to storage under Empty Core. Sheet 3 lists six modes and retains Remove Fuel for metered withdrawal. Sheet 4 keeps [potential emergency use of Empty Core](../reactor/fuel-maintenance/design/pid/emergency-removal-review.md) as a review topic. This change to the mode list assigns no emergency procedure or safety credit.
 
 ## D-085 — Vessel-mounted tank air connections
 
-27 December 2026. The project owner requested removal of separate tank cooling ducts following relocation of the six maintenance tanks inside the vessel air baffle. The [curved well model](../geometry/docs/storage-well.md#tank-cooling-in-the-curved-layout) drops the twelve old branches and closes their header openings. The working [fuel maintenance Sheet 2](../design/pids/fuel-maintenance/README.md) and [IF-004](../design/interfaces.md#if-004-equipment-cooling-air-and-installation-headers) reflect this layout. Earlier rectangular-tank drawings remain historical references.
+27 December 2026. The project owner requested removal of separate tank cooling ducts following relocation of the six maintenance tanks inside the vessel air baffle. The [curved well model](../reactor/vessel-cooling/geometry/docs/storage-well.md#tank-cooling-in-the-curved-layout) drops the twelve old branches and closes their header openings. The working [fuel maintenance Sheet 2](../reactor/fuel-maintenance/design/pid/README.md) and [IF-004](../design/interfaces.md#if-004-equipment-cooling-air-and-installation-headers) reflect this layout. Earlier rectangular-tank drawings remain historical references.
 
-The [capacity worksheet](../calculations/reactor/Maintenance%20fuel%20tank%20capacity%20-%20Hurmet.md) reserved half of the rectangular tank volume for cooling pipes. That allowance provides no passage geometry or heat-transfer result. The project still needs to assess both heat removal and freeze protection. No airflow device or through-tank cooling arrangement has been selected.
+The [capacity worksheet](../reactor/fuel-maintenance/calculations/Maintenance%20fuel%20tank%20capacity%20-%20Hurmet.md) reserved half of the rectangular tank volume for cooling pipes. That allowance provides no passage geometry or heat-transfer result. The project still needs to assess both heat removal and freeze protection. No airflow device or through-tank cooling arrangement has been selected.
 
 **30 December review.** The [curved tank study](../calculations/geometry-reconciliation.md#fuel-maintenance) accounts for four vertical air tubes per compartment. [D-working, Sheet 2](../results/2026-12-30/fuel-revision.md) records this geometry. The thermal performance and airflow controls remain open.
 
 ## D-086 — Separate insulation at the collector outlet
 
-28 December 2026. The owner requested separate exhaust-side insulation and revised pickups without a thickness change. In the earlier building scene, cover 2 met the catwalk beam after about 206 mm of vertical lift. In the [working model](../geometry/docs/tank-air.md#removable-covers), the projecting piece stays on the collector when cover 2 lifts. The change concerns the [cover interface](../design/interfaces.md#removable-cover-interface-with-the-rim-collector). Joint and seating details remain illustrative. Thermal and lifting calculations are unchanged.
+28 December 2026. The owner requested separate exhaust-side insulation and revised pickups without a thickness change. In the earlier building scene, cover 2 met the catwalk beam after about 206 mm of vertical lift. In the [working model](../reactor/fuel-maintenance/geometry/docs/tank-air.md#removable-covers), the projecting piece stays on the collector when cover 2 lifts. The change concerns the [cover interface](../design/interfaces.md#removable-cover-interface-with-the-rim-collector). Joint and seating details remain illustrative. Thermal and lifting calculations are unchanged.
 
 ## Proposals not yet adopted
 
@@ -1351,13 +1351,13 @@ The [pressure profile](../heat-transport/coolant-circuit/calculations/coolant-pr
 
 1 January 2027. Retain the [existing mineral wool thicknesses](../design/engineering/insulation.toml) of **400 mm on the sides and shoulders** and **450 mm at both ends**. The owner considers the calculated side temperature of 60.12 °C close enough to the 60 °C comparison target to keep the current thickness. The target remains unchanged.
 
-The [panel calculation](../calculations/geometry-reconciliation.md#generator-end-insulation) gives 58.0 °C at the ends and 97.1 kW of panel heat loss per generator. The [installed enclosure](../geometry/docs/insulation-fit.md) and [mass estimate](../heat-transport/steam-generator/calculations/installed-mass/README.md) already use these thicknesses. This closes [INC-005](../systems/inconsistencies.md#inc-005). Local thermal bridges remain outside the panel calculation.
+The [panel calculation](../calculations/geometry-reconciliation.md#generator-end-insulation) gives 58.0 °C at the ends and 97.1 kW of panel heat loss per generator. The [installed enclosure](../reactor/vessel/insulated-covers/geometry/docs/insulation-fit.md) and [mass estimate](../heat-transport/steam-generator/calculations/installed-mass/README.md) already use these thicknesses. This closes [INC-005](../systems/inconsistencies.md#inc-005). Local thermal bridges remain outside the panel calculation.
 
 ## D-105 — Fuel storage elevation and sector removal
 
 1 January 2027. Retain the curved fuel maintenance tanks. In **Maintain Storage**, the stored fuel surface may be above the bottom of the active core. This supersedes the earlier below-core objective. The [compartment calculation](../calculations/geometry-reconciliation.md#fuel-maintenance) places the surface 2.08 m above the active core base at the assigned inventory.
 
-The owner’s design premise is that fuel withdrawal leaves the core subcritical. When a sector tank is removed, the design calls for temporary plugs in the associated fuel lines to prevent fuel returning from maintenance storage toward the core. The plugs apply specifically to sector removal. The [normal storage description](../design/pids/fuel-maintenance/README.md#operating-modes-and-protection-review) assumes the sector remains connected.
+The owner’s design premise is that fuel withdrawal leaves the core subcritical. When a sector tank is removed, the design calls for temporary plugs in the associated fuel lines to prevent fuel returning from maintenance storage toward the core. The plugs apply specifically to sector removal. The [normal storage description](../reactor/fuel-maintenance/design/pid/README.md#operating-modes-and-protection-review) assumes the sector remains connected.
 
 This resolves the layout decision in [INC-006](../systems/inconsistencies.md#inc-006). [INC-024](../systems/inconsistencies.md#inc-024) tracks evidence for shutdown margin and sector isolation. [INC-017](../systems/inconsistencies.md#inc-017) covers cooling with fuel in storage.
 
@@ -1408,3 +1408,9 @@ This continues [D-111](#d-111--steam-generator-gallery-subsystem-folder). The [v
 The [Heat transport index](../heat-transport/README.md) covers the circuit, pumps, generation equipment, gallery and storage. Each subsystem owns its design guide, calculations, geometry and verification. The [circuit](../heat-transport/coolant-circuit/parameters.toml) supplies common operating inputs and connections. The [storage record](../heat-transport/coolant-storage/parameters.toml) supplies the tank geometry and allowances. The [generator](../heat-transport/steam-generator/parameters.toml) continues to supply bank and module inputs.
 
 Keep one [coolant P&ID](../design/pids/coolant-system/README.md) across these systems and one [installed hydraulic balance](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md). The core retains its passage loss calculation. Common site collection names and loading code stay with the shared Blender tools. The [circuit](../heat-transport/coolant-circuit/verification/README.md) and [storage](../heat-transport/coolant-storage/verification/README.md) checks document the migration without a design change.
+
+## D-114 — Reactor subsystem ownership
+
+Keep the [five Reactor subsystems](../reactor/README.md) together with their calculations, design records, geometry and verification. The vessel owns the sector caps and insulated covers. The sector tubing support frames belong to the core. The absorber and fuel maintenance drawings live in each owner's `design/pid/` folder.
+
+Keep shared geometry libraries and the plant runner in `geometry/`. The [insulation record](../design/engineering/insulation.toml) serves both the vessel covers and the steam generator gallery. The [coolant P&ID](../design/pids/coolant-system/README.md) remains shared. D-096 geometry and the calculation assumptions are unchanged.

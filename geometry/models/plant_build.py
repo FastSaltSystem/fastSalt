@@ -28,11 +28,11 @@ def step(name, script, model, needs="", args="", reports=""):
 
 
 group = "Reactor"
-step("cover", "build_tgrid_cover", "reactor-tgrid-cover/wistr-tgrid-cover.blend",
+step("cover", "reactor/vessel/insulated-covers/geometry/build_tgrid_cover", "reactor-tgrid-cover/wistr-tgrid-cover.blend",
      args="--build-only", reports="tgrid-cover-report.json")
-step("cassette", "prepare_reactor_cover", "reactor-tgrid-cover/cassette-asset.blend",
+step("cassette", "reactor/vessel/insulated-covers/geometry/prepare_reactor_cover", "reactor-tgrid-cover/cassette-asset.blend",
      "cover", reports="cassette-asset.json")
-step("reactor", "build_reactor", "reactor-study/wistr-reactor-study.blend",
+step("reactor", "reactor/core/geometry/build_reactor", "reactor-study/wistr-reactor-study.blend",
      "cassette", "--build-only", "manifest.json reactor-study-report.json")
 
 group = "Buildings and turbine plant"
@@ -54,37 +54,37 @@ step("site", "build_control_annex", "site-control-annex/fast-salt-control-annex.
      "coolant-layout", "--build-only")
 
 group = "Absorbers and gas services"
-step("absorber-layout", "build_absorber_review", "absorber-review/fast-salt-absorber-review.blend", "site")
-step("absorbers", "build_plenum_reservoirs", "absorber-reservoir-maintenance/WISTR-reservoir-maintenance.blend",
+step("absorber-layout", "reactor/absorber/geometry/build_absorber_review", "absorber-review/fast-salt-absorber-review.blend", "site")
+step("absorbers", "reactor/absorber/geometry/build_plenum_reservoirs", "absorber-reservoir-maintenance/WISTR-reservoir-maintenance.blend",
      "absorber-layout", "--maintenance-ports")
 step("coolant-gas", "build_coolant_gas_return", "site-coolant-pid/WISTR-coolant-gas-return.blend", "absorbers")
 
 group = "Fuel maintenance and catwalk"
-step("fuel", "build_fuel_maintenance", "fuel-maintenance-pid/WISTR-fuel-maintenance.blend",
+step("fuel", "reactor/fuel-maintenance/geometry/build_fuel_maintenance", "fuel-maintenance-pid/WISTR-fuel-maintenance.blend",
      "coolant-gas", "--build-only", "review.json")
-step("storage", "build_curved_storage", "vessel-storage/WISTR-vessel-storage.blend",
+step("storage", "reactor/fuel-maintenance/geometry/build_curved_storage", "vessel-storage/WISTR-vessel-storage.blend",
      "fuel", "--build-only", "study.json")
-step("well", "build_storage_well", "storage-well/WISTR-storage-well.blend", "fuel storage", "--build-only")
-step("pressure", "build_catwalk_pressure", "catwalk-pressure/WISTR-catwalk-pressure.blend",
+step("well", "reactor/vessel-cooling/geometry/build_storage_well", "storage-well/WISTR-storage-well.blend", "fuel storage", "--build-only")
+step("pressure", "reactor/fuel-maintenance/geometry/build_catwalk_pressure", "catwalk-pressure/WISTR-catwalk-pressure.blend",
      "well fuel storage", "--build-only")
 step("catwalk", "build_catwalk_gas", "catwalk-gas-channel/WISTR-catwalk-gas-channel.blend",
      "pressure fuel storage", "--build-only")
-step("absorber-gas", "build_absorber_gas", "absorber-gas/WISTR-absorber-gas.blend", "catwalk", "--build-only")
-step("fuel-pairs", "build_fuel_pairs", "fuel-pairs/WISTR-fuel-pairs.blend",
+step("absorber-gas", "reactor/absorber/geometry/build_absorber_gas", "absorber-gas/WISTR-absorber-gas.blend", "catwalk", "--build-only")
+step("fuel-pairs", "reactor/fuel-maintenance/geometry/build_fuel_pairs", "fuel-pairs/WISTR-fuel-pairs.blend",
      "absorber-gas storage", "--build-only", "routes.json")
-step("tanks", "build_tank_air", "tall-tanks/WISTR-tall-tanks.blend",
+step("tanks", "reactor/fuel-maintenance/geometry/build_tank_air", "tall-tanks/WISTR-tall-tanks.blend",
      "fuel-pairs storage", "--tall --build-only")
 
 group = "Vessel cooling and insulation"
-step("baffle", "render_tall_well", "plenum-baffle/WISTR-plenum-baffle.blend", "tanks fuel-pairs", "--plenum")
-step("air-path", "render_vessel_air_path", "vessel-air-path/WISTR-vessel-air-path.blend", "baffle")
-step("collector", "build_rim_collector", "covered-rim/WISTR-covered-rim.blend", "air-path installation")
-step("compact-well", "build_compact_well", "compact-well/WISTR-compact-well.blend", "collector fuel-pairs")
-step("passages", "build_second_baffle", "wide-turn/WISTR-wide-turn.blend", "compact-well fuel-pairs", "--wide")
-step("fins", "build_vessel_fins", "double-fins/WISTR-double-fins.blend", "passages", "--double")
-step("covers", "build_removable_covers", "removable-covers/WISTR-removable-covers.blend", "fins")
+step("baffle", "reactor/vessel-cooling/geometry/render_tall_well", "plenum-baffle/WISTR-plenum-baffle.blend", "tanks fuel-pairs", "--plenum")
+step("air-path", "reactor/vessel-cooling/geometry/render_vessel_air_path", "vessel-air-path/WISTR-vessel-air-path.blend", "baffle")
+step("collector", "reactor/vessel-cooling/geometry/build_rim_collector", "covered-rim/WISTR-covered-rim.blend", "air-path installation")
+step("compact-well", "reactor/vessel-cooling/geometry/build_compact_well", "compact-well/WISTR-compact-well.blend", "collector fuel-pairs")
+step("passages", "reactor/vessel-cooling/geometry/build_second_baffle", "wide-turn/WISTR-wide-turn.blend", "compact-well fuel-pairs", "--wide")
+step("fins", "reactor/vessel-cooling/geometry/build_vessel_fins", "double-fins/WISTR-double-fins.blend", "passages", "--double")
+step("covers", "reactor/vessel/insulated-covers/geometry/build_removable_covers", "removable-covers/WISTR-removable-covers.blend", "fins")
 step("clearances", "build_support_clearances", "support-clearances/WISTR-support-clearances.blend", "covers")
-step("insulated-covers", "build_removable_covers", "insulated-covers/WISTR-removable-covers-full.blend",
+step("insulated-covers", "reactor/vessel/insulated-covers/geometry/build_removable_covers", "insulated-covers/WISTR-removable-covers-full.blend",
      args="--insulated --build-only", reports="fit.json")
 
 group = "Steam generator tube bundles"
@@ -98,17 +98,17 @@ step("reactor-building", "build_reactor_building", "reactor-building/WISTR-react
      args="--build-only", reports="checks.json")
 step("site-buildings", "build_site_buildings", "site-buildings/WISTR-site-buildings-full.blend",
      args="--build-only", reports="checks.json")
-step("vessel-well", "build_vessel_well", "vessel-well/WISTR-vessel-well-full.blend",
+step("vessel-well", "reactor/vessel/geometry/build_vessel_well", "vessel-well/WISTR-vessel-well-full.blend",
      args="--build-only", reports="checks.json")
-step("vessel-cooling", "build_vessel_cooling", "vessel-cooling/WISTR-vessel-cooling-full.blend",
+step("vessel-cooling", "reactor/vessel-cooling/geometry/build_vessel_cooling", "vessel-cooling/WISTR-vessel-cooling-full.blend",
      "vessel-well", "--build-only", "checks.json")
-step("absorber-system", "build_absorber_system", "absorber-system/WISTR-absorber-system-full.blend",
+step("absorber-system", "reactor/absorber/geometry/build_absorber_system", "absorber-system/WISTR-absorber-system-full.blend",
      args="--build-only", reports="checks.json")
-step("fuel-maintenance", "build_fuel_system", "fuel-maintenance/WISTR-fuel-maintenance-full.blend",
+step("fuel-maintenance", "reactor/fuel-maintenance/geometry/build_fuel_system", "fuel-maintenance/WISTR-fuel-maintenance-full.blend",
      args="--build-only", reports="checks.json")
-step("reactor-core", "build_reactor_core", "reactor-core/WISTR-reactor-core-full.blend",
+step("reactor-core", "reactor/core/geometry/build_reactor_core", "reactor-core/WISTR-reactor-core-full.blend",
      args="--build-only", reports="checks.json")
-step("sector-caps", "build_sector_caps", "sector-caps/WISTR-sector-caps-full.blend",
+step("sector-caps", "reactor/vessel/sector-caps/geometry/build_sector_caps", "sector-caps/WISTR-sector-caps-full.blend",
      args="--build-only", reports="checks.json")
 step("reactor-site", "build_reactor_site", "reactor-site/WISTR-reactor-site-full.blend",
      "reactor-building site-buildings vessel-well vessel-cooling insulated-covers absorber-system fuel-maintenance sector-caps reactor-core", "--build-only", "checks.json")

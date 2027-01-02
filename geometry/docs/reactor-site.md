@@ -20,15 +20,15 @@ The [site builder](../scripts/build_reactor_site.py) combines nine Full models.
 | --- | --- |
 | [Building](reactor-building.md) | Floor, shell, circular crane, access, catwalk, stair and wall openings |
 | [Site and service buildings](site-buildings.md) | Shared service rooms, roof, receiving apron and both stacks |
-| [Vessel and well](vessel-well.md) | Five collections of fixed structure |
-| [Vessel cooling](vessel-cooling.md) | Both fin banks, baffles, divider, closure, rim collector, fittings and air ducts |
-| [Insulation](insulation-fit.md#standalone-covers) | Six removable covers and fixed exhaust jacket |
-| [Absorber system](absorber-system.md) | Six internal tanks, twelve reservoirs and associated equipment |
-| [Fuel maintenance](fuel-maintenance.md) | Six tanks, pressure assemblies and installed services |
-| [Sector caps and plugs](sector-caps.md) | Six seated assemblies with 24 hooks |
-| [Reactor core](reactor-core.md) | Six tubing support frames, one per fuel tank sector. The detailed sectors remain in the standalone model. |
+| [Vessel and well](../../reactor/vessel/geometry/docs/vessel-well.md) | Five collections of fixed structure |
+| [Vessel cooling](../../reactor/vessel-cooling/geometry/docs/vessel-cooling.md) | Both fin banks, baffles, divider, closure, rim collector, fittings and air ducts |
+| [Insulation](../../reactor/vessel/insulated-covers/geometry/docs/insulation-fit.md#standalone-covers) | Six removable covers and fixed exhaust jacket |
+| [Absorber system](../../reactor/absorber/geometry/docs/absorber-system.md) | Six internal tanks, twelve reservoirs and associated equipment |
+| [Fuel maintenance](../../reactor/fuel-maintenance/geometry/docs/fuel-maintenance.md) | Six tanks, pressure assemblies and installed services |
+| [Sector caps and plugs](../../reactor/vessel/sector-caps/geometry/docs/sector-caps.md) | Six seated assemblies with 24 hooks |
+| [Reactor core](../../reactor/core/geometry/docs/reactor-core.md) | Six tubing support frames, one per fuel tank sector. The detailed sectors remain in the standalone model. |
 
-The [site services builder](../scripts/site_services.py) creates the 19 parts shared across assemblies. The [catwalk channel](../scripts/fuel_gas.py) has a base, two sides and nine ribs. The coolant transfer line runs from the vessel bottom to the reactor side of P-401. The site reads L-401 dimensions and V-401 and TT-401 associations from `fastSalt/design/pids/coolant-system/coolant-gallery.toml`. It uses the [same route and symbols](../scripts/coolant_symbols.py) as the coolant layout to build two pipe shells and five valve and sensor parts.
+The [site services builder](../scripts/site_services.py) creates the 19 parts shared across assemblies. The [catwalk channel](../../reactor/fuel-maintenance/geometry/fuel_gas.py) has a base, two sides and nine ribs. The coolant transfer line runs from the vessel bottom to the reactor side of P-401. The site reads L-401 dimensions and V-401 and TT-401 associations from `fastSalt/design/pids/coolant-system/coolant-gallery.toml`. It uses the [same route and symbols](../scripts/coolant_symbols.py) as the coolant layout to build two pipe shells and five valve and sensor parts.
 
 The site checks all 24 cap hook envelopes and records the lift data for the installed insulation check.
 

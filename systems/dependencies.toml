@@ -46,11 +46,37 @@ files = ["hub:heat-transport/coolant-storage/parameters.toml#capacity_screen.fre
 # Additional inputs shared by builders. A builder itself is always detected.
 [build]
 install-gallery = ["hub:heat-transport/coolant-storage/geometry/storage_installation.py", "models:scripts/site_collections.py"]
-vessel-cooling = ["models:scripts/site_collections.py", "models:models/wistr_reactor.py"]
-vessel-well = ["models:models/wistr_reactor.py"]
-absorber-system = ["models:models/wistr_reactor.py"]
-sector-caps = ["models:models/wistr_reactor.py"]
-reactor-core = ["models:models/wistr_reactor.py"]
+vessel-cooling = ["models:scripts/site_collections.py", "models:models/wistr_reactor.py",
+ "models:src/textual_graphics/reactor_air.py",
+ "hub:reactor/vessel-cooling/geometry/contoured_baffle.py",
+ "hub:reactor/vessel-cooling/geometry/cooling_interface.py",
+ "hub:reactor/vessel-cooling/geometry/fin_geometry.py",
+ "hub:reactor/vessel-cooling/geometry/well_geometry.py",
+ "hub:reactor/vessel-cooling/geometry/well_passages.py",
+ "hub:reactor/vessel/geometry/vessel_interface.py",
+ "hub:reactor/vessel/insulated-covers/geometry/cover_envelopes.py"]
+vessel-well = ["models:models/wistr_reactor.py",
+ "hub:reactor/vessel/geometry/vessel-crossings.json",
+ "hub:reactor/vessel-cooling/geometry/contoured_baffle.py",
+ "hub:reactor/vessel-cooling/geometry/well_geometry.py",
+ "hub:reactor/vessel-cooling/geometry/well_passages.py",
+ "hub:reactor/vessel/geometry/vessel_interface.py"]
+absorber-system = ["models:models/wistr_reactor.py",
+ "hub:reactor/absorber/design/pid/absorber-system.toml",
+ "hub:reactor/absorber/geometry/absorber_bottom_feed.py",
+ "hub:reactor/absorber/geometry/absorber_equipment.py",
+ "hub:reactor/absorber/geometry/absorber_interface.py",
+ "hub:reactor/absorber/geometry/absorber_maintenance.py",
+ "hub:reactor/absorber/geometry/absorber_network.py"]
+sector-caps = ["models:models/wistr_reactor.py",
+ "models:src/textual_graphics/reactor_lifting.py",
+ "hub:reactor/vessel-cooling/geometry/contoured_baffle.py",
+ "hub:reactor/vessel/insulated-covers/geometry/cover_envelopes.py",
+ "hub:reactor/vessel/sector-caps/geometry/sector_interface.py"]
+reactor-core = ["models:models/wistr_reactor.py",
+ "models:src/textual_graphics/reactor_tubing.py",
+ "hub:reactor/core/geometry/core_interface.py",
+ "hub:reactor/vessel/sector-caps/geometry/sector_interface.py"]
 tube-layout = ["hub:heat-transport/steam-generator/parameters.toml", "hub:design/engineering/fast_salt_engineering/steam_generator.py",
  "hub:heat-transport/steam-generator/geometry/sg_dimensions.py", "hub:heat-transport/steam-generator/geometry/sg_detail_review.py"]
 five = ["hub:heat-transport/steam-generator/geometry/sg_components.py"]
@@ -69,13 +95,37 @@ circulation = ["hub:heat-transport/steam-generator/parameters.toml", "hub:design
  "hub:design/engineering/fast_salt_engineering/coolant.py", "hub:heat-transport/coolant-circuit/parameters.toml", "hub:design/engineering/fast_salt_engineering/circulation.py"]
 turbine-d096 = ["models:models/wistr_site.py", "models:scripts/turbine_interface.py"]
 site-buildings = ["models:models/wistr_site.py"]
-fuel-maintenance = ["models:models/wistr_reactor.py", "models:models/wistr_site.py"]
+fuel-maintenance = ["models:models/wistr_reactor.py", "models:models/wistr_site.py",
+ "hub:reactor/fuel-maintenance/design/pid/pid.toml",
+ "hub:reactor/fuel-maintenance/geometry/compact_tanks.py",
+ "hub:reactor/fuel-maintenance/geometry/fuel_equipment.py",
+ "hub:reactor/fuel-maintenance/geometry/fuel_gas.py",
+ "hub:reactor/fuel-maintenance/geometry/fuel_interface.py",
+ "hub:reactor/fuel-maintenance/geometry/fuel_mounts.py",
+ "hub:reactor/fuel-maintenance/geometry/fuel_pairs.py",
+ "hub:reactor/fuel-maintenance/geometry/fuel_tank_air.py",
+ "hub:reactor/fuel-maintenance/geometry/fuel_tanks.py",
+ "hub:reactor/fuel-maintenance/geometry/tall_tanks.py"]
 pumps = ["models:scripts/site_collections.py", "models:scripts/gas_interface.py", "hub:heat-transport/coolant-pump/geometry/coolant_pump_fit.py", "hub:heat-transport/coolant-pump/geometry/pump_row.py"]
 coolant-storage = ["hub:heat-transport/coolant-storage/parameters.toml", "hub:heat-transport/coolant-storage/calculations/coolant-inventory-results.json",
  "hub:heat-transport/steam-generator/calculations/installed-hydraulics/results.json"]
-insulated-covers = ["models:models/wistr_reactor.py", "hub:design/engineering/insulation.toml"]
+insulated-covers = ["models:models/wistr_reactor.py", "hub:design/engineering/insulation.toml",
+ "models:src/textual_graphics/reactor_lifting.py",
+ "hub:reactor/vessel-cooling/geometry/contoured_baffle.py",
+ "hub:reactor/vessel/insulated-covers/geometry/cover_envelopes.py"]
 insulation = ["hub:design/engineering/insulation.toml"]
-reactor-site = ["models:scripts/site_collections.py", "hub:design/pids/coolant-system/coolant-gallery.toml", "models:scripts/coolant_symbols.py"]
+reactor-site = ["models:scripts/site_collections.py", "hub:design/pids/coolant-system/coolant-gallery.toml", "models:scripts/coolant_symbols.py",
+ "models:scripts/site_services.py",
+ "hub:reactor/absorber/geometry/absorber_interface.py",
+ "hub:reactor/core/geometry/core_interface.py",
+ "hub:reactor/fuel-maintenance/geometry/fuel_gas.py",
+ "hub:reactor/fuel-maintenance/geometry/fuel_interface.py",
+ "hub:reactor/vessel-cooling/geometry/contoured_baffle.py",
+ "hub:reactor/vessel-cooling/geometry/cooling_interface.py",
+ "hub:reactor/vessel-cooling/geometry/well_geometry.py",
+ "hub:reactor/vessel/geometry/vessel_interface.py",
+ "hub:reactor/vessel/insulated-covers/geometry/cover_envelopes.py",
+ "hub:reactor/vessel/sector-caps/geometry/sector_interface.py"]
 gas-services = ["hub:design/pids/coolant-system/coolant-gallery.toml", "hub:heat-transport/coolant-pump/geometry/pump_row.py",
  "models:scripts/gas_interface.py", "models:scripts/nitrogen_draft.py", "models:scripts/coolant_symbols.py",
  "models:models/wistr_coolant_pid_draft.py"]
@@ -157,8 +207,8 @@ inputs = ["hub:heat-transport/coolant-pump/calculations/modular-pump/routes.json
  "hub:heat-transport/steam-generator-gallery/calculations/modular-generator/sg-open-plenum/expected.json",
  "hub:heat-transport/steam-generator/calculations/counterflow/straight-support-stability/inputs.json",
  "hub:heat-transport/coolant-storage/parameters.toml", "models:models/wistr_reactor.py",
- "hub:calculations/reactor/core-coolant-loss-results.json",
- "hub:calculations/reactor/core_coolant_loss.py"]
+ "hub:reactor/core/calculations/core-coolant-loss-results.json",
+ "hub:reactor/core/calculations/core_coolant_loss.py"]
 why = "Check the reactor plenums, core tube count and bore, pump cavities, routes and six generators against the inventory inputs. Recalculate the charge if the wetted geometry changes."
 
 [work.storage_fit]
@@ -357,6 +407,37 @@ inputs = ["hub:heat-transport/coolant-circuit/calculations/coolant-pressure-tee-
  "hub:heat-transport/steam-generator/geometry/sg_components.py", "hub:heat-transport/steam-generator/geometry/sg_headers.py",
  "hub:heat-transport/steam-generator/geometry/build_sg_removable.py", "hub:heat-transport/steam-generator/geometry/build_sg_lower_covers.py"]
 why = "Recalculate the installed cavities and flow paths. Compare TK-401 margin, pressure profile, pump duty, coastdown and natural circulation with the earlier tee case."
+
+[work.absorber]
+owner = "absorber"
+action = "Review"
+title = "Absorber model, capacity and P&ID"
+record = "reactor/absorber/verification/README.md"
+stages = ["absorber-system"]
+inputs = ["hub:reactor/absorber/parameters.toml", "hub:reactor/absorber/calculations/absorber_capacity.py",
+ "hub:reactor/absorber/calculations/absorber-capacity-results.json", "hub:reactor/absorber/calculations/absorber-plenum-audit.json",
+ "hub:reactor/absorber/design/pid/build.py", "hub:reactor/absorber/design/pid/layout.toml"]
+why = "Compare the capacity record with the model measurements and check all five drawing sheets."
+
+[work.fuel_maintenance]
+owner = "fuel-maintenance"
+action = "Review"
+title = "Storage layout and fuel maintenance P&ID"
+record = "reactor/fuel-maintenance/verification/README.md"
+stages = ["fuel-maintenance"]
+inputs = ["hub:reactor/fuel-maintenance/design/pid/build.py", "hub:reactor/fuel-maintenance/design/pid/layout.toml",
+ "hub:reactor/fuel-maintenance/design/pid/fuel-maintenance.toml", "hub:reactor/fuel-maintenance/calculations/curved_tanks.py",
+ "hub:reactor/fuel-maintenance/calculations/curved-tanks.json"]
+why = "Compare the tank and connection identifiers with the drawing, then check the compartment volumes."
+
+[work.vessel_air]
+owner = "vessel-cooling"
+action = "Review"
+title = "Vessel air path and cooling studies"
+record = "reactor/vessel-cooling/verification/README.md"
+stages = ["vessel-well", "vessel-cooling"]
+inputs = ["hub:reactor/vessel-cooling/calculations/vessel_air.py", "hub:reactor/vessel-cooling/calculations/vessel_air_options.py"]
+why = "Compare the saved study assumptions with the baffle, fin and well geometry before reusing the results."
 
 [work.summary]
 owner = "plant"

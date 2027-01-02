@@ -1,6 +1,6 @@
 # Catwalk fuel gas connections
 
-The [elevated channel](../outputs/catwalk-gas-channel/WISTR-catwalk-gas-channel.blend) and [floor alternative](../outputs/catwalk-gas-floor/WISTR-catwalk-gas-floor.blend) preserve the [first draft](../outputs/catwalk-gas/WISTR-catwalk-gas.blend). Each version builds on the [elevated pressure units](catwalk-pressure.md). Open the scene selector to see the following views.
+The [elevated channel](../outputs/catwalk-gas-channel/WISTR-catwalk-gas-channel.blend) and [floor alternative](../outputs/catwalk-gas-floor/WISTR-catwalk-gas-floor.blend) preserve the [first draft](../outputs/catwalk-gas/WISTR-catwalk-gas.blend). Each version builds on the [elevated pressure units](../../reactor/fuel-maintenance/geometry/docs/catwalk-pressure.md). Open the scene selector to see the following views.
 
 | Scene | Review |
 | --- | --- |

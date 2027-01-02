@@ -7,6 +7,12 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path[:0] = [str(ROOT.parent / folder) for folder in (
+    "reactor/absorber/geometry",
+    "reactor/core/geometry",
+    "reactor/fuel-maintenance/geometry",
+    "reactor/vessel/sector-caps/geometry",
+)]
 import rebuild_plant as build
 
 
@@ -240,7 +246,7 @@ class PlantBuildTests(unittest.TestCase):
     def test_fuel_schedule(self):
         import tomllib
         from fuel_interface import circuits
-        pid = ROOT.parent /"design/pids/fuel-maintenance/pid.toml"
+        pid = ROOT.parent /"reactor/fuel-maintenance/design/pid/pid.toml"
         if not pid.exists():
             self.skipTest("Fuel P&ID missing in project root")
         spec = tomllib.loads(pid.read_text())

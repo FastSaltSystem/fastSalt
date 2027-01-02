@@ -61,7 +61,7 @@ D-107 restores the circular crane. Its parked geometry clears the cylindrical wa
 
 Verify runway supports, actual lift loads, pickup positions and travel to the receiving and laydown positions, including rigging and the moving load.
 
-[index.md](../decisions/index.md#d-107--circular-crane) · [reactor-building.md](../geometry/docs/reactor-building.md#circular-crane) · [insulation-fit.md](../geometry/docs/insulation-fit.md#standalone-covers) · [geometry-reconciliation.md](../calculations/geometry-reconciliation.md#removable-vessel-covers)
+[index.md](../decisions/index.md#d-107--circular-crane) · [reactor-building.md](../geometry/docs/reactor-building.md#circular-crane) · [insulation-fit.md](../reactor/vessel/insulated-covers/geometry/docs/insulation-fit.md#standalone-covers) · [geometry-reconciliation.md](../calculations/geometry-reconciliation.md#removable-vessel-covers)
 
 ### INC-013
 
@@ -71,7 +71,7 @@ The reported 3.86 m² differs from 3.783 m² using the selected count and bore. 
 
 Obtain the applicable source dimensions or area definition. Document the reason for the difference and verify which basis feeds the core loss, inventory and pressure studies.
 
-[core-coolant-loss-check.md](../calculations/reactor/core-coolant-loss-check.md#results) · [reactor-core.md](../geometry/docs/reactor-core.md) · [design-basis.md](../design/design-basis.md#core-hydraulic-basis--d-060-14-october-2026)
+[core-coolant-loss-check.md](../reactor/core/calculations/core-coolant-loss-check.md#results) · [reactor-core.md](../reactor/core/geometry/docs/reactor-core.md) · [design-basis.md](../design/design-basis.md#core-hydraulic-basis--d-060-14-october-2026)
 
 ### INC-014
 
@@ -81,7 +81,7 @@ The design basis specifies a 3 m/s average pipe criterion. The core study report
 
 Confirm the scope and averaging convention for the tubes. Identify the applicable locations explicitly in the design basis and study. Refer any change to the criterion to the owner.
 
-[design-basis.md](../design/design-basis.md#initial-register) · [core-coolant-loss-check.md](../calculations/reactor/core-coolant-loss-check.md#results)
+[design-basis.md](../design/design-basis.md#initial-register) · [core-coolant-loss-check.md](../reactor/core/calculations/core-coolant-loss-check.md#results)
 
 ### INC-015
 
@@ -111,7 +111,7 @@ The steady vessel air calculation assumes empty maintenance tanks. The storage c
 
 Identify the analysis applicable to loaded storage or document the missing evidence. Close after reviewing the actual tank geometry and storage conditions against that analysis.
 
-[vessel-air-check.md](../calculations/reactor/vessel-air-check.md) · [geometry-reconciliation.md](../calculations/geometry-reconciliation.md#fuel-maintenance) · [fuel-maintenance.md](../geometry/docs/fuel-maintenance.md)
+[vessel-air-check.md](../reactor/vessel-cooling/calculations/vessel-air-check.md) · [geometry-reconciliation.md](../calculations/geometry-reconciliation.md#fuel-maintenance) · [fuel-maintenance.md](../reactor/fuel-maintenance/geometry/docs/fuel-maintenance.md)
 
 ### INC-018
 
@@ -141,7 +141,7 @@ The P&ID depicts twelve separately tagged circuits. The review asks about respon
 
 Link the applicable analysis and its reviewed scope to the control-function description. Record the evidence for any independence or response claims, with explicit exclusions where evidence is absent.
 
-[absorber-system](../design/pids/absorber-system/README.md#control-and-protection-functions) · [review-log-v0.1.md](../collaboration/review-log-v0.1.md#questions-sent-for-review)
+[pid](../reactor/absorber/design/pid/README.md#control-and-protection-functions) · [review-log-v0.1.md](../collaboration/review-log-v0.1.md#questions-sent-for-review)
 
 ### INC-023
 
@@ -161,7 +161,7 @@ D-105 assumes that withdrawal leaves the core subcritical and specifies temporar
 
 Link the reviewed shutdown-margin assessment for the stored configuration and the evidence for isolation during sector removal. Distinguish these from backflow monitoring with the sector connected.
 
-[index.md](../decisions/index.md#d-105--fuel-storage-elevation-and-sector-removal) · [fuel-maintenance](../design/pids/fuel-maintenance/README.md#operating-modes-and-protection-review) · [geometry-reconciliation.md](../calculations/geometry-reconciliation.md#fuel-maintenance)
+[index.md](../decisions/index.md#d-105--fuel-storage-elevation-and-sector-removal) · [pid](../reactor/fuel-maintenance/design/pid/README.md#operating-modes-and-protection-review) · [geometry-reconciliation.md](../calculations/geometry-reconciliation.md#fuel-maintenance)
 
 ## Closed findings (9)
 
@@ -211,7 +211,7 @@ The curved tanks meet the assigned volume allowance. The calculated stored surfa
 
 D-105 retires the below-core elevation objective for Maintain Storage. Keep the existing curved tanks. Temporary fuel-line plugs apply when a sector tank is removed. INC-024 tracks the separate verification work.
 
-[geometry-reconciliation.md](../calculations/geometry-reconciliation.md#fuel-maintenance) · [tank-air.md](../geometry/docs/tank-air.md) · [fuel-maintenance](../design/pids/fuel-maintenance/README.md#operating-modes-and-protection-review)
+[geometry-reconciliation.md](../calculations/geometry-reconciliation.md#fuel-maintenance) · [tank-air.md](../reactor/fuel-maintenance/geometry/docs/tank-air.md) · [pid](../reactor/fuel-maintenance/design/pid/README.md#operating-modes-and-protection-review)
 
 ### INC-007
 

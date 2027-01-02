@@ -61,7 +61,7 @@ status = "Closed"
 systems = ["fuel-maintenance", "reactor-core", "reactor-vessel"]
 finding = "The curved tanks meet the assigned volume allowance. The calculated stored surface is 2.08 m above the active core base, while the earlier objective put it below the core."
 next = "D-105 retires the below-core elevation objective for Maintain Storage. Keep the existing curved tanks. Temporary fuel-line plugs apply when a sector tank is removed. INC-024 tracks the separate verification work."
-sources = ["calculations/geometry-reconciliation.md#fuel-maintenance", "geometry/docs/tank-air.md", "design/pids/fuel-maintenance/README.md#operating-modes-and-protection-review"]
+sources = ["calculations/geometry-reconciliation.md#fuel-maintenance", "reactor/fuel-maintenance/geometry/docs/tank-air.md", "reactor/fuel-maintenance/design/pid/README.md#operating-modes-and-protection-review"]
 closed = 2027-01-01
 evidence = "decisions/index.md#d-105--fuel-storage-elevation-and-sector-removal"
 
@@ -123,7 +123,7 @@ status = "Verification"
 systems = ["reactor-building", "reactor-vessel", "site"]
 finding = "D-107 restores the circular crane. Its parked geometry clears the cylindrical wall and the visible equipment checked in scene 11. The cover study uses envelope volume for the pickup position and samples only vertical lift."
 next = "Verify runway supports, actual lift loads, pickup positions and travel to the receiving and laydown positions, including rigging and the moving load."
-sources = ["decisions/index.md#d-107--circular-crane", "geometry/docs/reactor-building.md#circular-crane", "geometry/docs/insulation-fit.md#standalone-covers", "calculations/geometry-reconciliation.md#removable-vessel-covers"]
+sources = ["decisions/index.md#d-107--circular-crane", "geometry/docs/reactor-building.md#circular-crane", "reactor/vessel/insulated-covers/geometry/docs/insulation-fit.md#standalone-covers", "calculations/geometry-reconciliation.md#removable-vessel-covers"]
 
 [[item]]
 id = "INC-013"
@@ -132,7 +132,7 @@ status = "Verification"
 systems = ["reactor-core", "coolant", "coolant-pump"]
 finding = "The reported 3.86 m² differs from 3.783 m² using the selected count and bore. The engineering study uses the latter. The illustrative Blender passage count is a separate simplification."
 next = "Obtain the applicable source dimensions or area definition. Document the reason for the difference and verify which basis feeds the core loss, inventory and pressure studies."
-sources = ["calculations/reactor/core-coolant-loss-check.md#results", "geometry/docs/reactor-core.md", "design/design-basis.md#core-hydraulic-basis--d-060-14-october-2026"]
+sources = ["reactor/core/calculations/core-coolant-loss-check.md#results", "reactor/core/geometry/docs/reactor-core.md", "design/design-basis.md#core-hydraulic-basis--d-060-14-october-2026"]
 
 [[item]]
 id = "INC-014"
@@ -141,7 +141,7 @@ status = "Verification"
 systems = ["coolant", "reactor-core"]
 finding = "The design basis specifies a 3 m/s average pipe criterion. The core study reports 2.993 m/s at mean temperature and 3.035 m/s at the hot outlet. A local criterion would give a different answer."
 next = "Confirm the scope and averaging convention for the tubes. Identify the applicable locations explicitly in the design basis and study. Refer any change to the criterion to the owner."
-sources = ["design/design-basis.md#initial-register", "calculations/reactor/core-coolant-loss-check.md#results"]
+sources = ["design/design-basis.md#initial-register", "reactor/core/calculations/core-coolant-loss-check.md#results"]
 
 [[item]]
 id = "INC-015"
@@ -168,7 +168,7 @@ status = "Verification"
 systems = ["fuel-maintenance", "vessel-cooling"]
 finding = "The steady vessel air calculation assumes empty maintenance tanks. The storage case has loaded tanks and separate air passages. The published vessel result cannot establish cooling in that state."
 next = "Identify the analysis applicable to loaded storage or document the missing evidence. Close after reviewing the actual tank geometry and storage conditions against that analysis."
-sources = ["calculations/reactor/vessel-air-check.md", "calculations/geometry-reconciliation.md#fuel-maintenance", "geometry/docs/fuel-maintenance.md"]
+sources = ["reactor/vessel-cooling/calculations/vessel-air-check.md", "calculations/geometry-reconciliation.md#fuel-maintenance", "reactor/fuel-maintenance/geometry/docs/fuel-maintenance.md"]
 
 [[item]]
 id = "INC-018"
@@ -195,7 +195,7 @@ status = "Verification"
 systems = ["absorber", "reactor-core"]
 finding = "The P&ID depicts twelve separately tagged circuits. The review asks about response and independence. The drawing alone does not resolve that question."
 next = "Link the applicable analysis and its reviewed scope to the control-function description. Record the evidence for any independence or response claims, with explicit exclusions where evidence is absent."
-sources = ["design/pids/absorber-system/README.md#control-and-protection-functions", "collaboration/review-log-v0.1.md#questions-sent-for-review"]
+sources = ["reactor/absorber/design/pid/README.md#control-and-protection-functions", "collaboration/review-log-v0.1.md#questions-sent-for-review"]
 
 [[item]]
 id = "INC-021"
@@ -235,4 +235,4 @@ status = "Verification"
 systems = ["fuel-maintenance", "reactor-core", "reactor-vessel"]
 finding = "D-105 assumes that withdrawal leaves the core subcritical and specifies temporary fuel-line plugs when a sector tank is removed. The tank capacity calculation addresses neither shutdown margin nor plug isolation."
 next = "Link the reviewed shutdown-margin assessment for the stored configuration and the evidence for isolation during sector removal. Distinguish these from backflow monitoring with the sector connected."
-sources = ["decisions/index.md#d-105--fuel-storage-elevation-and-sector-removal", "design/pids/fuel-maintenance/README.md#operating-modes-and-protection-review", "calculations/geometry-reconciliation.md#fuel-maintenance"]
+sources = ["decisions/index.md#d-105--fuel-storage-elevation-and-sector-removal", "reactor/fuel-maintenance/design/pid/README.md#operating-modes-and-protection-review", "calculations/geometry-reconciliation.md#fuel-maintenance"]

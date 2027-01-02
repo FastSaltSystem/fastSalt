@@ -26,7 +26,7 @@ for key,folder in [('module','sg-five'),('bank','sg-ten'),('upper','sg-upper-tee
     if key=='gallery':
         assert data['slot_size_m'][0]==23.4 and data['gas_jumpers']==54
 assert geo['stack_move_m']==read(out/'sg-wool-panels/checks.json')['stack_move_m']
-tanks=read(here/'reactor/curved-tanks.json')
+tanks=read(here/'../reactor/fuel-maintenance/calculations/curved-tanks.json')
 assert geo['model_revision']==tanks['model_revision']
 fit=read(out.parent/tanks['source'])
 assert fit['layout']==tanks['layout']

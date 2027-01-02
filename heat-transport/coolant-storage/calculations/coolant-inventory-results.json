@@ -727,8 +727,8 @@
       "sha256": "cc5f5769e595ff5a4a7f5684942c59aa76f85450af67ecf1f3b06e6162cef4ef"
     },
     {
-      "path": "calculations/reactor/core-coolant-loss-results.json",
-      "sha256": "35c25106916cbf5bf3c249899c44b8d6df35463319b547f022813cc1cbd217ec"
+      "path": "reactor/core/calculations/core-coolant-loss-results.json",
+      "sha256": "cfa4d1eb8634615adb4ace39de0b3059905a038bea61e7c4007ebf32c523ea42"
     },
     {
       "path": "design/engineering/fast_salt_engineering/circulation.py",

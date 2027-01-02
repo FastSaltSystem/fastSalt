@@ -62,6 +62,9 @@ def finish(name,color):
     return m
 
 sys.path.insert(0,str(ROOT/'src'))
+sys.path[:0] = [str(ROOT.parent / folder) for folder in (
+    "reactor/fuel-maintenance/geometry",
+)]
 from textual_graphics.installation_piping import fillet_path
 main=building
 radial=rvec

@@ -15,7 +15,7 @@ from fast_salt_engineering import steam_generator
 BASIS = "heat-transport/coolant-circuit/parameters.toml"
 STORAGE = "heat-transport/coolant-storage/parameters.toml"
 INSTALLED = "heat-transport/steam-generator/calculations/installed-hydraulics/results.json"
-CORE = "calculations/reactor/core-coolant-loss-results.json"
+CORE = "reactor/core/calculations/core-coolant-loss-results.json"
 PUMP = "heat-transport/coolant-pump/calculations/modular-pump"
 
 

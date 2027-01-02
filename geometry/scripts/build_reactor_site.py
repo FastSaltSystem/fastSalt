@@ -10,6 +10,15 @@ from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT/'scripts'), str(ROOT/'src'), str(ROOT/'models')]
+sys.path[:0] = [str(ROOT.parent / folder) for folder in (
+    "reactor/absorber/geometry",
+    "reactor/core/geometry",
+    "reactor/fuel-maintenance/geometry",
+    "reactor/vessel-cooling/geometry",
+    "reactor/vessel/geometry",
+    "reactor/vessel/insulated-covers/geometry",
+    "reactor/vessel/sector-caps/geometry",
+)]
 from textual_graphics.blender_detail import add_detail_argument, save_model
 from cover_envelopes import hook_bounds
 import absorber_interface as absorber
