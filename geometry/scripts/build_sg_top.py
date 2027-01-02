@@ -6,6 +6,8 @@ from pathlib import Path
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from sg_dimensions import SG
 from math import pi, sin, cos, hypot
 import csv, json
 
@@ -21,15 +23,15 @@ with bpy.data.libraries.load(str(source/'sg-cs.blend'),link=False) as (src,dst):
                      'S | salt runs, eight repeats','S | upper and lower side headers']
 water,air,base,original,headers,sruns,sbanks=dst.collections
 assert [len(g.objects) for g in dst.collections]==[126,64,8,144,4,144,4]
-P=24.6
+P=SG.tube.pitch_mm
 ROW=2*P
 N=48
-PITCH=42.
+PITCH=SG.tube.sheet_pitch_mm
 SHORT=6350.
 X,Y,Z=np.eye(3)
 a=np.arange(N)*2*pi/N
 circle=np.stack([np.cos(a),np.sin(a)],axis=1)
-round_end=np.stack([12*circle,10*circle])
+round_end=np.stack([SG.tube.od_mm/2*circle,SG.tube.id_mm/2*circle])
 def material(name,color):
     m=bpy.data.materials.new(name)
     m.diffuse_color=tuple((int(color[i:i+2],16)/255)**2.2 for i in (0,2,4))+(1,)
@@ -137,8 +139,8 @@ def view(title,key,groups,point,eye,w,h=1500,width=1900):
     sc.render.filepath=str(out/(key+'.png'));sc.render.image_settings.file_format='PNG'
     shots.append((sc,key))
 
-START=2372.
-TOP=START+7000
+START=SG.bundle.active_start_mm
+TOP=START+SG.reference.profile_leg_m*1000
 
 def elevations(g):
     zs=[(o.location.z+v.co.z)*1000 for o in {o.data:o for o in g.objects}.values() for v in o.data.vertices]
@@ -150,10 +152,10 @@ assert abs(air_top-TOP-156)<.01
 BEND_START=np.ceil(crown/10)*10+20
 RISE=320.
 SHEET=BEND_START+RISE+30
-THICK=30.
+THICK=SG.salt.sheet_mm
 DECK=SHEET+THICK
 RADIUS=9*PITCH/2
-CAP=8.
+CAP=SG.salt.upper_wall_mm
 def rings(o):
     return np.array([tuple(v.co) for v in o.data.vertices]).reshape(2,-1,N,3).transpose(1,0,2,3)*1000
 
@@ -178,7 +180,7 @@ for o in original.objects:
     profiles[key]=(lower,side,slot)
 assert len(profiles)==36
 CENTER=round((min(residuals)+max(residuals))/2,3)
-assert abs(CENTER-269.9)<.001
+assert abs(CENTER-SG.salt.upper_axis_mm)<.001
 def sheet():
     v=[]; f=[]; cache={}
     def pt(x,y,z):
@@ -198,7 +200,7 @@ def sheet():
             outer=[];inner=[]
             for z in (SHEET,DECK):
                 outer.append([pt(x+PITCH/2*c/max(abs(c),abs(s)),y+ROW/2*s/max(abs(c),abs(s)),z) for c,s in circle])
-                inner.append([pt(x+12.35*c,y+12.35*s,z) for c,s in circle])
+                inner.append([pt(x+SG.tube.hole_mm/2*c,y+SG.tube.hole_mm/2*s,z) for c,s in circle])
             bridge(outer[0],inner[0]); bridge(inner[1],outer[1]);bridge(inner[0],inner[1])
             for j in range(N):
                 k=(j+1)%N
@@ -314,7 +316,7 @@ print('Crown, start, sheet, deck',crown,BEND_START,SHEET,DECK,flush=True)
 # sample. Derive each envelope from an actual transverse cut of every tube.
 STRIP_HEIGHT, STRIP_DEPTH = 96., 8.
 BELT_HEIGHT, BELT_DEPTH = 54., 3.
-LEVELS = [START + 500 + 1500*i for i in range(5)]
+LEVELS = [SG.bundle.first_band_mm + SG.bundle.band_pitch_mm*i for i in range(5)]
 MID=LEVELS[2]
 strip_mat=material('Face strips | brushed steel','bdcbd4')
 belt_mat=material('Straps | steel','536b81')

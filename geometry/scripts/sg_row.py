@@ -3,12 +3,13 @@ from math import cos, pi, sin
 from types import SimpleNamespace
 from mathutils import Vector
 from sg_components import block, clone, geom, group, instance, mat
+from sg_dimensions import SG
 from sg_dimensions import SECTION_PITCH as pitch
 
-step=2.36
-end=5*step
-stations=[(i-4.5)*step for i in range(10)]
-joints=[(i-5)*step for i in range(11)]
+step=SG.bundle.step_m
+end=SG.bundle.half_m
+stations=list(SG.bundle.stations)
+joints=[(i-SG.bundle.modules/2)*step for i in range(SG.bundle.modules+1)]
 planes=[joints[i] for i in (2,5,8)]
 levels=[3.80,7.85,11.25]
 X=Vector((1,0,0))

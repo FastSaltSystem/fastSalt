@@ -5,6 +5,8 @@ import sys
 from pathlib import Path
 from mathutils import Vector
 import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from sg_dimensions import SG
 from math import pi, sin, cos
 import json
 
@@ -122,13 +124,14 @@ steel=material('Posts','394f66')
 rail=material('Longitudinal rails','668ca1')
 shoe=material('Slide faces','f3b739')
 seat=material('Slide brackets','869cad')
-START,TOP=2372.,9372.
+START=SG.bundle.active_start_mm
+TOP=START+1000*SG.reference.profile_leg_m
 LEVELS=cfg['frame']['levels_mm']
 MID=LEVELS[2]
 BELT_HEIGHT,BELT_DEPTH=54.,3.
 PLAY,SHOE_H,TRAVEL=1.5,310.,100.
 ROW=cfg['row_pitch_mm']
-PITCH=9*ROW
+PITCH=SG.bundle.water_rows*ROW
 COUNT=4
 ys=[(j-(COUNT-1)/2)*PITCH for j in range(COUNT)]
 # Use the actual outermost water rows and the measured straight tube profiles.
@@ -325,7 +328,7 @@ for o in salt.objects:
     # Find the end of the 80 mm radius turn and the long straight riser.
     i=int(np.argmax(np.diff(c[:50,2])))+1
     assert i==39 and abs(c[i,2]-1064)<.01
-    r[:,:i,:,2]-=9*42
+    r[:,:i,:,2]-=SG.bundle.salt_per_row*SG.tube.sheet_pitch_mm
     c=r[0].mean(axis=1)
     sig=signature(c)
     if sig not in after:
@@ -355,7 +358,7 @@ def half_header():
         t=(round(y,6),round(z,6),depth)
         if t not in lookup:
             lookup[t]=len(v)
-            v.append([1100+depth,y,z-depth*np.tan(INC)])
+            v.append([SG.salt.lower_sheet_x_mm-SG.salt.sheet_mm+depth,y,z-depth*np.tan(INC)])
         return lookup[t]
     def bridge(a,b):
         for j in range(N):
@@ -364,12 +367,12 @@ def half_header():
     for row in range(8):
         y=(row-3.5)*ROW
         for level in range(9):
-            z=80+42*level
+            z=80+SG.tube.sheet_pitch_mm*level
             outer=[];inner=[]
-            for depth in (0,30):
+            for depth in (0,SG.salt.sheet_mm):
                 outer.append([point(y+(ROW if (row==0 and c<0 or row==7 and c>0) else ROW/2)*c/max(abs(c),abs(s)),
-                                    z+21*s/max(abs(c),abs(s)),depth) for c,s in circle])
-                inner.append([point(y+12.35*c,z+12.35*s/cos(INC),depth) for c,s in circle])
+                                    z+SG.tube.sheet_pitch_mm/2*s/max(abs(c),abs(s)),depth) for c,s in circle])
+                inner.append([point(y+SG.tube.hole_mm/2*c,z+SG.tube.hole_mm/2*s/cos(INC),depth) for c,s in circle])
             bridge(outer[0],inner[0]);bridge(inner[1],outer[1]);bridge(inner[0],inner[1])
             for j in range(N):
                 k=(j+1)%N
@@ -380,9 +383,9 @@ def half_header():
     plate=mesh('Split | 72 holes',v,f,plate_color)
     v=[];f=[]
     for y in (-PITCH/2,PITCH/2):
-        for rad in (189,179):
+        for rad in (SG.salt.radius_mm,SG.salt.radius_mm-SG.salt.lower_wall_mm):
             for t in np.linspace(0,pi,65):
-                v.append([1130+rad*sin(t),y,248-30*np.tan(INC)+rad*cos(t)])
+                v.append([SG.salt.lower_sheet_x_mm+rad*sin(t),y,248-SG.salt.sheet_mm*np.tan(INC)+rad*cos(t)])
     for j in range(64):
         for a,b in [(0,130),(130,195),(195,65),(65,0)]:
             f.append((a+j,a+j+1,b+j+1,b+j))
@@ -485,7 +488,7 @@ for j,n in enumerate(sizes,1):
     band=band_mesh(X+D,h+D,blue)
     for z in LEVELS:put(long_bands,'Pair %02d | strap'%j,band,0,y,z)
     for s in (-1,1):
-        block(long,'Bank | straight run',s*269.9,y,MID,343.8,2*h,TOP-START,pack if j%2 else alternate)
+        block(long,'Bank | straight run',s*SG.salt.upper_axis_mm,y,MID,343.8,2*h,TOP-START,pack if j%2 else alternate)
         # Envelope of the spread lower runs and upper connections.
         v=[]
         for z,x1,x2 in ((0,116,875),(1100,116,875),(2300,98,X),(START,98,X)):
@@ -495,14 +498,16 @@ for j,n in enumerate(sizes,1):
         f+=[(3,2,1,0),(12,13,14,15)]
         put(long,'Lower fan | envelope',mesh('Lower fan',v,f,pack if j%2 else alternate))
         block(long,'Outlet | envelope',s*985,y,248,220,2*h-ROW,378,outlet_color)
-        block(long,'Upper | envelope',s*269.9,y,(TOP+10550)/2,343.8,2*h-ROW,10550-TOP,outlet_color)
+        block(long,'Upper | envelope',s*SG.salt.upper_axis_mm,y,(TOP+10550)/2,343.8,2*h-ROW,10550-TOP,outlet_color)
 for s in (-1,1):
-    block(long,'Upper sheet',s*269.9,0,10565,378,total,30,plate_color)
-    arch(long,'Top',0,s*269.9,10580,189,0,long_header)
+    block(long,'Upper sheet',s*SG.salt.upper_axis_mm,0,10565,378,total,30,plate_color)
+    arch(long,'Top',0,s*SG.salt.upper_axis_mm,10580,189,0,long_header)
     block(long,'Outer sheet',s*1115,0,248,30,total,378,plate_color)
     arch(long,'Outlet',0,s*1130,248,189,-s*pi/2,outlet_color)
-    depth,r=(214.4,196.9) if s<0 else (284.6,226.2)
-    for x in (255,735):
+    service=SG.secondary.water if s<0 else SG.secondary.steam
+    depth,r=service.sheet_mm,service.radius_mm
+    for axis in (SG.secondary.inner_axis_mm,SG.secondary.outer_axis_mm):
+        x=axis-SG.secondary.spread_mm
         block(long,'Lower sheet',s*x,0,-depth/2,2*r,total,depth,plate_color)
         arch(long,'Base manifold',0,s*x,-depth,r,pi,steel)
 assert abs(pos-total/2)<.001 and len(long_bands.objects)==230
@@ -525,12 +530,12 @@ view('23   Split outlets | optional group tie','combined',[slice_tubes,slotted,b
 # the outside of the half-rounds. The bore continues through each shell.
 CROSS_COUNT=12
 R_OUT,R_IN=80.,73.
-BEND=165.
-HUB=269.9
-DECK=10580.
-R_H=189.
-W_H=8.
-SPRING=DECK+R_H+72
+BEND=SG.crossover.bend_radius_mm
+HUB=SG.salt.upper_axis_mm
+DECK=SG.salt.upper_sheet_z_mm-1000*SG.bundle.extension_m
+R_H=SG.salt.radius_mm
+W_H=SG.salt.upper_wall_mm
+SPRING=DECK+R_H+SG.crossover.straight_mm
 CROWN=SPRING+BEND
 cross_pitch=total/CROSS_COUNT
 centers=[(i-(CROSS_COUNT-1)/2)*cross_pitch for i in range(CROSS_COUNT)]
@@ -657,7 +662,7 @@ trial_top=top_set(COUNT*PITCH,[0.],'Detail')
 all_top=top_set(total,centers,'Complete')
 # Preserve all historical comparison scenes. Move both sheets and half-rounds
 # per side together. Re-form just the circular lower legs of each U.
-SHIFT_OUT=80.
+SHIFT_OUT=SG.secondary.spread_mm
 wide_base=group('Counterflow | separated bottom manifolds')
 wide_water=group('Counterflow | widened water U tubes')
 def shift_side(obj):
@@ -678,7 +683,8 @@ def wider_leg(data):
     c=r[0].mean(axis=1)
     for sign,end in [(-1,0),(1,-1)]:
         start=c[end,0]
-        finish=sign*(110+24.6*round((abs(start)-(255 if abs(start)<500 else 735))/42+3+(0 if abs(start)<500 else 7)))
+        axis=SG.secondary.inner_axis_mm if abs(start)<500 else SG.secondary.outer_axis_mm
+        finish=sign*(110+SG.tube.pitch_mm*round((abs(start)-axis+SHIFT_OUT)/SG.tube.sheet_pitch_mm+3+(0 if abs(start)<500 else 7)))
         idx=np.flatnonzero((sign*c[:,0]>0)&(c[:,2]<2302.01))
         assert np.all(np.diff(idx)==1)
         idx=slice(idx[0],idx[-1]+1)
@@ -885,7 +891,7 @@ for ob in wide_base.objects:
     a,b=extents(ob)
     for row in range(-4,5):
         for slot in range(-3,4):
-            bores.add(rounded_point(((a[0]+b[0])/2+42*slot,1000*ob.location.y+row*ROW,a[2])))
+            bores.add(rounded_point(((a[0]+b[0])/2+SG.tube.sheet_pitch_mm*slot,1000*ob.location.y+row*ROW,a[2])))
 targets={d:abc(d)[[0,-1]] for d in shapes.values()}
 ends=set()
 for ob in wide_water.objects:

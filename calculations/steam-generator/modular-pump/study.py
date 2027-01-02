@@ -3,7 +3,10 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'design/engineering'))
 from fast_salt_engineering.circulation import load as load_circulation
+from fast_salt_engineering import steam_generator
 CIRC = load_circulation()
+GEN = steam_generator.load()
+BANK, CROSS, HEADER, REF = GEN.bundle, GEN.crossover, GEN.header, GEN.reference
 
 import json
 import math
@@ -31,17 +34,17 @@ dims=inventory['inputs']
 nozzle_length=2*dims['EndRadius']['value']-dims['HotRadius']['value']-dims['LowerRadius']['value']
 assert abs(nozzle_length-5.44836)<.0001
 assert abs(dims['NozzleBore']['value']-1.33)<1e-8
-assert inventory['hurmet_checks']['CrossCount']==30
+assert inventory['hurmet_checks']['CrossCount']==CROSS.count
 for key,route in routes.items():
     assert inventory['routes'][key]['length_m']==route['length']
 # Preserve the historical comparison when current inputs change. Reproduce with
 # gallery_reflow.normal(SNAPSHOT[0], 1., *SNAPSHOT[1:]) at fastSalt d5777c9.
 previous_mw = 2.3244537154069507
 previous_tube_loss_kpa = 59.28622265104846
-assert abs(s.losses[1]-87.37)<.01 and s.ns==3600
+assert abs(s.losses[1]-87.37)<.01 and s.ns==BANK.parallel
 g=CIRC.gravity
 flow=CIRC.flow
-m=flow/2
+m=flow/GEN.per_loop
 hot,cold=CIRC.hot,CIRC.cold
 cross=s.t
 rho=prev.c.density
@@ -50,11 +53,11 @@ ep,em=prev.PUMP_EFF,prev.MOTOR_EFF
 assert m==s.ms and abs(s.cold-cold)<.06
 # Existing nominal counterflow profile rescaled to 10 m in each leg.
 # X increases opposite to salt flow, from cold end to hot end.
-zbase=2.1+.790+2.372
-z=zbase+10*(1-np.abs(1-s.v['X']/s.v['leg']))
+zbase=round(GEN.gallery.bank_z_m-GEN.gallery.grade_z_m+BANK.active_start_mm/1000,9)
+z=zbase+BANK.active_leg_m*(1-np.abs(1-s.v['X']/s.v['leg']))
 zmean=np.average((z[1:]+z[:-1])/2,weights=np.diff(s.v['S']))
 lift=g*(rho(cold)-rho(hot))*(zmean-prev.c.core_z)/1000
-assert zbase<zmean<zbase+10 and lift>0
+assert zbase<zmean<zbase+BANK.active_leg_m and lift>0
 
 def loss(q,t,d,L=0,K=0,area=None):
     return prev.c.tube(q,d,L,K,t,area)/1000
@@ -83,31 +86,26 @@ def tie(k,scale):
 def header(t,scale):
     # Flow-weighted dissipation. Each reducer is centered between groups of two.
     total=0.
-    sizes=[1.,.90,.80,.65,.45]
-    for i in range(10):
-        d=sizes[i//2]
-        f=(10-i)/10
-        length=2.36 if i else 11.65-4.5*2.36
-        if i and i%2==0:
-            prior=sizes[i//2-1]
-            total+=f*(loss(m*f,t,prior,.98)+loss(m*f,t,(prior+d)/2,.40,.15*scale))
-            length=.98
+    for f,d,length,prior in steam_generator.header_segments(GEN):
+        if prior is not None:
+            total+=f*(loss(m*f,t,prior,GEN.header.land_m)
+                      +loss(m*f,t,(prior+d)/2,GEN.header.reducer_m,.15*scale))
         total+=f*loss(m*f,t,d,length,.10*scale)
     return total
 
 def chamber(d,n,t,scale):
     # Distributed half-bay friction from the counterflow circulation study.
     dh=math.pi*d/(math.pi+2)
-    return loss(m/(2*n),t,dh,22.14/(6*n),scale,s.circle(d)/2)
+    return loss(m/(2*n),t,dh,BANK.active_m/(6*n),scale,s.circle(d)/2)
 
-def study(scale=1.,branch=1.,upper=3.,lower=2.,count=30):
+def study(scale=1.,branch=1.,upper=REF.crossover_k,lower=REF.drop_k,count=CROSS.count):
     common=dict(core=loss(flow*3,CIRC.mean,.014,3.95,1.5,prev.c.Acore),
                 nozzles=loss(flow,CIRC.mean,1.33,nozzle_length,1.5))
     bank=dict(formed=s.formed,ends=s.fr.mean(),fittings=s.kends*scale,
-              crossover=loss(m/count,cross,.2,.5398+2*(14.006-13.580-.181),upper*scale),
+              crossover=loss(m/count,cross,CROSS.bore_m,REF.cross_m,upper*scale),
               headers=sum(header(t,scale) for t in (hot,cold)),
-              drops=sum(loss(m/10,t,.325,2.11-.247+1.65-1.13-.179,lower*scale) for t in (hot,cold)),
-              chambers=sum(chamber(.358,10,t,scale) for t in (hot,cold))+2*chamber(.362,count,cross,scale))
+              drops=sum(loss(m/BANK.modules,t,HEADER.drop_m,REF.drop_m,lower*scale) for t in (hot,cold)),
+              chambers=sum(chamber(GEN.salt.lower_m,BANK.modules,t,scale) for t in (hot,cold))+2*chamber(GEN.salt.upper_m,count,cross,scale))
     loops={}
     for k in 'ABC':
         mains=external(k)
@@ -163,7 +161,7 @@ val('MotorEfficiency',em)
 eq('LoopMass','PlantFlow / 3','kg/s',flow)
 eq('VolumeRate','LoopMass / ColdDensity','m3/s',Q)
 eq('BankMass','LoopMass / 2','kg/s',m)
-eq('ModuleMass','BankMass / 10','kg/s',m/10)
+eq('ModuleMass','BankMass / 10','kg/s',m/BANK.modules)
 add('## One generator path')
 add('The formed legs, nonheated tube runs and tube fittings come from the 10 m counterflow sizing study. The stepped headers and semicircular chambers use flow-weighted friction and provisional local losses. The header value includes the supply and return sides.')
 for name,key in [('Formed','formed'),('TubeEnds','ends'),('TubeFittings','fittings'),('Headers','headers'),('Chambers','chambers')]:
@@ -173,23 +171,23 @@ add('### Two upper tees per crossover')
 add('The provisional combined loss coefficient includes the two turns and their transitions. The 30 crossovers share flow equally.')
 def darcy(q,t,d):
     return (.79*math.log(q/s.circle(d)*d/prev.c.viscosity(t))-1.64)**-2
-val('CrossCount',30)
-val('CrossBore',200,'mm')
-val('CrossLength',.5398+2*(14.006-13.580-.181),'m')
+val('CrossCount',CROSS.count)
+val('CrossBore',CROSS.bore_mm,'mm')
+val('CrossLength',REF.cross_m,'m')
 val('CrossDensity',rho(cross),'kg/m3')
-val('CrossDarcy',darcy(m/30,cross,.2))
-val('CrossK',3)
-eq('CrossSpeed','4 * BankMass / (CrossCount * pi * CrossBore^2 * CrossDensity)','m/s',m/30/s.circle(.2)/rho(cross))
+val('CrossDarcy',darcy(m/CROSS.count,cross,CROSS.bore_m))
+val('CrossK',REF.crossover_k)
+eq('CrossSpeed','4 * BankMass / (CrossCount * pi * CrossBore^2 * CrossDensity)','m/s',m/CROSS.count/s.circle(CROSS.bore_m)/rho(cross))
 eq('CrossLoss','(CrossK + CrossDarcy * CrossLength / CrossBore) * CrossDensity * CrossSpeed^2 / 2','kPa',a['bank']['crossover'])
 add('### Lower connections')
 add('Each module has one hot and one cold 325 mm connection. The assumed coefficient applies to each connection separately.')
-val('DropBore',325,'mm')
-val('DropLength',2.11-.247+1.65-1.13-.179,'m')
-val('DropK',2)
+val('DropBore',HEADER.drop_id_mm,'mm')
+val('DropLength',REF.drop_m,'m')
+val('DropK',REF.drop_k)
 for key,t in [('Hot',hot),('Cold',cold)]:
-    val(key+'Darcy',darcy(m/10,t,.325))
-    eq(key+'Speed',f'4 * ModuleMass / (pi * DropBore^2 * {key}Density)','m/s',m/10/s.circle(.325)/rho(t))
-    eq(key+'Drop',f'(DropK + {key}Darcy * DropLength / DropBore) * {key}Density * {key}Speed^2 / 2','kPa',loss(m/10,t,.325,2.204,2))
+    val(key+'Darcy',darcy(m/BANK.modules,t,HEADER.drop_m))
+    eq(key+'Speed',f'4 * ModuleMass / (pi * DropBore^2 * {key}Density)','m/s',m/BANK.modules/s.circle(HEADER.drop_m)/rho(t))
+    eq(key+'Drop',f'(DropK + {key}Darcy * DropLength / DropBore) * {key}Density * {key}Speed^2 / 2','kPa',loss(m/BANK.modules,t,HEADER.drop_m,REF.drop_m,REF.drop_k))
 eq('GeneratorLoss','Tubes + Headers + Chambers + CrossLoss + HotDrop + ColdDrop','kPa',a['sg'])
 add('## Closed loop pressure balance')
 add('The effective cooling elevation uses the salt temperature profile along the two legs. Only the density difference contributes a net static pressure in the filled loop.')

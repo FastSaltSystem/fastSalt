@@ -267,7 +267,7 @@ role = "D-091 modular gallery only. Normal operation, 30 December 2026."
 
 [sources.gallery_results]
 path = "calculations/reactor/coolant-pressure-results.json"
-sha256 = "95cf0e8414238a7b1dac8e3609737615b2d5f49a8fc8c71ccaf9153b9ee745a1"
+sha256 = "a7bc74f517b2c3eacb73835990d0d93ec903de64af4e7258a3d50bc713d275bb"
 role = "D-091 modular gallery only. Normal operation, 30 December 2026."
 
 # Gallery variant. Each existing 500 MW circuit now serves two equal target loads.

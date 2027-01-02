@@ -15,6 +15,7 @@ bpy.ops.wm.open_mainfile(filepath=str(root/'outputs/sg-tapped/WISTR-tapped.blend
 win=bpy.context.window
 C=bpy.data.collections
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from sg_dimensions import SG
 from sg_headers import header_samples
 def group(name):return C.new(name)
 def mat(name,rgb):
@@ -64,17 +65,19 @@ base.children.link(fixed)
 import bmesh
 from math import sin,cos,pi
 # Direct connection. All joint dimensions are visual allowances, in metres.
-axis=1.650
-launch=1.445
+h=SG.header
+axis=h.axis_x_mm/1000
+launch=(h.axis_x_mm-h.elbow_radius_mm)/1000
 bend=axis-launch
-z0=.247
-ri,ro=.1625,.1775
+z0=SG.salt.lower_axis_z_mm/1000
+shell_face=(SG.salt.lower_sheet_x_mm+SG.cover.lift_mm)/1000
+ri,ro=h.drop_m/2,h.drop_od_mm/2000
 face=.900
 gap=.004
-thk=.042
-outer=.245
-pitch=.217
-count=16
+thk=h.flange_thickness_mm/1000
+outer=h.flange_od_mm/2000
+pitch=h.flange_pitch_diameter_mm/2000
+count=h.flange_bolts
 assert pitch-.017>.199 and pitch+.017<outer-.002
 bolt_angles=(np.arange(count)+.5)*2*pi/count
 angles=np.arange(96)*2*pi/96
@@ -125,7 +128,7 @@ def verify(o,holes):
     b.to_mesh(o.data);b.free();o.data.update()
     for f in o.data.polygons:f.use_smooth=max(abs(f.normal.z),abs(f.normal.y))<.999999 or f.area<.0001
 def halfblank(r,L,m,g=temp,label='half'):
-    return solid([[(1.25+r*cos(a),y,z0+r*sin(a)) for a in np.linspace(-pi/2,pi/2,145)]
+    return solid([[(shell_face+r*cos(a),y,z0+r*sin(a)) for a in np.linspace(-pi/2,pi/2,145)]
                   for y in (-L,L)],m,g,label)
 def ring(h,r):return [(axis-r*cos(a),r*sin(a),h) for a in angles]
 def quarter(r,entry):
@@ -145,7 +148,7 @@ def drill(o):
             a=k+i;b=k+(i+1)%n;f.append((a,b,b+n,a+n))
     combine(o,mesh(temp,'Drill pattern',v,f,dark))
 def build_casting():
-    obj=halfblank(.189,1.117,orange,temp,'Integral half shell, elbow and flange')
+    obj=halfblank(SG.salt.radius_mm/1000,SG.bundle.module_m/2+.010,orange,temp,'Integral half shell, elbow and flange')
     # The pipe stock starts inside the solid half-cylinder. Trim the inner
     # cavity across the saddle to avoid a buried wall or internal seam.
     end=face-thk
@@ -153,7 +156,7 @@ def build_casting():
             (end-.010,.190),(end-.003,.194),(end,.199),(end,outer-.002),
             (end+.002,outer),(face-.002,outer),(face,outer-.002)]]
     combine(obj,solid(stock,orange),'UNION')
-    combine(obj,halfblank(.179,1.107,orange))
+    combine(obj,halfblank(SG.salt.lower_m/2,SG.bundle.module_m/2,orange))
     combine(obj,solid(quarter(ri,1.270)+[ring(face+.020,ri)],orange))
     drill(obj);verify(obj,count+1)
     return obj
@@ -233,7 +236,7 @@ for s,name in [(1,'Hot'),(-1,'Cold')]:
     link[s]=group(name+' | Elbow through bolts')
     pipe[s]=group(name+' | Header and fixed drop')
     seals[s]=group(name+' | Lower C-ring')
-    T=P((s*1.130,0,.247))@Matrix.Rotation(s*math.pi/2,4,'Y')@P((-.2699,0,-13.580))
+    T=P((s*SG.salt.lower_sheet_x_mm/1000,0,z0))@Matrix.Rotation(s*math.pi/2,4,'Y')@P((-SG.salt.upper_axis_mm/1000,0,-SG.salt.upper_sheet_z_mm/1000))
     def right(key):
         return [o for o in next(c for c in C if c.name.startswith(key)).objects if o.location.x>0]
     rim=cp(fixed,right('B | Fixed')[0],T)
@@ -374,7 +377,7 @@ for s,name,R in [(1,'Hot',.335),(-1,'Cold',.255)]:
     fixedlo,_=extent(pipe[s],s)
     assert np.allclose(lo,[1.19,-1.167,.008],atol=.0001),(name,lo)
     assert np.allclose(hi,[axis+outer,1.167,face],atol=.0001),(name,hi)
-    gaps=dict(panel_side=1.187-hi[1],neighbor=2.36-2*hi[1],
+    gaps=dict(panel_side=1.187-hi[1],neighbor=SG.bundle.step_m-2*hi[1],
         secondary_lowered=lo[2]-lower-(-.4+R),fixed_faces_lowered=fixedlo[2]-hi[2]+lower,
         above_seal_lowered=fixedlo[2]-hi[2]+lower-gap,
         behind_panel=2.20-hi[0],out_of_jacket=lo[0]+travel-2.6,

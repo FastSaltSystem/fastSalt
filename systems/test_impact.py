@@ -123,7 +123,25 @@ class ImpactTests(unittest.TestCase):
     def test_module_access_does_not_trigger_hydraulics(self):
         p = self.plan("models:scripts/build_sg_secondary_access.py")
         self.assertEqual(p["roots"], ["module"])
-        self.assertEqual(set(p["tasks"]), {"access", "summary"})
+        self.assertEqual(set(p["tasks"]), {"access", "manifold_mass", "summary"})
+
+    def test_generator_parameter_paths(self):
+        source = "hub:design/engineering/steam-generator.toml#"
+        p = self.plan(source + "secondary.water.inspection_id_mm")
+        self.assertEqual(p["roots"], ["module"])
+        self.assertEqual(set(p["tasks"]), {"access", "manifold_mass", "summary"})
+        p = self.plan(source + "thermal.contact_W_m2K")
+        self.assertFalse(p["roots"])
+        self.assertTrue({"sizing", "gallery", "pump"} <= set(p["tasks"]))
+        p = self.plan(source + "header.axis_z_mm")
+        self.assertEqual(set(p["roots"]), {"lower", "circulation"})
+        p = self.plan(source + "tube.pitch_mm")
+        self.assertIn("tube-layout", p["roots"])
+        self.assertTrue({"inventory", "pressure"} <= set(p["tasks"]))
+
+    def test_turbine_interface_reaches_both_buildings(self):
+        p = self.plan("models:scripts/turbine_interface.py")
+        self.assertEqual(set(p["roots"]), {"gallery-d096", "turbine-d096"})
 
     def test_inventory_result_flows_to_storage_and_pump(self):
         p = self.plan("hub:calculations/reactor/coolant-inventory-results.json")
@@ -185,8 +203,9 @@ class ImpactTests(unittest.TestCase):
 
     def test_shared_record_and_pinned_sources(self):
         p = self.plan("hub:design/engineering/coolant-system.toml")
-        self.assertEqual(set(p["roots"]), {"gallery-d096", "pump"})
-        self.assertEqual(p["roots"], self.plan("hub:design/engineering/fast_salt_engineering/circulation.py")["roots"])
+        self.assertEqual(set(p["roots"]), {"lower", "pump"})
+        reader = self.plan("hub:design/engineering/fast_salt_engineering/circulation.py")
+        self.assertEqual(set(reader["roots"]), {"gallery-d096", "pump"})
         for task in ("sizing", "inventory", "pump", "pressure", "coastdown", "balance", "pid"):
             self.assertIn(task, p["tasks"])
         basis = tomllib.loads((register.HUB / register.coolant_audit.BASIS).read_text())
@@ -222,7 +241,7 @@ class ImpactTests(unittest.TestCase):
             basis = tomllib.loads((register.HUB / register.coolant_audit.BASIS).read_text())
             pressure = json.loads((register.HUB / "calculations/reactor/coolant-pressure-results.json").read_text())
             paths = {r["path"] for r in basis["sources"].values()} | set(pressure["sources"])
-            paths.update([register.coolant_audit.CORE, register.coolant_audit.STORAGE,
+            paths.update(["design/engineering/insulation.toml", register.coolant_audit.CORE, register.coolant_audit.STORAGE,
                           register.coolant_audit.BASIS, "design/pids/coolant-system/coolant-gallery.toml",
                           "calculations/reactor/coolant_inventory.py",
                           "calculations/steam-generator/gallery_branches.py",

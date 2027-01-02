@@ -118,7 +118,7 @@
       "unit": "m"
     },
     "BranchBore": {
-      "value": 1,
+      "value": 1.0,
       "unit": "m"
     },
     "HotLength": {
@@ -214,11 +214,11 @@
       "unit": "K"
     },
     "HotTemperature": {
-      "value": 890,
+      "value": 890.0,
       "unit": "K"
     },
     "ColdTemperature": {
-      "value": 810,
+      "value": 810.0,
       "unit": "K"
     },
     "DensityIntercept": {
@@ -696,12 +696,20 @@
       "hot_drain_m3": 1087.4855985996085
     },
     {
-      "fill_temperature_K": 810,
+      "fill_temperature_K": 810.0,
       "normal_expansion_m3": 13.151712484785282,
       "hot_drain_m3": 1074.0201979136164
     }
   ],
   "sources": [
+    {
+      "path": "design/engineering/steam-generator.toml",
+      "sha256": "5e60af6587f1df475c5497a038a960b682f5a3f0e3434d0cb58716201dbc64c8"
+    },
+    {
+      "path": "design/engineering/fast_salt_engineering/steam_generator.py",
+      "sha256": "428a0496d4995792cfc2896a5b6f24e5b8a9521f0d2a1e298f4bdc897054228e"
+    },
     {
       "path": "calculations/steam-generator/counterflow/straight-support-stability/inputs.json",
       "sha256": "b334c38d0def66a5c61faf2fccd40cf27802ebb9c5f92ef7a1039b504dbe9b8d"
@@ -716,39 +724,47 @@
     },
     {
       "path": "design/engineering/coolant-storage.toml",
-      "sha256": "da30751d165f4e4377de8f3cc148c2808bd096c4500291b4a8d94b6818ee79d0"
+      "sha256": "3cc0026c9b579ce9d27942519c471c69f5fde13501147f679eb5dff59fb01887"
     },
     {
-      "path": "../fastSaltModels/models/wistr_reactor.py",
+      "path": "calculations/reactor/core-coolant-loss-results.json",
+      "sha256": "35c25106916cbf5bf3c249899c44b8d6df35463319b547f022813cc1cbd217ec"
+    },
+    {
+      "path": "design/engineering/fast_salt_engineering/circulation.py",
+      "sha256": "d18e9c2011127231d8325460c5ee6c44a229a8e9e2a00f898c5aba8bb977efad"
+    },
+    {
+      "path": "geometry/models/wistr_reactor.py",
       "sha256": "29735dd6c39ec47f17e66c44d2e444c163cf817246803f95e95b766592eff564"
     },
     {
-      "path": "../fastSaltModels/scripts/build_sg_five.py",
-      "sha256": "3f4521f7a84bd2e706c2d79f54bb534efd4ab6b36a6b5d344e3ed3ea72a63c9f"
+      "path": "geometry/scripts/build_sg_five.py",
+      "sha256": "42a8db9ed60577a408bffe500ac54ddbbc241e9b6df1482077a86af9fb2b697a"
     },
     {
-      "path": "../fastSaltModels/scripts/build_sg_ten.py",
-      "sha256": "5e0aca5a1fa6d5c876971bd499b210f712bd6800d62661776748546817e5cced"
+      "path": "geometry/scripts/build_sg_ten.py",
+      "sha256": "b2e132995f0bfccf55a1223973b63ef7c0c81a37efabe278af247064d279a3b4"
     },
     {
-      "path": "../fastSaltModels/scripts/build_sg_upper_tees.py",
+      "path": "geometry/scripts/build_sg_upper_tees.py",
       "sha256": "40061119ac0ebf3b1e18190fbc6a15585cd8b08e7ea1907732601ef9f4d04f00"
     },
     {
-      "path": "../fastSaltModels/scripts/build_sg_salt_tees.py",
-      "sha256": "796231c7ed409a8461576409acd6005a565b95f0a85845716bf1a2da32b66d9d"
+      "path": "geometry/scripts/build_sg_salt_tees.py",
+      "sha256": "da36448b8a384a1be914727561000ebcb76e3aee2d87231ec7f6dbc0398902a6"
     },
     {
-      "path": "../fastSaltModels/scripts/build_sg_modular_gallery.py",
-      "sha256": "1637e9fe8ce7bf4c35a4008cc84d4416030859298f9fa165e03e79aba0b5517f"
+      "path": "geometry/scripts/build_sg_modular_gallery.py",
+      "sha256": "08ca48f2714689190a5a80e223c4f2b6be5f5c0f3ff21e43c06f90528f7b480a"
     },
     {
-      "path": "../fastSaltModels/scripts/build_salt_pump.py",
-      "sha256": "7fb6d7bb860c0e97078f75ad11ccfb3fc280ee124781d549998de61cd0c95c83"
+      "path": "geometry/scripts/build_salt_pump.py",
+      "sha256": "9a130b7fa3a74a27fac7ad43ff066dfc771ee2e8ae9aa457c88ff9cbe066cfa8"
     },
     {
       "path": "calculations/steam-generator/counterflow/counterflow-sizing/study.py",
-      "sha256": "40b94a4d13f42455be2f56cd1ea89ccd0882ebe17829a10d3e3a870b7d042c08"
+      "sha256": "a9f39aac3f7bedd23866432041c4003403595f213d1a89527acf7145d4847ea4"
     }
   ]
 }

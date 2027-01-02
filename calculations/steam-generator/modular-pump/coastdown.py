@@ -3,7 +3,9 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'design/engineering'))
 from fast_salt_engineering.circulation import load as load_circulation, hub, tip
+from fast_salt_engineering import steam_generator
 CIRC = load_circulation()
+GEN = steam_generator.load()
 
 import csv
 import json
@@ -72,19 +74,14 @@ def tube(path):
     length=.001*np.hypot(*np.diff(x[:,:2],axis=0).T)
     area=.5e-6*(x[1:,3]+x[:-1,3])
     assert (length>6.9).sum()==1
-    return np.sum(length/area)+3/.0004908636913235592+.06/A(.02)
-tubes=np.mean([tube(x) for x in data.values()])/3600
+    return np.sum(length/area)+GEN.bundle.extension_m/formed_area+2*GEN.salt.sheet_mm/1000/A(GEN.tube.id_mm/1000)
+formed_area=steam_generator.formed_section(GEN.tube)[0]
+tubes=np.mean([tube(x) for x in data.values()])/GEN.bundle.parallel
 def header():
-    sizes=[1.,.9,.8,.65,.45]
-    total=0
-    for i in range(10):
-        f=(10-i)/10
-        d=sizes[i//2]
-        L=2.36 if i else 1.03
-        if i and i%2==0:
-            b=sizes[i//2-1]
-            total+=f*f*(.98/A(b)+.4/(pi*b*d/4))
-            L=.98
+    total=0.
+    for f,d,L,b in steam_generator.header_segments(GEN):
+        if b is not None:
+            total+=f*f*(GEN.header.land_m/A(b)+GEN.header.reducer_m/(pi*b*d/4))
         total+=f*f*L/A(d)
     return total # two headers per unit, two units in parallel
 def loop(k):
@@ -99,8 +96,9 @@ def loop(k):
             f=sum(min(x,datum)<(a+b)/2<max(x,datum) for x in branch)/2
             mains+=f*f*(b-a)/A(CIRC.main)
     return dict(mains=mains,ties=ties,nozzles=p['nozzle_length_m']/A(1.33),core=3*3.95/(24576*A(.014)),tubes=tubes,
-                headers=header(),drops=2*group(10,.325,2.204),crossover=group(30,.2,1.0298),
-                chambers=sum(2*group(2*n,d,22.14/(6*n))*2 for d,n in [(.358,10),(.362,30)]))
+                headers=header(),drops=2*group(GEN.bundle.modules,GEN.header.drop_m,GEN.reference.drop_m),
+                crossover=group(GEN.crossover.count,GEN.crossover.bore_m,GEN.reference.cross_m),
+                chambers=sum(2*group(2*n,d,GEN.bundle.active_m/(6*n))*2 for d,n in [(GEN.salt.lower_m,GEN.bundle.modules),(GEN.salt.upper_m,GEN.crossover.count)]))
 L={k:sum(loop(k).values()) for k in circuits}
 inertance=rho*np.mean(list(L.values()))
 tf=inertance*Q/dp

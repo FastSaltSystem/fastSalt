@@ -3,7 +3,9 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'design/engineering'))
 from fast_salt_engineering.circulation import load as load_circulation
+from fast_salt_engineering import steam_generator
 CIRC = load_circulation()
+GEN = steam_generator.load()
 
 import contextlib
 import json
@@ -36,8 +38,8 @@ geo = load(HERE/'installed-geometry.json')
 bank, frame, site = (geo[k] for k in ('bank','frame','gallery'))
 upper, lower = geo['upper'], geo['lower']
 exhaust = geo['exhaust']
-assert upper['crossovers']==upper['gas_taps']==30 and lower['branches_per_side']==bank['modules']==10
-assert lower['bore_mm']==325 and bank['module_pitch_m']==2.36 and len(routes)==27
+assert upper['crossovers']==upper['gas_taps']==GEN.crossover.count and lower['branches_per_side']==bank['modules']==GEN.bundle.modules
+assert lower['bore_mm']==GEN.header.drop_id_mm and bank['module_pitch_m']==GEN.bundle.step_m and len(routes)==27
 assert frame['under_manifold_louver_rows']==0 and frame['post_outside_mm']==210
 assert exhaust['lip_above_grade_m']==45 and exhaust['flue_clear_m']==2.03
 assert site['gas_taps']==6*upper['gas_taps'] and site['modules']==6*bank['modules']
@@ -64,7 +66,7 @@ class Gallery:
 
     @staticmethod
     def distribution(loop, hot, cold, cross, scale, dp):
-        m = loop/2
+        m = loop/GEN.per_loop
         tm = (hot+cold)/2
         headers = np.zeros(3)
         mains = dp(loop, tm, 1.33, nozzles, 1.5) + dp(loop, tm, CIRC.main, 0, CIRC.main_k)
@@ -83,21 +85,16 @@ class Gallery:
                     mains[i] += n/2 * dp(n*m[i],temp,CIRC.main,b-a,0.)
                 for tie in ties:
                     mains[i] += dp(m[i],temp,CIRC.branch,tie['length'],CIRC.branch_k)/2
-            sizes = [1.,.90,.80,.65,.45]
-            for j in range(10):
-                d = sizes[j//2]
-                f = (10-j)/10
-                length = 2.36 if j else 1.03
-                if j and j%2==0:
-                    prev = sizes[j//2-1]
-                    headers += f*(dp(m*f,t,prev,.98,0.)+dp(m*f,t,(prev+d)/2,.4,.15))
-                    length = .98
+            h, ref, crossovers = GEN.header, GEN.reference, GEN.crossover
+            for f,d,length,prev in steam_generator.header_segments(GEN):
+                if prev is not None:
+                    headers += f*(dp(m*f,t,prev,h.land_m,0.)+dp(m*f,t,(prev+d)/2,h.reducer_m,.15))
                 headers += f*dp(m*f,t,d,length,.10)
-            headers += dp(m/10,t,.325,2.204,2.)
-            for d,n in [(.358,10),(.362,30)]:
-                headers += dp(m/(2*n),t,pi*d/(pi+2),22.14/(6*n),1.,pi*d*d/8)
+            headers += dp(m/GEN.bundle.modules,t,h.drop_m,ref.drop_m,ref.drop_k)
+            for d,n in [(GEN.salt.lower_m,GEN.bundle.modules),(GEN.salt.upper_m,crossovers.count)]:
+                headers += dp(m/(2*n),t,pi*d/(pi+2),GEN.bundle.active_m/(6*n),1.,pi*d*d/8)
         return dict(mains=mains, headers=scale*headers,
-                    crossover=scale*dp(m/30,cross,.2,1.0298,3.))
+                    crossover=scale*dp(m/crossovers.count,cross,crossovers.bore_m,ref.cross_m,ref.crossover_k))
 
 
 def circulation():
@@ -139,7 +136,8 @@ def supports(panel):
     with (WORK/'gravity.log').open('w') as log, contextlib.redirect_stdout(log):
         study=runpy.run_path(str(beam/'study.py'))
     assert np.allclose(study['stations'],frame['post_stations_m'])
-    wall=frame['post_wall_mm']/1000
+    wall=GEN.frame.post_wall_mm/1000
+    side_web=GEN.frame.side_web_mm/1000
     parts=study['parts']
     assert math.isclose(parts['saltVolume'],inventory['hurmet_checks']['SGVolumeEach'],rel_tol=1e-9)
     solve=study['solve']
@@ -149,7 +147,7 @@ def supports(panel):
     increment=extra*sg_ins['wool_density_kg_m3']*study['allowance']
     load=parts['gross']-parts['dampers']*study['allowance']+increment
     results={'end_increment_kg':increment,'flooded_kg':load,'removed_damper_kg':parts['dampers']*study['allowance']}
-    for name,width,web,share in [('center',.382,frame['center_web_mm']/1000,.60),('steam',.260,.016,.416),('feed',.260,.016,.384)]:
+    for name,width,web,share in [('center',.382,GEN.frame.center_web_mm/1000,.60),('steam',.260,side_web,.416),('feed',.260,side_web,.384)]:
         def run(n):
             return solve(width,share,True,wall=wall,n=n,scale=1.10*load/parts['gross'],tw=web)[0]
         v=run(8)
@@ -248,9 +246,9 @@ Gross opening before posts and ties. The circulation study lumps entrance losses
     inp('SaltFlow',q['salt'],'kg/s')
     inp('Supply',CIRC.hot,'K')
     inp('ReturnTemp',q['cold'],'K')
-    inp('Intercept',1437.88,'J/kg/K')
-    inp('Slope',.5,'J/kg/K2')
-    eq('SpecificHeat','Intercept - Slope * (Supply + ReturnTemp) / 2',1437.88-.25*(CIRC.hot+q['cold']),'J/kg/K')
+    inp('Intercept',GEN.thermal.cp_intercept_J_kgK,'J/kg/K')
+    inp('Slope',GEN.thermal.cp_slope_J_kgK2,'J/kg/K2')
+    eq('SpecificHeat','Intercept - Slope * (Supply + ReturnTemp) / 2',GEN.thermal.cp_intercept_J_kgK-GEN.thermal.cp_slope_J_kgK2*(CIRC.hot+q['cold'])/2,'J/kg/K')
     eq('Heat','SaltFlow * SpecificHeat * (Supply - ReturnTemp)',q['heat'],'MW')
     lines.append('## Gravity case per generator\n\nCold flooded mass before girders. The point-load sensitivity assigns 60% to the center girder and adds 10%. The web is 20 mm thick.')
     g=data['gravity']

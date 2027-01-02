@@ -10,20 +10,24 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 import sg_dimensions as dimensions
+from sg_dimensions import SG
+from fast_salt_engineering.steam_generator import formed_outline
+tube = SG.tube
+secondary = SG.secondary
 OUT=ROOT/'outputs/sg-detail'
 OUT.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.context.preferences.filepaths.save_version=0
 # x across, y along the repeats, z from the bottom water sheet (bundle face)
-P=24.6
+P=tube.pitch_mm
 ROW=2*P
-LOW=42.
+LOW=tube.sheet_pitch_mm
 FACE=1030.
 TANGENT=165.
 ELBOW=80.
 Z=1822.
 TOP=Z+dimensions.LEG*1000
-WATER=list(range(14))
+WATER=list(range(SG.bundle.water_per_row))
 # A and B rows. The air tubes stay straight. Each slot has the same
 # crown, but the salt elbow height is set by rank in the active row.
 AIR=([1.5,4.5,8.5,11.5],[2.5,5.5,7.5,10.5])
@@ -31,13 +35,13 @@ SALT=tuple([i+.5 for i in range(13) if i+.5 not in a] for a in AIR)
 NROW=dimensions.ROWS
 DEMO=8
 # Geometric study parameters only. No pressure or joint sizing is implied.
-BORE=24.7
+BORE=tube.hole_mm
 LIFT=650.
 # Each bottom plate is a separate part. Dimensions from the 305 mm screen,
 # rounded to tenths for the mesh. Shared drilling centers at both ends.
-CENTERS=(255.,735.)
-INSIDE=152.5
-STOCK={-1:(214.4,44.4),1:(284.6,73.7)}
+CENTERS=(secondary.inner_axis_mm-secondary.spread_mm, secondary.outer_axis_mm-secondary.spread_mm)
+INSIDE=secondary.bore_mm/2
+STOCK={side:(service.sheet_mm, service.wall_mm) for side,service in [(-1,secondary.water),(1,secondary.steam)]}
 BOTTOM={s:[(mid,INSIDE+t,d,t) for mid in CENTERS] for s,(d,t) in STOCK.items()}
 SIDE=(253.,213.,30.,15.)
 def toe(i):
@@ -68,17 +72,10 @@ def profiles(n):
     # Same saddles and oval crossings as the rectangular eight-row sample.
     t=np.arange(n)*2*pi/n
     c=np.column_stack([np.cos(t),np.sin(t)])
-    def blend(x,y,w):return np.minimum(x,y)-np.maximum(w-np.abs(x-y),0)**2/(4*w)
-    lo=np.zeros(n);hi=np.full(n,20.)
-    for _ in range(40):
-        d=(lo+hi)/2
-        x,y=np.abs(c*d[:,None]).T
-        high=ROW/2-np.sqrt(np.maximum(12.23**2-(P/2-x)**2,0))
-        high=blend(high,15.2+(ROW-sqrt(3)*P)/2,2.9)
-        ok=blend(12.03-x,high-y,1.55)>0
-        lo=np.where(ok,d,lo);hi=np.where(ok,hi,d)
-    h=c*lo[:,None]
-    return np.stack([c*12,c*10]),np.stack([c*[15.5,7.5],c*[13.5,5.5]]),np.stack([h,.835*h])
+    h=formed_outline(tube,n)
+    return (np.stack([c*tube.od_mm/2,c*tube.id_mm/2]),
+            np.stack([c*tube.oval_outer_mm/2,c*tube.oval_inner_mm/2]),
+            np.stack([h,tube.inner_scale*h]))
 
 def tubes(k,i,rank=None,n=48):
     rnd,flat,formed=profiles(n)

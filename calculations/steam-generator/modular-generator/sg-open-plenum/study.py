@@ -1,5 +1,12 @@
 """Static gravity study, one bank, SI units. Run after export.py or use geometry.json."""
 from pathlib import Path
+import sys
+# This study runs both from its source folder and an isolated working directory.
+hub = next(p for p in Path(__file__).resolve().parents if (p/'design/engineering/steam-generator.toml').is_file())
+sys.path.insert(0, str(hub/'design/engineering'))
+from fast_salt_engineering import steam_generator, circulation
+GEN = steam_generator.load()
+CIRC = circulation.load()
 import json,math
 from math import pi,sqrt
 import numpy as np
@@ -13,54 +20,58 @@ def weight(o):
     if len(o)==2:return mass(o[1])
     if o[3]:return o[2]*7850
     # Unsealed end rings in the common tube and upper half shells.
-    if o[0].startswith('Upper half'):return pi/2*(.189**2-.181**2)*2.214*7850
+    if o[0].startswith('Upper half'):return pi/2*((GEN.salt.radius_mm/1000)**2-(GEN.salt.upper_m/2)**2)*GEN.bundle.module_m*7850
     assert 'common tube' in o[0]
-    return pi*.025**2*2.214*7850
+    return pi*(GEN.crossover.gas_od_mm/2000)**2*GEN.bundle.module_m*7850
 def mass(k):
     c=group(k)
     return sum(mass(ch) for ch in c['children'])+sum(weight(o) for o in c['items'])
 def subset(k,sub):
     return sum(weight(o) for o in group(k)['items'] if sub in o[0])
-def tube(t):return 50*subset('Repeat | 126',t)
+def tube(t):return GEN.bundle.sections*subset('Repeat | 126',t)
 def circle(D):return pi*D**2/4
 g=9.80665
-rho=2112.68-.5635*723.15
+rho=CIRC.density(723.15)
 module=mass('Source |')
 primary=mass('X2 |')
 links=mass('J |') # full cross frame allocation for one interior bank
 metal=primary+links
 allowance=1.05
-jacket=89674.27331*23.60/22.14
-casing=45128.948603*23.60/22.14
+jacket=89674.27331*(2*GEN.bundle.half_m)/GEN.bundle.active_m
+casing=45128.948603*(2*GEN.bundle.half_m)/GEN.bundle.active_m
 dampers=mass('Air | two')
 dry=(metal+jacket+casing+dampers)*allowance
 # Prior leg and chamber geometry. Re-integrate the two 23.3 m stepped bores.
-ds=[1,.90,.80,.65,.45]
-barrels=2*sum(circle(D)*L for D,L in zip(ds,[4.37,4.32,4.32,4.32,4.37]))
-reducers=2*.40*sum(pi*(a*a+a*b+b*b)/12 for a,b in zip(ds,ds[1:]))
+header,ref,crossovers=GEN.header,GEN.reference,GEN.crossover
+ds=header.bores
+runs=steam_generator.header_runs(GEN)
+barrels=2*sum(circle(D)*L for D,L in zip(ds,runs))
+reducers=2*header.reducer_m*sum(pi*(a*a+a*b+b*b)/12 for a,b in zip(ds,ds[1:]))
 headers=barrels+reducers
-assert abs(4.37*2+4.32*3+4*.4-23.3)<1e-8
-# Full bores to branch axes with small overlaps included as allowance.
-risers=4*circle(.325)*sum(2.11-.247-D/2+.50 for D in ds)
-cross=30*circle(.20)*(2*(14.006-13.58+.104)+.5398)
-legs=7200*.00605489725461
-vSalt=legs+pi*22.14*(.181**2+.179**2)+headers+risers+cross
+assert abs(sum(runs)+(len(ds)-1)*header.reducer_m-2*header.half_m)<1e-8
+# Keep the same flooded tee case as the inventory until the cover review.
+risers=2*header.drops_per_size*circle(header.drop_m)*sum(header.rise_m-D/2+ref.inventory_drop_allowance_m for D in ds)
+cross=crossovers.count*circle(crossovers.bore_m)*(2*(ref.rise_m+ref.blind_reach_m)+crossovers.span_m)
+profiles=hub/'calculations/steam-generator/counterflow/straight-support-stability/inputs.json'
+# The original support worksheet used the leg takeoff rounded to 14 decimal places.
+legs=2*GEN.bundle.parallel*round(steam_generator.leg_volume(GEN,json.loads(profiles.read_text())['salt']),14)
+vSalt=legs+pi*GEN.bundle.active_m*((GEN.salt.upper_m/2)**2+(GEN.salt.lower_m/2)**2)+headers+risers+cross
 salt=vSalt*rho
 # Flood all water and steam tubes at 1000 kg/m3 for the weight case.
-vTubes=tube('Water')/7850*circle(.020)/(circle(.024)-circle(.020))
-water=(vTubes+2*circle(.305)*22.14+1.0)*1000
+vTubes=tube('Water')/7850*circle(GEN.tube.id_mm/1000)/(circle(GEN.tube.od_mm/1000)-circle(GEN.tube.id_mm/1000))
+water=(vTubes+2*circle(GEN.secondary.bore_mm/1000)*GEN.bundle.active_m+1.0)*1000
 gross=dry+salt+water
-assert abs(primary-10*module-sum(mass(k) for k in ('G |','V1 |','V2 |','V3 |')))<.01
+assert abs(primary-GEN.bundle.modules*module-sum(mass(k) for k in ('G |','V1 |','V2 |','V3 |')))<.01
 parts=dict(module=module,installedMetal=primary,links=links,jacket=jacket,casing=casing,dampers=dampers,dry=dry,
     saltVolume=vSalt,headers=headers,risers=risers,crossovers=cross,waterTubeVolume=vTubes,salt=salt,water=water,gross=gross)
 E=200e9
 Fy=250e6
 omega=1.67
-L=4.72
-stations=np.array([-11.40,-7.08,-2.36,2.36,7.08,11.40])
-centres=np.arange(10)*2.36-10.62
+L=2*GEN.bundle.step_m
+stations=np.array(GEN.frame.stations)
+centres=np.array(GEN.bundle.stations)
 def capacity(b,tw=.016):
-    h=.50;t=.026;hw=h-2*t
+    h=GEN.frame.depth_mm/1000;t=GEN.frame.flange_mm/1000;hw=h-2*t
     A=2*b*t+hw*tw
     I=(b*h**3-(b-tw)*hw**3)/12
     S=I/(h/2)
@@ -83,7 +94,7 @@ def capacity(b,tw=.016):
     return dict(A=A,I=I,S=S,Z=Z,Lp=lp,Lr=lr,Mallow=bending(L),Mtwice=bending(2*L),Mfull=bending(23.5),
         elastic=Fy*S/omega,Vallow=.6*Fy*h*tw/omega,Aw=hw*tw)
 def post(w,k=1):
-    b=.210;inside=b-2*w
+    b=GEN.frame.post_width_mm/1000;inside=b-2*w
     A=b*b-inside**2
     I=(b**4-inside**4)/12
     r=sqrt(I/A)
@@ -97,7 +108,7 @@ def solve(b,share,point=False,wall=.016,n=8,scale=1.,rigid=False,tw=.016):
     info=capacity(b,tw);col=post(wall)
     girder=subset('Frame | three','Central' if b>.3 else 'Steam')
     girder+=(tw-.016)*.448*23.5*7850
-    x0=sorted(set(np.round([*stations,*centres,*(centres-1.107),*(centres+1.107),-11.75,11.75],6)))
+    x0=sorted(set(np.round([*stations,*centres,*(centres-GEN.bundle.module_m/2),*(centres+GEN.bundle.module_m/2),-11.75,11.75],6)))
     x=np.array([a+(c-a)*j/n for a,c in zip(x0,x0[1:]) for j in range(n)]+[x0[-1]])
     nd=2*len(x);K=lil_matrix((nd,nd));P=np.zeros(nd)
     ix=lambda t:2*np.argmin(abs(x-t))
@@ -111,10 +122,10 @@ def solve(b,share,point=False,wall=.016,n=8,scale=1.,rigid=False,tw=.016):
         for a in range(4):
             for c in range(4):K[2*j+a,2*j+c]+=ke[a,c]
         q=girder*g/23.5
-        if not point and min(abs(centres-z))<1.107:q+=seat/22.14
+        if not point and min(abs(centres-z))<GEN.bundle.module_m/2:q+=seat/GEN.bundle.active_m
         P[2*j]+=q*l/2;P[2*j+2]+=q*l/2
     if point:
-        for t in centres:P[ix(t)]+=seat/10
+        for t in centres:P[ix(t)]+=seat/GEN.bundle.modules
     dofs=np.array([ix(t) for t in stations])
     spring=col['A']*E/2.20
     if not rigid:

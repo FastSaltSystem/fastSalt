@@ -5,6 +5,8 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'design/engineering'))
 from fast_salt_engineering.circulation import load as load_circulation
+from fast_salt_engineering import steam_generator
+GEN = steam_generator.load()
 CIRC = load_circulation()
 
 from math import pi, log, sqrt
@@ -29,8 +31,8 @@ Acore=24576*pi*.014**2/4
 ambient=298.15
 slope=CIRC.density_slope
 density=CIRC.density
-def viscosity(t): return .00070645*np.exp(1204.1/t)
-def saltcp(t): return 1437.88-.5*t
+def viscosity(t): return GEN.thermal.viscosity_factor_Pa_s*np.exp(GEN.thermal.viscosity_exponent_K/t)
+def saltcp(t): return GEN.thermal.cp_intercept_J_kgK-GEN.thermal.cp_slope_J_kgK2*t
 
 def tube(m,d,l,k,t,area=None):
     # Darcy, laminar or smooth turbulent. m is flow through this area.

@@ -1,4 +1,28 @@
-# Shared coolant engineering model
+# Shared engineering inputs
+
+## Steam generator
+
+Use [steam-generator.toml](steam-generator.toml) for D-096. The [parameter audit](../../systems/steam-generator-parameters.md) identifies earlier copies and the remaining differences between installed hardware and study assumptions.
+
+| Change | Input owner |
+|---|---|
+| Repetition, tube profiles, manifolds, covers, crossovers, supports, gallery placement and counterflow assumptions | [Steam generator](steam-generator.toml) |
+| Circuit pairing, generator duty, coolant conditions, density and branch bore | [Coolant system](coolant-system.toml) |
+| Jacket wool, facings and material data | [Insulation](insulation.toml) |
+
+The [Python reader](fast_salt_engineering/steam_generator.py) loads the three files together. The field names specify units. Counts, header steps, module stations, formed area and crossover elevations follow from the inputs. The D-096 tube pattern and module count are fixed by the builders. A different layout requires changes to the builders and their tests.
+
+Run from the repository root to inspect one bank and preview a change.
+
+```sh
+PYTHONPATH=design/engineering python3 -c 'from fast_salt_engineering.steam_generator import load; print(load().bundle)'
+python3 systems/register.py impact --file 'hub:design/engineering/steam-generator.toml#tube.pitch_mm'
+python3 systems/register.py --check
+```
+
+The `reference` table retains the source profile and earlier tee assumptions for reproducing the saved studies. Use `crossover.axis_mm` on the resolved model for the installed crossover and `reference.tee_axis_z_m` for the older pressure case. Both use the local module datum. Review calculated results and source hashes before adopting any revision.
+
+## Coolant system
 
 **Schema 3.** See the [parameter register](../../systems/coolant-parameters.md) for the editable circulation inputs. The [input reader](fast_salt_engineering/circulation.py) supplies the existing Python studies and Blender without loading published results. The full view reader also checks source hashes and expands the common specification and per-circuit flow for consumers. Julia reads the normal case, gallery and pinned pressure result directly.
 

@@ -9,6 +9,7 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'design/engineering'))
 from fast_salt_engineering.circulation import load as load_circulation
+from fast_salt_engineering import steam_generator
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from hurmet_style import write_worksheet
@@ -16,29 +17,13 @@ from hurmet_style import write_worksheet
 import argparse,hashlib,json,math,tomllib
 ROOT=Path(__file__).resolve().parent
 
-def leg_volume():
-    # Match counterflow-sizing/study.py inventory(10) without a SciPy dependency.
-    data=json.loads(PROFILES.read_text())['salt']
-    assert len(data)==18
-    total=0
-    for path in data.values():
-        for a,b in zip(path,path[1:]):
-            total+=math.dist(a[:2],b[:2])*(a[3]+b[3])/2e9
-    leg=total/len(data)+3*.0004908636913235592+.060*math.pi*.020**2/4
-    return leg
-
-
-def modular_headers():
-    # Ten stations symmetric about zero. Reducers centered between pairs.
-    stations=[(i-4.5)*2.36 for i in range(10)]
-    cuts=[(stations[i-1]+stations[i])/2 for i in (2,4,6,8)]
-    bores=[1.,.90,.80,.65,.45]
-    starts=[-11.65]+[v+.20 for v in cuts]
-    ends=[v-.20 for v in cuts]+[11.65]
-    runs=[b-a for a,b in zip(starts,ends)]
-    assert math.isclose(sum(runs)+4*.40,23.30)
+def modular_headers(gen):
+    bores=gen.header.bores
+    runs=steam_generator.header_runs(gen)
+    reducer=gen.header.reducer_m
+    assert math.isclose(sum(runs)+(len(bores)-1)*reducer,2*gen.header.half_m)
     barrels=sum(math.pi*d*d*l/4 for d,l in zip(bores,runs))
-    reducers=sum(.40*math.pi*(a*a+a*b+b*b)/12 for a,b in zip(bores,bores[1:]))
+    reducers=sum(reducer*math.pi*(a*a+a*b+b*b)/12 for a,b in zip(bores,bores[1:]))
     return 2*(barrels+reducers),sum(bores)/len(bores)
 
 
@@ -59,6 +44,8 @@ def channel_dimensions(path):
 
 def extract(models,hub,*,channels=None):
     c = load_circulation(hub/'design/engineering/coolant-system.toml')
+    gen=steam_generator.load(hub/'design/engineering/steam-generator.toml')
+    bank,header,cross,ref=gen.bundle,gen.header,gen.crossover,gen.reference
     sys.path[:0]=[str(models/'src'),str(models/'models')]
     import wistr_reactor as reactor
     routes={name:dict(length_m=r['length'],start_m=r['ends'][0],end_m=r['ends'][1],
@@ -72,7 +59,7 @@ def extract(models,hub,*,channels=None):
             assert q['length_m']+.0001>=math.dist(q['start_m'],q['end_m'])
             if 'tie' in suffix:
                 x,y,z=q['start_m']
-                assert abs(x-(-38.8692+11.65))<.0001 and abs(z-(-6.21+2.11))<.0001
+                assert abs(x-(gen.gallery.bank_x_m+header.half_m))<.0001 and abs(z-(gen.gallery.bank_z_m+header.axis_z_mm/1000))<.0001
         discharge=routes[k+' cold']['end_m']
         inlet=routes[k+' suction']['end_m']
         assert math.dist(discharge,[inlet[0]+c.outlet_reach_m,inlet[1],inlet[2]+c.rise])<.0001
@@ -81,8 +68,8 @@ def extract(models,hub,*,channels=None):
                    if ('hot' in n)==hot and ('tie' in n)==tie)
     ends=[math.hypot(*routes[k+t]['start_m'][:2]) for k in 'ABC' for t in [' hot supply',' cold']]
     assert max(ends)-min(ends)<.001
-    leg=leg_volume()
-    headers,mean_bore=modular_headers()
+    leg=steam_generator.leg_volume(gen,json.loads(PROFILES.read_text())['salt'])
+    headers,mean_bore=modular_headers(gen)
     d=reactor.dimensions();p=reactor.PRESENTATION;ly=reactor.LAYERS
     storagepath=hub/'design/engineering/coolant-storage.toml'
     storage=tomllib.loads(storagepath.read_text())
@@ -98,12 +85,12 @@ def extract(models,hub,*,channels=None):
       'HotHeight':(ly['hot_plenum'],'m'),'CoreHeight':(reactor.CORE['height'],'m'),
       'LowerReflector':(ly['bottom_reflector'],'m'),'UpperReflector':(ly['top_reflector'],'m'),
       'CoreFlowArea':(count*math.pi*bore**2/4,'m2'),
-      'UnitsPerLoop':(2,''),'ModuleCount':(10,''),'LegsPerModule':(720,''),'LegVolume':(leg,'m3'),
-      'ActiveSpan':(2.214,'m'),'UpperRadius':(.181,'m'),'LowerChamberRadius':(.179,'m'),
-      'BridgesPerModule':(3,''),'CrossBore':(.2,'m'),'CrossSpan':(.5398,'m'),
-      'CrossRise':(14.006-13.58,'m'),'PlugReach':(.104,'m'),
+      'UnitsPerLoop':(gen.per_loop,''),'ModuleCount':(bank.modules,''),'LegsPerModule':(bank.legs_per_module,''),'LegVolume':(leg,'m3'),
+      'ActiveSpan':(bank.module_m,'m'),'UpperRadius':(gen.salt.upper_m/2,'m'),'LowerChamberRadius':(gen.salt.lower_m/2,'m'),
+      'BridgesPerModule':(cross.per_module,''),'CrossBore':(cross.bore_m,'m'),'CrossSpan':(cross.span_m,'m'),
+      'CrossRise':(ref.rise_m,'m'),'PlugReach':(ref.blind_reach_m,'m'),
       'HeaderPair':(headers,'m3'),'MeanHeaderBore':(mean_bore,'m'),
-      'DropBore':(.325,'m'),'DropRise':(2.11-.247,'m'),'DropAllowance':(.50,'m'),
+      'DropBore':(header.drop_m,'m'),'DropRise':(header.rise_m,'m'),'DropAllowance':(ref.inventory_drop_allowance_m,'m'),
       'MainBore':(c.main,'m'),'BranchBore':(c.branch,'m'),
       'HotLength':(length(True,False),'m'),'ColdLength':(length(False,False),'m'),
       'HotTies':(length(True,True),'m'),'ColdTies':(length(False,True),'m'),
@@ -120,11 +107,12 @@ def extract(models,hub,*,channels=None):
       'HotTemperature':(c.hot,'K'),'ColdTemperature':(c.cold,'K'),
       'DensityIntercept':(c.density_intercept,"'kg/m3'"),'DensitySlope':(c.density_slope,"'kg.m-3.K-1'"),
     }
-    sources=[PROFILES,ROUTES,SUPPORT,storagepath,corepath,hub/'design/engineering/fast_salt_engineering/circulation.py',models/'models/wistr_reactor.py',
+    sources=[hub/'design/engineering/steam-generator.toml',Path(steam_generator.__file__),
+             PROFILES,ROUTES,SUPPORT,storagepath,corepath,hub/'design/engineering/fast_salt_engineering/circulation.py',models/'models/wistr_reactor.py',
              *[models/'scripts'/f'build_{n}.py' for n in
                ('sg_five','sg_ten','sg_upper_tees','sg_salt_tees','sg_modular_gallery','salt_pump')],
              ROOT.parent/'steam-generator/counterflow/counterflow-sizing/study.py']
-    return inputs,routes,sources,dict(end_radii_m=ends,nominal_leg_height_m=10)
+    return inputs,routes,sources,dict(end_radii_m=ends,nominal_leg_height_m=bank.active_leg_m)
 
 
 def publish(models,hub,out):

@@ -29,6 +29,18 @@ The [model build map](README.md#maintaining-the-register) gives the actual order
 
 The inventory is a useful example of the engineering handoff. Changing Blender geometry does not rewrite the stored profiles or routes. Check them first, then rerun the inventory study. If you adopt new inventory results, run the tracker again. The new results trigger the storage build. Shared pressure inputs also carry source hashes that require review before adopting new values.
 
+## Steam generator inputs
+
+The [generator record](../design/engineering/steam-generator.toml) drives the [tube example](steam-generator-impact.md). Try these individual changes from the repository root.
+
+```sh
+python3 systems/register.py impact --file 'hub:design/engineering/steam-generator.toml#tube.pitch_mm'
+python3 systems/register.py impact --file 'hub:design/engineering/steam-generator.toml#secondary.water.inspection_id_mm'
+python3 systems/register.py impact --file 'hub:design/engineering/steam-generator.toml#thermal.contact_W_m2K'
+```
+
+Tube pitch starts at the tube layout and reaches the inventory and pressure studies. Inspection bore starts at the module and calls for tool access and mass checks. Thermal contact conductance requires calculation review only. For an array such as the reduced header bores, request the whole file. See the [parameter audit](steam-generator-parameters.md) for the separate tee and installed cases.
+
 ## Coolant checks
 
 The [parameter register](coolant-parameters.md) identifies the shared inputs, derived quantities and retained snapshots. The **Parameter checks** tab compares working files, independently of the selected Git comparison. The optional local Blender export adds a separate check. Use `--check` to flag differences in the tracked sources. Use `--local` to inspect them. Neither command updates the engineering values.

@@ -9,6 +9,7 @@ from mathutils import Vector
 
 root = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(root/'scripts'), str(root/'src')]
+from sg_dimensions import SG
 from sg_components import group, instance, mat
 from sg_headers import header_tools, sizes
 from sg_row import build_row, pipe, step
@@ -84,13 +85,13 @@ tools = header_tools(nav, mat('Machined ends','d4dee0'), mat('Open passage','293
 loft, circle, line = tools[1], tools[2], tools[-1]
 pipes = group('V3 | Stepped salt lines and risers')
 X, Z = Vector((1,0,0)), Vector((0,0,1))
-end = 11.65
+end = SG.header.half_m
 for side, sign, color in [('Hot', 1, 'c75329'), ('Cold', -1, '267bab')]:
     branch = group(side+' | Ten branches')
     material = mat(side+' salt '+('supply' if sign == 1 else 'return'), color)
     seat = bounds(lower.objects[side+' | Fixed flange'])[2][1]
     line(branch, side+' | Open stepped header', -end, end, ys, material, None, seat=seat)
-    loft(branch, side+' | Header end', [circle(Vector((1.650,y,2.11)), Z, X, sizes[-1]+.025)
+    loft(branch, side+' | Header end', [circle(Vector((SG.header.axis_x_mm/1000,y,SG.header.axis_z_mm/1000)), Z, X, sizes[-1]+.025)
                                       for y in (end, end+.025)], material, True)
     instance(pipes, side+' salt header', branch, (0,0,0)).scale.x = sign
     drops = sorted((o for o in branch.objects if o.name.startswith('Riser ')), key=lambda o: o.name)
@@ -108,7 +109,7 @@ xlim, ylim, zlim = bounds(collector)
 x, z = sum(xlim)/2, sum(zlim)/2
 jade = mat('Gas connections','228565')
 spans = [(y+ylim[0],y+ylim[1]) for y in ys]
-def bridge(name, a, b, radius=.025):
+def bridge(name, a, b, radius=SG.crossover.gas_od_mm/2000):
     assert b > a
     pipe(gas, name, [(x,y,z) for y in (b,a)], radius, jade)
 
