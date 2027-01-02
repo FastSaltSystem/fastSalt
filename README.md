@@ -2,17 +2,17 @@
 
 An open research and design project investigating conversion of spent nuclear fuel into salt fuel, its use in the **Wielenga Innovation Salt Tank Reactor (WISTR)**, and the associated fuel processing and steam power plant.
 
-**[WISTR design review v0.1](results/2026-12-30/README.md)** · [One-page overview](results/2026-12-30/WISTR-review.pdf) · [Offline review ZIP](results/WISTR-review-v0.1.zip) · [All results](results/README.md) · [Contribute](CONTRIBUTING.md)
+**[WISTR design review v0.2](results/2027-01-02/README.md)** · [One-page overview](results/2027-01-02/WISTR-review.pdf) · [Offline review ZIP](https://github.com/FastSaltSystem/fastSalt/releases/download/v0.2/WISTR-review-v0.2.zip) · [FirstLook.zip](https://github.com/FastSaltSystem/fastSalt/releases/download/v0.2/FirstLook.zip) · [All results](results/README.md) · [Contribute](CONTRIBUTING.md)
 
-![Turbine hall, six-generator gallery and reactor building](results/2026-12-30/views/plant.jpg)
+![Turbine hall, six-generator gallery and reactor building](results/2027-01-02/views/plant.jpg)
 
-*30 December 2026. The gallery between the turbine hall and reactor building houses three pairs of steam generators. [See inside the plant](results/2026-12-30/README.md#views-of-the-installed-model).*
+*2 January 2027. The gallery between the turbine hall and reactor building houses three pairs of steam generators. [See inside the plant](results/2027-01-02/README.md#views-of-the-installed-model).*
 
 ## For outside reviewers
 
-**Review in a browser.** Download **WISTR-review-v0.1.zip** from the [v0.1 release](https://github.com/FastSaltSystem/fastSalt/releases/tag/v0.1), extract it and open `index.html`. This December 2026 snapshot includes model images, drawings, a searchable worksheet register and a comment form. It contains no Blender files.
+**Review in a browser.** Download [WISTR-review-v0.2.zip](https://github.com/FastSaltSystem/fastSalt/releases/download/v0.2/WISTR-review-v0.2.zip), extract it and open **index.html**. The package includes 10 model views, 16 drawing sheets, two D-096 reports, 83 worksheet previews, the subsystem register and 15 open findings. The [v0.1 review](results/2026-12-30/README.md) preserves the earlier D-093 baseline.
 
-**Explore the 3D models.** If the [release you are reviewing](https://github.com/FastSaltSystem/fastSalt/releases) includes a `FirstLook.zip` asset, extract it and open `FirstLook.blend` in Blender. To build the models from source, follow the steps below. GitHub’s source download contains the scripts and inputs. The build creates the `FirstLook.blend` files on your computer.
+**Explore the 3D models.** Extract [FirstLook.zip](https://github.com/FastSaltSystem/fastSalt/releases/download/v0.2/FirstLook.zip) and open the top-level **FirstLook.blend**. Start with scene 11 for the plant, 20 for the open reactor building and 30 for the steam generator gallery. The [scene index](results/2027-01-02/Scenes.txt) lists all 150 scenes across 18 files. The source ZIP includes the builders. Follow the steps below to generate the models yourself.
 
 ### Generate the Blender files
 
@@ -48,13 +48,13 @@ Start with [Heat transport](heat-transport/README.md) for the five subsystem gui
 | --- | --- |
 | Find a subsystem and what a change affects | [Subsystem register](systems/README.md) · [Change tracker](systems/tracking.md) · [Steam generator example](systems/steam-generator-impact.md) · [Pump and circulation parameters](systems/coolant-parameters.md) |
 | Understand the system | [System overview](design/system-overview.md) and [design basis](design/design-basis.md) |
-| Read the coolant, absorber or fuel-maintenance P&IDs | [December PDFs and revision notes](results/2026-12-30/README.md#drawings-in-this-review) |
+| Read the coolant, absorber or fuel-maintenance P&IDs | [v0.2 drawing sets](results/2027-01-02/README.md#drawings-in-this-review) |
 | See the power cycle | [Power Plant studies and six Blender views](power-plant/README.md) · [Motor-driven feed-pump cycle diagram](results/README.md#steam-power-cycle--11-october-2026) |
 | See or rotate the mechanical models | [Model gallery](geometry/results/README.md) · [Build the plant](geometry/docs/plant-rebuild.md) · [Earlier checkpoints](geometry/README.md#open-a-model) |
-| Inspect calculation assumptions | [Calculation conventions](calculations/README.md) and [worksheet register](results/2026-12-30/worksheets.md) |
+| Inspect calculation assumptions | [Calculation conventions](calculations/README.md) and [worksheet register](results/2027-01-02/worksheets.md) |
 | Find research and project history | [Research studies](research/studies.md), [publication index](publications/index.md), [decision record](decisions/index.md) |
 | See discrepancies, decisions needed and closure evidence | [Inconsistency register](systems/inconsistencies.md) · [Correction policy](decisions/index.md#d-101--resolving-design-inconsistencies) |
-| Follow review comments and resolutions | [WISTR v0.1 review log](collaboration/review-log-v0.1.md) |
+| Follow review comments and resolutions | [v0.2 review log](collaboration/review-log-v0.2.md) · [v0.1 review log](collaboration/review-log-v0.1.md) |
 | Join the work | [Contributing](CONTRIBUTING.md), [responsibilities](collaboration/contributors.md), [MSU steam-generator project](heat-transport/steam-generator/design/msu-project.md) |
 
 The publication index identifies research and source documents; many original-file links refer to the project owner's local collection. It is a bibliography, not a public document-download library. The selected PDFs and images under **Viewable results** are included in these repositories.

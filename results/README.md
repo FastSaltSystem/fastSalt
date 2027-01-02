@@ -1,8 +1,14 @@
 # Viewable results
 
-[Project starting page](../README.md) · [Current model views](2026-12-30/README.md#views-of-the-installed-model) · [Calculation sources](../calculations/README.md)
+[Project starting page](../README.md) · [Current model views](2027-01-02/README.md#views-of-the-installed-model) · [Calculation sources](../calculations/README.md)
 
 Selected drawings and previews are preserved here so they can be read on GitHub without running a builder. Open a PDF to use GitHub's preview, or download it if the preview is unavailable. The SVG sheet links provide individual scalable drawings.
+
+## WISTR design review v0.2 - 2 January 2027
+
+[One-page overview](2027-01-02/WISTR-review.pdf) · [Review guide](2027-01-02/README.md) · [Offline review ZIP](WISTR-review-v0.2.zip) · [Blender files](https://github.com/FastSaltSystem/fastSalt/releases/download/v0.2/FirstLook.zip) · [Worksheet register](2027-01-02/worksheets.md)
+
+The D-096 review covers revised manifold access, storage and pump duty. Extract the review ZIP and open **index.html** for the drawings, current engineering reports and open findings. The separate Blender archive includes a [scene index](2027-01-02/Scenes.txt). Send comments with the [blank form](2027-01-02/review-comments.csv) and follow them in the [review log](../collaboration/review-log-v0.2.md).
 
 ## WISTR design review v0.1 - 30 December 2026
 
