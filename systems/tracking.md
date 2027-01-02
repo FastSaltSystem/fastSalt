@@ -1,4 +1,4 @@
-# Tracking changes to steam generators, coolant pumps and circulation
+# Tracking changes to steam generators, coolant circulation and storage
 
 [Steam generator](steam-generator-impact.md) · [Pump](pump-impact.md) · [Circulation](circulation-impact.md) · [Coolant parameters](coolant-parameters.md) · [Subsystem register](README.md) · [Rules](dependencies.toml)
 
@@ -19,6 +19,10 @@ Open `systems/outputs/impact.html`. Choose a worked example or **Working changes
 | `inventory` | Revised inventory results | `coolant-storage` | Does the storage allowance still hold, and do the studies using that inventory agree? |
 | `pump` | Standalone pump geometry | `pump` | Do the cavity, rotor, shaft, pedestal and seal records still describe the installed pump? |
 | `circulation` | Coolant pipe route | `circulation` | Which saved lengths, losses, pressures and interfaces need checking? |
+| [`shaft`](shaft-impact.md) | Pump shaft OD | `pump` | Which mechanical and coastdown checks apply? |
+| [`bore`](bore-impact.md) | Main pipe bore | `gallery-d096` and `pump` | What changes the inventory, head and pressure results? |
+| [`storage`](storage-impact.md) | TK-401 bare diameter | `coolant-storage` | Does the tank hold the charge and fit the silo? |
+| `allowance` | TK-401 freeboard fraction | None until new results are adopted | How much working capacity remains? |
 | `seals` | Installed pump seal connections | `pumps` | Do the seal headers, regulator connections and P&ID agree? |
 
 The [model build map](README.md#maintaining-the-register) gives the actual order. For a change confined to tube dimensions, 14 of 29 stages need rebuilding. The pump **installation** stage reruns to reconnect the gallery. The standalone pump model stays unchanged. Check the effect on pump duty separately.
@@ -47,6 +51,21 @@ python3 systems/register.py impact --file models:scripts/sg_dimensions.py --file
 
 For a proposal, prefix each repository-relative path with `models:` for fastSaltModels or `hub:` for fastSalt. Use repeated `--file` arguments for a combined plan. Include all applicable inputs when editing several aspects together. `--json` returns the ordered build and engineering tasks for other tools.
 
+## Check a single parameter
+
+Choose a field by appending its TOML path after `#`. The first command isolates the shaft. The second combines two tank changes.
+
+```sh
+python3 systems/register.py impact --file 'hub:design/engineering/coolant-system.toml#pump_geometry.shaft_od_mm'
+python3 systems/register.py impact \
+  --file 'hub:design/engineering/coolant-storage.toml#equipment.TK-401.bare_diameter_m' \
+  --file 'hub:design/engineering/coolant-storage.toml#capacity_screen.freeboard_fraction'
+```
+
+**Working changes** compares parsed TOML values with the selected Git revision. When all changed values in a file are recognized numeric fields, their build and review lists are combined. A shaft edit reaches bearings and coastdown. A main bore edit also reaches the charge, pump duty and pressure calculations. Both require reviewing the saved pressure fingerprint because it covers the full circulation input set.
+
+An added, removed or unrecognized key, a unit edit, or a comment-only edit retains the whole-file plan. A plain `--file` always requests that broader review. An unrecognized explicit field appears under **No rule**. Missing or malformed required sources can block validation until corrected.
+
 ## Interpret the results
 
 * **Rebuild** follows the current plant's stage dependencies. The report excludes historical targets. For one starting stage, preview the runner's `--from` command and check that the reused inputs are current. Multiple independent branches require checking the full build or coordinating the branches.
@@ -54,13 +73,14 @@ For a proposal, prefix each repository-relative path with `models:` for fastSalt
 * **Recalculate** identifies studies to rerun if the edit changes their assumptions. **Review** identifies decisions, drawings, reports and interfaces that need judgment. Review source revisions before publishing. In particular, the earlier counterflow studies and installed gallery use different crossover counts.
 * **No rule** or **only build dependencies** means the tracker cannot establish the full effect. Check those files manually. If a registered input is removed, validation can stop with a missing-source error. Update the reference and its rules together.
 
-Coverage is file based. A comment can trigger a review. A port edit that also changes fluid volume requires checking the inventory even if the access example omits it. The plan records potential effects by path. The separate parameter comparison checks selected values. Neither step certifies results, rewrites drawings or runs the proposed work. The existing `affected SUBSYSTEM` command still lists direct neighboring systems without a model checkout.
+Other sources use file-level tracking. A port edit that also changes fluid volume requires checking the inventory even if the access example omits it. The plan records potential effects by path. The separate parameter comparison checks selected values. Neither step certifies results, rewrites drawings or runs the proposed work. The existing `affected SUBSYSTEM` command still lists direct neighboring systems without a model checkout.
 
 ## Extend the rules
 
 1. Assign stages to subsystems in [subsystems.toml](subsystems.toml). Every current stage builder is identified from the pinned Python build map. Add shared helpers and cross-repository files under `[build]` in [dependencies.toml](dependencies.toml) at their first affected stages.
 2. Add a work record with an owner, action, title, linked record and reason. Use `stages` for direct geometry edits, `inputs` for individual source files and `after` for upstream engineering actions. The linked script of each recalculation is itself a trigger. The shared coolant record supplies the adoption review with its current list of pinned sources. Review links between subsystems can be reciprocal. Work dependencies must be acyclic.
-3. Add examples and tests for both expected and unexpected effects. Refresh the generated guide and example, then run the checks.
+3. For a numeric input, add a `[[parameters]]` entry giving its hub TOML file, dotted keys, direct tasks and optional starting stages. Include every direct engineering check for these keys. The tracker follows downstream dependencies and skips general builder triggers for an isolated field.
+4. Add examples and tests for both expected and unexpected effects. Refresh the generated guide and example, then run the checks.
 
 ```sh
 python3 systems/register.py --write

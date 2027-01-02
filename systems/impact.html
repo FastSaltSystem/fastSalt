@@ -20,7 +20,7 @@ a{color:#00675f;text-underline-offset:3px}a:hover{text-decoration:underline}
 article{display:grid;grid-template-columns:195px 1fr;gap:12px;padding:14px 0;border-top:1px solid #c6d5d9}
 article div:first-child,small{font-size:14px;color:#495f6c}strong{color:#143749}
 small{display:block;margin-top:5px}details,.caution{padding:11px 14px;background:#edf1f4;margin:9px 0}
-summary{cursor:pointer;font-weight:650}li{margin-bottom:7px}.files{padding-left:21px}
+summary{cursor:pointer;font-weight:650}li{margin-bottom:7px}.files{padding-left:21px;overflow-wrap:anywhere}article small{overflow-wrap:anywhere}
 .caution{background:#fff0d4;color:#6d4812}
 footer{border-top:1px solid #c6d5d9;font-size:14px}section,code{overflow-wrap:anywhere}
 @media(max-width:620px){article{grid-template-columns:1fr;gap:4px}header a{display:block;float:none}button{flex:1 0 45%}}
@@ -31,7 +31,7 @@ footer{border-top:1px solid #c6d5d9;font-size:14px}section,code{overflow-wrap:an
 <main><nav aria-label="Choose an example or local changes">@TABS@</nav>
 @SECTIONS@
 </main>
-<footer>Plans use file paths and the pinned build graph. Check whether the edit changes an engineering assumption before rerunning a study. No calculations or Blender builds run here.</footer>
+<footer>Plans use tracked TOML fields, file paths and the pinned build graph. Check whether the edit changes an engineering assumption before rerunning a study. No calculations or Blender builds run here.</footer>
 <script>
 const buttons = Array.from(document.querySelectorAll('button[data-panel]'))
 function showPanel(name = location.hash.slice(1)){

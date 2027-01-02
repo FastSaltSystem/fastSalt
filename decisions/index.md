@@ -1309,3 +1309,9 @@ See the [calculation conventions](../calculations/README.md) and [pump power exa
 Use [coolant-system.toml](../design/engineering/coolant-system.toml) for the current pump and circulation inputs across both repositories. Define the common main bore and wall once. Derive circuit flow, port rise and jacket dimensions. Retain individual pressure results, the P&ID gas-bias setting and historical comparisons in their original roles. The [parameter register](../systems/coolant-parameters.md) maps the owners and checks.
 
 The migration preserved the numerical pressure and inventory results and the seven pump worksheets. The Blender comparison matched 99 circulation objects and 725 pump parts. All 39 gallery collections passed the D-096 comparison within 0.01 mm.
+
+## D-099 — Coolant inventory inputs and parameter tracking
+
+The [storage record](../design/engineering/coolant-storage.toml) owns the tank dimensions, insulation, capacity allowances and common fill and storage temperature. The P&ID derives TK-401 insulation from this record. The inventory reads the engineering channel count and bore from the saved core loss study and vessel dimensions from the model. Preserve the original inventory snapshot and its provenance until a revised result is adopted.
+
+Use [parameter rules](../systems/tracking.md#check-a-single-parameter) for recognized numeric edits. Retain file-level review for other changes. A proposed geometry edit and adoption of revised calculation results are separate review steps.

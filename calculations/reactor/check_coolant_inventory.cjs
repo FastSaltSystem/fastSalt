@@ -21,26 +21,27 @@ function near(a,b,name){if(!Number.isFinite(a)||Math.abs(a-b)>3e-6*Math.max(Math
  near(val(saved,'CrossCount'),30,'Upper bridges per bank');
  near(val(saved,'SaltLegs'),7200,'Salt legs per bank');
  const routes=require('../steam-generator/modular-pump/routes.json');
+ const {MainBore,BranchBore,DensityIntercept,DensitySlope,InventoryMargin,HotTemperature}=results.inputs;
  const pipes=Object.entries(routes).reduce((sum,[name,route])=>
-    sum+route.length*Math.PI/4*(name.endsWith(' tie')?1:1.425**2),0);
+    sum+route.length*Math.PI/4*((name.endsWith(' tie')?BranchBore.value:MainBore.value)**2),0);
  near(val(saved,'HotPipeVolume')+val(saved,'ColdPipeVolume'),pipes,'All 27 physical pipe routes');
  const less=await calc(saved.replace('BridgesPerModule = 3','BridgesPerModule = 2'));
  near(val(saved,'LoopVolume')-val(less,'LoopVolume'),60*Math.PI*.1**2*1.5998,'One fewer bridge in each module');
  near(val(saved,'Generators'),6,'SG count');
  if(val(saved,'WorkingSurplus')<0)throw Error('Storage undersized');
- const warmer=await calc(saved.replace('FillTemperature = 723.15 K','FillTemperature = 773.15 K'));
+ const warmer=await calc(saved.replace(/FillTemperature = [0-9.]+ K/,'FillTemperature = 773.15 K'));
  const scenario=results.fill_temperature_sensitivity.find(x=>x.fill_temperature_K===773.15);
  near(val(warmer,'FullDrainHot'),scenario.hot_drain_m3,'Fill temperature mass conservation');
  near(val(warmer,'NormalExpansionVolume'),scenario.normal_expansion_m3,'Expansion temperature sensitivity');
- const cooler=await calc(saved.replace('StoreTemperature = 723.15 K','StoreTemperature = 773.15 K'));
- const density=2112.68-.5635*773.15;
+ const cooler=await calc(saved.replace(/StoreTemperature = [0-9.]+ K/,'StoreTemperature = 773.15 K'));
+ const density=DensityIntercept.value-DensitySlope.value*773.15;
  near(val(cooler,'FullDrainStore'),results.hurmet_checks.ChargeMass/density,'Storage temperature sensitivity');
  near(val(cooler,'FullDrainHot'),val(saved,'FullDrainHot'),'Hot drain independent of storage temperature');
  fs.writeFileSync(file,(await h.forDisplay(saved)).replace(/^saveDate: .*$/m,'saveDate: 2026-12-30'));const preview=path.join(root,'outputs','coolant-inventory');fs.mkdirSync(preview,{recursive:true});
  const page=await h.hurmet2html(saved);
  if(/NaN|Error\.|<merror|\?\?/.test(page))throw Error('Worksheet markup error');
  const v=results.hurmet_checks;
- const rows=[['Reactor','ReactorVolume'],['Six steam generators','SGVolume'],['Pipes and vessel nozzles','PipeVolume'],['Pump cavities','PumpVolume'],['Full circuit','LoopVolume'],['Full charge at 890 K','FullDrainHot'],['Required with 10% allowance','RequiredWorking'],['Tank working volume','TankWorking'],['Remaining capacity','WorkingSurplus']];
+ const rows=[['Reactor','ReactorVolume'],['Six steam generators','SGVolume'],['Pipes and vessel nozzles','PipeVolume'],['Pump cavities','PumpVolume'],['Full circuit','LoopVolume'],['Full charge at '+HotTemperature.value+' K','FullDrainHot'],['Required with '+(100*InventoryMargin.value)+'% allowance','RequiredWorking'],['Tank working volume','TankWorking'],['Remaining capacity','WorkingSurplus']];
  rows.splice(4,0,['Small services','ServiceVolume']);
  fs.writeFileSync(path.join(preview,'coolant-inventory.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><title>TK-401 · Coolant inventory</title>
  <style>body{max-width:850px;margin:40px auto;padding:0 5%;color:#19354b;font:17px/1.5 system-ui,sans-serif}h2{border-top:2px solid #10766b;padding-top:1em;margin-top:1.6em}.hurmet-calc{display:block;overflow-x:auto}p:has(.hurmet-calc){margin:.42em 0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td{border-bottom:1px solid #ced9de;padding:6px}td+td{text-align:right}tr:nth-child(6),tr:last-child{font-weight:bold;background:#def2eb}</style>

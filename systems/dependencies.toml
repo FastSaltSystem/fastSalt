@@ -27,8 +27,30 @@ files = ["models:scripts/coolant_routes.py"]
 title = "Pump seal connections"
 files = ["models:scripts/build_gallery_pumps.py"]
 
+[examples.storage]
+title = "TK-401 bare diameter"
+files = ["hub:design/engineering/coolant-storage.toml#equipment.TK-401.bare_diameter_m"]
+
+[examples.shaft]
+title = "Pump shaft outside diameter"
+files = ["hub:design/engineering/coolant-system.toml#pump_geometry.shaft_od_mm"]
+
+[examples.bore]
+title = "Main coolant pipe bore"
+files = ["hub:design/engineering/coolant-system.toml#specifications.common.bore.value"]
+
+[examples.allowance]
+title = "TK-401 freeboard allowance"
+files = ["hub:design/engineering/coolant-storage.toml#capacity_screen.freeboard_fraction"]
+
 # Additional inputs shared by builders. A builder itself is always detected.
 [build]
+install-gallery = ["models:scripts/storage_installation.py"]
+vessel-cooling = ["models:scripts/storage_installation.py", "models:models/wistr_reactor.py"]
+vessel-well = ["models:models/wistr_reactor.py"]
+absorber-system = ["models:models/wistr_reactor.py"]
+sector-caps = ["models:models/wistr_reactor.py"]
+reactor-core = ["models:models/wistr_reactor.py"]
 tube-layout = ["models:scripts/sg_dimensions.py", "models:scripts/sg_detail_review.py"]
 five = ["models:scripts/sg_components.py"]
 lower = ["models:scripts/sg_headers.py"]
@@ -44,12 +66,12 @@ circulation = ["models:scripts/coolant_headers.py", "models:scripts/coolant_rout
  "hub:design/engineering/fast_salt_engineering/coolant.py", "hub:design/engineering/coolant-system.toml", "hub:design/engineering/fast_salt_engineering/circulation.py"]
 turbine-d096 = ["models:models/wistr_site.py"]
 site-buildings = ["models:models/wistr_site.py"]
-fuel-maintenance = ["models:models/wistr_site.py"]
-pumps = ["models:scripts/gas_interface.py", "models:scripts/coolant_pump_fit.py", "models:scripts/pump_row.py"]
+fuel-maintenance = ["models:models/wistr_reactor.py", "models:models/wistr_site.py"]
+pumps = ["models:scripts/storage_installation.py", "models:scripts/gas_interface.py", "models:scripts/coolant_pump_fit.py", "models:scripts/pump_row.py"]
 coolant-storage = ["hub:design/engineering/coolant-storage.toml", "hub:calculations/reactor/coolant-inventory-results.json"]
-insulated-covers = ["hub:design/engineering/insulation.toml"]
+insulated-covers = ["models:models/wistr_reactor.py", "hub:design/engineering/insulation.toml"]
 insulation = ["hub:design/engineering/insulation.toml"]
-reactor-site = ["hub:design/pids/coolant-system/coolant-gallery.toml", "models:scripts/coolant_symbols.py"]
+reactor-site = ["models:scripts/storage_installation.py", "hub:design/pids/coolant-system/coolant-gallery.toml", "models:scripts/coolant_symbols.py"]
 gas-services = ["hub:design/pids/coolant-system/coolant-gallery.toml", "models:scripts/pump_row.py",
  "models:scripts/gas_interface.py", "models:scripts/nitrogen_draft.py", "models:scripts/coolant_symbols.py",
  "models:models/wistr_coolant_pid_draft.py"]
@@ -64,7 +86,7 @@ record = "design/engineering/coolant-system.toml"
 inputs = ["hub:design/engineering/coolant-system.toml", "hub:design/engineering/fast_salt_engineering/circulation.py",
  "hub:design/engineering/fast_salt_engineering/coolant.py",
  "models:src/textual_graphics/shared_coolant.py"]
-why = "Compare the saved values and pinned sources before building circulation or publishing the P&ID. Resolve differences before refreshing a hash."
+why = "Compare the saved inputs and source hashes. Even a shaft change requires reviewing the pressure result fingerprint before publication. Resolve differences before refreshing a hash."
 
 [work.routes]
 owner = "coolant"
@@ -129,17 +151,31 @@ after = ["takeoff", "routes"]
 inputs = ["hub:calculations/steam-generator/modular-pump/routes.json",
  "hub:calculations/steam-generator/modular-generator/sg-open-plenum/expected.json",
  "hub:calculations/steam-generator/counterflow/straight-support-stability/inputs.json",
- "hub:design/engineering/coolant-storage.toml"]
-why = "Check the pump cavities, routes and six generators against the inventory inputs. Recalculate the charge if the wetted geometry changes."
+ "hub:design/engineering/coolant-storage.toml", "models:models/wistr_reactor.py",
+ "hub:calculations/reactor/core-coolant-loss-results.json",
+ "hub:calculations/reactor/core_coolant_loss.py"]
+why = "Check the reactor plenums, core tube count and bore, pump cavities, routes and six generators against the inventory inputs. Recalculate the charge if the wetted geometry changes."
+
+[work.storage_fit]
+owner = "coolant-storage"
+action = "Review"
+title = "TK-401 installation and service connections"
+record = "systems/coolant-parameters.md"
+stages = ["coolant-storage"]
+inputs = ["models:scripts/check_coolant_storage.py", "models:scripts/storage_installation.py"]
+why = "Check the clad envelope against the silo and shared walls. Verify the preparation lines, bottom tee and gas connections after installation."
 
 [work.tank]
 owner = "coolant-storage"
 action = "Review"
 title = "TK-401 capacity"
+stages = ["coolant-storage"]
 record = "calculations/reactor/coolant-inventory-check.md"
 after = ["inventory"]
-inputs = ["hub:calculations/reactor/coolant-inventory-results.json"]
-why = "Compare the required volume with the working capacity. Rebuild coolant-storage if the inventory results or tank inputs change."
+inputs = ["hub:calculations/reactor/coolant-inventory-results.json",
+ "hub:calculations/reactor/check_coolant_inventory.cjs",
+ "hub:calculations/reactor/Coolant inventory and storage capacity - Hurmet.md"]
+why = "Rerun the storage section of coolant_inventory.py for revised inputs. Compare required and working volumes, then refresh the tank model if its dimensions or displayed volumes change."
 
 [work.pump]
 owner = "coolant-pump"
@@ -259,8 +295,8 @@ title = "Coolant P&ID"
 record = "design/pids/coolant-system/README.md"
 after = ["pressure", "takeoff", "seals", "adoption"]
 inputs = ["hub:calculations/reactor/coolant-pressure-results.json", "hub:design/engineering/coolant-system.toml",
- "hub:design/pids/coolant-system/build.py", "hub:design/pids/coolant-system/gallery-layout.toml"]
-why = "Compare pump duty, branches, tags and sensing points with the current drawing before editing it."
+ "hub:design/engineering/coolant-storage.toml", "hub:design/pids/coolant-system/build.py", "hub:design/pids/coolant-system/gallery-layout.toml"]
+why = "Check the affected tags, pump duty, branches, TK-401 insulation and sensing points against the drawing."
 
 [work.gas]
 owner = "gas-services"
@@ -284,6 +320,88 @@ owner = "plant"
 action = "Review"
 title = "Design basis and published results"
 record = "calculations/geometry-reconciliation.md"
-after = ["fit", "pump_sheets", "gallery", "access", "balance", "tank", "coastdown", "turbine", "gas", "pid"]
+after = ["storage_fit", "fit", "pump_sheets", "gallery", "access", "balance", "tank", "coastdown", "turbine", "gas", "pid"]
 inputs = ["hub:calculations/steam-generator/modular-generator/gallery-check.json"]
 why = "Compare the current summary with the reviewed results. Preserve dated releases and record any new design decision separately."
+
+
+# Each group names the direct build and review entry points for a numeric edit.
+# Downstream stages and tasks still follow the two graphs above.
+
+[[parameters]]
+file = "hub:design/engineering/coolant-storage.toml"
+keys = ["equipment.TK-401.bare_diameter_m", "equipment.TK-401.bare_height_m"]
+stages = ["coolant-storage"]
+tasks = ["tank", "storage_fit", "pid"]
+
+[[parameters]]
+file = "hub:design/engineering/coolant-storage.toml"
+keys = ["equipment.TK-401.radial_insulation_m", "equipment.TK-401.cladding_m"]
+stages = ["coolant-storage"]
+tasks = ["tank", "storage_fit", "pid"]
+
+[[parameters]]
+file = "hub:design/engineering/coolant-storage.toml"
+keys = ["capacity_screen.radial_wall_allowance_m", "capacity_screen.total_end_height_allowance_m", "capacity_screen.freeboard_fraction", "capacity_screen.heel_fraction", "capacity_screen.inventory_uncertainty_fraction"]
+tasks = ["tank"]
+
+[[parameters]]
+file = "hub:design/engineering/coolant-storage.toml"
+keys = ["temperatures.fill_and_storage_K"]
+tasks = ["tank"]
+
+[[parameters]]
+file = "hub:design/engineering/coolant-system.toml"
+keys = ["pump_geometry.shaft_od_mm", "pump_geometry.shaft_id_mm"]
+stages = ["pump"]
+tasks = ["adoption", "fit", "pedestal", "coastdown", "seals"]
+
+[[parameters]]
+file = "hub:design/engineering/coolant-system.toml"
+keys = ["pump_geometry.spacer_count", "pump_geometry.spacer_height_mm", "pump_geometry.spacer_od_mm", "pump_geometry.spacer_id_mm", "pump_geometry.spacer_pitch_radius_mm", "pump_geometry.stud_mm"]
+stages = ["pump"]
+tasks = ["adoption", "fit", "pedestal"]
+
+[[parameters]]
+file = "hub:design/engineering/coolant-system.toml"
+keys = ["pump_geometry.inlet_length_m", "pump_geometry.outlet_reach_m", "gallery.suction_z_m", "gallery.discharge_z_m"]
+stages = ["pump", "circulation", "gallery-d096"]
+tasks = ["adoption", "routes", "seals"]
+
+[[parameters]]
+file = "hub:design/engineering/coolant-system.toml"
+keys = ["specifications.common.bore.value"]
+stages = ["pump", "circulation", "gallery-d096"]
+tasks = ["adoption", "routes", "pedestal", "seals"]
+
+[[parameters]]
+file = "hub:design/engineering/coolant-system.toml"
+keys = ["gallery.branch_bore_mm"]
+stages = ["circulation", "gallery-d096"]
+tasks = ["adoption", "routes", "takeoff"]
+
+[[parameters]]
+file = "hub:design/engineering/coolant-system.toml"
+keys = ["specifications.common.wall.value", "specifications.hot.insulation.value", "specifications.cold.insulation.value"]
+stages = ["pump", "circulation", "gallery-d096"]
+tasks = ["adoption", "fit", "access", "gallery"]
+
+[[parameters]]
+file = "hub:design/engineering/coolant-system.toml"
+keys = ["cases.normal.total_mass_flow.value"]
+tasks = ["adoption", "sizing", "pedestal"]
+
+[[parameters]]
+file = "hub:design/engineering/coolant-system.toml"
+keys = ["cases.normal.hot_temperature.value", "cases.normal.cold_temperature.value", "hydraulics.density_intercept", "hydraulics.density_slope"]
+tasks = ["adoption", "sizing", "inventory", "pedestal"]
+
+[[parameters]]
+file = "hub:design/engineering/coolant-system.toml"
+keys = ["cases.normal.pump_efficiency.value", "cases.normal.motor_efficiency.value", "hydraulics.main_k", "hydraulics.branch_k", "gallery.gravity_m_s2"]
+tasks = ["adoption", "pump"]
+
+[[parameters]]
+file = "hub:design/engineering/coolant-system.toml"
+keys = ["pump_geometry.speed_rpm"]
+tasks = ["adoption", "pedestal", "coastdown", "seals"]

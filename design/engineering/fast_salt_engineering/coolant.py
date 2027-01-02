@@ -237,7 +237,7 @@ def pid_projection(model):
     return shared
 
 
-def merge_pid(view, model):
+def merge_pid(view, model, storage_path=DEFAULT_MODEL.with_name("coolant-storage.toml")):
     result=deepcopy(view);shared=pid_projection(model)
     if view.get('shared_engineering',{}).get('variant') != 'gallery':
         raise ValueError('Use the six-generator modular gallery P&ID')
@@ -257,6 +257,16 @@ def merge_pid(view, model):
                 raise ValueError(f'{tag}: shared identity duplicated locally')
         if imported != set(shared[group]):raise ValueError(f'P&ID missing shared {group}')
     result['shared_provenance']=deepcopy(model.get('_provenance',{}))
+    tank=result['equipment'].get('TK-401', {})
+    if tank.pop('shared_insulation', False):
+        if 'radial_insulation_mm' in tank:
+            raise ValueError('TK-401: local override of shared insulation')
+        raw=Path(storage_path).read_bytes()
+        radial=tomllib.loads(raw.decode())['equipment']['TK-401']['radial_insulation_m']
+        if type(radial) not in (int,float) or not math.isfinite(radial) or radial < 0:
+            raise ValueError('TK-401: expected nonnegative insulation thickness in metres')
+        tank['radial_insulation_mm']=1000*radial
+        result['shared_provenance']['storage_sha256']=hashlib.sha256(raw).hexdigest()
     return result
 
 

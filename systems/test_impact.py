@@ -28,6 +28,77 @@ class ImpactTests(unittest.TestCase):
     def plan(self, *paths):
         return impact.plan(paths, self.current, self.graph, self.builders, self.rules)
 
+    def test_storage_sources(self):
+        for path in ("models:models/wistr_reactor.py", "hub:" + register.coolant_audit.CORE):
+            p = self.plan(path)
+            self.assertIn(path, p["tasks"]["inventory"]["via"])
+            self.assertIn("tank", p["tasks"])
+        p = self.plan("models:scripts/build_coolant_storage.py")
+        self.assertEqual(p["roots"], ["coolant-storage"])
+        self.assertEqual(set(p["tasks"]), {"storage_fit", "tank", "summary"})
+        self.assertIn("storage_fit", self.plan("models:scripts/storage_installation.py")["tasks"])
+
+    def test_parameter_examples(self):
+        def example(key):
+            return self.rules["examples"][key]["files"][0]
+        shaft = self.plan(example("shaft"))
+        self.assertEqual(shaft["roots"], ["pump"])
+        self.assertTrue({"pedestal", "coastdown", "fit"} <= shaft["tasks"].keys())
+        self.assertFalse({"sizing", "inventory", "pressure"} & shaft["tasks"].keys())
+        bore = self.plan(example("bore"))
+        self.assertTrue({"inventory", "pump", "pressure", "tank"} <= bore["tasks"].keys())
+        allowance = self.plan(example("allowance"))
+        self.assertFalse(allowance["build"])
+        self.assertEqual(set(allowance["tasks"]), {"tank", "summary"})
+        tank = self.plan(example("storage"))
+        self.assertEqual(tank["roots"], ["coolant-storage"])
+        self.assertIn("storage_fit", tank["tasks"])
+        combined = self.plan(example("storage"), example("shaft"))
+        self.assertEqual(set(combined["tasks"]), shaft["tasks"].keys() | tank["tasks"].keys())
+        self.assertIn("sizing", self.plan(example("shaft"), "models:scripts/sg_dimensions.py")["tasks"])
+        bad = example("shaft") + "_unknown"
+        self.assertEqual(self.plan(bad)["unmapped"], [bad])
+
+    def test_parameter_rules(self):
+        for token in impact.parameter_index(self.rules):
+            path, field = token.split("#")
+            fields = dict(impact.leaves(tomllib.loads((register.HUB / path[4:]).read_text())))
+            self.assertIn(tuple(field.split(".")), fields)
+            self.assertFalse(self.plan(token)["unmapped"])
+        bad = deepcopy(self.rules)
+        bad["parameters"].append(bad["parameters"][0])
+        with self.assertRaisesRegex(ValueError, "Duplicate parameter"):
+            impact.parameter_index(bad)
+
+    def test_numeric_git_changes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def git(*args):
+                subprocess.run(["git", "-C", tmp, *args], check=True, capture_output=True)
+            git("init", "-q")
+            rel = register.coolant_audit.BASIS
+            target = root / rel
+            target.parent.mkdir(parents=True)
+            base = "[pump_geometry]\nshaft_od_mm = 250\nshaft_id_mm = 150\nother = 1\n"
+            target.write_text(base)
+            git("add", ".")
+            git("-c", "user.email=test@example.org", "-c", "user.name=Test",
+                "-c", "commit.gpgsign=false", "commit", "-qm", "fixture")
+            edit = base.replace("250", "252")
+            target.write_text(edit)
+            git("add", ".")
+            def changed():
+                return impact.changed(root, "HEAD", self.rules)
+            self.assertEqual(changed(), {rel + "#pump_geometry.shaft_od_mm"})
+            target.write_text(edit.replace("150", "151"))
+            self.assertEqual(changed(), {rel + "#pump_geometry.shaft_od_mm", rel + "#pump_geometry.shaft_id_mm"})
+            for text in (edit + "new = 1", edit.replace("other = 1", "other = 2"), "bad toml",
+                         edit.replace("252", "true"), base + "# comment"):
+                target.write_text(text)
+                self.assertEqual(changed(), {rel})
+            target.unlink()
+            self.assertEqual(changed(), {rel})
+
     def test_site_split(self):
         p = self.plan("models:scripts/build_site_buildings.py")
         self.assertEqual(list(p["build"]), ["site-buildings", "reactor-site", "install-gallery",
@@ -152,7 +223,8 @@ class ImpactTests(unittest.TestCase):
             basis = tomllib.loads((register.HUB / register.coolant_audit.BASIS).read_text())
             pressure = json.loads((register.HUB / "calculations/reactor/coolant-pressure-results.json").read_text())
             paths = {r["path"] for r in basis["sources"].values()} | set(pressure["sources"])
-            paths.update([register.coolant_audit.BASIS, "design/pids/coolant-system/coolant-gallery.toml",
+            paths.update([register.coolant_audit.CORE, register.coolant_audit.STORAGE,
+                          register.coolant_audit.BASIS, "design/pids/coolant-system/coolant-gallery.toml",
                           "calculations/reactor/coolant_inventory.py",
                           "calculations/steam-generator/gallery_branches.py",
                           "calculations/steam-generator/modular-generator/gallery_check.py"])
@@ -168,6 +240,14 @@ class ImpactTests(unittest.TestCase):
             def issues():
                 return {key for key, _, items in register.coolant_audit.compare(hub, models) if items}
             self.assertEqual(issues(), set())
+            storage = hub / register.coolant_audit.STORAGE
+            original = storage.read_text()
+            storage.write_text(original.replace("0.20", "0.30"))
+            self.assertEqual(issues(), {"TK-401 storage"})
+            self.assertIn("below the requirement", str(register.coolant_audit.compare(hub, models)))
+            storage.write_text(original.replace("723.15", "720.15"))
+            self.assertEqual(issues(), {"Coolant inventory"})
+            storage.write_text(original)
             source = hub / register.coolant_audit.BASIS
             source.write_text(source.read_text().replace("value = 1.425", "value = 1.400"))
             self.assertEqual(issues(), {"Pipe sizes", "Routes and pump row", "Shared source revisions"})

@@ -108,7 +108,7 @@ def render(data, revision, count, earlier):
         " · ".join([related(k) for k in data][11:]), "",
         "## Where to start",
         "",
-        "- **Change tracking.** [Tube dimensions](steam-generator-impact.md) · [Pump geometry](pump-impact.md) · [Coolant routing](circulation-impact.md) · [Parameter register](coolant-parameters.md) · [Run the tracker](tracking.md). "
+        "- **Change tracking.** [Tube dimensions](steam-generator-impact.md) · [Pump geometry](pump-impact.md) · [Coolant routing](circulation-impact.md) · [Storage](storage-impact.md) · [Shaft diameter](shaft-impact.md) · [Main bore](bore-impact.md) · [Parameter register](coolant-parameters.md) · [Run the tracker](tracking.md). "
         "Compare an edit with the pinned model and follow the affected calculations, P&ID and interfaces.",
         "- **Steam generator example.** Build `module` for the five-section unit, `bank` for a ten-module "
         "generator or `gallery-d096` for the six-generator gallery. All three build without the site. "
@@ -167,6 +167,8 @@ def render(data, revision, count, earlier):
         "Run with Python 3.11 or later from the fastSalt root. The lookup works without Blender "
         "or a second checkout. Regeneration and checks use the pinned commit in the sibling fastSaltModels clone.",
         "", "```sh", "python3 systems/register.py affected steam-generator",
+        "python3 systems/register.py impact shaft", "python3 systems/register.py impact bore",
+        "python3 systems/register.py impact storage", "python3 systems/register.py impact allowance",
         "python3 systems/register.py impact pump", "python3 systems/register.py impact circulation",
         "python3 systems/register.py impact steam-generator", "python3 systems/register.py impact changes",
         "python3 systems/register.py --local", "python3 systems/register.py --write", "python3 systems/register.py --check", "```", "",
@@ -199,7 +201,7 @@ def local_view(data, revision, models):
         review = " · ".join(map(jump, item["review"])) or "Review the integrated installation"
         stages = " · ".join(f'<code>{s}</code>' for s in item["stages"]) or "Included in site geometry"
         working = ""
-        if key in {"steam-generator", "steam-generator-gallery", "site", "reactor-core", "gas-services", "coolant", "reactor-building", "reactor-vessel", "absorber", "fuel-maintenance", "vessel-cooling"}:
+        if key in {"steam-generator", "steam-generator-gallery", "site", "reactor-core", "gas-services", "coolant", "reactor-building", "reactor-vessel", "absorber", "fuel-maintenance", "vessel-cooling", "coolant-storage"}:
             candidates = {
                 "Five-section module": "outputs/sg-secondary-access/WISTR-secondary-access.blend",
                 "Ten-module bank": "outputs/sg-bank-d096/WISTR-bank-D096.blend",
@@ -287,6 +289,11 @@ def local_view(data, revision, models):
                 "Checks": "outputs/fuel-maintenance/checks.json",
                 "Build guide": "docs/fuel-maintenance.md",
             } if key == "fuel-maintenance" else {
+                "Standalone model": "outputs/coolant-storage-standalone/WISTR-coolant-storage.blend",
+                "Plan": "outputs/coolant-storage-standalone/plan.png",
+                "Layout checks": "outputs/coolant-storage-standalone/layout.json",
+                "Build guide": "docs/coolant-storage-fit.md",
+            } if key == "coolant-storage" else {
                 "Standalone model": "outputs/coolant-circulation/WISTR-coolant-circulation.blend",
                 "Plan": "outputs/coolant-circulation/plan.png",
                 "Interface checks": "outputs/coolant-circulation/checks.json",
@@ -339,7 +346,7 @@ def main():
     mode.add_argument("--local", action="store_true", help="Build a local browser view")
     parser.add_argument("action", nargs="?", choices=["affected", "impact"])
     parser.add_argument("key", nargs="?", help="Subsystem for affected, or example name / changes for impact")
-    parser.add_argument("--file", action="append", help="Model or hub path, e.g. models:scripts/sg_dimensions.py")
+    parser.add_argument("--file", action="append", help="models:PATH or hub:PATH, optionally with #dotted.key for tracked TOML inputs")
     parser.add_argument("--hub-base", default="HEAD", help="fastSalt commit for change detection")
     parser.add_argument("--models-base", default=revision, help="fastSaltModels commit for change detection")
     parser.add_argument("--json", action="store_true", help="Print a machine-readable impact plan")
@@ -362,7 +369,7 @@ def main():
         return impact.plan(files, current, deps, builders, rules)
 
     def changed_files():
-        return ({"hub:" + f for f in impact.changed(HUB, args.hub_base)}
+        return ({"hub:" + f for f in impact.changed(HUB, args.hub_base, rules)}
                 | {"models:" + f for f in impact.changed(args.models, args.models_base)})
 
     examples = {}
@@ -400,8 +407,19 @@ def main():
     if issues:
         parser.error("Review coolant parameter differences before publishing.\n" + "\n".join(issues))
     print(f"Checked {len(audit)} groups of coolant inputs and saved results.")
+    # Impact planning can fall back to file rules while a record is being
+    # edited. Publishing the register requires all declared fields to exist.
+    records = {}
+    for token in impact.parameter_index(rules):
+        file, key = token.split("#")
+        if file not in records:
+            doc = tomllib.loads((HUB / file.removeprefix("hub:")).read_text())
+            records[file] = dict(impact.leaves(doc))
+        if type(records[file].get(tuple(key.split(".")))) not in (float, int):
+            parser.error(f"Missing or nonnumeric parameter {token}")
+    print(f"Checked {len(impact.parameter_index(rules))} tracked numeric parameters.")
     pages = {INDEX: render(data, revision, len(current), earlier)}
-    for key in ("steam-generator", "pump", "circulation"):
+    for key in ("steam-generator", "pump", "circulation", "storage", "shaft", "bore"):
         title, example = examples[key]
         pages[HERE / f"{key}-impact.md"] = ("<!-- Generated by register.py from dependencies.toml -->\n"
                                             + impact.report(example, data, revision, title))
