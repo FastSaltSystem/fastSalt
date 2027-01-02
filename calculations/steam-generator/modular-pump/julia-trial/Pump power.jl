@@ -38,14 +38,14 @@ end;
 .powertrial td,.powertrial th{text-align:right;padding:6px 4px;border-bottom:1px solid #8299a955}
 .powertrial td:first-child,.powertrial th:first-child{text-align:left}
 </style>
-<div class="label">Fast Salt System · D-091 &nbsp; / &nbsp; Pluto</div>
+<div class="label">Fast Salt System · D-103 &nbsp; / &nbsp; Pluto</div>
 <div class="hero">Coolant pump power</div>
 Three pumps supply six steam generators. Change one assumption at a time and watch the electrical demand below. Each pump delivers <b>$(shown(reference.Q,u"m^3/s")) m³/s</b> in every case.
 </div>""")
 
 # ╔═╡ 7dfbb298-f068-40e3-a249-2435f6d73a71
 @htl("""<div class="powertrial">
-<div class="control"><b>Local losses</b> $(@bind loss Select(["Nominal" => "Nominal", "Half" => "Half", "Double" => "Double"])) <span class="sm">Generator and branch coefficients</span></div>
+<div class="control"><b>Local losses</b> $(@bind loss Select(["Nominal" => "Nominal", "Half" => "Half", "Double" => "Double"])) <span class="sm">Crossover and lower elbow coefficients</span></div>
 <div class="control"><b>Pump efficiency</b> $(@bind pump_pct Slider(60:95,default=round(Int,100 * study.pump),show_value=true)) %</div>
 <div class="control"><b>Motor efficiency</b> $(@bind motor_pct Slider(85:100,default=round(Int,100 * study.motor),show_value=true)) %</div>
 <div class="sm" style="margin-top:8px">Reference settings &nbsp; Nominal · $(pct(study.pump)) pump · $(pct(study.motor)) motor</div>
@@ -90,7 +90,7 @@ Try changing pump efficiency from **80% to 85%** at nominal losses. The pressure
 
 The pressure balance adds the generator, core, nozzle and piping losses along one path and subtracts the buoyancy credit. Two parallel generators share each pump's flow. Changing the loss case selects a stored set of losses at that flow. A new flow or geometry would require new loss calculations.
 
-**Reference check** · All $(verification.count) comparisons passed for the original D-091 cases at the recorded efficiencies. This checks the calculation against the project records. The upstream loss estimates are shared.
+**Reference check** · All $(verification.count) comparisons passed for the adopted D-103 cases at the recorded efficiencies. This checks the calculation against the project records. The upstream loss estimates are shared.
 """
 
 # ╔═╡ Cell order:

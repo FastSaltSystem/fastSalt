@@ -29,9 +29,9 @@ format:
 
 Six modular steam generators share three coolant pumps. Each generator has ten modules, each with two upper and two lower removable salt covers.
 
-> **TK-401 working margin is @@margin@@ m³.** The entire hot charge fits. The tank provides @@allow@@% above the hot charge, short of the 10% inventory allowance.
+> **TK-401 provides @@margin@@ m³ beyond the target including the @@reserve@@% inventory allowance.** Working capacity is @@allow@@% above the full hot charge.
 
-At @@massflux@@ kg/s, the three drives draw **@@power@@ MW** if the full chamber section carries flow. Retaining the earlier effective area gives **@@restricted@@ MW**. Keep the existing duty for equipment selection pending review of the chamber flow and local losses.
+At @@massflux@@ kg/s, the three drives draw **@@power@@ MW** if the full chamber section carries flow. Retaining the earlier effective area gives **@@restricted@@ MW**. D-103 adopts the full-area result as the nominal electrical input. Chamber flow distribution and local losses still need confirmation.
 
 ## Where the salt goes
 
@@ -45,7 +45,7 @@ Each cover adds a 120 mm deep opening measuring 362 × 2,214 mm with 4 mm corner
 |:---|---:|---:|---:|
 @@tank@@
 
-A 723.15 K fill gives @@charge@@ t. The full hot drain uses the same mass at 890 K. The tank measures 11.5 m × 16 m before wall deductions. Its @@working@@ m³ working volume excludes 20% freeboard and 5% heel. The reference includes 2 m³ for small services. Gas spaces, tap lines and seal grooves have no separate salt allowance.
+A 723.15 K fill gives @@charge@@ t. The full hot drain uses the same mass at 890 K. Both cases use the D-102 tank, @@diameter@@ m in bare diameter and @@height@@ m high. Its @@working@@ m³ working volume excludes @@freeboard@@% freeboard and @@heel@@% heel. The reference includes 2 m³ for small services. Gas spaces, tap lines and seal grooves have no separate salt allowance.
 
 ### Sensitivity to fill temperature
 

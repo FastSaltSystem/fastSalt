@@ -32,8 +32,8 @@ def check(x, y):
 
 def load_pump():
     # Rebuild sizing and check all 38 pump results against the versioned worksheet.
-    if len(sys.argv) != 1 or not __debug__:
-        sys.exit('Run python3 -B coolant_pressure_profile.py without arguments')
+    if sys.argv[1:] not in ([], ['--reference']) or not __debug__:
+        sys.exit('Run python3 -B coolant_pressure_profile.py with optional --reference')
     p = SimpleNamespace(**runpy.run_path(str(PUMP/'study.py'), init_globals={'STUDY_OUTPUT': OUT/'pump'}))
     file = 'Modular coolant pumps - Hurmet.md'
     if (p.OUT/file).read_bytes() != (SG/file).read_bytes():
@@ -42,7 +42,7 @@ def load_pump():
 
 
 def geometry(p):
-    # Keep the D-091 tee pressure datum until the installed reference is reviewed.
+    # Start at the D-091 tee datum for the reference calculation.
     # Original floor -9.100 m. All heights here are above this floor.
     floor = GEN.gallery.grade_z_m
     z = dict(TopZ=GEN.gallery.bank_z_m+GEN.reference.tee_axis_z_m-floor, BottomZ=.78+.75/2,
@@ -123,11 +123,17 @@ def pipes(p, k, scale, loop):
                 HotLoss=hot+branch('hot',p.hot))
 
 
-def calculate(p):
+def calculate(p, installed=None):
     gas = tomllib.loads(PID.read_text())['gas_pressure_control']
     assert gas['bias_pressure_reference']=='gauge'
     top = gas['bias_pressure_Pa']/1000
     z = geometry(p)
+    if installed:
+        z['TopZ'] = GEN.gallery.bank_z_m + GEN.crossover.axis_mm/1000 - GEN.gallery.grade_z_m
+        check(z['TopZ'], installed['geometry']['top_m'])
+        hydraulic = installed['hydraulic']
+        check(top, hydraulic['gas_kPa_g'])
+        check(3*p.flow, hydraulic['flow_kg_s'])
     formed, correction = cold_leg(p,z)
     cold, hot = p.rho(p.cold), p.rho(p.hot)
     gc, gh = cold*p.g/1000, hot*p.g/1000
@@ -138,16 +144,37 @@ def calculate(p):
                   top_pressure_kPa_g=top, cold_density_kg_m3=cold, hot_density_kg_m3=hot,
                   gravity_m_s2=p.g, flow_m3_s=p.Q, pump_efficiency=p.ep, motor_efficiency=p.em,
                   cold_correction_m=correction, buoyancy_kPa=p.lift, cases={})
+    if installed:
+        result.update(revision='D-103', date='2027-01-01')
     for case, scale in [('Nominal',1),('Half',.5),('Double',2)]:
-        budget = p.cases[case]
+        # Installed sensitivity changes only the crossover and lower junctions.
+        if installed:
+            scale = 1
+        budget = p.cases['Nominal' if installed else case]
         core, nozzles = budget['common']['core'], budget['common']['nozzles']
-        cold_sg = cold_generator_loss(p,formed,scale) + budget['bank']['crossover']/2
-        hot_sg = budget['sg']-cold_sg
+        if installed:
+            point = hydraulic[{'Nominal':'current', 'Half':'half_k', 'Double':'double_k'}[case]]
+            cold_sg, hot_sg = point['cold_kPa'], point['hot_kPa']
+            check(cold_sg+hot_sg, point['generator_kPa'])
+            expected = {r['pair']:r for r in point['rows']}
+        else:
+            cold_sg = cold_generator_loss(p,formed,scale) + budget['bank']['crossover']/2
+            hot_sg = budget['sg']-cold_sg
         row = dict(cold_sg_kPa=cold_sg, hot_sg_kPa=hot_sg, core_kPa=core,
-                   nozzles_kPa=nozzles, total_electrical_MW=budget['total']/1000, circuits={})
+                   nozzles_kPa=nozzles, circuits={})
         for k, loop in budget['loops'].items():
             loss = pipes(p,k,scale,loop)
-            check(sum(loss.values())+core+nozzles+budget['sg']-p.lift, loop['rise'])
+            rise = sum(loss.values())+core+nozzles+cold_sg+hot_sg-p.lift
+            if installed:
+                r = expected[k]
+                shaft = rise*p.Q/p.ep
+                loop = dict(rise=rise, head=rise/gc, shaft=shaft, electric=shaft/p.em)
+                check(rise, r['rise_kPa'])
+                check(loop['head'], r['head_m'])
+                check(shaft, r['shaft_kW'])
+                check(loop['electric'], r['electric_kW'])
+            else:
+                check(rise, loop['rise'])
             # Pressure in kPa(g), elevations in m, friction losses in kPa.
             sgout = top + descend - cold_sg
             suction = sgout + gc*(z['SGOutZ']-z['SuctionZ']) - loss['SuctionLoss']
@@ -161,9 +188,14 @@ def calculate(p):
             check(closure,0)
             stations = dict(SGOut=sgout,Suction=suction,Discharge=discharge,ReactorIn=inlet,
                             Bottom=bottom,ReactorOut=outlet,SGIn=sgin)
+            if installed:
+                for key, pressure in stations.items():
+                    check(pressure/100, r['pressures_bar_g'][key])
             row['circuits'][k] = dict(rise_kPa=loop['rise'],head_m=loop['head'],
                 shaft_kW=loop['shaft'],electrical_kW=loop['electric'],losses_kPa=loss,
                 pressures_bar_g={key:x/100 for key,x in stations.items()},closure_Pa=closure*1000)
+        row['total_electrical_MW'] = sum(c['electrical_kW'] for c in row['circuits'].values())/1000
+        check(row['total_electrical_MW'], point['electric_MW'] if installed else budget['total']/1000)
         result['cases'][case]=row
     return result
 
@@ -174,7 +206,7 @@ decimalFormat: 1,000,000.
 fontSize: 12
 pageSize: letter
 dateFormat: yyyy-mm-dd
-saveDate: 2026-12-30
+saveDate: 2027-01-01
 ---------------
 
 # Normal coolant pressure profile''', '¢` format = "h3" `']
@@ -186,8 +218,8 @@ saveDate: 2026-12-30
         add(f'¢` {name} = {expression} = %% {unit} `')
         checks[name] = ref
 
-    add('D-091 · Six modular generators, three pumps and 18,500 kg/s. Each pump serves two equally loaded generators. Station pressures are gauge. The pump rise is a differential including the head needed to lift the salt between the ports.')
-    add('The crossover centerline represents the gas reference until the liquid level is defined. All elevations are above the reactor building floor. Python supplies the losses and thermal profile from the modular pump study. Rebuild for changes in flow or geometry.')
+    add('D-103 · Six modular generators, three pumps and 18,500 kg/s. Each pump serves two equally loaded generators. Station pressures are gauge. The pump rise is a differential including the head needed to lift the salt between the ports.')
+    add('The crossover centerline represents the gas reference until the liquid level is defined. All elevations are above the reactor building floor. The installed hydraulic study supplies the generator losses for the full chamber area and curved elbows. Rebuild for changes in flow or geometry.')
     add('## Reference and thermal head')
     val('TopPressure',d['top_pressure_kPa_g']/100,'bar')
     for name, height in d['elevations_m'].items():
@@ -240,7 +272,7 @@ saveDate: 2026-12-30
     eq('TotalShaft','ShaftA + ShaftB + ShaftC','MW',sum(x['shaft_kW'] for x in base['circuits'].values())/1000)
     eq('TotalInput','InputA + InputB + InputC','MW',base['total_electrical_MW'])
     add('## Fitting sensitivity')
-    add('The half and double cases scale the local generator and 1 m branch coefficients only. The imported loss allocations change together. These comparisons use the mean circuit at fixed flow.')
+    add('The half and double cases vary only the crossover and lower elbow junction loss coefficients. Branch losses and flow stay fixed.')
     for name in ('Half','Double'):
         case = d['cases'][name]
         loops = list(case['circuits'].values())
@@ -260,7 +292,6 @@ saveDate: 2026-12-30
 
 if __name__ == '__main__':
     p = load_pump()
-    data = calculate(p)
     files = [HERE/'coolant-inventory-results.json', PUMP/'study.py', PUMP/'routes.json', SG/'Modular coolant pumps - Hurmet.md',
              SG/'gallery_coupled.py', SG/'counterflow/counterflow-sizing/study.py',
              SG/'counterflow/counterflow-sizing/thermal.py', SG/'counterflow/counterflow-sizing/water.csv',
@@ -268,9 +299,19 @@ if __name__ == '__main__':
              SG/'gallery_reflow.py', SG/'gallery_branches.py', SG/'gallery_air.py', Path(__file__),
              ROOT/'design/engineering/fast_salt_engineering/circulation.py',
              steam_generator.DEFAULT_MODEL, Path(steam_generator.__file__)]
+    reference = HERE/'coolant-pressure-tee-reference.json'
+    OUT.mkdir(parents=True,exist_ok=True)
+    if '--reference' in sys.argv:
+        data = calculate(p)
+        target = OUT/reference.name
+    else:
+        passages = SG/'installed-hydraulics/results.json'
+        data = calculate(p, json.loads(passages.read_text()))
+        files.extend([reference, passages])
+        target = OUT/'coolant-pressure-results.json'
     data['circulation_inputs_sha256'] = CIRC.fingerprint()
     data['sources'] = {str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
-    OUT.mkdir(parents=True,exist_ok=True)
-    (OUT/NAME).write_text(worksheet(data))
-    (OUT/'coolant-pressure-results.json').write_text(json.dumps(data,indent=2,allow_nan=False)+'\n')
+    if '--reference' not in sys.argv:
+        (OUT/NAME).write_text(worksheet(data))
+    target.write_text(json.dumps(data,indent=2,allow_nan=False)+'\n')
     print(json.dumps(data['cases']['Nominal'],indent=2))

@@ -33,7 +33,7 @@ The [Python build map](../models/plant_build.py) groups the current construction
 | [Reactor building and site](reactor-site.md) | `reactor-site` | Combines the building, vessel, fixed services, covers and air ducts using [Python site services](../scripts/site_services.py), the coolant P&ID, `reactor-building`, `site-buildings`, `vessel-well`, `vessel-cooling`, `reactor-core`, `sector-caps`, `absorber-system`, `fuel-maintenance` and `insulated-covers`. |
 | Steam generator modules | `five`, `upper`, `lower`, `module`, `bank` | Independent D-096 module and ten-module bank. The earlier `ten` is retained for comparison. |
 | Independent gallery | `gallery-d096` | Six preferred banks, gallery equipment and building. No site input. |
-| Coolant preparation and storage | `coolant-storage` | Builds TK-401, local services, silo and preparation room from the [storage record](../../design/engineering/coolant-storage.toml) and [inventory results](../../calculations/reactor/coolant-inventory-results.json). Reconcile the tank and charge inputs before rebuilding. |
+| Coolant preparation and storage | `coolant-storage` | Builds TK-401, local services, silo and preparation room from the [storage record](../../design/engineering/coolant-storage.toml) and [tank deductions](../../calculations/reactor/coolant-inventory-results.json). The [installed inventory](../../calculations/steam-generator/installed-hydraulics/results.json) drives the charge, target and surplus. Refresh both balances before rebuilding. |
 | Independent turbine plant | `turbine-d096` | Hall, equipment, piping and two runs to the gallery cross headers. No Blender inputs. |
 | Gallery installation | `install-gallery` | Joins the gallery, storage, turbine, circulation and reactor site models. |
 | Earlier studies | `gallery`, `routes`, `air`, `fans`, `branches`, `counterflow`, `casing`, `inlet`, `exhaust`, `base`, `seats`, `panels`, `ten`, `tees`, `upper-tees`, `banks`, `plenum`, `bracing`, `cross-bracing`, `frame` | Retained for historical comparisons outside the current plant build. |
@@ -44,7 +44,7 @@ The [Python build map](../models/plant_build.py) groups the current construction
 
 ## Standalone Gas Services
 
-Run `python3 scripts/rebuild_plant.py gas-services --run` with empty outputs. The [standalone model](gas-services.md) matched all 69 shared objects in both D-096 installation scenes. The complete clean build matched both plant geometry records. After a gas-only change, `python3 scripts/rebuild_plant.py plant --from gas-services --run` runs four stages through the final plant.
+Run `python3 scripts/rebuild_plant.py gas-services --run` with empty outputs. The [standalone model](gas-services.md) shares 73 objects with installation scenes 10 and 11, including the three nitrogen room feeds. After a gas-only change, `python3 scripts/rebuild_plant.py plant --from gas-services --run` runs four stages through the final plant.
 
 ## Standalone coolant circulation
 
@@ -148,7 +148,7 @@ On 1 January 2027 Blender 5.2.2 built all ten gallery stages with empty outputs 
 
 ### Reactor building and site verification
 
-The [empty building](reactor-building.md#verification) and [site buildings](site-buildings.md#verification) now build separately. The 529 structural objects and 28 service objects matched the original 557 objects in both detail levels. The site imports the Full models and retains the same six collections.
+The [empty building](reactor-building.md#verification) and [site buildings](site-buildings.md#verification) now build separately. The 546 building objects include the circular crane. Both detail levels matched all 3,387 objects in seven site collections. Open scene 20 for the crane above the vessel and pump piping.
 
 The [vessel and well](vessel-well.md#verification) built without earlier models or the shared repository. All 61 structural parts matched D-096. The [vessel cooling](vessel-cooling.md#verification) stage added 49 matching parts. The site contained all 3,370 objects and reproduced both installed plant geometry records.
 
@@ -208,5 +208,4 @@ The [small reference file](../models/plant-d096-geometry.json) records the origi
 ### Next steps
 
 1. **Review the control room location.** The [site comparison](reactor-site.md#assembly-boundary) confirmed the earlier control annex is absent from D-096. Resolve this separately from the geometry reorganization.
-2. **Review room feeds N-601 and N-602.** Compare the [room view](gas-services.md#where-to-look) with the P&ID before deciding whether to add these two branches to the installation.
-3. **Keep presentation work optional.** Some intermediate builders still read earlier HTML pages or generate stills. Move that work after geometry and checks. Retire obsolete construction steps only after their replacements reproduce the required geometry.
+2. **Keep presentation work optional.** Some intermediate builders still read earlier HTML pages or generate stills. Move that work after geometry and checks. Retire obsolete construction steps only after their replacements reproduce the required geometry.

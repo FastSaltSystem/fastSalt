@@ -45,7 +45,7 @@ def copy_world(c, o):
 
 
 sc = D.scenes.new('Site work')
-react, cut, anc, air, stair, rxshell = groups = [group(name) for name in SITE]
+react, cut, anc, air, stair, lifting, rxshell = groups = [group(name) for name in SITE]
 for c in groups:
     sc.collection.children.link(c)
 
@@ -94,7 +94,7 @@ D.batch_remove(ids=vessel_groups)
 D.orphans_purge(do_recursive=True)
 finishes = {m.name: m for m in D.materials}
 structure = append_groups(inputs/'reactor-building/WISTR-reactor-building-full.blend', STRUCTURE)
-for source, target in zip(structure, (react, cut, air, stair, rxshell), strict=True):
+for source, target in zip(structure, (react, cut, air, stair, rxshell, lifting), strict=True):
     for ob in source.objects:
         target.objects.link(ob)
         if target in (react, stair) and ob.active_material:
@@ -207,7 +207,7 @@ assert sum(bool(fuel.category(o.name)) for o in react.objects)==1093
 check_crossings(crossings(react.objects))
 cooling.check_sleeve(react.objects)
 counts = {g.name: len(g.objects) for g in groups}
-assert tuple(counts.values()) == (3060, 4, 28, 28, 238, 12), counts
+assert tuple(counts.values()) == (3060, 4, 28, 28, 238, 17, 12), counts
 assert sum(m.type == 'BOOLEAN' for g in (cut, rxshell) for o in g.objects for m in o.modifiers) == 4
 # Carry the lift and insulation checks alongside the same geometry used by installation.
 fit = json.loads((covers/'fit.json').read_text())
@@ -218,11 +218,11 @@ for name, box in hook_bounds(react.objects,'.002').items():
 cover_fit = {key: fit[key] for key in ('layer_mm', 'top_m', 'fixed_top_m', 'sampled_lifts_m',
                                       'stroke_mm', 'service_depth_mm')}
 report = dict(cover_fit=cover_fit, collections=counts, covers=len(roots), objects=sum(counts.values()),
-              scope='Reactor site before installation of the pump services and their four wall openings.')
+              scope='Reactor site before installation of the gas services and their six openings.')
 (out/'checks.json').write_text(json.dumps(report, indent=2)+'\n')
 print('SITE', report, flush=True)
 shots = []
-open_site = [react, cut, anc, air, stair]
+open_site = [react, cut, anc, air, stair, lifting]
 fitted_view(shots, '01 | Reactor building', 'building', open_site, (-.8,-1,1.1), 1600)
 fitted_view(shots, '02 | Plan', 'plan', open_site, (0,0,1), 1960)
 fitted_view(shots, '03 | Shell and dome', 'exterior', [rxshell, react, stair, anc, air], (-.40, -1, .53), 1570)

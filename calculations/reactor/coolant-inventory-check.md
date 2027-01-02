@@ -1,12 +1,12 @@
 # Coolant inventory and TK-401 storage
 
-**[D-096 with removable covers](../steam-generator/installed-hydraulics/README.md)** gives 1,060.58 m³ of coolant and a **6.83 m³ shortfall** against the storage target. The full hot charge fits with 9.39% to spare.
+**[D-096 with removable covers](../steam-generator/installed-hydraulics/README.md)** gives 1,060.58 m³ at fill and 1,122.47 m³ at 890 K. With the 10% allowance the target is 1,234.72 m³. The [D-102 tank](../../decisions/index.md#d-102--tk-401-storage-diameter) provides 1,337.47 m³, leaving **102.75 m³**.
 
 ## D-092 reference with inspection tees
 
 [Hurmet worksheet](Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md) · [Equipment record](../../design/engineering/coolant-storage.toml) · [Geometry review](../geometry-reconciliation.md)
 
-The modular installation holds **1,044.8 m³**. The 11.5 m × 16 m bare tank provides **1,227.9 m³** of working capacity. A full charge at 890 K plus 10% uncertainty requires **1,216.3 m³**, leaving **11.6 m³** or 0.94% of working capacity. An additional 9.9 m³ of uncounted cold-fill volume would consume this surplus. Confirm displacements and service inventories before relying on the fit.
+For comparison the D-092 tee geometry holds **1,044.8 m³**. A full charge at 890 K plus 10% uncertainty requires **1,216.33 m³**, leaving **121.14 m³** with the same 12 m × 16 m tank. The original 11.5 m tank left 11.56 m³ in this case.
 
 | Coolant space | Volume (m³) | Basis |
 |---|---:|---|
@@ -37,7 +37,7 @@ For inventory, each upper tee pair contributes 1.5998 m of filled bore including
 
 Using ρ = 2112.68 − 0.5635 T in kg/m³ with T in K, a full charge at 450 °C weighs 1,781.6 t. At 810–890 K the circulating inventory weighs 1,708.0 t. The remaining 73.6 t occupy 43.1 m³ at 450 °C. The entire charge occupies 1,044.8 m³ after cooling or 1,105.8 m³ at 890 K. Both totals include the expansion inventory once.
 
-The 25 mm radial wall and 100 mm total end deductions give 11.45 m inside diameter and 15.9 m cylinder height. Of 1,637.2 m³ internal volume, 327.4 m³ is reserved for gas and 81.9 m³ for heel. No head volume is credited. The equivalent bare diameter is 11.446 m at 16 m height. The selected tank measures 12.202 m over insulation and cladding.
+The 25 mm radial wall and 100 mm total end deductions give 11.95 m inside diameter and 15.9 m cylinder height. Of 1,783.29 m³ internal volume, 356.66 m³ is reserved for gas and 89.16 m³ for heel. No head volume is credited. The equivalent bare diameter for the tee case is 11.446 m at 16 m height. The selected tank measures 12.702 m over insulation and cladding.
 
 ## Reproduce
 

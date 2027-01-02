@@ -135,7 +135,7 @@ def render(data, count, earlier, records):
         "- **Fuel maintenance example.** Run `python3 scripts/rebuild_plant.py fuel-maintenance --run` to build "
         "the [fuel maintenance system](#fuel-maintenance) in one stage. Scene 02 shows all services and scene 04 shows a tank cutaway.",
         "- **Gas services example.** Run `python3 scripts/rebuild_plant.py gas-services --run` to build "
-        "[shared gas services](#gas-services). Scene 03 identifies the pump connections. Scene 04 adds the two room feeds for review.",
+        "[shared gas services](#gas-services). Scene 03 identifies the pump connections. Scene 04 shows all three installed room feeds.",
         f"- **Build map.** The build map covers {count} current plant stages and {len(earlier)} earlier stages. "
         + "Historical targets include " + ", ".join(f"`{name}`" for name in earlier) + ".",
         "- **Open access issue.** The [gallery check](" + GEOMETRY_LINK +

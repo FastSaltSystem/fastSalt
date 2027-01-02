@@ -26,9 +26,9 @@ The `reference` table retains the source profile and earlier tee assumptions for
 
 **Schema 3.** See the [parameter register](../../systems/coolant-parameters.md) for the editable circulation inputs. The [input reader](fast_salt_engineering/circulation.py) supplies the existing Python studies and Blender without loading published results. The full view reader also checks source hashes and expands the common specification and per-circuit flow for consumers. Julia reads the normal case, gallery and pinned pressure result directly.
 
-**D-088 · Gallery storage.** The [six-generator balance](../../calculations/reactor/coolant-inventory-check.md) supersedes the compact inventory and tank sizes below. TK-401 is 11.5 m in diameter and 16 m high with 1,227.9 m³ of working capacity.
+**D-102 · Gallery storage.** TK-401 has a bare diameter of 12 m, a height of 16 m and a working capacity of 1,337.47 m³. The [installed inventory](../../calculations/steam-generator/installed-hydraulics/README.md) and [storage record](../../design/engineering/coolant-storage.toml) supersede the D-088 tank dimensions.
 
-**Gallery view, 30 December 2026.** [D-091](../../decisions/index.md#d-091--modular-gallery-pump-duty-and-pressures) applies the [modular duty](../../calculations/steam-generator/modular-pump/README.md) and [normal pressures](../../calculations/reactor/coolant-pressure-check.md) to the six-generator P&ID. The shared gallery record pins both worksheets and the pressure results. Each circuit supplies its own rise and port pressures. The adapter checks the 0.90 m lift, calculates head and powers, and retains the 2 MW motor envelope.
+**Gallery view, 1 January 2027.** [D-103](../../decisions/index.md#d-103--nominal-coolant-pump-power) applies the [installed duty](../../calculations/steam-generator/installed-hydraulics/README.md) and [normal pressures](../../calculations/reactor/coolant-pressure-check.md) to the six-generator P&ID. The shared gallery record pins the original tee comparison separately from the current pressure worksheet and results. Each circuit supplies its own rise and port pressures. The adapter checks the 0.90 m lift, calculates head and powers, and retains the 2 MW motor envelope.
 
 ## Modular gallery
 

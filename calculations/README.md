@@ -63,9 +63,11 @@ read the current results; these outputs are not committed to Git.
 
 [Seven Hurmet worksheets and calculation sources](steam-generator/modular-pump/README.md) · [Local review page](steam-generator/outputs/modular-pump/index.html)
 
-The 30 December 2026 studies cover duty, impeller comparison, shaft bending, the seal gas cushion, bearing cooling, the pedestal thermal break and [pump coastdown](steam-generator/modular-pump/README.md#pump-coastdown-after-loss-of-power). Estimated electrical demand for three pump drives is 3.12 MW. The 96-fin lower bearing seat reaches 66.1 °C nominally and 98.0 °C in the combined adverse case. D-091 applies the hydraulic duty to the gallery pressure profile and P&ID.
+The 30 December 2026 studies cover duty, impeller comparison, shaft bending, the seal gas cushion, bearing cooling, the pedestal thermal break and [pump coastdown](steam-generator/modular-pump/README.md#pump-coastdown-after-loss-of-power). D-103 adopts **3.05 MW** across the three pump drives. The 96-fin lower bearing seat reaches 66.1 °C nominally and 98.0 °C in the combined adverse case. D-103 applies the installed hydraulic duty to the gallery pressure profile and P&ID.
 
 ## Modular steam generator studies
+
+[Installed mass and gravity checks](steam-generator/installed-mass/README.md) · D-096 with removable salt covers and secondary access ports. Use 67.9 t per framed shipment, 844.3 t dry and 1,034.4 t flooded per generator for comparison.
 
 [Study guide and source files](steam-generator/modular-generator/README.md) · [Local report index](steam-generator/outputs/modular-generator/index.html)
 
@@ -209,10 +211,10 @@ comparisons, two sensitivities and four-case pipe-velocity checks passed.
 
 [Simple CO₂ Brayton cooler — Hurmet](power-cycle/Simple%20CO2%20Brayton%20cooler%20-%20Hurmet.md) screens a compact, unrecuperated high-pressure working loop and its separate dry cooler. It includes same-pressure nitrogen and compressor-temperature comparisons. Twelve Hurmet checks pass. Student emergency-air-passage calculations are excluded.
 
-[Coolant inventory and storage capacity — Hurmet](reactor/Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md) records the earlier D-092 tee case of 1,044.8 m³. For the installed covers use the [D-096 inventory and hydraulics](steam-generator/installed-hydraulics/README.md). The 11.5 m × 16 m TK-401 provides 1,227.9 m³ working capacity. [Volume breakdown and checks](reactor/coolant-inventory-check.md).
+[Coolant inventory and storage capacity — Hurmet](reactor/Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md) records the earlier D-092 tee case of 1,044.8 m³. For the installed covers use the [D-096 inventory and hydraulics](steam-generator/installed-hydraulics/README.md). The 12 m × 16 m TK-401 provides 1,337.47 m³ working capacity. [Volume breakdown and checks](reactor/coolant-inventory-check.md).
 
 
-[Normal coolant pressure profile — Hurmet](reactor/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md) follows the three modular gallery circuits from the 1 bar(g) crossover reference. Estimated mean pressures are 2.23 bar(g) suction, 4.23 bar(g) discharge and 4.91 bar(g) at the bottom-plenum midpoint. [Results, assumptions and 47 Hurmet checks](reactor/coolant-pressure-check.md).
+[Normal coolant pressure profile — Hurmet](reactor/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md) follows the three modular gallery circuits from the 1 bar(g) crossover reference. Estimated mean pressures are 2.28 bar(g) suction, 4.23 bar(g) discharge and 4.90 bar(g) at the bottom-plenum midpoint. [Results, assumptions and 47 Hurmet checks](reactor/coolant-pressure-check.md).
 
 
 [Core coolant pressure loss — Hurmet](reactor/Core%20coolant%20pressure%20loss%20-%20Hurmet.md) uses owner-selected UM flow and corrected 3.4 m height: approximately 44.5 kPa active-core friction or 62.7 kPa including reflector extensions and provisional end losses. It distinguishes 2.993 m/s mean velocity from 3.035 m/s hot-outlet velocity and documents the report's count/area mismatch. [Checks](reactor/core-coolant-loss-check.md).

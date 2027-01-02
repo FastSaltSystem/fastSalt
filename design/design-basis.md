@@ -1,6 +1,6 @@
 # Design basis and current assumptions
 
-**[D-096 installed salt study](../calculations/steam-generator/installed-hydraulics/README.md)** · The installed comparison gives 78.039 m³ per generator and 1,060.58 m³ for the full circuit. TK-401 holds the hot charge but falls 6.83 m³ short of the target with 10% allowance. Keep the adopted tank dimensions and D-091 pump schedule pending decisions on [storage](../systems/inconsistencies.md#inc-001) and [pump duty](../systems/inconsistencies.md#inc-002).
+**[D-096 installed salt study](../calculations/steam-generator/installed-hydraulics/README.md)** · Each generator holds 78.039 m³ and the full circuit holds 1,060.58 m³ at fill. The [D-102 tank](../decisions/index.md#d-102--tk-401-storage-diameter) leaves 102.75 m³ beyond the 1,234.72 m³ target including the 10% allowance. See [INC-001](../systems/inconsistencies.md#inc-001). [D-103](../decisions/index.md#d-103--nominal-coolant-pump-power) adopts 3.05 MW for the three drives combined.
 
 **D-096 · [Water and steam manifold access](../calculations/steam-generator/secondary-access/README.md).** The [installed gallery](../geometry/docs/sg-gallery-d096.md) uses the selected D-094 through D-096 hardware. Keep the four welded manifolds per module. Each retains its original plugged tee and adds two downward inspection ports at ±615 mm from the module midplane. The feedwater bores are 63 mm and the steam bores are 73 mm. Tool reach and closure design remain open.
 
@@ -12,9 +12,11 @@
 
 **D-092 · [Earlier tee geometry](../calculations/geometry-reconciliation.md).** The earlier case used 75.407 m³ per modular generator, 1,044.8 m³ total coolant space and a 1,216.3 m³ working requirement. Retain the 5.448 m of vessel nozzles per circuit in the running duty.
 
-**D-088 · Gallery storage.** The [six-generator balance](../calculations/reactor/coolant-inventory-check.md) supersedes the compact inventory and tank sizes below. TK-401 is 11.5 m in diameter and 16 m high with 1,227.9 m³ of working capacity.
+**[D-105 · Fuel maintenance](../decisions/index.md#d-105--fuel-storage-elevation-and-sector-removal).** The stored fuel level may be above the active core base. The design assumes withdrawal leaves the core subcritical and specifies temporary fuel-line plugs when a sector tank is removed. See [INC-024](../systems/inconsistencies.md#inc-024) for verification.
 
-**D-091 · Steam generators.** The [modular gallery](pids/coolant-system/README.md#normal-pump-duty) is the sole current design. Each of three coolant circuits serves two 250 MWth generators. Each generator comprises ten five-section modules. Use the [modular pressure profile](../calculations/reactor/coolant-pressure-check.md) for normal operation.
+**D-102 · Gallery storage.** TK-401 has a bare diameter of 12 m, a height of 16 m and a working capacity of 1,337.47 m³. The [installed inventory](../calculations/steam-generator/installed-hydraulics/README.md) and [storage record](../design/engineering/coolant-storage.toml) supersede the D-088 tank dimensions.
+
+**D-103 · Steam generator pump duty.** The [modular gallery](pids/coolant-system/README.md#normal-pump-duty) is the sole current design. Each of three coolant circuits serves two 250 MWth generators. Each generator comprises ten five-section modules. Use the [modular pressure profile](../calculations/reactor/coolant-pressure-check.md) for normal operation.
 
 Initial register: 10 October 2026. This is a sourced starting point, not a harmonized or approved engineering specification.
 

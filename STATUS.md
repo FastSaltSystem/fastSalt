@@ -2,31 +2,33 @@
 
 **[Outstanding inconsistencies](systems/inconsistencies.md)** · [D-101 policy](decisions/index.md#d-101--resolving-design-inconsistencies)
 
-Start with [TK-401 capacity](systems/inconsistencies.md#inc-001), [pump duty and pressure reference](systems/inconsistencies.md#inc-002) and [generator mass and supports](systems/inconsistencies.md#inc-003). The register separates corrections, owner decisions and evidence gaps. Keep the [v0.1 review log](collaboration/review-log-v0.1.md) for external comments.
+See [inspection access at the end modules](systems/inconsistencies.md#inc-004) and [remaining support checks](systems/inconsistencies.md#inc-003). The register separates corrections, owner decisions and evidence gaps. Keep the [v0.1 review log](collaboration/review-log-v0.1.md) for external comments.
+
+[D-105](decisions/index.md#d-105--fuel-storage-elevation-and-sector-removal) retains the current fuel maintenance tanks and specifies temporary fuel-line plugs during sector tank removal. [Shutdown margin and sector isolation](systems/inconsistencies.md#inc-024) remain to be verified.
 
 ## Subsystem register and D-096 rebuild
 
-The [D-096 salt balance](calculations/steam-generator/installed-hydraulics/README.md) uses [the shared dimensions](design/engineering/steam-generator.toml) for the removable covers and curved elbows. TK-401 holds the hot charge but falls **6.83 m³ short** of the 10% allowance. The three pumps draw an estimated **3.047 MW** with full chamber flow or **3.114 MW** with the old effective flow area. Review actual displacements, local losses and the pressure datum before changing the adopted values. [Hardware weights and support loads](systems/steam-generator-parameters.md) remain open.
+The [D-096 salt balance](calculations/steam-generator/installed-hydraulics/README.md) uses [the shared dimensions](design/engineering/steam-generator.toml) for the removable covers and curved elbows. The [D-102 tank](decisions/index.md#d-102--tk-401-storage-diameter) measures **12 m × 16 m** and provides 1,337.47 m³ of working capacity, leaving **102.75 m³** beyond the target including the 10% allowance. It fits the existing silo. [V-402 access](systems/inconsistencies.md#inc-023) remains to be checked. The [D-103 pump schedule](decisions/index.md#d-103--nominal-coolant-pump-power) uses **3.05 MW electrical** across three pumps. [INC-002](systems/inconsistencies.md#inc-002) tracks the liquid level, local losses and effective flow area. The [D-096 mass comparison](calculations/steam-generator/installed-mass/README.md) gives 844.3 t dry and 1,034.4 t flooded per generator, up 1.05% flooded. Brace sections and actual post engagement remain open.
 
 The [register](systems/README.md) maps the engineering sources and model build stages in this repository. Follow the [steam generator](systems/README.md#steam-generator) and [gallery](systems/README.md#steam-generator-gallery) entries together for D-096. The independent ten-module bank matches D-096 in both installation views. The register covers 29 current plant stages and 49 earlier stages in [geometry](geometry/README.md). A [clean rebuild](geometry/docs/consolidation.md) reproduced the Compact and Full D-096 geometry records. The `gallery-d096` target builds all six generators independently in ten stages. Its 39 gallery collections agree with D-096 within 0.008 mm. The `install-gallery` stage connects the result to the site. The straight inspection approach remains open at the two end modules.
 
 The [change tracker](systems/tracking.md) reads engineering and geometry changes in the same Git checkout. The [tube dimensions example](systems/steam-generator-impact.md) follows 14 build stages and separates input checks, recalculations and reviews. The [pump](systems/pump-impact.md) and [circulation](systems/circulation-impact.md) examples trace changes through the pump studies, seal gas, pressure results and P&ID. The [parameter register](systems/coolant-parameters.md) lists the consolidated pump and circulation inputs in [coolant-system.toml](design/engineering/coolant-system.toml) and the saved results used to check them. The tracker compares selected values and source hashes. Run `python3 systems/register.py --local` to refresh the browser report.
 
-The tracker distinguishes [shaft](systems/shaft-impact.md), [main bore](systems/bore-impact.md) and [TK-401](systems/storage-impact.md) edits. It follows reactor dimensions and core channel data into the inventory and checks TK-401 against the saved balance and optional local Blender layout. These checks reproduce the D-092 tee inventory. The D-096 comparison above uses the installed covers and bends. The standalone rebuild matched 119 objects across 10 collections.
+The tracker distinguishes [shaft](systems/shaft-impact.md), [main bore](systems/bore-impact.md) and [TK-401](systems/storage-impact.md) edits. It follows reactor dimensions and core channel data into the inventory and checks TK-401 against the saved balance and optional local Blender layout. The checks distinguish the D-092 tee reference from the D-096 installed inventory used for the section drawing. All 111 installed storage objects matched the standalone model in Compact and Full.
 
 The [reactor core](systems/README.md#reactor-core) builds independently from Python. All 228 meshes matched the historical reactor study. D-096 includes only the six tubing support frames from this assembly. All 36 frame parts matched, and the 36 service tube ends aligned with the plug axes within 0.002 mm in plan.
 
-[Vessel cooling](systems/README.md#vessel-cooling) supplies the fins and baffles. The site generates its remaining 19 shared parts directly. [Gas Services](systems/README.md#gas-services) builds independently from Python and the coolant P&ID. All 69 shared objects matched D-096 and both plant geometry records matched after a clean rebuild. Review the missing N-601 and N-602 room feeds and the control room location separately.
+[Vessel cooling](systems/README.md#vessel-cooling) supplies the fins and baffles. The site generates its remaining 19 shared parts directly. [Gas Services](systems/README.md#gas-services) builds independently from Python and the coolant P&ID. The [installed branches](geometry/docs/gas-services.md#verification) now include N-601 to gas treatment, N-602 to fuel recycling and N-603 to coolant preparation. All 73 shared objects match the Compact and Full installations. The control room location remains open.
 
 The [insulation covers and lifting hardware](systems/README.md#reactor-vessel) build independently with the fixed exhaust jacket. All 375 installed objects matched D-096, and the 29 lifting-head objects matched the earlier pickup study. The installed covers cleared the surrounding equipment at all 29 sampled lift heights. Rebuilding the six affected stages reproduced both plant geometry records.
 
 The [vessel and well](systems/README.md#reactor-vessel) now build in one stage without attached equipment. All 61 fixed structural objects matched D-096. The site checks the baffle crossings and bracket clearances against the installed equipment. Both plant geometry records matched after rebuilding the six affected stages.
 
-The [reactor building](systems/README.md#reactor-building) and [site and service buildings](systems/README.md#site) now build independently. Their 529 and 28 objects respectively matched D-096. All 3,370 assembled site objects matched. Rebuilding the six stages affected by a service building change reproduced both plant geometry fingerprints. D-096 omits the earlier control annex and circular crane. The building guide records the duplicate laydown jambs and openings that need review.
+The [reactor building](systems/README.md#reactor-building) includes the [circular crane](geometry/docs/reactor-building.md#circular-crane). Scene 20 shows it above the vessel and pumps. All 546 building objects and 3,387 assembled site objects match the Compact and Full installations. [INC-012](systems/inconsistencies.md#inc-012) remains open for support and lift checks. The [service buildings](systems/README.md#site) still exclude the earlier control annex.
 
 The [clean rebuild](systems/README.md#plant) at `eafa77a` completed all 58 stages from empty outputs, resuming after fixes. The TK-401 tank-bay stage took 23 seconds. Compact and Full retained the same 37 scenes and both installation reports matched.
 
-The [coolant preparation and storage](systems/README.md#coolant-storage) revision builds TK-401, the silo and the attached room in one stage. Run `python3 scripts/rebuild_plant.py coolant-storage --run` from `geometry/` in fastSalt. Six former gallery stages remain available for historical comparisons. Rebuilding the five affected stages reproduced both clean-build geometry fingerprints.
+The [coolant preparation and storage](systems/README.md#coolant-storage) revision builds TK-401, the silo and the attached room in one stage. Run `python3 scripts/rebuild_plant.py coolant-storage --run` from `geometry/` in fastSalt. Six former gallery stages remain available for historical comparisons. D-102 changes the tank geometry relative to the original D-096 checkpoint.
 
 The [turbine plant](systems/README.md#power-plant) builds in one stage with `turbine-d096`. All 863 objects and both gallery connections matched D-096. The five affected stages reproduced the Compact and Full plant geometry fingerprints.
 
@@ -34,7 +36,7 @@ The [coolant circulation system](systems/README.md#coolant) builds from empty ou
 
 ## Engineering calculations and reports — 1 January 2027
 
-[D-097](decisions/index.md#d-097--engineering-calculations-and-reports) adopts Julia with Unitful and Quarto for new engineering studies. The [pump power example](calculations/steam-generator/modular-pump/julia-trial/README.md) shows how an optional Pluto notebook shares the calculation with the report. The existing D-091 results and v0.1 review package remain unchanged.
+[D-097](decisions/index.md#d-097--engineering-calculations-and-reports) adopts Julia with Unitful and Quarto for new engineering studies. The [pump power example](calculations/steam-generator/modular-pump/julia-trial/README.md) shows how an optional Pluto notebook shares the calculation with the report. The original D-091 comparison and v0.1 review remain available.
 
 ## Preferred steam generator module — 31 December 2026
 
@@ -52,7 +54,7 @@ The package follows the D-093 geometry, with six model views, 16 drawing sheets 
 
 ## Insulation fit — D-093
 
-[End panels](calculations/geometry-reconciliation.md#generator-end-insulation) now accommodate 450 mm of wool. The [six covers](calculations/geometry-reconciliation.md#removable-vessel-covers) clear 500 mm of calcium silicate at the service channels. Review the 400 mm side panels, pickup loads and local thermal bridges next.
+[End panels](calculations/geometry-reconciliation.md#generator-end-insulation) now accommodate 450 mm of wool. The [six covers](calculations/geometry-reconciliation.md#removable-vessel-covers) clear 500 mm of calcium silicate at the service channels. [D-104](decisions/index.md#d-104--steam-generator-insulation-thickness) retains 400 mm on the generator sides and shoulders. Pickup loads and local thermal bridges remain open.
 
 ## Geometry reconciliation — 30 December 2026
 
@@ -64,7 +66,7 @@ The package follows the D-093 geometry, with six model views, 16 drawing sheets 
 
 ## Coolant pump studies — 30 December 2026
 
-[Six pump studies](calculations/steam-generator/modular-pump/README.md) now supply the [normal pressure profile](calculations/reactor/coolant-pressure-check.md) and [coolant P&ID H-working](design/pids/coolant-system/README.md#normal-pump-duty). The modular gallery is the sole current steam generator design. It requires 214.4 kPa mean pump rise and 3.12 MW total electrical input under D-091. At the provisional 1 bar(g) crossover reference, mean suction and discharge are 2.23 and 4.23 bar(g). Review actual gas levels, branch flow sharing and adverse bearing cooling.
+The [normal pressure profile](calculations/reactor/coolant-pressure-check.md) and [coolant P&ID I-working](design/pids/coolant-system/README.md#normal-pump-duty) use 209.5 kPa mean pump rise and 3.05 MW total electrical input under D-103. At the assumed 1 bar(g) crossover reference, suction and discharge average 2.28 and 4.23 bar(g). Review branch flow sharing and adverse bearing cooling.
 
 The [pump coastdown study](calculations/steam-generator/modular-pump/README.md#pump-coastdown-after-loss-of-power) estimates 0.90 s to half mean shaft speed and 2.51 s to half total flow after simultaneous loss of drive torque. Motor inertia and pump curves remain provisional.
 
@@ -74,7 +76,7 @@ The [pump coastdown study](calculations/steam-generator/modular-pump/README.md#p
 
 ## Coolant storage for the six-generator gallery
 
-The [inventory check](calculations/reactor/coolant-inventory-check.md) gives 1,044.8 m³ and 1,216.3 m³ required working capacity. The revised 11.5 m × 16 m TK-401 provides 1,227.9 m³. The widened silo retains its original roof elevation.
+The earlier [D-092 inventory check](calculations/reactor/coolant-inventory-check.md) gave 1,044.8 m³ and 1,216.3 m³ required working capacity. The former 11.5 m × 16 m TK-401 provided 1,227.9 m³ before D-102. The widened silo retains its original roof elevation.
 
 ## Counterflow steam generator studies — 29 December 2026
 
@@ -115,6 +117,14 @@ D-079 adds twelve individual chamber-bottom lines through the spider plugs to ex
 ## Absorber reservoir relocation — 26 December 2026
 
 D-078 updates the [absorber P&ID and Hurmet worksheet](design/pids/absorber-system/README.md) to match the Blender bottom-feed variant. The twelve reservoirs are inside the hot plenum. Their gas modules remain on the catwalk. The revised capacity screen exceeds the lower module cylinder in all four cases. Module fit remains open. The October review snapshot is unchanged.
+
+## MSU faculty presentation — 4 November 2026
+
+The [MSU faculty presentation](presentations/msu-2026-11-06/Fast-Salt-System-MSU-2026-11-06-outline.pptx) and [speaking outline](presentations/msu-2026-11-06/outline.md) follow the current 33-slide sequence. The coolant P&ID is on slide 17, the building flythrough on slide 21, Michigan’s station-blackout result on slide 26, and the EI pump-sizing example on slide 30. Speaker notes allow 58 minutes of prepared material in the 90-minute session.
+
+## Workshop presentation with Michigan safety analysis — 25 October 2026
+
+The [latest workshop deck](presentations/molten-salt-workshop-2026/README.md) incorporates the supplied Michigan safety-analysis title, SAM model, two wall-temperature plots and conclusions. The scenario table and heat-balance plots are backups. The 19 main slides retain a 17-minute rehearsal allocation, including four minutes for Michigan and the embedded reactor-building movie. Original research content and author attribution are preserved. This is a presentation update, with no changes to engineering models or calculations.
 
 ## Hurmet units and compact display — 20 October 2026
 

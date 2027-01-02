@@ -2,7 +2,7 @@
 
 ## D-096 salt passages
 
-The [installed salt calculation](steam-generator/installed-hydraulics/README.md) replaces the tee assumptions for current comparisons. Each generator holds 78.039 m³. The full circuit holds 1,060.58 m³. TK-401 has a **6.83 m³ shortfall after the 10% allowance**. The earlier 11.6 m³ surplus below applies only to the December geometry. The 1 bar gauge reference moves up 120 mm to 17.016 m above grade. Mean pump rise is 209.47 kPa and electrical demand is 3.047 MW if the full chamber area carries flow. Updated hardware loads and the actual pressure reference remain open.
+The [installed salt calculation](steam-generator/installed-hydraulics/README.md) replaces the tee assumptions for current comparisons. Each generator holds 78.039 m³. The full circuit holds 1,060.58 m³. The [D-102 tank](../decisions/index.md#d-102--tk-401-storage-diameter) provides **102.75 m³ above the target with the 10% allowance**. The earlier 11.6 m³ surplus below applies only to the December geometry. The 1 bar gauge reference moves up 120 mm to 17.016 m above grade. D-103 adopts the full-area case with 209.47 kPa mean pump rise and 3.05 MW nominal electrical demand. Updated hardware loads and the actual pressure reference remain open.
 
 ## D-092 comparison with inspection tees
 
@@ -47,6 +47,8 @@ The [vessel air study](reactor/vessel-air-check.md) gives 2.43 MW for hot walls 
 
 ### Tube supports and gravity loads
 
+**[Updated D-096 takeoff and gravity checks](steam-generator/installed-mass/README.md)** give 67.91 t per framed module and 1,034.43 t per flooded generator. The following comparison retains the earlier tees and 1.578 t upper load.
+
 The [updated bundle calculation](steam-generator/modular-generator/bundle_check.py) extends only the straight portions of the historical 7 m paths by 3 m, following the Blender transform. Each full section contains 126 water U-tubes, 144 salt legs and 64 air tubes. Seven bands at 1.5 m spacing react against a 193 × 414.6 × 8 mm box post. The calculation applies the 1.578 t wet upper assembly per five-section module to the salt legs and includes air-tube and band weight. The two columns give the first linear buckling load divided by the applied gravity load.
 
 | Assumed contact with post | In plane | Transverse |
@@ -66,6 +68,8 @@ The frame calculation removes 6.11 t of old damper allowance per bank and retain
 - **Inspection.** Solid ends and vertical tees replace the earlier bosses and elbows. The [former reinforcement comparison](steam-generator/modular-generator/README.md) does not establish tee adequacy. The outer steam plug has 8 mm nominal deck clearance. The upper salt plug has 14 mm remaining to the hood-rail reference after withdrawal. Verify tooling, pressure boundaries and hot clearances.
 ### Generator end insulation
 
+[D-104](../decisions/index.md#d-104--steam-generator-insulation-thickness) retains the existing thicknesses. The owner accepted the 0.12 °C difference on the sides and shoulders for this sizing decision. The comparison below keeps the 60 °C target.
+
 The [insulation dimensions](../design/engineering/insulation.toml) and [gallery worksheet](steam-generator/modular-generator/Modular%20gallery%20review%20-%20Hurmet.md) now use **450 mm mineral wool at both ends** plus 6 mm total facing allowance. With the inner faces 23.60 m apart, each enclosure is 24.512 m long. The new [Blender assembly](https://github.com/FastSaltSystem/fastSaltModels/blob/main/docs/insulation-fit.md) retains the original pipe centerlines, header locations and gas openings. The salt jacket transitions start 9 mm beyond the panel. The guardrail moved 65 mm on the same deck, leaving 34 mm nominal clearance.
 
 With an 890 K hot face, a 40 °C room and surroundings, external convection of 4 W/(m² K) and emissivity 0.20, dry wool at 0.080 W/(m K) needs 402.6 mm for a 60 °C surface. The new ends give **58.0 °C**. The unchanged 400 mm sides and shoulders give **60.12 °C**, slightly above target. Their 788.24 m² plus 93.74 m² of ends give **97.1 kW per generator**. Treating the old 130 mm end envelope as solid wool would have given 95.3 °C there and 117.9 kW total. Both comparisons exclude penetrations, deck, joints, metal bridges and radiation between neighboring generators.
@@ -83,7 +87,7 @@ Each of six tanks is 4.05 m tall and 0.498 m thick radially. The 3.958 m clear h
 | R5/R6 | 1.411 | 1.763 | 0.353 |
 | **Total from unrounded values** | **3.087** | **3.859** | **0.772** |
 
-The layout was sized for 25% above inventory, equivalent to 20% of net space. The recalculation confirms the geometry and arithmetic. **The stored surface is 2.08 m above the active core base.** The former below-core objective remains unmet. Small fittings, connecting lines, thermal expansion, retention and criticality still require separate review. Retire the October rectangular tank comparison for this layout.
+The layout was sized for 25% above inventory, equivalent to 20% of net space. The recalculation confirms the geometry and arithmetic. **The stored surface is 2.08 m above the active core base.** [D-105](../decisions/index.md#d-105--fuel-storage-elevation-and-sector-removal) accepts this elevation for Maintain Storage and retires the below-core objective. Small fittings, connecting lines, thermal expansion, retention and criticality still require separate review. Retire the October rectangular tank comparison for this layout.
 
 ## Removable vessel covers
 

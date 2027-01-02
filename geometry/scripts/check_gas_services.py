@@ -20,16 +20,19 @@ def snapshot(path, standalone):
         assert len(d.scenes) == 4 and all(s.camera for s in d.scenes)
         assert len(lines.objects) == 2
         scenes = ['01 | D-096 gas services', '03 | Distribution and returns']
-        review = d.scenes['04 | Room feeds with N-601 and N-602 for review']
-        assert all('coolant.pid.routes.'+tag in review.objects for tag in ('N-601','N-602'))
     else:
         scenes = ['10 | Installed gallery','11 | Full installation']
     objects = [*stations.objects, lines.objects[gas.SUPPLY], lines.objects[gas.RETURN]]
-    assert len(objects) == 69
+    assert len(objects) == 73
     for name in scenes:
         scene = d.scenes[name]
         assert all(ob.name in scene.objects for ob in objects)
-        assert all('coolant.pid.routes.'+tag not in scene.objects for tag in ('N-601','N-602'))
+    for name in scenes + (['04 | Room feeds'] if standalone else []):
+        for tag, boundary in [('N-601','B-602'), ('N-602','B-603'), ('N-603','B-401')]:
+            pipe = stations.objects['coolant.pid.routes.'+tag]
+            box = stations.objects['coolant.pid.'+boundary+'.station_envelope']
+            assert pipe.get('clean_nitrogen_supply') and pipe.get('pid_tag') == tag
+            assert pipe.name in d.scenes[name].objects and box.name in d.scenes[name].objects
     return {ob.name: record(ob, False, set()) for ob in objects}
 
 

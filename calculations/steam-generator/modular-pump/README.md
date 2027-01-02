@@ -2,11 +2,13 @@
 
 The [D-096 calculation](../installed-hydraulics/README.md) updates normal pump duty, station pressures and coastdown for the removable covers and elbows. The drive estimate ranges from 3.047 to 3.114 MW across the two chamber area assumptions.
 
-[Pump power in Julia, Quarto and Pluto](julia-trial/README.md) reproduces the D-091 power balance using the published pressure losses. The seven original studies remain below.
+[Pump power in Julia, Quarto and Pluto](julia-trial/README.md) reproduces the D-103 power balance using the published pressure losses. The seven original studies remain below.
 
 [Local review page with all seven worksheets](../outputs/modular-pump/index.html) · [Installed pump model](https://github.com/FastSaltSystem/fastSaltModels/blob/c2833be/docs/gallery-pumps.md) · [Coolant P&ID](../../../design/pids/coolant-system/README.md#coolant-pump-seal-gas)
 
-These preliminary studies cover P-101, P-102 and P-103. Each pump serves two steam generators. The modular estimate is **3.12 MW electrical for all three drives**. D-091 applies this duty to the [gallery pressure profile](../../reactor/coolant-pressure-check.md) and P&ID. No new motor rating, pressure setting or operating limit is selected here.
+These preliminary studies cover P-101, P-102 and P-103. Each pump serves two steam generators. The nominal estimate is **3.05 MW electrical for all three drives**. D-103 applies this duty to the [gallery pressure profile](../../reactor/coolant-pressure-check.md) and P&ID. No new motor rating, pressure setting or operating limit is selected here.
+
+## Original D-091 studies with inspection tees
 
 | Hurmet worksheet | What to check | Results at the stated assumptions |
 |---|---|---|
@@ -20,7 +22,7 @@ These preliminary studies cover P-101, P-102 and P-103. Each pump serves two ste
 
 ## Hydraulic duty
 
-For P-101 through P-103, the estimated mean duty is **3.72 m³/s at 13.2 m of return salt**, or 214 kPa differential. Each pump takes about 998 kW at its shaft and 1.04 MW electrical. All three together draw 3.12 MW at the assumed efficiencies. The earlier [gallery study](../gallery-reflow.md) gave 2.324 MW.
+For comparison, the earlier tee calculation gave **3.72 m³/s at 13.2 m of return salt**, or 214 kPa differential. Each pump takes about 998 kW at its shaft and 1.04 MW electrical. All three together draw 3.12 MW at the assumed efficiencies. The earlier [gallery study](../gallery-reflow.md) gave 2.324 MW.
 
 ### Model and assumptions
 

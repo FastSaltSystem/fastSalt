@@ -14,6 +14,7 @@ from fast_salt_engineering import steam_generator
 
 BASIS = "design/engineering/coolant-system.toml"
 STORAGE = "design/engineering/coolant-storage.toml"
+INSTALLED = "calculations/steam-generator/installed-hydraulics/results.json"
 CORE = "calculations/reactor/core-coolant-loss-results.json"
 PUMP = "calculations/steam-generator/modular-pump"
 
@@ -62,6 +63,7 @@ def compare_files(hub, models, local):
     normal = basis["cases"]["normal"]
     pressure = json.loads((reactor / "coolant-pressure-results.json").read_text())
     nominal = pressure["cases"]["Nominal"]
+    passages = json.loads((hub / INSTALLED).read_text())
     inventory = json.loads((reactor / "coolant-inventory-results.json").read_text())
     dims = inventory["inputs"]
     routes = json.loads((folder / "routes.json").read_text())
@@ -118,7 +120,7 @@ def compare_files(hub, models, local):
             ("DropAllowance",gen.reference.inventory_drop_allowance_m,"m")):
         check(name, expected, quantity(dims,name,unit), unit)
     check("Active leg", gen.bundle.active_leg_m, inventory["geometry_notes"]["nominal_leg_height_m"], "m")
-    check("Tee pressure reference", gen.gallery.bank_z_m + gen.reference.tee_axis_z_m - gen.gallery.grade_z_m,
+    check("Installed crossover reference", gen.gallery.bank_z_m + gen.crossover.axis_mm/1000 - gen.gallery.grade_z_m,
           pressure["elevations_m"]["TopZ"], "m")
     sheet(duty,"CrossCount","",gen.crossover.count)
     sheet(duty,"CrossLength","m",gen.reference.cross_m)
@@ -180,6 +182,11 @@ def compare_files(hub, models, local):
     check("P&ID bias", top, pid["bias_pressure_Pa"], "Pa(g)")
     check("Pressure results bias", top, pressure["top_pressure_kPa_g"] * 1000, "Pa(g)")
     sheet(profile, "TopPressure", "bar", top / 100000)
+    duty_now = passages["hydraulic"]["current"]
+    check("Installed pump input", duty_now["electric_MW"], nominal["total_electrical_MW"], "MW")
+    check("Installed pump rise", duty_now["rise_kPa"], pressure["hurmet_checks"]["MeanRise"], "kPa")
+    check("Bottom plenum", quantity(normal, "reactor_bottom_pressure", "Pa_g"),
+          pressure["hurmet_checks"]["MeanBottom"] * 100000, "Pa(g)")
     check("Core pressure loss", quantity(normal, "core_pressure_drop", "Pa"), nominal["core_kPa"] * 1000, "Pa")
     for port in ("suction", "discharge"):
         z = gallery[port + "_z_m"]
@@ -255,8 +262,11 @@ def compare_files(hub, models, local):
     tank = storage["equipment"]["TK-401"]
     cap = storage["capacity_screen"]
     saved = inventory["hurmet_checks"]
-    group("TK-401 storage", f'D-092 tee reference. Working volume {saved["TankWorking"]:,.1f} m³, '
-          f'required {saved["RequiredWorking"]:,.1f} m³, surplus {saved["WorkingSurplus"]:,.1f} m³.')
+    installed = passages["inventory"]
+    charge = installed["nominal"]
+    group("TK-401 storage", f'D-096 installed inventory with the D-102 tank. Working volume {installed["working_m3"]:,.2f} m³, '
+          f'target {charge["target_m3"]:,.2f} m³, surplus {charge["margin_m3"]:,.2f} m³. '
+          f'D-092 tee reference with the same tank gives {saved["WorkingSurplus"]:,.2f} m³ surplus.')
     symbol = drawing["equipment"]["TK-401"]
     if symbol.get("shared_insulation") is not True or "radial_insulation_mm" in symbol:
         issues.append("The P&ID must import TK-401 insulation from the storage record.")
@@ -277,18 +287,25 @@ def compare_files(hub, models, local):
     check("Working volume", working, saved["TankWorking"], "m³")
     check("Required volume", required, saved["RequiredWorking"], "m³")
     check("Surplus", working - required, saved["WorkingSurplus"], "m³")
-    if working < required:
-        issues.append("Working volume is below the requirement for the saved hot drain.")
+    target = charge["hot_m3"] * (1 + cap["inventory_uncertainty_fraction"])
+    check("D-096 working capacity", working, installed["working_m3"], "m³")
+    check("D-096 target", target, charge["target_m3"], "m³")
+    check("D-096 surplus", working - target, charge["margin_m3"], "m³")
+    check("D-096 fill temperature", dims["FillTemperature"]["value"], charge["fill_K"], "K")
+    check("D-096 reference circuit", saved["LoopVolume"], installed["reference"]["loop_m3"], "m³")
+    if working < target:
+        issues.append("Working volume is below the requirement for the installed hot drain.")
 
     layout = models / "outputs/coolant-storage-standalone/layout.json"
     if local and layout.is_file():
-        group("Local TK-401 export", "Standalone Blender dimensions and volumes against the saved D-092 inventory.")
+        group("Local TK-401 export", "Standalone Blender dimensions and volumes against the installed salt balance.")
         data = json.loads(layout.read_text())
         for key, expected in (("bare_diameter_m", tank["bare_diameter_m"]),
                               ("bare_height_m", tank["bare_height_m"]),
                               ("insulated_od_m", saved["OutsideDiameter"]),
-                              ("working_m3", saved["TankWorking"]), ("surplus_m3", saved["WorkingSurplus"])):
-            check(key, expected, data[key])
+                              ("working_m3", working), ("hot_charge_m3", charge["hot_m3"]),
+                              ("target_m3", target), ("surplus_m3", working-target)):
+            check(key, expected, data.get(key))
 
     report = models / "outputs/coolant-circulation/checks.json"
     if local and report.is_file():

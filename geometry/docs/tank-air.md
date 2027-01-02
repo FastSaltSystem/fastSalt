@@ -61,7 +61,7 @@ The [comparison](../outputs/tall-tanks/comparison.json) measures fuel line cente
 
 The [compartment calculation](https://github.com/FastSaltSystem/fastSalt/blob/main/calculations/geometry-reconciliation.md#fuel-maintenance) reproduces 3.859 m³ per tank after deducting the air tubes and divider plates, against 3.087 m³ assigned.
 
-**The earlier liquid-level criterion is unmet.** With the assumed 25% extra space, the stored fuel surface is approximately 2.08 m above the active core base. This alternative is for layout comparison only. It does not establish passive retention, heat removal or criticality performance.
+**[D-105](../../decisions/index.md#d-105--fuel-storage-elevation-and-sector-removal) retains this layout.** With the assumed 25% extra space, the stored fuel surface is approximately 2.08 m above the active core base. The owner accepts this level for Maintain Storage. It does not establish passive retention, heat removal or criticality performance.
 
 ### R1/R2 outlet revision
 

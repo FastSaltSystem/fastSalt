@@ -2,9 +2,12 @@
 import bpy
 
 
-SITE = ('Current vessel, well, catwalk and fixed services', 'Reactor | cut wall',
+LEGACY_SITE = ('Current vessel, well, catwalk and fixed services', 'Reactor | cut wall',
         'North services and control annex', 'Air | south intake and northwest stack',
         'Access | southeast stair and bridge', 'Exterior | reactor shell and dome')
+CRANE = 'Reactor | circular crane'
+# Keep the exterior shell last so cutaway views can omit it.
+SITE = (*LEGACY_SITE[:-1], CRANE, LEGACY_SITE[-1])
 STORAGE = ('Silo | west side and base', 'Coolant preparation | shared wall',
            'TK-401 | removable outer jacket', 'TK-401 | top services',
            'TK-401 | floor connections', 'Silo | removable walls', 'Silo | roof')
@@ -22,7 +25,7 @@ def append_groups(path, names):
 def site_with_storage(src, *, historical=False):
     """Return the open site and two exterior groups. Omit inventory and study views."""
     if historical:
-        site = append_groups(src/'sg-gallery-counterflow/WISTR-gallery-counterflow.blend', SITE)
+        site = append_groups(src/'sg-gallery-counterflow/WISTR-gallery-counterflow.blend', LEGACY_SITE)
         north = site[2]
         for obj in list(north.objects):
             if obj.name.startswith(('site.coolant_', 'site.control_annex.')):

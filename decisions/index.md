@@ -1332,3 +1332,43 @@ Keep the earlier model history, review releases and Blender checkpoints in fastS
 4. **Maintain the [inconsistency register](../systems/inconsistencies.md).** Track outstanding differences and missing evidence by permanent ID, affected subsystems, status, source and closure check. Link related review comments. Keep closed findings with the resolution, date and verification evidence.
 
 Use the [change tracker](../systems/tracking.md) to identify related work. A reproduced baseline can still contain an open discrepancy. This policy leaves the adopted plant design unchanged.
+
+## D-102 — TK-401 storage diameter
+
+1 January 2027. The owner selected a **12 m bare diameter** for TK-401. Keep the 16 m height, tank center, bottom elevation, silo, shared walls and service interfaces. The [storage record](../design/engineering/coolant-storage.toml) retains 25 mm radial and 100 mm total end deductions, 20% freeboard, 5% heel and a separate 10% inventory allowance.
+
+The [D-096 installed balance](../calculations/steam-generator/installed-hydraulics/README.md) gives a 1,122.47 m³ hot charge and a 1,234.72 m³ target. Working capacity rises from 1,227.89 to 1,337.47 m³, leaving **102.75 m³** beyond the target. The previous 11.5 m diameter left a 6.83 m³ deficit. The D-092 comparison in the worksheet uses the same enlarged tank. The dated v0.1 review retains the previous dimensions.
+
+The [storage model](../geometry/docs/coolant-storage-fit.md) and [P&ID Sheet 2](../design/pids/coolant-system/README.md) use the shared tank record. Both plant exports match the standalone assembly. This resolves [INC-001](../systems/inconsistencies.md#inc-001) for the adopted inventory assumptions. Check [V-402 access](../systems/inconsistencies.md#inc-023) separately.
+
+## D-103 — Nominal coolant pump power
+
+1 January 2027. Adopt **3.05 MW total electrical input** for P-101 through P-103 at 18,500 kg/s. The [installed generator study](../calculations/steam-generator/installed-hydraulics/README.md) uses the full chamber area, removable covers and curved elbows. With pump and motor efficiencies of 80% and 96%, the calculated input is 3.046614 MW. Retain the unrounded circuit results in the [engineering record](../design/engineering/coolant-system.toml).
+
+The [pressure profile](../calculations/reactor/coolant-pressure-check.md) and [P&ID Sheet 1](../design/pids/coolant-system/README.md#normal-pump-duty) replace the D-091 tee duty with a mean rise of 209.47 kPa and 12.90 m of cold salt. Keep the 1 bar(g) reference at the installed crossover axis, 17.016 m above the building floor. Motor allowances and protection settings stay unchanged. [INC-002](../systems/inconsistencies.md#inc-002) tracks verification of the liquid level, effective flow area and local losses.
+
+## D-104 — Steam generator insulation thickness
+
+1 January 2027. Retain the [existing mineral wool thicknesses](../design/engineering/insulation.toml) of **400 mm on the sides and shoulders** and **450 mm at both ends**. The owner considers the calculated side temperature of 60.12 °C close enough to the 60 °C comparison target to keep the current thickness. The target remains unchanged.
+
+The [panel calculation](../calculations/geometry-reconciliation.md#generator-end-insulation) gives 58.0 °C at the ends and 97.1 kW of panel heat loss per generator. The [installed enclosure](../geometry/docs/insulation-fit.md) and [mass estimate](../calculations/steam-generator/installed-mass/README.md) already use these thicknesses. This closes [INC-005](../systems/inconsistencies.md#inc-005). Local thermal bridges remain outside the panel calculation.
+
+## D-105 — Fuel storage elevation and sector removal
+
+1 January 2027. Retain the curved fuel maintenance tanks. In **Maintain Storage**, the stored fuel surface may be above the bottom of the active core. This supersedes the earlier below-core objective. The [compartment calculation](../calculations/geometry-reconciliation.md#fuel-maintenance) places the surface 2.08 m above the active core base at the assigned inventory.
+
+The owner’s design premise is that fuel withdrawal leaves the core subcritical. When a sector tank is removed, the design calls for temporary plugs in the associated fuel lines to prevent fuel returning from maintenance storage toward the core. The plugs apply specifically to sector removal. The [normal storage description](../design/pids/fuel-maintenance/README.md#operating-modes-and-protection-review) assumes the sector remains connected.
+
+This resolves the layout decision in [INC-006](../systems/inconsistencies.md#inc-006). [INC-024](../systems/inconsistencies.md#inc-024) tracks evidence for shutdown margin and sector isolation. [INC-017](../systems/inconsistencies.md#inc-017) covers cooling with fuel in storage.
+
+## D-106 — Installed nitrogen branches
+
+1 January 2027. Restore both [D-068](#d-068--exterior-clean-nitrogen-header-and-separate-service-room-branches) room feeds to the installed plant. N-601 runs from H-601 to B-602 in gas treatment and N-602 to B-603 in fuel recycling. N-603 continues to coolant preparation. The three services match [coolant P&ID Sheet 6](../design/pids/coolant-system/coolant-gallery.toml).
+
+The [model checks](../geometry/docs/gas-services.md#verification) cover the room connections and the north wall openings. This closes [INC-007](../systems/inconsistencies.md#inc-007). The station boxes represent connection space only. Branch sizing and internal equipment remain open.
+
+## D-107 — Circular crane
+
+1 January 2027. Restore the circular crane to the reactor building and installed plant. The [model](../geometry/docs/reactor-building.md#circular-crane) uses a 19.35 m runway radius to clear the concrete wall. The bridge span follows the new radius. The original runway elevation and parked trolley position are unchanged.
+
+The installation check covers the parked geometry. [INC-012](../systems/inconsistencies.md#inc-012) remains open for support, load and travel verification.

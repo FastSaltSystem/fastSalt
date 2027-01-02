@@ -7,7 +7,7 @@ EXHAUST = (135, 1.35, 1.19)
 
 STRUCTURE = ('Structure | Access and floor', 'Structure | Cut wall',
              'Structure | Wall openings',
-             'Structure | Stair', 'Structure | Shell')
+             'Structure | Stair', 'Structure | Shell', 'Structure | Circular crane')
 ACCESS = ('equipment.catwalk_stair.', 'equipment.maintenance_laydown.',
           'equipment.reactor_catwalk.', 'building.equipment_access.')
 

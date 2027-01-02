@@ -71,7 +71,7 @@ Build the [reactor building and site](docs/reactor-site.md) with `python3 script
 
 Build the [three coolant loops and pump row](docs/coolant-circulation.md) with `python3 scripts/rebuild_plant.py circulation --run`. This builds the pump and the six-view circulation model from source without the reactor building or gallery.
 
-Build [Gas Services](docs/gas-services.md) with `python3 scripts/rebuild_plant.py gas-services --run`. Scene 03 labels the shared nitrogen supply, separate return lines and six pump connections. Scene 04 shows two additional room feeds for review.
+Build [Gas Services](docs/gas-services.md) with `python3 scripts/rebuild_plant.py gas-services --run`. Scene 03 labels the shared nitrogen supply, separate return lines and six pump connections. Scene 04 shows all three installed room feeds from H-601.
 
 Build the [standalone turbine plant](docs/turbine-equipment.md#standalone-d-096-turbine-plant) with `python3 scripts/rebuild_plant.py turbine-d096 --run`. This one-stage build uses the shared equipment sizing data and needs no existing Blender files.
 

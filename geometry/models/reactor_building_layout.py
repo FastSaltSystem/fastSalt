@@ -44,7 +44,9 @@ CATWALK_STAIRS = {"angle": 210.0, "mirror": 1, "radial_offset": 4.90, "tangent_o
                   "landing_depth": 1.20, "handrail_height": .90, "guard_height": 1.10}
 
 
-# Runway shown only in the historical crane view.
+# Clear both end trucks inside the installed concrete wall. The historical
+# installation uses the original 1.30 m inset in building_hardware.crane.
+RUNWAY_INSET = 1.65
 CRANE["runway_height"] = 12.605
 AIR = {"insulation": AIR_INSULATION}
 

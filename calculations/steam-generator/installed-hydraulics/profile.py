@@ -16,8 +16,9 @@ if not __debug__:
     sys.exit('Run with assertions enabled')
 WORK.mkdir(exist_ok=True)
 # Reject stale upstream studies before using their unchanged balances.
-for name in ('inventory', 'pressure'):
-    src = SG.parent/'reactor'/f'coolant-{name}-results.json'
+for name, file in [('inventory', 'coolant-inventory-results.json'),
+                   ('tee pressure', 'coolant-pressure-tee-reference.json')]:
+    src = SG.parent/'reactor'/file
     hashes = json.loads(src.read_text())['sources']
     if isinstance(hashes, list):
         hashes = {item['path']:item['sha256'] for item in hashes}

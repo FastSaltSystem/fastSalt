@@ -1,0 +1,60 @@
+---
+pagetitle: "Steam generator weight · D-096"
+format:
+  html:
+    theme: none
+    embed-resources: true
+    html-math-method: mathml
+    toc: false
+    anchor-sections: false
+    include-in-header:
+      text: |
+        <style>
+        body{color:#173244;max-width:860px;margin:3rem auto;padding:0 5%;font:17px/1.53 system-ui}
+        h1,h2,h3{line-height:1.14;letter-spacing:-.02em}h1{font-size:clamp(32px,5vw,48px);margin:18px 0}
+        h2{margin:2em 0 .55em;border-top:1px solid #c6d5d9;padding-top:.75em}
+        small,a{color:#066965}small{font-weight:bold;letter-spacing:.07em}
+        blockquote{border-left:4px solid #ac4a16;padding:1px 16px;background:#fff5eb;margin:1em 0}
+        table{width:100%;font-size:.93em;font-variant-numeric:tabular-nums;border-collapse:collapse}
+        td,th{padding:.43em;border-bottom:1px solid #d6e2e4;text-align:right}
+        td:first-child,th:first-child{text-align:left}th{color:#085e60;background:#eaf4f3}
+        @media(max-width:600px){table{display:block;overflow:auto;font-size:.79em}}
+        @media print{body{font-size:10pt;margin:0}table,blockquote{break-inside:avoid}h2,h3{break-after:avoid}}
+        </style>
+---
+
+<small>FAST SALT SYSTEM &nbsp; / &nbsp; D-096 &nbsp; / &nbsp; ENGINEERING REVIEW</small>
+
+# Steam generator weight
+
+**One flooded generator weighs an estimated @@mass@@ t**, up @@delta@@% from the earlier tee design. The hot upper assembly is @@upper@@% heavier. Its weight matters locally because the bundle calculation assigns it to the salt tubes.
+
+## Weight comparison
+
+| Item | Earlier (t) | D-096 (t) | Change (t) |
+|---|---:|---:|---:|
+@@table@@
+
+The shipping weight includes a temporary frame. The flooded comparison uses the dry installed assembly, coolant salt at 723.15 K and a water-filled secondary side. The hot upper assembly is a separate load case at 890 K. The gallery sum excludes floor girders and common secondary piping.
+
+## Gravity loads
+
+The original support model applies 10% additional weight to concentrated module loads. Separate cases place 60% on the center girder or 80% on the two outer girders. Each value below is the calculated demand as a percentage of the corresponding study allowance.
+
+| Check | Earlier (%) | D-096 (%) |
+|---|---:|---:|
+@@checks@@
+
+## Tube bundle
+
+The transverse multiplier divides the first linear buckling load by the applied gravity load. Values below one in the first two cases show why the assumed contact with the central post matters. Actual hot contact remains unverified.
+
+| Contact assumption | Earlier | D-096 |
+|---|---:|---:|
+@@bands@@
+
+## Basis and limits
+
+The [D-096 bank](https://github.com/FastSaltSystem/fastSalt/blob/2d6bae7/geometry/docs/sg-bank-d096.md) provides the component geometry. Use 7,850 kg/m³ for modeled hardware, 5% for detail and a further 8% for the temporary shipping frame. The two open half shells and gas collector use nominal annular sections. The [installed salt study](https://github.com/FastSaltSystem/fastSalt/tree/2d6bae7/calculations/steam-generator/installed-hydraulics) provides the volume. The [previous gravity study](https://github.com/FastSaltSystem/fastSalt/tree/2d6bae7/calculations/steam-generator/modular-generator) supplies the unchanged casing, jacket, transverse links and secondary water allowance.
+
+The checks reproduce the previous flooded weight, reconcile ten modules and shared parts, and compare two mesh sizes. Panel details, brace sections, load paths, attachment weights, thermal movement and seismic loads need separate verification. This estimate is for design comparison.

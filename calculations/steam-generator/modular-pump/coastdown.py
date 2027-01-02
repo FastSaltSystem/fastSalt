@@ -18,7 +18,7 @@ if not __debug__:
 root=Path(__file__).resolve().parents[3]
 sg=root/'calculations/steam-generator'
 r=json.loads((sg/'modular-pump/routes.json').read_text())
-p=json.loads((root/'calculations/reactor/coolant-pressure-results.json').read_text())
+p=json.loads((root/'calculations/reactor/coolant-pressure-tee-reference.json').read_text())
 if p['circulation_inputs_sha256'] != CIRC.fingerprint():
     raise ValueError('Review and refresh the pressure results before running coastdown')
 nom=p['cases']['Nominal']

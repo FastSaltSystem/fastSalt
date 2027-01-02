@@ -12,10 +12,10 @@ This audit compares the [design record][decisions], [installed geometry][install
 
 | Question | Current evidence | Where the earlier assumption survives |
 |---|---|---|
-| Where is the upper pressure reference? | The curved crossover centerline is 14.126 m above the module datum, or **17.016 m above grade**. | [Pressure profile][pressure] uses 16.896 m, the old tee axis. Confirm what point the pressure represents before changing the 120 mm offset. |
-| How much salt is in one bank? | **78.039 m³** with 30 curved upper crossovers, 20 lower elbows and 40 cover openings. The plant holds 1,060.58 m³. TK-401 misses the target by 6.83 m³. | The [D-092 inventory][invresults] and [support loads][loads] use 75.407 m³ per bank. |
-| What resistance and inertance do the fittings contribute? | With full chamber flow the generator loses 109.65 kPa. Half flow follows a trip at 2.549 s. Confirm effective flow area and local coefficients. | [Pump duty][pump], [gallery circulation][gallery], [coastdown][coast] and [pressure allocation][pressure] retain their original defaults. |
-| What load reaches the supports? | Salt covers, fastening hardware, elbows and the added water and steam inspection fittings belong in the current mass model. | [Weight export][massgeo] and [gallery load calculation][gallery] predate the covers. The [saved 1,023.7 t][review] flooded bank before girders is an earlier estimate. |
+| Where is the upper pressure reference? | The curved crossover centerline is 14.126 m above the module datum, or **17.016 m above grade**. | The [D-103 profile][pressure] assumes 1 bar(g) at that axis. Confirm the actual liquid level. |
+| How much salt is in one bank? | **78.039 m³** with 30 curved upper crossovers, 20 lower elbows and 40 cover openings. The plant holds 1,060.58 m³. D-102 gives TK-401 a 102.75 m³ surplus above the target. | The [D-092 inventory][invresults] and [support loads][loads] use 75.407 m³ per bank. |
+| What resistance and inertance do the fittings contribute? | With full chamber flow the generator loses 109.65 kPa. Half flow follows a trip at 2.549 s. Confirm effective flow area and local coefficients. | The [pressure allocation][pressure] uses the installed losses. The original [pump duty][pump], [gallery circulation][gallery] and [coastdown][coast] scripts supply historical comparisons. |
+| What load reaches the supports? | The [installed takeoff](../calculations/steam-generator/installed-mass/README.md) gives 1,034.4 t flooded and 2.00 t per hot upper assembly. | The [weight export][massgeo] and [earlier calculation][gallery] retain the [1,023.7 t reference][review]. |
 | Can inspection tools reach the plugs? | [Installed frame check][installed] finds **8 of 80** straight approaches obstructed per bank, four at each end. The minimum projected gap is −5 mm for a 160 mm tool. | The [earlier 35 mm clearance][access] used different bracing. The 180 mm downward plug stroke cleared the installed frame at 30 mm sample increments. Plug travel and tool access are separate checks. |
 
 ### Why apparently matching calculations can disagree with Blender
@@ -83,7 +83,7 @@ The shared record supplies the tube field, generator assembly, gallery and therm
 
 The gallery rebuild matched all 39 compared D-096 collections. The saved inventory and pressure data reproduced with updated source hashes. The older tee case remains in `[reference]`. Agreement with the saved case establishes reproducibility only.
 
-**Next review.** Resolve the storage allowance, confirm chamber participation and local losses, and establish the pressure reference before revising the adopted duty. Recalculate dry mass and support loads with the added 4.49 t of salt per bank at fill. Keep the eight obstructed tool approaches open for review.
+**Next review.** Confirm chamber participation and local losses, and verify the pressure reference for D-103. Confirm brace sections and load paths against the revised gravity case. Keep the eight obstructed tool approaches open for review.
 
 For a repeat check, compare the bank and gallery `checks.json` files after the [standalone rebuild][rebuild]. Check `frame-checks.json` separately for tool interference. In the Full scene, measure the top of `Crossover 13.001` in module coordinates and subtract half the OD. Compare the result with the [saved pressure elevations][presresults] using the same grade datum.
 

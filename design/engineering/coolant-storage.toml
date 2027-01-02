@@ -1,8 +1,8 @@
 schema_version = 1
 [equipment.TK-401]
 name = "Coolant inventory storage"
-status = "Counterflow gallery layout allowance, subject to review"
-bare_diameter_m = 11.5
+status = "D-102 adopted layout for the D-096 modular gallery"
+bare_diameter_m = 12.0
 bare_height_m = 16.0
 radial_insulation_m = 0.350
 cladding_m = 0.001

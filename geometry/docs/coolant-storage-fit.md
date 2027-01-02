@@ -2,9 +2,11 @@
 
 ## Standalone TK-401 model
 
-The [D-096 installed inventory](../../calculations/steam-generator/installed-hydraulics/README.md) gives a working target of 1,234.72 m³ with the 10% allowance. The 11.5 m × 16 m TK-401 provides 1,227.89 m³. The hot charge fits, with a 6.83 m³ shortfall against the target. See [INC-001](../../systems/inconsistencies.md#inc-001).
+The [D-102 tank](../../decisions/index.md#d-102--tk-401-storage-diameter) measures **12 m × 16 m** before insulation. The [D-096 installed inventory](../../calculations/steam-generator/installed-hydraulics/README.md) gives 1,122.47 m³ at 890 K and a 1,234.72 m³ target with the 10% allowance. The 1,337.47 m³ working volume leaves **102.75 m³** beyond the target. See [INC-001](../../systems/inconsistencies.md#inc-001).
 
-The section drawing uses the [D-092 tee reference](../../calculations/reactor/coolant-inventory-check.md), which required 1,216.3 m³ and left 11.6 m³ after the allowance. The tank’s 12.202 m insulated envelope sits at (20.35, 20.70) m with the same bottom and roof elevations. The curved enclosure grows to 7.55 m inside radius, retaining the shared west wall and the north receiving opening. J-401 remains 0.20 m above the slab.
+Scene 03 uses the installed hot charge. The [D-092 tee reference](../../calculations/reactor/coolant-inventory-check.md) still supplies the tank wall, end, heel and freeboard calculations. The jacket diameter is 12.702 m. The center stays at (20.35, 20.70) m and the silo inside radius stays at 7.55 m. Including retaining bands, the clearances are 0.944 m to the west wall, 1.144 m to the arc and 1.622 m to the drum. The top gas line clears the roof by 1.04 m. The receiving opening, B-401 and H-401 interfaces and J-401 elevation of 0.20 m above the slab are unchanged.
+
+The V-402 actuator clears the lower jacket by about 56 mm in the model. [INC-023](../../systems/inconsistencies.md#inc-023) tracks access for servicing and removal.
 
 Run from `geometry/` with Blender 5.2.
 
@@ -13,25 +15,25 @@ python3 scripts/rebuild_plant.py coolant-storage --check
 python3 scripts/rebuild_plant.py coolant-storage --run
 ```
 
-Open [the Compact model](../outputs/coolant-storage-standalone/WISTR-coolant-storage.blend) or [the layout report](../outputs/coolant-storage-standalone/layout.json). The builder reads [tank dimensions](../../design/engineering/coolant-storage.toml) and [inventory results](../../calculations/reactor/coolant-inventory-results.json) directly. No previous Blender file is needed. The full-detail installation input sits beside the viewing file. For seven optional images run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/build_coolant_storage.py`.
+Open [the Compact model](../outputs/coolant-storage-standalone/WISTR-coolant-storage.blend) or [the layout report](../outputs/coolant-storage-standalone/layout.json). The builder reads [tank dimensions](../../design/engineering/coolant-storage.toml), [tank deductions](../../calculations/reactor/coolant-inventory-results.json) and [installed charge](../../calculations/steam-generator/installed-hydraulics/results.json) directly. No previous Blender file is needed. The full-detail installation input sits beside the viewing file. For seven optional images run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/build_coolant_storage.py`.
 
 | Scene | Contents |
 | --- | --- |
 | 01 and 02 | Open silo and plan of the attached preparation room |
-| 03 | D-092 reference section with heel, 890 K charge, allowance, surplus and gas space |
+| 03 | D-096 inventory in the D-102 tank with heel, 890 K charge, allowance, surplus and gas space |
 | 04 | Transfer pump, low point, pipe routes and preparation tie |
 | 05 and 06 | Preparation room and receiving opening, then the enclosed unit with roofs |
 | 07 | Bare tank with supports and local services |
 
 The model uses site coordinates. The reactor drum forms part of the enclosure when installed. Its 21 m radius and the shared west wall define the fit checks even when the building is absent. Preparation is represented by the room, receiving access and B-401 tie. Floor connections end at the local pump and preparation interface. The gas route ends at the H-401 tee. Site runs and external buildings belong to the installation. The layout and support footprint checks do not qualify routing, wall penetrations, supports or maintenance access.
 
-[Installation](../scripts/storage_installation.py) imports seven named collections from the full file. Only the standalone model includes the bare vessel and inventory section. Compare against an existing installed D-096 file or the earlier storage study with
+[Installation](../scripts/storage_installation.py) imports seven named collections from the full file. Only the standalone model includes the bare vessel and inventory section. Compare against a rebuilt D-096 installation with the D-102 tank using
 
 ```sh
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_coolant_storage.py -- outputs/sg-gallery-d096/WISTR-gallery-D096-full.blend
 ```
 
-The [comparison](../scripts/check_coolant_storage.py) checks names, transforms, mesh vertices and faces, curve points and radii, bevels and material colors. A comparison with the earlier study matched all 119 objects in ten collections. The plant comparison matched all 111 installed objects, including the local connections. The layout report remained identical. Use scene 11 of the [integrated plant](sg-gallery-d096.md) for the surrounding buildings.
+The [comparison](../scripts/check_coolant_storage.py) checks names, transforms, mesh vertices and faces, curve points and radii, bevels and material colors. Both the Compact and Full plants matched all 111 installed objects in the seven collections, including the local connections. The earlier 11.5 m checkpoint predates D-102. Use scene 11 of the [integrated plant](sg-gallery-d096.md) for the surrounding buildings.
 
 ## Earlier compact fit studies
 

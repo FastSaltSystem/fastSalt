@@ -1,6 +1,6 @@
 # Modular steam generator studies
 
-Use the [D-096 salt inventory and hydraulic study](../installed-hydraulics/README.md) for the installed covers and elbows. It includes natural circulation and TK-401. The support and weight estimates below retain the earlier hardware.
+Use the [D-096 salt inventory and hydraulic study](../installed-hydraulics/README.md) for the installed covers and elbows. It includes natural circulation and TK-401. See the [installed weight and gravity comparison](../installed-mass/README.md) for D-096. The support and weight estimates below retain the earlier hardware.
 
 **Preferred five-section module.** D-096 retains [welded water and steam manifolds with two extra inspection ports each](../secondary-access/README.md). D-095 adds [removable lower covers with integral elbows and bolts](../../../decisions/index.md#d-095--removable-lower-salt-manifold-covers). D-094 retains [upper covers with studs](upper-covers/README.md). The installed bank calculations below still describe the earlier connections and access provisions.
 

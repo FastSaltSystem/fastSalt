@@ -2,7 +2,7 @@
 
 Use the [subsystem register](../systems/README.md) to find the relevant engineering and model sources before changing an interface.
 
-**D-088 · Gallery storage.** The [six-generator balance](../calculations/reactor/coolant-inventory-check.md) supersedes the compact inventory and tank sizes below. TK-401 is 11.5 m in diameter and 16 m high with 1,227.9 m³ of working capacity.
+**D-102 · Gallery storage.** TK-401 has a bare diameter of 12 m, a height of 16 m and a working capacity of 1,337.47 m³. The [installed inventory](../calculations/steam-generator/installed-hydraulics/README.md) and [storage record](../design/engineering/coolant-storage.toml) supersede the D-088 tank dimensions.
 
 Interface definitions are initial coordination records. No cross-solver exporter or coupled simulation is implemented here.
 
@@ -16,7 +16,7 @@ Outputs expected from the component study: calculation basis, performance estima
 
 **28 December 2026.** [D-087](../decisions/index.md#d-087--paired-steam-generator-gallery) keeps the three reactor legs and places two steam generators in parallel on each. Each pair connects to its own 1,425 mm ID headers by four 1,000 mm ID branches. A single pump receives both returns. The 250 MWth per unit is a target under an equal split. See the [gallery tag map](pids/coolant-system/README.md#six-steam-generators-in-three-circuits).
 
-[D-091](../decisions/index.md#d-091--modular-gallery-pump-duty-and-pressures) applies the modular gallery [normal pressure profile](../calculations/reactor/coolant-pressure-check.md). [D-092](../calculations/geometry-reconciliation.md) updates the nozzle lengths. Three drives draw 3.118 MW at a mean rise of 214.36 kPa. With the crossover reference at 1 bar(g), suction averages 2.234 bar(g) and discharge 4.232 bar(g). The 0.90 m port lift accounts for the difference between static pressure change and pump rise.
+[D-103](../decisions/index.md#d-103--nominal-coolant-pump-power) applies the modular gallery [normal pressure profile](../calculations/reactor/coolant-pressure-check.md). [D-092](../calculations/geometry-reconciliation.md) updates the nozzle lengths. Three drives draw 3.05 MW at a mean rise of 209.47 kPa. With the crossover reference at 1 bar(g), suction averages 2.278 bar(g) and discharge 4.226 bar(g). The 0.90 m port lift accounts for the difference between static pressure change and pump rise.
 
 ### Historical interfaces for the retired compact layout
 

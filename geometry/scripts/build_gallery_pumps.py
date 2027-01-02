@@ -11,7 +11,7 @@ from mathutils import Vector, Matrix
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from coolant_pump_fit import features
 import gas_interface as gas
-from storage_installation import append_groups
+from storage_installation import CRANE, append_groups
 
 src=Path(__file__).resolve().parents[1]/'outputs'
 quick='--quick' in sys.argv
@@ -225,6 +225,17 @@ bore('Lower drum','Leakage sleeve','Y',2.2,(-14.23,15,rz))
 bore('site.combined_process.roof.001','Return entry','Z',.6,(-6,ry,-3.975))
 bore('Receiving wall 0','N-603 opening','Y',.8,(14.4,36.32,-7.50))
 bore('site.combined_process.north_10.001','G-403 entry','Y',.8,(1.8,30.8,-4.62),.09)
+room_entries = {}
+for tag, wall in [('N-601','site.combined_process.north_00.001'),
+                  ('N-602','site.combined_process.north_10.001')]:
+    pipe = stations.objects['coolant.pid.routes.'+tag]
+    points = [pipe.matrix_world @ p.co.xyz for p in pipe.data.splines[0].points]
+    y = sum(bounds(site.objects[wall])[1])/2
+    a,b = next((a,b) for a,b in zip(points,points[1:]) if a.y >= y > b.y)
+    assert abs(a.x-b.x)+abs(a.z-b.z) < 1e-5, tag
+    center = (a.x,y,a.z)
+    bore(wall,tag+' opening','Y',.8,center,.045)
+    room_entries[tag] = dict(wall=wall,center_m=center,radius_m=.045)
 bore('West','G-403 exit','X',.8,(12.82,32.,-4.62),.09)
 bpy.context.view_layer.update()
 
@@ -265,6 +276,16 @@ crossings=check([o for o in service if lines.objects[o[0]].active_material==blue
                 [o for o in service if lines.objects[o[0]].active_material==purple])
 equipment_hits=check(machines,siteparts)
 utility_hits=check(utility,siteparts)
+# Prove the intended wall is solid beside each opening and clear on the axis.
+for tag, entry in room_entries.items():
+    wall = shape(site.objects[entry['wall']])[2]()
+    origin = Vector(entry['center_m']) + Vector((0,.4,0))
+    assert wall.ray_cast(origin, (0,-1,0), .8)[0] is None, tag
+    assert wall.ray_cast(origin+Vector((.07,0,0)), (0,-1,0), .8)[0] is not None, tag
+    pipe = 'coolant.pid.routes.'+tag
+    other = [u for u in utility if u[0] not in (pipe,'coolant.pid.routes.H-601')]
+    unexpected_hits = check([u for u in utility if u[0]==pipe], other)
+    assert all(stations.objects[name].get('pid_line') == tag for _,name in unexpected_hits), unexpected_hits
 print('Service connections',hits,'Crossings',crossings,'Pump contacts',equipment_hits,flush=True)
 
 # View-only highlights keep small lines legible at plant scale.
@@ -299,8 +320,8 @@ view('18 | Pump gas services','services',[pumps,overview,skid,regulators],(-8.6,
 view('19 | Coolant gas receiver','receiver',[stations,highlight],(-6.65,24.2,-4.25),(.28,-1,.53),22)
 view('20 | Open reactor building','building',[pumps,lines,regulators,stations,*loops,
     col('Current vessel, well, catwalk and fixed services'),col('Air | south intake and northwest stack'),
-    col('Access | southeast stair and bridge'),col('Reactor | cut wall')],
-    (-6.,0,-3.0),(-1,-.24,1.10),66)
+    col('Access | southeast stair and bridge'),col('Reactor | cut wall'),col(CRANE)],
+    (-4.,0,2.),(-1,-.24,1.10),75,1664)
 # Review-only copies share the installed meshes and placement. Show all three
 # thermal breaks without the fill, and without enlarged service lines.
 exposed=subset('Review | exposed pedestal hardware',
@@ -373,7 +394,7 @@ for sc,key in ([] if '--build-only' in sys.argv else shots):
 
 
 assert not crossings and not equipment_hits
-assert all(o.startswith('site.nitrogen_distribution.') for o,_ in utility_hits)
+assert all(o.startswith('site.nitrogen_distribution.') for o,_ in utility_hits), utility_hits
 assert len(hits)==14 and all(
     (a.startswith('Seal nitrogen') and b=='coolant.pid.routes.N-600') or
     (a.startswith('Seal leakage') and b=='coolant.pid.B-404.receiving_interface') or
@@ -393,7 +414,7 @@ for i,ob in enumerate(instances):
     hardware_per_pump=features,
     pumps={o.name:list(o.location) for o in instances},routes=routes,
     connections=hits,gas_line_crossings=crossings,pump_interferences=equipment_hits,
-    utility_attachments=utility_hits,views=[s.name for s,k in shots],
+    room_entries=room_entries, utility_attachments=utility_hits,views=[s.name for s,k in shots],
     scope='Surface intersections against direct site meshes and curves plus pump instances. Illustrative routing only.'),
     indent=2)+'\n')
 win.scene=shots[7][0]

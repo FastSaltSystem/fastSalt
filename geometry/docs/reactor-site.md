@@ -2,11 +2,11 @@
 
 [Compact Blender model](../outputs/reactor-site/WISTR-reactor-site.blend) · [Full model](../outputs/reactor-site/WISTR-reactor-site-full.blend) · [Checks](../outputs/reactor-site/checks.json)
 
-The `reactor-site` target assembles the building without a steam generator study or a saved plant. Open scene 01 for the interior. The five scenes share the same six collections. Only those collections pass to the plant.
+The `reactor-site` target assembles the building without a steam generator study or a saved plant. Open scene 01 for the interior. The five scenes share the same seven collections. Only those collections pass to the plant.
 
 | Scene | Contents |
 | --- | --- |
-| 01 · Reactor building | Open building, vessel, well, services, ducts and stair |
+| 01 · Reactor building | Open building, circular crane, vessel, well, services, ducts and stair |
 | 02 · Plan | Building footprint, access and air routes |
 | 03 · Shell and dome | Exterior with the gallery opening |
 | 04 · Vessel and catwalk | Close view of the six insulated covers and lifting hardware |
@@ -18,7 +18,7 @@ The [site builder](../scripts/build_reactor_site.py) combines nine Full models.
 
 | Assembly | What it supplies |
 | --- | --- |
-| [Building](reactor-building.md) | Floor, shell, access, catwalk, stair and wall openings |
+| [Building](reactor-building.md) | Floor, shell, circular crane, access, catwalk, stair and wall openings |
 | [Site and service buildings](site-buildings.md) | Shared service rooms, roof, receiving apron and both stacks |
 | [Vessel and well](vessel-well.md) | Five collections of fixed structure |
 | [Vessel cooling](vessel-cooling.md) | Both fin banks, baffles, divider, closure, rim collector, fittings and air ducts |
@@ -32,7 +32,7 @@ The [site services builder](../scripts/site_services.py) creates the 19 parts sh
 
 The site checks all 24 cap hook envelopes and records the lift data for the installed insulation check.
 
-The air ducts use the opening positions defined by the building. The site also checks the three service crossings in the exhaust sleeve. [Installation](../scripts/install_sg_gallery.py) combines the Full site with the current storage, turbine, circulation and gallery models. The pump gas stage adds four service openings to the building and process room. The historical `banks` target still uses the earlier `counterflow` site.
+The air ducts use the opening positions defined by the building. The site also checks the three service crossings in the exhaust sleeve. [Installation](../scripts/install_sg_gallery.py) combines the Full site with the current storage, turbine, circulation and gallery models. The pump gas stage adds two openings in the drum and four in the service building, including the N-601 and N-602 wall crossings. The historical `banks` target still uses the earlier `counterflow` site.
 
 **Control room to review.** The retained collection name “North services and control annex” comes from an earlier layout. D-096 omits the old control annex when installing the updated storage model. The standalone site preserves that omission. Check the intended control room location separately before changing the layout.
 
@@ -60,21 +60,21 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 
 ## Verification
 
-Compare the standalone Full file with a preserved Full D-096 clean build before regenerating the installed plant. Substitute the reference path on the last line.
+Compare the standalone site with the rebuilt installation. Omit `-full` from both files for Compact.
 
 ```sh
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_reactor_site.py -- \
   outputs/reactor-site/WISTR-reactor-site-full.blend \
-  /path/to/reference/WISTR-gallery-D096-full.blend
+  outputs/sg-gallery-d096/WISTR-gallery-D096-full.blend
 ```
 
-The [comparison](../scripts/check_reactor_site.py) checks all six collections, object identities, parents, transforms, mesh geometry, curve profiles, material appearance, visibility and modifiers. It requires all four additional pump service cuts in the installed reference. Use the [whole plant check](plant-rebuild.md#verification-and-remaining-work) on both detail levels to verify the installed result.
+The [comparison](../scripts/check_reactor_site.py) checks all seven collections, object identities, parents, transforms, mesh geometry, curve profiles, material appearance, visibility and modifiers. It requires all six additional gas service cuts in the installed reference. Use the [whole plant check](plant-rebuild.md#verification-and-remaining-work) on both detail levels to verify the installed result.
 
 For an older saved plant, `--report-mesh-names` lists any automatically assigned mesh names separately while retaining the object and geometry checks. In the earlier working file only two stack mesh names differed. The clean-build comparison passed with strict naming.
 
-For the original D-096 reference without the in-vessel equipment, append `--maintenance-reference /path/to/reference/WISTR-reservoir-maintenance.blend`. This checks the 174 added objects against the detailed study. All 3,370 site objects matched the combined references, including the 3,196 original objects. Both plant detail levels retained the original geometry outside the restored equipment. The pump, insulation, gallery and frame reports were byte-identical.
+The earlier D-096 comparison used the maintenance study for 174 in-vessel objects missing from that reference. All 3,370 site objects matched the combined references, including the 3,196 original objects. Both plant detail levels retained the original geometry outside the restored equipment. The pump, insulation, gallery and frame reports were byte-identical.
 
-The ten-stage site separates the 28 north service objects from the 529 reactor building objects. Both models build directly from local Python. All 3,370 site objects matched the Full D-096 installation. The checker confirmed the two additional openings in the drum and two in the service building after pump installation.
+The ten-stage site separates the 28 north service objects from the 546 reactor building objects, including the crane. Both models build directly from local Python. All 3,387 site objects matched in both Compact and Full. The checker confirmed the two additional openings in the drum and four in the service building after gas service installation.
 
 The earlier eight-stage build supplied the tubing supports from the caps model. The nine-stage build obtains them from the independent core. All 3,370 objects in the six collections matched the existing Full D-096 plant, including the internal absorber tanks. The comparison confirmed the four pump service openings added during installation.
 

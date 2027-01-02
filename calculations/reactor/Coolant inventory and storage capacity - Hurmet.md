@@ -3,12 +3,15 @@ decimalFormat: 1,000,000.
 fontSize: 12
 pageSize: letter
 dateFormat: yyyy-mm-dd
-saveDate: 2026-12-30
+saveDate: 2027-01-01
 ---------------
 
 # Coolant salt inventory and TK-401
 
 ¢` format = "h3" `
+
+D-092 tee geometry with the D-102 tank. See the installed salt study for the
+D-096 cover and elbow inventory.
 
 Three circuits serve two 50-section, 10 m counterflow generators apiece. This
 worksheet counts the full cold fill once, then compares its volume at two
@@ -264,7 +267,7 @@ Reserve 20% of internal cylinder volume for freeboard and 5% for a heel. Apply
 10% uncertainty once to the all-hot charge. Wall and end deductions are space
 allowances. No credit for head volume or salt left in the loop.
 
-¢` TankOD = 11.5 m `
+¢` TankOD = 12 m `
 
 ¢` TankHeight = 16 m `
 
@@ -284,22 +287,22 @@ allowances. No credit for head volume or salt left in the loop.
 
 ¢` OldHeight = 16 m `
 
-¢%%` OutsideDiameter = TankOD + 2 * Jacket = 〔12.2〕 m `
+¢%%` OutsideDiameter = TankOD + 2 * Jacket = 〔12.7〕 m `
 
-¢%%` TankID = TankOD - 2 * TankWall = 〔11.4〕 m `
+¢%%` TankID = TankOD - 2 * TankWall = 〔11.9〕 m `
 
 ¢%%` TankClearHeight = TankHeight - TankEndAllowance = 〔15.9〕 m `
 
-¢%%` TankGrossEnvelope = pi * TankOD^2 * TankHeight / 4 = 〔1,662〕 m3 `
+¢%%` TankGrossEnvelope = pi * TankOD^2 * TankHeight / 4 = 〔1,810〕 m3 `
 
-¢%%` TankInternal = pi * TankID^2 * TankClearHeight / 4 = 〔1,637〕 m3 `
+¢%%` TankInternal = pi * TankID^2 * TankClearHeight / 4 = 〔1,783〕 m3 `
 
-¢%%` Freeboard = TankInternal * FreeboardFraction = 〔327〕 m3 `
+¢%%` Freeboard = TankInternal * FreeboardFraction = 〔357〕 m3 `
 
-¢%%` Heel = TankInternal * HeelFraction = 〔81.9〕 m3 `
+¢%%` Heel = TankInternal * HeelFraction = 〔89.2〕 m3 `
 
 ¢%%` TankWorking = TankInternal * (1 - FreeboardFraction - HeelFraction) =
-〔1,228〕 m3 `
+〔1,337〕 m3 `
 
 ¢%%` OldWorking = pi * (OldDiameter - 2 * TankWall)^2 * (OldHeight -
 TankEndAllowance) * (1 - FreeboardFraction - HeelFraction) / 4 = 〔622〕 m3 `
@@ -313,7 +316,7 @@ TankEndAllowance) * (1 - FreeboardFraction - HeelFraction) / 4 = 〔622〕 m3 `
 
 ¢%%` EquivalentOD = EquivalentID + 2 * TankWall = 〔11.4〕 m `
 
-¢%%` WorkingSurplus = TankWorking - RequiredWorking = 〔11.6〕 m3 `
+¢%%` WorkingSurplus = TankWorking - RequiredWorking = 〔121〕 m3 `
 
 The minimum bare diameter assumes the selected height. Confirm net wetted
 volumes, actual salt charge and tank internals before fixing dimensions. The

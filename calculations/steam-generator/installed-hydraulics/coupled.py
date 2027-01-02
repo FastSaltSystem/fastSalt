@@ -63,7 +63,7 @@ if __name__ == '__main__':
         sys.exit('Run with assertions enabled')
     out = here/'outputs'
     data = gallery.load(out/'data.json')
-    normal.check(data, gallery.load(gallery.R/'coolant-pressure-results.json'), gallery.GEN, gallery.CIRC)
+    normal.check(data, gallery.load(gallery.R/'coolant-pressure-tee-reference.json'), gallery.GEN, gallery.CIRC)
     with (out/'checks.log').open('w') as log, contextlib.redirect_stdout(log):
         data['circulation'] = circulation(data['geometry'])
         data['coastdown'] = coastdown(data['geometry'],data['hydraulic']['current'])

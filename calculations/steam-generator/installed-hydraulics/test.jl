@@ -16,8 +16,12 @@ result = Installed.evaluate()
     @test v.bank_m3 ≈ 78.039309 atol=1e-6
     @test v.loop_m3-v.reference.loop_m3 ≈ 6*(v.bank_m3-v.reference.bank_m3)
     @test v.nominal.charge_kg ≈ v.normal_kg+v.nominal.expansion_m3*v.nominal.charge_kg/v.loop_m3
-    @test v.nominal.hot_m3 < v.working_m3 < v.nominal.target_m3
-    @test v.nominal.margin_m3 ≈ -6.829465 atol=1e-6
+    @test v.nominal.hot_m3 < v.nominal.target_m3 < v.working_m3
+    @test v.working_m3 ≈ π/4 * (12 - 2*0.025)^2 * (16 - 0.10) * 0.75
+    @test v.nominal.margin_m3 ≈ 102.751251 atol=1e-6
+    @test v.nominal.target_m3 ≈ 1.10 * v.nominal.hot_m3
+    @test v.reference.target_m3 + v.reference.margin_m3 ≈ v.working_m3
+    @test all(x.margin_m3 > 0 for x in v.temperatures)
     @test issorted([x.margin_m3 for x in v.temperatures])
 end
 @testset "D-091 reproduction and changed passages" begin

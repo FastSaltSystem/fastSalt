@@ -166,7 +166,7 @@
       "unit": "m3"
     },
     "TankOD": {
-      "value": 11.5,
+      "value": 12.0,
       "unit": "m"
     },
     "TankHeight": {
@@ -664,20 +664,20 @@
     "NormalDrainVolume": 1001.6494835974706,
     "FullDrainStore": 1044.7873063293725,
     "FullDrainHot": 1105.7561558397608,
-    "OutsideDiameter": 12.202,
-    "TankID": 11.45,
+    "OutsideDiameter": 12.702,
+    "TankID": 11.95,
     "TankClearHeight": 15.9,
-    "TankGrossEnvelope": 1661.9025137490005,
-    "TankInternal": 1637.185837197342,
-    "Freeboard": 327.4371674394684,
-    "Heel": 81.8592918598671,
-    "TankWorking": 1227.8893778980064,
+    "TankGrossEnvelope": 1809.5573684677208,
+    "TankInternal": 1783.2934575341692,
+    "Freeboard": 356.65869150683386,
+    "Heel": 89.16467287670847,
+    "TankWorking": 1337.4700931506268,
     "OldWorking": 622.1047058860838,
     "RequiredWorking": 1216.331771423737,
     "RequiredInternal": 1621.7756952316495,
     "EquivalentID": 11.39598557768253,
     "EquivalentOD": 11.445985577682531,
-    "WorkingSurplus": 11.557606474269278
+    "WorkingSurplus": 121.13832172688967
   },
   "fill_temperature_sensitivity": [
     {
@@ -724,7 +724,7 @@
     },
     {
       "path": "design/engineering/coolant-storage.toml",
-      "sha256": "3cc0026c9b579ce9d27942519c471c69f5fde13501147f679eb5dff59fb01887"
+      "sha256": "cc5f5769e595ff5a4a7f5684942c59aa76f85450af67ecf1f3b06e6162cef4ef"
     },
     {
       "path": "calculations/reactor/core-coolant-loss-results.json",

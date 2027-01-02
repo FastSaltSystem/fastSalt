@@ -28,7 +28,7 @@ The [v0.1 review](../results/2026-12-30/README.md) preserves D-093. Check the re
 - **Insulation example.** Run `python3 scripts/rebuild_plant.py insulated-covers --run` for the [six covers and fixed exhaust jacket](#reactor-vessel). Scene 02 shows the lift and scene 05 shows the underside.
 - **Absorber example.** Run `python3 scripts/rebuild_plant.py absorber-system --run` for the [absorber system](#absorber). Scene 02 shows the six internal tanks and scene 04 isolates one tank with both reservoirs.
 - **Fuel maintenance example.** Run `python3 scripts/rebuild_plant.py fuel-maintenance --run` to build the [fuel maintenance system](#fuel-maintenance) in one stage. Scene 02 shows all services and scene 04 shows a tank cutaway.
-- **Gas services example.** Run `python3 scripts/rebuild_plant.py gas-services --run` to build [shared gas services](#gas-services). Scene 03 identifies the pump connections. Scene 04 adds the two room feeds for review.
+- **Gas services example.** Run `python3 scripts/rebuild_plant.py gas-services --run` to build [shared gas services](#gas-services). Scene 03 identifies the pump connections. Scene 04 shows all three installed room feeds.
 - **Build map.** The build map covers 29 current plant stages and 49 earlier stages. Historical targets include `cover`, `cassette`, `reactor`, `installation`, `turbine`, `tank-bay`, `services`, `compact-services`, `coolant-layout`, `site`, `absorber-layout`, `absorbers`, `coolant-gas`, `fuel`, `storage`, `well`, `pressure`, `catwalk`, `absorber-gas`, `fuel-pairs`, `tanks`, `baffle`, `air-path`, `collector`, `compact-well`, `passages`, `fins`, `covers`, `clearances`, `gallery`, `routes`, `air`, `fans`, `branches`, `counterflow`, `casing`, `inlet`, `exhaust`, `base`, `seats`, `panels`, `ten`, `tees`, `upper-tees`, `banks`, `plenum`, `bracing`, `cross-bracing`, `frame`.
 - **Open access issue.** The [gallery check](../geometry/docs/sg-gallery-d096.md#scope-of-checks) found clear plug travel but frame interference on eight of 80 straight tool approaches in the repeated bank. Review the module and support frame together.
 - **Shared information.** Keep values in the linked engineering sources. Follow [D-097](../calculations/README.md#new-engineering-studies) for new studies. See the [interface record](../design/interfaces.md) for responsibilities across systems.
@@ -45,7 +45,7 @@ The reactor-core target builds six seated fuel sectors, reflectors, service tube
 | Geometry | [Core guide](../geometry/docs/reactor-core.md) · [Builder](../geometry/scripts/build_reactor_core.py) · [Interfaces](../geometry/scripts/core_interface.py) · [Comparison](../geometry/scripts/check_reactor_core.py) · [Sector caps](../geometry/docs/sector-caps.md) · [Layout](../geometry/models/wistr_reactor.py) · [Tubes](../geometry/src/textual_graphics/reactor_tubing.py) |
 | Build stages | `reactor-core`, `reactor` |
 | Review after a change | [Reactor vessel](#reactor-vessel), [Absorber system](#absorber), [Fuel maintenance](#fuel-maintenance), [Coolant circuit](#coolant), [Coolant preparation and storage](#coolant-storage) |
-| Open findings | [INC-006](inconsistencies.md#inc-006) · [INC-013](inconsistencies.md#inc-013) · [INC-014](inconsistencies.md#inc-014) · [INC-018](inconsistencies.md#inc-018) · [INC-020](inconsistencies.md#inc-020) |
+| Open findings | [INC-013](inconsistencies.md#inc-013) · [INC-014](inconsistencies.md#inc-014) · [INC-018](inconsistencies.md#inc-018) · [INC-020](inconsistencies.md#inc-020) · [INC-024](inconsistencies.md#inc-024) |
 
 <a id="reactor-vessel"></a>
 
@@ -59,7 +59,7 @@ The vessel structure includes the shell, spider, nozzles, supports and concrete 
 | Geometry | [Sector caps](../geometry/docs/sector-caps.md) · [Cap builder](../geometry/scripts/build_sector_caps.py) · [Cap check](../geometry/scripts/check_sector_caps.py) · [Vessel and well](../geometry/docs/vessel-well.md) · [Builder](../geometry/scripts/build_vessel_well.py) · [Crossings](../geometry/models/vessel-crossings.json) · [Geometry check](../geometry/scripts/check_vessel_well.py) · [Vessel](../geometry/src/textual_graphics/reactor_geometry.py) · [Lifting](../geometry/src/textual_graphics/reactor_lifting.py) · [Fit](../geometry/docs/insulation-fit.md) · [Cover builder](../geometry/scripts/build_removable_covers.py) · [Cover check](../geometry/scripts/check_insulated_covers.py) |
 | Build stages | `vessel-well`, `sector-caps`, `cover`, `cassette`, `covers`, `insulated-covers` |
 | Review after a change | [Reactor core](#reactor-core), [Absorber system](#absorber), [Fuel maintenance](#fuel-maintenance), [Vessel cooling](#vessel-cooling), [Coolant circuit](#coolant), [Reactor building](#reactor-building) |
-| Open findings | [INC-006](inconsistencies.md#inc-006) · [INC-012](inconsistencies.md#inc-012) |
+| Open findings | [INC-012](inconsistencies.md#inc-012) · [INC-024](inconsistencies.md#inc-024) |
 
 <a id="absorber"></a>
 
@@ -87,7 +87,7 @@ The fuel-maintenance target builds six vessel-mounted tanks, 18 transfer circuit
 | Geometry | [Standalone guide](../geometry/docs/fuel-maintenance.md) · [Builder](../geometry/scripts/build_fuel_system.py) · [Comparison](../geometry/scripts/check_fuel_system.py) · [Tank layout](../geometry/docs/tank-air.md) · [Connections](../geometry/docs/fuel-pairs.md) · [Pressure units](../geometry/docs/catwalk-pressure.md) |
 | Build stages | `fuel-maintenance`, `fuel`, `storage`, `pressure`, `fuel-pairs`, `tanks` |
 | Review after a change | [Reactor core](#reactor-core), [Reactor vessel](#reactor-vessel), [Vessel cooling](#vessel-cooling), [Gas services](#gas-services), [Fuel refining and recycling](#fuel-recycling) |
-| Open findings | [INC-006](inconsistencies.md#inc-006) · [INC-017](inconsistencies.md#inc-017) |
+| Open findings | [INC-017](inconsistencies.md#inc-017) · [INC-024](inconsistencies.md#inc-024) |
 
 <a id="vessel-cooling"></a>
 
@@ -115,7 +115,7 @@ The circulation target builds three loops and the pump row from source in two st
 | Geometry | [Build guide](../geometry/docs/coolant-circulation.md) · [Assembly](../geometry/scripts/build_coolant_circulation.py) · [Routes](../geometry/scripts/coolant_routes.py) · [Headers and branches](../geometry/scripts/coolant_headers.py) · [Connections](../geometry/scripts/coolant_interface.py) · [D-096 comparison](../geometry/scripts/check_coolant_circulation.py) · [Earlier assembly](../geometry/models/coolant_assembly.py) · [Earlier routes](../geometry/scripts/build_gallery_routes.py) · [Earlier branches](../geometry/scripts/build_gallery_branches.py) |
 | Build stages | `circulation`, `coolant-layout`, `routes`, `branches` |
 | Review after a change | [Reactor core](#reactor-core), [Reactor vessel](#reactor-vessel), [Coolant pumps](#coolant-pump), [Coolant preparation and storage](#coolant-storage), [Steam generator](#steam-generator), [Steam generator gallery](#steam-generator-gallery), [Gas services](#gas-services) |
-| Open findings | [INC-001](inconsistencies.md#inc-001) · [INC-002](inconsistencies.md#inc-002) · [INC-007](inconsistencies.md#inc-007) · [INC-013](inconsistencies.md#inc-013) · [INC-014](inconsistencies.md#inc-014) · [INC-018](inconsistencies.md#inc-018) |
+| Open findings | [INC-002](inconsistencies.md#inc-002) · [INC-013](inconsistencies.md#inc-013) · [INC-014](inconsistencies.md#inc-014) · [INC-018](inconsistencies.md#inc-018) · [INC-023](inconsistencies.md#inc-023) |
 
 <a id="coolant-storage"></a>
 
@@ -125,11 +125,11 @@ TK-401, transfer connections, preparation space and inventory. The tank-bay stag
 
 | Record | Where to look |
 | --- | --- |
-| Engineering | [Parameter register](../systems/coolant-parameters.md) · [Inventory source](../calculations/reactor/coolant_inventory.py) · [Core channels](../calculations/reactor/core-coolant-loss-results.json) · [Tank inputs](../design/engineering/coolant-storage.toml) · [Inventory](../calculations/reactor/coolant-inventory-check.md) · [P&ID](../design/pids/coolant-system/README.md) |
+| Engineering | [Parameter register](../systems/coolant-parameters.md) · [Inventory source](../calculations/reactor/coolant_inventory.py) · [Core channels](../calculations/reactor/core-coolant-loss-results.json) · [Tank inputs](../design/engineering/coolant-storage.toml) · [Installed inventory](../calculations/steam-generator/installed-hydraulics/README.md) · [Inventory](../calculations/reactor/coolant-inventory-check.md) · [P&ID](../design/pids/coolant-system/README.md) |
 | Geometry | [Tank and silo](../geometry/docs/coolant-storage-fit.md) · [Builder](../geometry/scripts/build_coolant_storage.py) · [Installation](../geometry/scripts/storage_installation.py) · [Storage comparison](../geometry/scripts/check_coolant_storage.py) |
 | Build stages | `tank-bay`, `coolant-storage` |
 | Review after a change | [Coolant circuit](#coolant), [Gas services](#gas-services), [Reactor building](#reactor-building), [Site and service buildings](#site) |
-| Open findings | [INC-001](inconsistencies.md#inc-001) |
+| Open findings | [INC-023](inconsistencies.md#inc-023) |
 
 <a id="coolant-pump"></a>
 
@@ -157,7 +157,7 @@ Tube bundles, five-section modules, manifolds and ten-module bank. The preferred
 | Geometry | [Dimensions](../geometry/scripts/sg_dimensions.py) · [Components](../geometry/scripts/sg_components.py) · [Headers](../geometry/scripts/sg_headers.py) · [Current module](../geometry/docs/sg-secondary-access.md) · [Preferred bank](../geometry/docs/sg-bank-d096.md) · [Bank comparison](../geometry/scripts/check_sg_bank.py) · [Earlier frame study](../geometry/docs/sg-ten.md) |
 | Build stages | `tube-layout`, `tube-bends`, `top-headers`, `bundles`, `counterflow`, `casing`, `inlet`, `base`, `seats`, `panels`, `five`, `ten`, `tees`, `upper-tees`, `upper`, `lower`, `module`, `bank` |
 | Review after a change | [Coolant circuit](#coolant), [Coolant preparation and storage](#coolant-storage), [Coolant pumps](#coolant-pump), [Steam generator gallery](#steam-generator-gallery), [Gas services](#gas-services), [Steam power plant](#power-plant) |
-| Open findings | [INC-001](inconsistencies.md#inc-001) · [INC-002](inconsistencies.md#inc-002) · [INC-003](inconsistencies.md#inc-003) · [INC-004](inconsistencies.md#inc-004) · [INC-005](inconsistencies.md#inc-005) · [INC-015](inconsistencies.md#inc-015) · [INC-016](inconsistencies.md#inc-016) · [INC-019](inconsistencies.md#inc-019) |
+| Open findings | [INC-002](inconsistencies.md#inc-002) · [INC-003](inconsistencies.md#inc-003) · [INC-004](inconsistencies.md#inc-004) · [INC-015](inconsistencies.md#inc-015) · [INC-016](inconsistencies.md#inc-016) · [INC-019](inconsistencies.md#inc-019) |
 
 <a id="steam-generator-gallery"></a>
 
@@ -171,13 +171,13 @@ The gallery-d096 target builds six preferred generators with frames, insulation,
 | Geometry | [Build instructions](../geometry/docs/plant-rebuild.md) · [Standalone gallery](../geometry/scripts/build_sg_gallery_standalone.py) · [Frame and panels](../geometry/scripts/sg_gallery_frame.py) · [Air and enclosure](../geometry/scripts/sg_gallery_air.py) · [Piping](../geometry/scripts/sg_gallery_services.py) · [Site interfaces](../geometry/scripts/install_sg_gallery.py) · [Gallery comparison](../geometry/scripts/check_sg_gallery.py) · [Installed gallery](../geometry/docs/sg-gallery-d096.md) · [Final assembly](../geometry/scripts/build_sg_gallery_d096.py) · [Earlier bracing](../geometry/docs/sg-transverse-plenum.md) |
 | Build stages | `gallery-d096`, `install-gallery`, `gallery`, `air`, `fans`, `exhaust`, `banks`, `plenum`, `bracing`, `cross-bracing`, `frame` |
 | Review after a change | [Steam generator](#steam-generator), [Coolant circuit](#coolant), [Coolant pumps](#coolant-pump), [Reactor building](#reactor-building), [Steam power plant](#power-plant), [Site and service buildings](#site) |
-| Open findings | [INC-003](inconsistencies.md#inc-003) · [INC-004](inconsistencies.md#inc-004) · [INC-005](inconsistencies.md#inc-005) · [INC-015](inconsistencies.md#inc-015) |
+| Open findings | [INC-003](inconsistencies.md#inc-003) · [INC-004](inconsistencies.md#inc-004) · [INC-015](inconsistencies.md#inc-015) |
 
 <a id="gas-services"></a>
 
 ### Gas services
 
-The gas-services target builds the nitrogen tank, vaporizer, shared distribution, coolant makeup and return, and pump headers in one stage. All 69 shared parts match D-096. The P&ID includes N-601 and N-602. Only the review view shows these two feeds. Equipment subsystems own local controls.
+The gas-services target builds the nitrogen tank, vaporizer, distribution to gas treatment, fuel recycling and coolant preparation, coolant return and pump headers in one stage. All 73 shared parts match the installed plant. Equipment subsystems own local controls.
 
 | Record | Where to look |
 | --- | --- |
@@ -185,7 +185,7 @@ The gas-services target builds the nitrogen tank, vaporizer, shared distribution
 | Geometry | [Gas Services](../geometry/docs/gas-services.md) · [Builder](../geometry/scripts/build_gas_services.py) · [Interfaces](../geometry/scripts/gas_interface.py) · [Comparison](../geometry/scripts/check_gas_services.py) · [Installed branches](../geometry/docs/gallery-pumps.md) · [Earlier channel](../geometry/docs/catwalk-gas.md) · [Earlier coolant return](../geometry/scripts/build_coolant_gas_return.py) · [Absorber services](../geometry/docs/absorber-gas.md) |
 | Build stages | `gas-services`, `coolant-gas`, `catwalk` |
 | Review after a change | [Absorber system](#absorber), [Fuel maintenance](#fuel-maintenance), [Coolant circuit](#coolant), [Coolant preparation and storage](#coolant-storage), [Coolant pumps](#coolant-pump), [Reactor building](#reactor-building), [Site and service buildings](#site) |
-| Open findings | [INC-007](inconsistencies.md#inc-007) · [INC-011](inconsistencies.md#inc-011) |
+| Open findings | [INC-011](inconsistencies.md#inc-011) |
 
 <a id="fuel-conversion"></a>
 
@@ -212,13 +212,12 @@ Refining and return interfaces. Site buildings supply the shared room. The site 
 | Geometry | [Buildings](../geometry/src/textual_graphics/site_process_buildings.py) · [Distribution](../geometry/src/textual_graphics/site_salt_distribution.py) |
 | Build stages | Shared site geometry only |
 | Review after a change | [Fuel conversion](#fuel-conversion), [Fuel maintenance](#fuel-maintenance), [Gas services](#gas-services), [Site and service buildings](#site) |
-| Open findings | [INC-007](inconsistencies.md#inc-007) |
 
 <a id="reactor-building"></a>
 
 ### Reactor building
 
-The reactor-building target builds the empty shell, floor, stair, catwalk, laydown area and wall openings in one stage. The reactor-site target combines these 529 objects with site-buildings, vessel-well, vessel-cooling, sector-caps, reactor-core, insulated-covers, absorber-system, fuel-maintenance and 19 shared parts generated directly from Python. The site builds in ten stages without the historical fin study. Scene 05 of the empty building shows the earlier crane for review only.
+The reactor-building target builds the shell, circular crane, floor, stair, catwalk, laydown area and wall openings in one stage. The reactor-site target combines these 546 objects with site-buildings, vessel-well, vessel-cooling, sector-caps, reactor-core, insulated-covers, absorber-system, fuel-maintenance and 19 shared parts generated directly from Python. The site builds in ten stages without the historical fin study. Scene 05 in the building and scene 20 in the plant show the installed crane.
 
 | Record | Where to look |
 | --- | --- |
@@ -254,13 +253,13 @@ The site-buildings target builds the shared gas treatment and fuel recycling roo
 | Geometry | [Building guide](../geometry/docs/site-buildings.md) · [Builder](../geometry/scripts/build_site_buildings.py) · [Collections](../geometry/scripts/site_buildings_interface.py) · [Comparison](../geometry/scripts/check_site_buildings.py) · [Layout](../geometry/models/wistr_site.py) · [Earlier services](../geometry/docs/compact-services-draft.md) · [Control annex](../geometry/docs/control-annex.md) |
 | Build stages | `site-buildings`, `services`, `compact-services`, `site` |
 | Review after a change | [Reactor building](#reactor-building), [Vessel cooling](#vessel-cooling), [Steam generator gallery](#steam-generator-gallery), [Steam power plant](#power-plant), [Gas services](#gas-services), [Coolant preparation and storage](#coolant-storage), [Fuel conversion](#fuel-conversion), [Fuel refining and recycling](#fuel-recycling) |
-| Open findings | [INC-007](inconsistencies.md#inc-007) · [INC-008](inconsistencies.md#inc-008) · [INC-009](inconsistencies.md#inc-009) · [INC-011](inconsistencies.md#inc-011) · [INC-012](inconsistencies.md#inc-012) |
+| Open findings | [INC-008](inconsistencies.md#inc-008) · [INC-009](inconsistencies.md#inc-009) · [INC-011](inconsistencies.md#inc-011) · [INC-012](inconsistencies.md#inc-012) |
 
 <a id="plant"></a>
 
 ### Integrated plant
 
-Cross-system fit, shared insulation and final D-096 assembly. Inspect scene 11 for the complete installation. The site includes 3,370 objects, including 174 internal absorber meshes from the maintenance study. The Compact and Full models each contain 37 scenes, 9,412 objects and 60 installed modules. The clean rebuild matched both current D-096 geometry records, including the internal absorber meshes. The pump, insulation, gallery and frame reports were unchanged.
+Cross-system fit, shared insulation and final D-096 assembly. Inspect scene 11 for the complete installation and scene 20 for the open reactor building. All 3,387 site objects match in Compact and Full, including 174 internal absorber meshes and 17 crane objects. The plant contains 37 scenes and 60 installed generator modules.
 
 | Record | Where to look |
 | --- | --- |

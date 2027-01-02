@@ -7,7 +7,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 
 
-def bundle(takeoff,inventory):
+def bundle(takeoff,inventory, *, installed_upper=None):
     gen=takeoff['GEN']
     # Isolated solver instance so the five-band historical model remains intact.
     path = HERE.parent/'counterflow/straight-support-stability/study.py'
@@ -36,6 +36,8 @@ def bundle(takeoff,inventory):
     upper = takeoff['mass']('06 |')+upper_mass('01 |')+upper_mass('11 |')
     volume = np.pi*(gen.salt.upper_m/2)**2*gen.bundle.module_m+inventory['Crossovers']/gen.bundle.modules
     wet = upper+volume*1611.165
+    if installed_upper is not None:
+        wet = installed_upper
     model.head = wet*model.g/gen.bundle.legs_per_module
     bands = sum(takeoff['weight'](o) for o in support
                 if any(k in o[0] for k in ('common band','outside bearing','across both banks')))
@@ -53,6 +55,9 @@ def bundle(takeoff,inventory):
         return {k:float(v[k]) for k in ('mass_kg','fx','fy','peak_x_z','peak_y_z')}
     results = dict(dry_upper_kg=upper,wet_upper_kg=wet,air_and_bands_kg=hardware,
                    bands_mm=model.levels.tolist(),module_metal_kg=takeoff['parts']['module'])
+    if installed_upper is not None:
+        # The caller supplies its own installed metal takeoff.
+        results = dict(wet_upper_kg=wet, bands_mm=model.levels.tolist())
     for name,kwargs in [('free',dict(case='open')),('engaged',{}),
                         ('engaged_upper_supported',dict(headmult=0.)),
                         ('low_contact_stiffness',dict(spring=1.)),
