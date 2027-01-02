@@ -1,0 +1,243 @@
+WISTR   /   v0.2     18 files and 150 scenes
+
+Start with the full installation, then open individual components.
+
+=================================================================
+FirstLook.blend
+Opens on 11 | Full installation
+
+  01 | Support under one generator
+  02 | Three lines of posts
+  03 | Air inlet and beams
+  04 | Center girder detail
+  05 | Open manifold inlets
+  06 | Both center crosses
+  07 | Six support frames
+  08 | Plenum cutaway
+  09 | Inside the plenum
+  10 | Installed gallery
+  11 | Full installation
+  12 | Longitudinal bracing
+  13 | Center web and post wall
+  14 | End and interior rows
+  15 | Top ties below seats
+  16 | Three circulation pumps
+  17 | P-102 seal connections
+  18 | Pump gas services
+  19 | Coolant gas receiver
+  20 | Open reactor building
+  21 | Installed pedestals
+  22 | P-102 exposed supports
+  23 | P-102 nitrogen regulator
+  24 | Three nitrogen regulators
+  25 | PDCV-604B connections
+  26 | Salt end
+  27 | Steam and water end
+  28 | Gas recess
+  29 | Installed covers
+  30 | Six generators • open gallery
+  31 | Two new ports per welded manifold
+  32 | Under the installed modules
+  33 | Lower salt covers and drops
+  34 | Upper salt covers and side gas line
+  35 | Collector to H-401
+  36 | Insulation and exhaust ducts
+  37 | Lower assembly in the plenum
+
+=================================================================
+reactor/core/FirstLook.blend
+Opens on 01 | Six fuel sectors
+
+  01 | Six fuel sectors
+  02 | Core and reflectors
+  03 | Sector 1 with reflectors
+  04 | Sector 1 tank and tubing
+  05 | Coolant passages
+  06 | Sector 1 service tubes and frame
+  07 | Installed tubing supports
+
+=================================================================
+reactor/vessel/FirstLook.blend
+Opens on 01 | Vessel and well
+
+  01 | Vessel and well
+  02 | Vessel
+  03 | Well
+  04 | Supports
+  05 | Spider
+  06 | Section
+
+=================================================================
+reactor/vessel/sector-caps/FirstLook.blend
+Opens on 01 | Six seated caps
+
+  01 | Six seated caps
+  02 | Caps and plugs from below
+  03 | Cap and plug 1
+  04 | Sector 1 plug detail
+  05 | Fuel tank sector 1 support
+  06 | Six fuel tank sector supports
+
+=================================================================
+reactor/vessel/insulated-covers/FirstLook.blend
+Opens on 01 | Seated covers
+
+  01 | Seated covers
+  02 | Sector 2 lift
+  03 | Fixed exhaust insulation
+  04 | Two-bar pickup
+  05 | Underside
+
+=================================================================
+reactor/absorber/FirstLook.blend
+Opens on 01 | Absorber system
+
+  01 | Absorber system
+  02 | Internal tanks and reservoirs
+  03 | Complete services
+  04 | One tank and two reservoirs
+
+=================================================================
+reactor/fuel-maintenance/FirstLook.blend
+Opens on 01 | Fuel maintenance
+
+  01 | Fuel maintenance
+  02 | Complete services
+  03 | One tank
+  04 | Tank cutaway
+
+=================================================================
+reactor/vessel-cooling/FirstLook.blend
+Opens on 01 | Vessel cooling
+
+  01 | Vessel cooling
+  02 | Fins
+  03 | Baffles and divider
+  04 | Bottom turn
+  05 | Rim collector and exhaust
+  06 | Vessel cooling section
+
+=================================================================
+heat-transport/coolant-circuit/FirstLook.blend
+Opens on 01 | Coolant circulation
+
+  01 | Coolant circulation
+  02 | Plan
+  03 | Loop A and P-101
+  04 | Loop B and P-102
+  05 | Loop C and P-103
+  06 | Pump frames and drives
+
+=================================================================
+heat-transport/coolant-storage/FirstLook.blend
+Opens on 01 TK-401 | open silo
+
+  01 TK-401 | open silo
+  02 TK-401 | plan
+  03 TK-401 | inventory
+  04 TK-401 | connections
+  05 TK-401 | preparation and storage
+  06 TK-401 | closed silo
+  07 TK-401 | bare vessel
+
+=================================================================
+heat-transport/coolant-pump/FirstLook.blend
+Opens on 02 | Complete drive and casing
+
+  01 | Pump section and bearings
+  02 | Complete drive and casing
+  03 | Impeller and diffuser
+  04 | Cantilever and bearing detail
+  05 | Removed rotor and open bore
+  06 | Five swept blades
+  07 | Graphite seal and gas connections
+  08 | Pedestal and gas unions
+  09 | Gas passages at the shaft
+  10 | Pedestal and thermal break
+  11 | Zirconia and disc springs
+  12 | Support layout from above
+  13 | Insulated pedestal section
+  14 | Spring-loaded stud section
+
+=================================================================
+heat-transport/steam-generator/FirstLook.blend
+Opens on 01 | D-096 ten-module generator
+
+  01 | D-096 ten-module generator
+  02 | Upper covers and gas jumpers
+  03 | Removable covers and stepped headers
+  04 | Welded manifolds and inspection plugs
+  05 | One five-section module
+  06 | One tube section at the upper bends
+
+=================================================================
+heat-transport/steam-generator-gallery/FirstLook.blend
+Opens on 10 | Installed gallery
+
+  01 | Support under one generator
+  02 | Three lines of posts
+  03 | Air inlet and beams
+  04 | Center girder detail
+  05 | Open manifold inlets
+  06 | Both center crosses
+  07 | Six support frames
+  08 | Plenum cutaway
+  09 | Inside the plenum
+  10 | Installed gallery
+  11 | Full installation
+  12 | Longitudinal bracing
+  13 | Center web and post wall
+  14 | End and interior rows
+  15 | Top ties below seats
+  16 | Six generators
+  17 | Gallery piping
+  18 | Air path
+
+=================================================================
+site/gas-services/FirstLook.blend
+Opens on 01 | D-096 gas services
+
+  01 | D-096 gas services
+  02 | Nitrogen tank and vaporizer
+  03 | Distribution and returns
+  04 | Room feeds
+
+=================================================================
+site/reactor-building/FirstLook.blend
+Opens on 01 | Reactor building
+
+  01 | Reactor building
+  02 | Plan
+  03 | Shell and dome
+  04 | Vessel and catwalk
+  05 | North services
+
+=================================================================
+site/reactor-building/structure/FirstLook.blend
+Opens on 01 | Building structure
+
+  01 | Building structure
+  02 | Plan
+  03 | Exterior
+  04 | Catwalk and access
+  05 | Circular crane
+
+=================================================================
+power-plant/FirstLook.blend
+Opens on 01 | Turbine plant
+
+  01 | Turbine plant
+  02 | Plan
+  03 | Shaft train and upper equipment
+  04 | Floor equipment
+  05 | Steam and feedwater circuits
+  06 | Building and gallery connections
+
+=================================================================
+site/service-buildings/FirstLook.blend
+Opens on 01 | Service buildings and stacks
+
+  01 | Service buildings and stacks
+  02 | Rooms and receiving apron
+  03 | Shared wall plan
+  04 | Receiving doors

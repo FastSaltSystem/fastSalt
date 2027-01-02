@@ -139,7 +139,7 @@ def render(data, count, earlier, records):
         "Working design **D-096** · [Geometry source](../geometry/models/plant_build.py) "
         "· [Inconsistency register](inconsistencies.md) · [Engineering decisions](../decisions/index.md) · [Maintenance instructions](#maintaining-the-register)",
         "",
-        "The [v0.1 review](../results/2026-12-30/README.md) preserves D-093. "
+        "The [v0.2 review](../results/2027-01-02/README.md) records D-096. The [v0.1 review](../results/2026-12-30/README.md) preserves D-093. "
         "Check the revision of each linked study before using it for the current installation.",
         "",
         " · ".join([related(k) for k in data][:6]), "",

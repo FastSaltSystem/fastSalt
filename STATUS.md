@@ -6,6 +6,10 @@
 
 [D-105](decisions/index.md#d-105--fuel-storage-elevation-and-sector-removal) retains the current fuel maintenance tanks and specifies temporary fuel-line plugs during sector tank removal. [Shutdown margin and sector isolation](systems/inconsistencies.md#inc-024) remain to be verified.
 
+## Outside review v0.2 - 2 January 2027
+
+The [v0.2 baseline](results/2027-01-02/README.md) records D-096 through D-116 at [f33748a](https://github.com/FastSaltSystem/fastSalt/tree/f33748aec6243348502a38a0b1cbc04aa165d8b7). The [release](https://github.com/FastSaltSystem/fastSalt/releases/tag/v0.2) provides the offline review and the Compact models separately. The [review log](collaboration/review-log-v0.2.md) tracks responses to the 14 verification items and the open control room decision.
+
 ## Subsystem register and D-096 rebuild
 
 All 16 subsystem records now have working folders. [Buildings and services](site/README.md) owns the remaining site builders. [Fuel conversion and recycling](fuel-cycle/README.md) share the service buildings view. The [migration checks](site/verification/README.md) cover the four site models, both D-096 builds and all FirstLook scenes.
