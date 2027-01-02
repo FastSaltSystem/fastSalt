@@ -5,6 +5,7 @@ import bpy
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT.parent / "power-plant/geometry"))
 sys.path[:0]=[str(ROOT/p) for p in ('src','models','scripts')]
 import wistr_control_annex as cfg
 import turbine_layout
@@ -151,7 +152,7 @@ def main():
     for o in bpy.data.objects:o.hide_viewport=False
     bpy.context.view_layer.update();sig=fingerprint();pid=sorted((o.name,o.get('pid_tag')) for o in bpy.data.objects if o.get('pid_tag'))
     root=build(b);bpy.context.view_layer.update();report=check(root,sig,pid)
-    report['source_hashes']={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (source,Path(__file__),ROOT/'models/wistr_control_annex.py',ROOT/'models/turbine_layout.py')}
+    report['source_hashes']={str(p.relative_to(ROOT.parent)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (source,Path(__file__),ROOT/'models/wistr_control_annex.py',ROOT.parent/'power-plant/geometry/turbine_layout.py')}
     (out/'control-annex-checks.json').write_text(json.dumps(report,indent=2)+'\n');print('CONTROL_ANNEX_CHECKS_OK',report,flush=True)
     cams={'exterior':camera(b,'ControlAnnex.Exterior',(-3,-68,27),(-27,-24,-5),57),
           'cutaway':camera(b,'ControlAnnex.Inside',(-3,-63,37),(-26,-28,-6),40),

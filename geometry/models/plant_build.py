@@ -39,7 +39,7 @@ group = "Buildings and turbine plant"
 step("installation", "build_wistr", "installation-under-cover-bundles/wistr-installation-full.blend",
      "reactor", "--build-only --output outputs/installation-under-cover-bundles --detail full",
      "wistr-model-report.json")
-step("turbine", "build_site", "site-45-bends/fast-salt-site-full.blend",
+step("turbine", "power-plant/geometry/build_site", "site-45-bends/fast-salt-site-full.blend",
      "installation", "--build-only --with-piping --output outputs/site-45-bends --detail full",
      "site-report.json turbine-piping.json")
 step("tank-bay", "heat-transport/coolant-storage/geometry/build_tank_bay_draft", "site-tank-bay-draft/fast-salt-tank-bay.blend",
@@ -153,7 +153,7 @@ step("coolant-storage", "heat-transport/coolant-storage/geometry/build_coolant_s
      args="--build-only", reports="layout.json")
 
 group = "Independent turbine plant"
-step("turbine-d096", "build_turbine_plant", "turbine-d096/WISTR-turbine-D096-full.blend",
+step("turbine-d096", "power-plant/geometry/build_turbine_plant", "turbine-d096/WISTR-turbine-D096-full.blend",
      args="--build-only", reports="checks.json")
 
 group = "Coolant circulation"

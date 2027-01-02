@@ -1,5 +1,7 @@
 # Project guidance
 
+The [Power Plant](power-plant/README.md) owns the steam cycle, steam and feedwater piping studies, turbine hall and its two connections to the gallery. Keep the common turbine interface in `power-plant/geometry/turbine_interface.py` and the gallery branches in Heat Transport.
+
 The [Reactor subsystems](reactor/README.md) own their studies, P&IDs and geometry. Keep sector caps and insulated covers under the vessel. Shared insulation inputs stay in `design/engineering/insulation.toml`.
 
 The five [Heat transport subsystems](heat-transport/README.md) own their studies and geometry. Keep shared circuit, storage and generator parameters in their respective subsystem folders. The coolant P&ID stays in `design/pids/coolant-system/`. Shared geometry tools and build guides live under `geometry/`. Read `geometry/AGENTS.md` before changing models.

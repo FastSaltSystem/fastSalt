@@ -24,4 +24,4 @@ The [packaging checks](../../results/2026-10-19/auxiliary-brayton-rev-a/packagin
 
 ## Continuing the work
 
-The [working overview](../../calculations/power-cycle/brayton-overview.md) remains the entry point for ongoing edits. Preserve Revision A unchanged; issue a new revision when results, assumptions or review status change. No physical model or university study is changed by this documentation snapshot.
+The [working overview](../../power-plant/calculations/power-cycle/brayton-overview.md) remains the entry point for ongoing edits. Preserve Revision A unchanged; issue a new revision when results, assumptions or review status change. No physical model or university study is changed by this documentation snapshot.

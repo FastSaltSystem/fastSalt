@@ -1,5 +1,8 @@
 """Header branches and interfaces for the six generators."""
 from math import sin,cos,sqrt
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "power-plant/geometry"))
 from turbine_interface import STEAM_HEADER, WATER_HEADER
 from plant_geometry import smooth, sweep
 from coolant_headers import collectors, ease, line

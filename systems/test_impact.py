@@ -211,8 +211,22 @@ class ImpactTests(unittest.TestCase):
         self.assertIn("tube-layout", p["roots"])
         self.assertTrue({"inventory", "pressure"} <= set(p["tasks"]))
 
+    def test_power_plant_ownership(self):
+        row = self.data["power-plant"]
+        prefix = "hub:" + row["folder"] + "/"
+        for stage in row["stages"]:
+            self.assertTrue(self.builders[stage].startswith(prefix + "geometry/"), stage)
+        for name in ("geometry/turbine-layout.json", "geometry/turbine_piping.py",
+                     "calculations/power-cycle/motor-equipment-sizing.json"):
+            plan = self.plan(prefix + name)
+            self.assertEqual(plan["roots"], ["turbine-d096"])
+            self.assertIn("plant", plan["build"])
+            self.assertIn("turbine", plan["tasks"])
+        for name in ("geometry/turbine_layout.py", "calculations/power-cycle/reheat_model.py"):
+            self.assertIn("turbine", self.plan(prefix + name)["tasks"])
+
     def test_turbine_interface_reaches_both_buildings(self):
-        p = self.plan("models:scripts/turbine_interface.py")
+        p = self.plan("hub:power-plant/geometry/turbine_interface.py")
         self.assertEqual(set(p["roots"]), {"gallery-d096", "turbine-d096"})
 
     def test_inventory_result_flows_to_storage_and_pump(self):

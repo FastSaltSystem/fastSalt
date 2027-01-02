@@ -139,16 +139,16 @@ supply passage. The apron is level with the sub-floor; the existing coolant
 tank clears this lane. Dimensions remain provisional visual choices. See
 [D-013](../decisions/index.md#d-013--shared-absorber-supports-and-equipment-access-beside-sector-storage).
 
-11 October piping estimate: the [Hurmet secondary-piping worksheet](../calculations/steam-generator/Steam%20and%20feedwater%20pipe%20sizing%20-%20Hurmet.md)
+11 October piping estimate: the [Hurmet secondary-piping worksheet](../power-plant/calculations/steam-water-piping/Steam%20and%20feedwater%20pipe%20sizing%20-%20Hurmet.md)
 provides conditional bore / nominal wall / bare OD envelopes (mm): steam branch
 425 / 115 / 655; steam header 725 / 195 / 1115; feedwater branch 375 / 75 / 525;
 feedwater header 650 / 120 / 890. Inputs include 30 MPa gauge design pressure,
 unselected-material stress assumptions of 80 MPa steam and 120 MPa water,
 and provisional flow/loss criteria. These are calculation cases, not adopted
 piping specifications. Existing Blender diameters are unchanged. See the
-[verification record](../calculations/steam-generator/steam-water-pipe-check.md).
+[verification record](../power-plant/calculations/steam-water-piping/steam-water-pipe-check.md).
 
-11 October insulation estimate: the [Hurmet thermal worksheet](../calculations/steam-generator/Steam%20and%20feedwater%20insulation%20-%20Hurmet.md)
+11 October insulation estimate: the [Hurmet thermal worksheet](../power-plant/calculations/steam-water-piping/Steam%20and%20feedwater%20insulation%20-%20Hurmet.md)
 provides conditional radial layout allowances of 350 mm steam and 175 mm feedwater,
 using dry calcium silicate, 40°C room/radiant surroundings, convection 4 W/(m² K),
 jacket emissivity 0.20 and a 60°C surface target at provisional 600°C / 325°C check
@@ -156,7 +156,7 @@ temperatures. Insulated branch/header diameters are 1.355 / 1.815 m steam and
 0.875 / 1.240 m feedwater, before jacket/installation clearance. These are
 preliminary thermal estimates, not adopted specifications; hotter surroundings
 or weaker surface cooling can exceed the target. No graphics change. See the
-[checks and sensitivity cases](../calculations/steam-generator/steam-water-insulation-check.md).
+[checks and sensitivity cases](../power-plant/calculations/steam-water-piping/steam-water-insulation-check.md).
 
 11 October coolant-insulation estimate: the [Hurmet worksheet](../heat-transport/coolant-circuit/calculations/Molten-salt%20coolant%20insulation%20-%20Hurmet.md)
 provides conditional radial allowances of 400 mm hot coolant (875 K) and 350 mm
@@ -197,7 +197,7 @@ temperatures or weather percentiles. No cooling tower, water source or site has
 been selected. The initial 5 kPa condenser condition remains the 20°C reference;
 it is not imposed at all inlet temperatures. Permissible hot-day pressure/output
 and minimum operating pressure remain to determine. See the
-[cooling-case results](../calculations/power-cycle/README.md#accepted-cooling-water-cases--11-october-2026).
+[cooling-case results](../power-plant/calculations/power-cycle/README.md#accepted-cooling-water-cases--11-october-2026).
 
 
 ## Selected preliminary power cycle — 11 October 2026
@@ -209,13 +209,13 @@ condenser pressure is a provisional modeling/control requirement at these reheat
 conditions, not a qualified turbine limit. The selected cycle meets the 10% LP
 moisture screen for the accepted cooling-water cases; it does not establish
 blade-erosion acceptability or a net plant output. See the
-[selected cycle basis](../calculations/power-cycle/README.md#selected-working-cycle--11-october-2026).
+[selected cycle basis](../power-plant/calculations/power-cycle/README.md#selected-working-cycle--11-october-2026).
 
 
 ## Preliminary power-plant equipment allowances — 11 October 2026
 
 [D-027](../decisions/index.md#d-027--develop-preliminary-power-plant-equipment-sizes)
-adds [equipment-sizing requirements and candidates](../calculations/power-cycle/equipment-sizing-notes.md):
+adds [equipment-sizing requirements and candidates](../power-plant/calculations/power-cycle/equipment-sizing-notes.md):
 ~38,500 m² condenser surface in three modules, ~8,200 m² conditional reheater
 surface in four modules, six candidate LP exhaust flows, seven heater thermal
 areas, generator capacities, pump allowances and ten-minute deaerator storage.
@@ -228,8 +228,8 @@ they do not supersede the D-026 numerical performance case yet.
 ## Motor-BFP equipment and turbine-hall revision — D-029
 
 The owner authorized resizing for motor-driven BFPs. Use the
-[current worksheet](../calculations/power-cycle/Motor-BFP%20equipment%20sizing%20-%20Hurmet.md)
-and [equipment JSON](../calculations/power-cycle/motor-equipment-sizing.json).
+[current worksheet](../power-plant/calculations/power-cycle/Motor-BFP%20equipment%20sizing%20-%20Hurmet.md)
+and [equipment JSON](../power-plant/calculations/power-cycle/motor-equipment-sizing.json).
 This supersedes the D-027 equipment allowances for working layout purposes,
 while retaining that calculation as a historical reference. The BFP comparison
 remains the property/heat-balance source; the revised main/IP heater ports and

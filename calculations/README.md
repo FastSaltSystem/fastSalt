@@ -99,20 +99,24 @@ uses the generator worksheet's three-leg case plus the owner's 50% allowance.
 It reserves three 2 MW motors and provisional centrifugal-pump envelopes.
 [Verification and assumptions](../heat-transport/coolant-pump/calculations/pump-estimate-check.md).
 
+## Power Plant
+
+The [Power Plant calculation guide](../power-plant/calculations/README.md) links the working cycle, machinery, piping and auxiliary cooling studies. It distinguishes the three-branch pipe calculation from the installed gallery.
+
 ## Steam and feedwater piping
 
-[Steam and feedwater pipe sizing — Hurmet](steam-generator/Steam%20and%20feedwater%20pipe%20sizing%20-%20Hurmet.md)
+[Steam and feedwater pipe sizing — Hurmet](../power-plant/calculations/steam-water-piping/Steam%20and%20feedwater%20pipe%20sizing%20-%20Hurmet.md)
 sizes branches and common headers by velocity and pressure loss, then calculates
 pressure-only nominal walls with allowances and tolerance. Material stresses,
 design pressure and routing budgets are provisional; no standard schedules are
-selected. [Results, checks and reproduction](steam-generator/steam-water-pipe-check.md).
+selected. [Results, checks and reproduction](../power-plant/calculations/steam-water-piping/steam-water-pipe-check.md).
 
 ## Steam and feedwater insulation
 
-[Steam and feedwater insulation — Hurmet](steam-generator/Steam%20and%20feedwater%20insulation%20-%20Hurmet.md)
+[Steam and feedwater insulation — Hurmet](../power-plant/calculations/steam-water-piping/Steam%20and%20feedwater%20insulation%20-%20Hurmet.md)
 estimates straight-pipe thermal loss and radial thickness. Conditional layout
 allowances are 350 mm steam and 175 mm feedwater, with explicit environmental
-assumptions and sensitivity cases. [Verification and reproduction](steam-generator/steam-water-insulation-check.md).
+assumptions and sensitivity cases. [Verification and reproduction](../power-plant/calculations/steam-water-piping/steam-water-insulation-check.md).
 
 ## Molten-salt coolant insulation
 
@@ -156,42 +160,42 @@ well or decay-heat cooling. [Verification](../reactor/vessel/insulated-covers/ca
 
 ## Rankine-cycle power plant
 
-[Rankine cycle - Hurmet](power-cycle/Rankine%20cycle%20-%20Hurmet.md) presents the
+[Rankine cycle - Hurmet](../power-plant/calculations/power-cycle/Rankine%20cycle%20-%20Hurmet.md) presents the
 first regenerative main-steam-reheat case from the owner's system diagram,
 with a 5 kPa condenser. Steam properties and coupled extraction fractions are
 explicitly imported from a versioned Python/CoolProp calculation. Hurmet handles
 flow/power scaling and the conditional condenser estimate. See the
-[design basis, state table and checks](power-cycle/README.md).
+[design basis, state table and checks](../power-plant/calculations/power-cycle/README.md).
 
 
-[Cooling-water cases - Hurmet](power-cycle/Cooling-water%20cases%20-%20Hurmet.md)
+[Cooling-water cases - Hurmet](../power-plant/calculations/power-cycle/Cooling-water%20cases%20-%20Hurmet.md)
 checks the accepted 20/30/35°C inlet-water assumptions against one unchanged
 condenser envelope. Coupled pressures and cycle results are explicitly imported;
 Hurmet verifies thermal area and water temperature rise.
 
 
-[Selected reheat and wetness - Hurmet](power-cycle/Selected%20reheat%20and%20wetness%20-%20Hurmet.md)
+[Selected reheat and wetness - Hurmet](../power-plant/calculations/power-cycle/Selected%20reheat%20and%20wetness%20-%20Hurmet.md)
 is the current preliminary power-cycle basis (D-026). It replaces the initial
 4 MPa / 470°C trial for equipment studies, retaining its source/results for
 comparison. A single main-steam reheater at revised pressures meets the provisional
 moisture and thermal-approach screens with a 5 kPa condenser floor.
 
 
-[Power plant equipment sizing - Hurmet](power-cycle/Power%20plant%20equipment%20sizing%20-%20Hurmet.md)
+[Power plant equipment sizing - Hurmet](../power-plant/calculations/power-cycle/Power%20plant%20equipment%20sizing%20-%20Hurmet.md)
 adds preliminary exchanger areas, turbine exhaust passages, generators, pump duties,
-deaerator storage and main/extraction pipe bores. [Sizing notes](power-cycle/equipment-sizing-notes.md)
+deaerator storage and main/extraction pipe bores. [Sizing notes](../power-plant/calculations/power-cycle/equipment-sizing-notes.md)
 distinguish calculated requirements from layout allowances. The higher proposed
 pump pressures need cycle reclosure before updating performance; no graphics change.
 
 
-[BFP drive comparison — Hurmet](power-cycle/BFP%20drive%20comparison%20-%20Hurmet.md)
+[BFP drive comparison — Hurmet](../power-plant/calculations/power-cycle/BFP%20drive%20comparison%20-%20Hurmet.md)
 compares matched steam/electric pump drives with rebalanced heater extractions and
 proposed pump pressure budgets. Electric drive has a conditional 4 MW penalty,
 with increased reheater capacity; a candidate for review, not a replacement of
 the selected equipment or diagram. Python and Hurmet checks are recorded with it.
 
 
-[Motor-BFP equipment sizing — Hurmet](power-cycle/Motor-BFP%20equipment%20sizing%20-%20Hurmet.md)
+[Motor-BFP equipment sizing — Hurmet](../power-plant/calculations/power-cycle/Motor-BFP%20equipment%20sizing%20-%20Hurmet.md)
 is the current preliminary equipment revision (D-029): revised reheater, generators,
 electric pump supplies and pipe bores, with the first dimensional building draft.
 Earlier steam-drive schedules remain historical references. Fifty Hurmet numerical
@@ -201,19 +205,19 @@ comparisons, two sensitivities and four-case pipe-velocity checks passed.
 [Curved maintenance tank capacity — Hurmet](../reactor/fuel-maintenance/calculations/Curved%20maintenance%20tank%20capacity%20-%20Hurmet.md) gives 3.859 m³ per tank after deducting the air tubes and divider plates against 3.087 m³ assigned. The [compartment comparison](geometry-reconciliation.md#fuel-maintenance) replaces the [October rectangular tank estimate](../reactor/fuel-maintenance/calculations/Maintenance%20fuel%20tank%20capacity%20-%20Hurmet.md) for the vessel-mounted layout.
 
 
-[Steam Brayton cooler — Hurmet](power-cycle/Steam%20Brayton%20cooler%20-%20Hurmet.md) screens a non-condensing auxiliary heat-removal loop at the existing generator temperature endpoints. Real-steam states are explicitly imported from Python; Hurmet checks duty scaling, shaft-power margin and an illustrative air-fan load. It does not revise the main power cycle or establish a qualified cooling system.
+[Steam Brayton cooler — Hurmet](../power-plant/calculations/power-cycle/Steam%20Brayton%20cooler%20-%20Hurmet.md) screens a non-condensing auxiliary heat-removal loop at the existing generator temperature endpoints. Real-steam states are explicitly imported from Python; Hurmet checks duty scaling, shaft-power margin and an illustrative air-fan load. It does not revise the main power cycle or establish a qualified cooling system.
 
-[Brayton-driven salt pump — Hurmet](power-cycle/Brayton-driven%20salt%20pump%20-%20Hurmet.md) couples the auxiliary cycle surplus to the existing generator salt-flow resistance plus 50%, including electric-drive losses, pump heat return and a shared three-leg case. Flow roots are imported from Python; Hurmet recalculates 32 hydraulic and thermal checks. This remains an exploratory estimate.
+[Brayton-driven salt pump — Hurmet](../power-plant/calculations/power-cycle/Brayton-driven%20salt%20pump%20-%20Hurmet.md) couples the auxiliary cycle surplus to the existing generator salt-flow resistance plus 50%, including electric-drive losses, pump heat return and a shared three-leg case. Flow roots are imported from Python; Hurmet recalculates 32 hydraulic and thermal checks. This remains an exploratory estimate.
 
-[Brayton fan and salt-pump balance — Hurmet](power-cycle/Brayton%20fan%20and%20salt%20pump%20balance%20-%20Hurmet.md) estimates simultaneous fan and salt-pump power at 30 and 50 MW per leg, with air-side sensitivities and a conditional power-balance boundary. Cooler and machinery sizes scale between cases; heat-transfer capacity remains unverified. Seventeen numerical checks and duty/air-side sensitivity checks pass.
+[Brayton fan and salt-pump balance — Hurmet](../power-plant/calculations/power-cycle/Brayton%20fan%20and%20salt%20pump%20balance%20-%20Hurmet.md) estimates simultaneous fan and salt-pump power at 30 and 50 MW per leg, with air-side sensitivities and a conditional power-balance boundary. Cooler and machinery sizes scale between cases; heat-transfer capacity remains unverified. Seventeen numerical checks and duty/air-side sensitivity checks pass.
 
-[Nitrogen versus steam Brayton — Hurmet](power-cycle/Nitrogen%20versus%20steam%20Brayton%20-%20Hurmet.md) compares real-fluid power, volume, air-cooler conductance, charge pressure and fan/pump margin. Thermodynamic states are imported from Python; eleven Hurmet checks pass. A subambient 8:1 nitrogen case is explicitly rejected. This remains a fluid-choice study.
+[Nitrogen versus steam Brayton — Hurmet](../power-plant/calculations/power-cycle/Nitrogen%20versus%20steam%20Brayton%20-%20Hurmet.md) compares real-fluid power, volume, air-cooler conductance, charge pressure and fan/pump margin. Thermodynamic states are imported from Python; eleven Hurmet checks pass. A subambient 8:1 nitrogen case is explicitly rejected. This remains a fluid-choice study.
 
-[Open-air Brayton cooler — Hurmet](power-cycle/Open-air%20Brayton%20cooler%20-%20Hurmet.md) evaluates externally heated once-through air with intake/exhaust losses and no secondary cooler or fan. It includes a matched-temperature case, volume/energy comparison and salt-pump margin. Ten Hurmet checks pass; exchanger and discharge suitability remain unresolved.
+[Open-air Brayton cooler — Hurmet](../power-plant/calculations/power-cycle/Open-air%20Brayton%20cooler%20-%20Hurmet.md) evaluates externally heated once-through air with intake/exhaust losses and no secondary cooler or fan. It includes a matched-temperature case, volume/energy comparison and salt-pump margin. Ten Hurmet checks pass; exchanger and discharge suitability remain unresolved.
 
-[Brayton cooler size comparison — Hurmet](power-cycle/Brayton%20cooler%20size%20comparison%20-%20Hurmet.md) distinguishes calculated flow-area requirements from tentative equipment boxes and space reservations for 30 MW trains. Existing salt heaters and unselected separate facilities are excluded. Twelve numerical checks pass; layout dimensions remain unverified.
+[Brayton cooler size comparison — Hurmet](../power-plant/calculations/power-cycle/Brayton%20cooler%20size%20comparison%20-%20Hurmet.md) distinguishes calculated flow-area requirements from tentative equipment boxes and space reservations for 30 MW trains. Existing salt heaters and unselected separate facilities are excluded. Twelve numerical checks pass; layout dimensions remain unverified.
 
-[Simple CO₂ Brayton cooler — Hurmet](power-cycle/Simple%20CO2%20Brayton%20cooler%20-%20Hurmet.md) screens a compact, unrecuperated high-pressure working loop and its separate dry cooler. It includes same-pressure nitrogen and compressor-temperature comparisons. Twelve Hurmet checks pass. Student emergency-air-passage calculations are excluded.
+[Simple CO₂ Brayton cooler — Hurmet](../power-plant/calculations/power-cycle/Simple%20CO2%20Brayton%20cooler%20-%20Hurmet.md) screens a compact, unrecuperated high-pressure working loop and its separate dry cooler. It includes same-pressure nitrogen and compressor-temperature comparisons. Twelve Hurmet checks pass. Student emergency-air-passage calculations are excluded.
 
 [Coolant inventory and storage capacity — Hurmet](../heat-transport/coolant-storage/calculations/Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md) records the earlier D-092 tee case of 1,044.8 m³. For the installed covers use the [D-096 inventory and hydraulics](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md). The 12 m × 16 m TK-401 provides 1,337.47 m³ working capacity. [Volume breakdown and checks](../heat-transport/coolant-storage/calculations/coolant-inventory-check.md).
 

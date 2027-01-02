@@ -2,7 +2,7 @@
 
 Open `FirstLook.blend` beside each subsystem README after a [local build](docs/plant-rebuild.md#first-look). The [register](../systems/README.md) links to the guides.
 
-The [Reactor](../reactor/README.md) and [Heat transport subsystems](../heat-transport/README.md) own their model builders and checks. Run shared build commands from this directory. The site collection helper, plant assembly and generated models stay here.
+[Reactor](../reactor/README.md), [Heat transport](../heat-transport/README.md) and [Power Plant](../power-plant/README.md) own their model builders and checks. Run shared build commands from this directory. The site collection helper, plant assembly and generated models stay here.
 
 [Six installed steam generators with D-096 manifolds](../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md) · [D-093 insulation and lifting views](../reactor/vessel/insulated-covers/geometry/docs/insulation-fit.md)
 
@@ -77,7 +77,7 @@ Build the [three coolant loops and pump row](../heat-transport/coolant-circuit/g
 
 Build [Gas Services](docs/gas-services.md) with `python3 scripts/rebuild_plant.py gas-services --run`. Scene 03 labels the shared nitrogen supply, separate return lines and six pump connections. Scene 04 shows all three installed room feeds from H-601.
 
-Build the [standalone turbine plant](docs/turbine-equipment.md#standalone-d-096-turbine-plant) with `python3 scripts/rebuild_plant.py turbine-d096 --run`. This one-stage build uses the shared equipment sizing data and needs no existing Blender files.
+Build the [standalone turbine plant](../power-plant/geometry/docs/turbine-equipment.md#standalone-d-096-turbine-plant) with `python3 scripts/rebuild_plant.py turbine-d096 --run`. This one-stage build uses the shared equipment sizing data and needs no existing Blender files.
 
 [Compact](docs/blender-detail.md) is the standard Blender viewing model. The gallery, installation and site builders simplify supported pipe meshes at export. Use `-- --detail full` to save full geometry with a separate filename.
 
@@ -88,7 +88,7 @@ The current plant starts from source. Historical workflows may require earlier o
 | WISTR reactor, sectors, handling and services | [Reactor study](../reactor/core/geometry/docs/reactor-study.md) | [Parameters](models/wistr_reactor.py) / [builder](../reactor/core/geometry/build_reactor.py) |
 | Current five-level insulation cassette | [T-grid insulation](../reactor/vessel/insulated-covers/geometry/docs/tgrid-insulation-cover.md) | [Parameters](models/wistr_tgrid_cover.py) / [builder](../reactor/vessel/insulated-covers/geometry/build_tgrid_cover.py) |
 | Reactor-building installation | [Installation](docs/installation.md) | [Parameters](models/wistr_installation.py) / [builder](scripts/build_wistr.py) |
-| Site and turbine equipment | [Site study](docs/site-study.md), [turbine detail](docs/turbine-equipment.md) | [Site definition](models/wistr_site.py) / [builder](scripts/build_site.py) |
+| Site and turbine equipment | [Site study](docs/site-study.md), [turbine detail](../power-plant/geometry/docs/turbine-equipment.md) | [Site definition](models/wistr_site.py) / [builder](../power-plant/geometry/build_site.py) |
 | Coolant P&ID tags and nitrogen routing | [Coolant coverage](docs/coolant-pid-3d.md) | [Parameters](models/wistr_coolant_pid_draft.py) / [builder](../heat-transport/coolant-circuit/geometry/build_coolant_pid_draft.py) |
 | Attached control annex | [Annex guide](docs/control-annex.md) | [Parameters](models/wistr_control_annex.py) / [builder](scripts/build_control_annex.py) |
 | Python assemblies and TOML exchange | [Assembly models](docs/assembly-models.md) | [Coolant authoring](models/coolant_assembly.py) / [resolver](scripts/resolve_coolant.py) |

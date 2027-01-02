@@ -2,6 +2,7 @@
 from pathlib import Path
 import sys,bpy,json
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT.parent / "power-plant/geometry"))
 sys.path[:0]=[str(ROOT/'src'),str(ROOT/'models'),str(ROOT/'scripts')]
 from build_site import select
 from textual_graphics.static_scene import SceneBuilder

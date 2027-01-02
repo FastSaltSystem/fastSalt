@@ -135,7 +135,7 @@ The [current impact report][impact] lists review steps. Passing the register che
 [frame]: ../../steam-generator-gallery/geometry/sg_gallery_frame.py
 [coolheaders]: ../../coolant-circuit/geometry/coolant_headers.py
 [air]: ../../steam-generator-gallery/geometry/sg_gallery_air.py
-[turbine]: ../../../geometry/scripts/turbine_interface.py
+[turbine]: ../../../power-plant/geometry/turbine_interface.py
 [tracking]: ../../../systems/tracking.md
 [impact]: ../../../systems/steam-generator-impact.md
 [prop]: ../calculations/counterflow/counterflow-natural/circulation.py

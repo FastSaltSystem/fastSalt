@@ -66,18 +66,18 @@ The helpers also need Python 3 from `PATH` (or the `PYTHON` environment variable
 | [Itemized coolant pump estimate - Hurmet.md](../heat-transport/coolant-pump/calculations/Itemized%20coolant%20pump%20estimate%20-%20Hurmet.md) | 62 |
 | [Molten-salt coolant insulation - Hurmet.md](../heat-transport/coolant-circuit/calculations/Molten-salt%20coolant%20insulation%20-%20Hurmet.md) | 30 |
 | [Molten-salt coolant pipe wall - Hurmet.md](../heat-transport/coolant-circuit/calculations/Molten-salt%20coolant%20pipe%20wall%20-%20Hurmet.md) | 22 |
-| [Steam and feedwater insulation - Hurmet.md](steam-generator/Steam%20and%20feedwater%20insulation%20-%20Hurmet.md) | 41 |
-| [Steam and feedwater pipe sizing - Hurmet.md](steam-generator/Steam%20and%20feedwater%20pipe%20sizing%20-%20Hurmet.md) | 80 |
-| [BFP drive comparison - Hurmet.md](power-cycle/BFP%20drive%20comparison%20-%20Hurmet.md) | 12 |
-| [Brayton cooler size comparison - Hurmet.md](power-cycle/Brayton%20cooler%20size%20comparison%20-%20Hurmet.md) | 12 |
-| [Brayton fan and salt pump balance - Hurmet.md](power-cycle/Brayton%20fan%20and%20salt%20pump%20balance%20-%20Hurmet.md) | 17 |
-| [Brayton-driven salt pump - Hurmet.md](power-cycle/Brayton-driven%20salt%20pump%20-%20Hurmet.md) | 32 |
-| [Cooling-water cases - Hurmet.md](power-cycle/Cooling-water%20cases%20-%20Hurmet.md) | 25 |
-| [Motor-BFP equipment sizing - Hurmet.md](power-cycle/Motor-BFP%20equipment%20sizing%20-%20Hurmet.md) | 50 |
-| [Nitrogen versus steam Brayton - Hurmet.md](power-cycle/Nitrogen%20versus%20steam%20Brayton%20-%20Hurmet.md) | 11 |
-| [Open-air Brayton cooler - Hurmet.md](power-cycle/Open-air%20Brayton%20cooler%20-%20Hurmet.md) | 10 |
-| [Power plant equipment sizing - Hurmet.md](power-cycle/Power%20plant%20equipment%20sizing%20-%20Hurmet.md) | 73 |
-| [Rankine cycle - Hurmet.md](power-cycle/Rankine%20cycle%20-%20Hurmet.md) | 20 |
-| [Selected reheat and wetness - Hurmet.md](power-cycle/Selected%20reheat%20and%20wetness%20-%20Hurmet.md) | 14 |
-| [Simple CO2 Brayton cooler - Hurmet.md](power-cycle/Simple%20CO2%20Brayton%20cooler%20-%20Hurmet.md) | 12 |
-| [Steam Brayton cooler - Hurmet.md](power-cycle/Steam%20Brayton%20cooler%20-%20Hurmet.md) | 19 |
+| [Steam and feedwater insulation - Hurmet.md](../power-plant/calculations/steam-water-piping/Steam%20and%20feedwater%20insulation%20-%20Hurmet.md) | 41 |
+| [Steam and feedwater pipe sizing - Hurmet.md](../power-plant/calculations/steam-water-piping/Steam%20and%20feedwater%20pipe%20sizing%20-%20Hurmet.md) | 80 |
+| [BFP drive comparison - Hurmet.md](../power-plant/calculations/power-cycle/BFP%20drive%20comparison%20-%20Hurmet.md) | 12 |
+| [Brayton cooler size comparison - Hurmet.md](../power-plant/calculations/power-cycle/Brayton%20cooler%20size%20comparison%20-%20Hurmet.md) | 12 |
+| [Brayton fan and salt pump balance - Hurmet.md](../power-plant/calculations/power-cycle/Brayton%20fan%20and%20salt%20pump%20balance%20-%20Hurmet.md) | 17 |
+| [Brayton-driven salt pump - Hurmet.md](../power-plant/calculations/power-cycle/Brayton-driven%20salt%20pump%20-%20Hurmet.md) | 32 |
+| [Cooling-water cases - Hurmet.md](../power-plant/calculations/power-cycle/Cooling-water%20cases%20-%20Hurmet.md) | 25 |
+| [Motor-BFP equipment sizing - Hurmet.md](../power-plant/calculations/power-cycle/Motor-BFP%20equipment%20sizing%20-%20Hurmet.md) | 50 |
+| [Nitrogen versus steam Brayton - Hurmet.md](../power-plant/calculations/power-cycle/Nitrogen%20versus%20steam%20Brayton%20-%20Hurmet.md) | 11 |
+| [Open-air Brayton cooler - Hurmet.md](../power-plant/calculations/power-cycle/Open-air%20Brayton%20cooler%20-%20Hurmet.md) | 10 |
+| [Power plant equipment sizing - Hurmet.md](../power-plant/calculations/power-cycle/Power%20plant%20equipment%20sizing%20-%20Hurmet.md) | 73 |
+| [Rankine cycle - Hurmet.md](../power-plant/calculations/power-cycle/Rankine%20cycle%20-%20Hurmet.md) | 20 |
+| [Selected reheat and wetness - Hurmet.md](../power-plant/calculations/power-cycle/Selected%20reheat%20and%20wetness%20-%20Hurmet.md) | 14 |
+| [Simple CO2 Brayton cooler - Hurmet.md](../power-plant/calculations/power-cycle/Simple%20CO2%20Brayton%20cooler%20-%20Hurmet.md) | 12 |
+| [Steam Brayton cooler - Hurmet.md](../power-plant/calculations/power-cycle/Steam%20Brayton%20cooler%20-%20Hurmet.md) | 19 |

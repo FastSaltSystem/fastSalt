@@ -113,14 +113,14 @@ supply passage. The apron is level with the sub-floor; the existing coolant
 tank clears this lane. Dimensions remain provisional visual choices. See
 [D-013](../decisions/index.md#d-013--shared-absorber-supports-and-equipment-access-beside-sector-storage).
 
-11 October piping estimate: the [Hurmet secondary-piping worksheet](../calculations/steam-generator/Steam%20and%20feedwater%20pipe%20sizing%20-%20Hurmet.md)
+11 October piping estimate: the [Hurmet secondary-piping worksheet](../power-plant/calculations/steam-water-piping/Steam%20and%20feedwater%20pipe%20sizing%20-%20Hurmet.md)
 provides conditional bore / nominal wall / bare OD envelopes (mm): steam branch
 425 / 115 / 655; steam header 725 / 195 / 1115; feedwater branch 375 / 75 / 525;
 feedwater header 650 / 120 / 890. Inputs include 30 MPa gauge design pressure,
 unselected-material stress assumptions of 80 MPa steam and 120 MPa water,
 and provisional flow/loss criteria. These are calculation cases, not adopted
 piping specifications. Existing Blender diameters are unchanged. See the
-[verification record](../calculations/steam-generator/steam-water-pipe-check.md).
+[verification record](../power-plant/calculations/steam-water-piping/steam-water-pipe-check.md).
 
 ## 11 October insulated installation interface revision
 
@@ -247,7 +247,7 @@ site access. Both footprints and heights are provisional under D-023.
 
 ## Preliminary Rankine-cycle interface — 11 October 2026
 
-The [first cycle case](../calculations/power-cycle/README.md) retains 24 MPa,
+The [first cycle case](../power-plant/calculations/power-cycle/README.md) retains 24 MPa,
 830 K steam and 560 K feedwater at the generator interface. Current water properties
 give 711.67 kg/s total versus the older 711.56 kg/s worksheet value; no pipe
 geometry changes have been made. The main-steam-reheat branch is inside the power
@@ -272,12 +272,12 @@ These supersede the first-cycle thermal loads for subsequent equipment sizing;
 the original results remain historical comparisons. Cooling control must support
 the provisional 5 kPa pressure floor. Reheater/LP exhaust ducts, heater shells,
 condenser geometry, cooling control and maintenance envelopes remain to size
-before validating the turbine building. See [selected cycle](../calculations/power-cycle/README.md#selected-working-cycle--11-october-2026).
+before validating the turbine building. See [selected cycle](../power-plant/calculations/power-cycle/README.md#selected-working-cycle--11-october-2026).
 
 
 ## IF-007: Power-cycle equipment and building layout
 
-11 October 2026. [D-027 equipment sizing](../calculations/power-cycle/equipment-sizing-notes.md)
+11 October 2026. [D-027 equipment sizing](../power-plant/calculations/power-cycle/equipment-sizing-notes.md)
 provides conditional equipment envelopes, pipe bores and storage elevations for
 the next turbine-building arrangement. Keep bores distinct from metal/insulated
 ODs, heat-transfer area distinct from footprint, and blade-tip diameter distinct
@@ -291,7 +291,7 @@ requires more condensate-pump pressure than the former 0.72 MPa discharge.
 
 ## Turbine-hall internal routing — 11 October 2026
 
-The [first routing draft](../geometry/docs/turbine-piping.md) keeps the
+The [first routing draft](../power-plant/geometry/docs/turbine-piping.md) keeps the
 existing steam/feedwater terminal coordinates and conditional jacket dimensions.
 Internal nozzles, collector sizes, walls and insulation are geometric allowances.
 The below-floor condensate collector requires civil/NPSH review. Existing east

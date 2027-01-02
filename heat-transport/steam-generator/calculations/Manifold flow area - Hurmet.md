@@ -226,11 +226,11 @@ HURMET_ENGINE and TEMML\_ENGINE pointing to the project runtime for the
 reference check and HTML preview. The verification script is pinned to the
 six-generator case.
 
-[1]: ../../../calculations/power-cycle/Motor-BFP%20equipment%20sizing%20-%20Hurmet.md
+[1]: ../../../power-plant/calculations/power-cycle/Motor-BFP%20equipment%20sizing%20-%20Hurmet.md
 
-[2]: ../../../calculations/power-cycle/BFP%20drive%20comparison%20-%20Hurmet.md
+[2]: ../../../power-plant/calculations/power-cycle/BFP%20drive%20comparison%20-%20Hurmet.md
 
-[3]: ../../../calculations/steam-generator/Steam%20and%20feedwater%20pipe%20sizing%20-%20Hurmet.md
+[3]: ../../../power-plant/calculations/steam-water-piping/Steam%20and%20feedwater%20pipe%20sizing%20-%20Hurmet.md
 
 [4]: ../../steam-generator-gallery/calculations/gallery-reflow.md
 

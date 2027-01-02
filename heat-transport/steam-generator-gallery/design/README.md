@@ -7,7 +7,7 @@ The [standalone gallery](../geometry/build_sg_gallery_standalone.py) places six 
 | Tubes, manifold covers, module frame or bank dimensions | The [generator](../../steam-generator/README.md) owns the [parameters](../../steam-generator/parameters.toml) used to place the banks. |
 | Building, underfloor frame, insulation panels and ductwork | The gallery owns the [frame](../geometry/sg_gallery_frame.py) and [air paths](../geometry/sg_gallery_air.py). Panel thickness comes from the [insulation record](../../../design/engineering/insulation.toml). |
 | Salt branches and plant piping | [Gallery services](../geometry/sg_gallery_services.py) and [coolant routing](../../coolant-circuit/geometry/docs/coolant-circulation.md) share the [collector geometry](../../coolant-circuit/geometry/coolant_headers.py) and [circuit inputs](../../coolant-circuit/parameters.toml). |
-| Steam and feedwater | The gallery owns the cross headers. The [turbine interface](../../../geometry/scripts/turbine_interface.py) defines where the plant piping meets them. |
+| Steam and feedwater | The gallery owns the cross headers. The [turbine interface](../../../power-plant/geometry/turbine_interface.py) defines where the plant piping meets them. |
 | Installation | [Install the gallery](../geometry/install_sg_gallery.py) with the site, storage, turbine and circulation models. The [plant builder](../../../geometry/scripts/build_sg_gallery_d096.py) checks the installed equipment after the pumps and insulation are in place. |
 
 ## Design history
