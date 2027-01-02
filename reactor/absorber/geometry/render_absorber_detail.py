@@ -6,6 +6,7 @@ import bpy
 from mathutils import Vector
 ROOT=Path(__file__).resolve().parents[3] / 'geometry'
 sys.path[:0]=[str(ROOT/'scripts'),str(ROOT/'src'),str(ROOT/'models')]
+sys.path.insert(0, str(ROOT.parent / "site/reactor-building/geometry"))
 from build_wistr import select_view
 from render_pms import text_on_camera
 parser=argparse.ArgumentParser()

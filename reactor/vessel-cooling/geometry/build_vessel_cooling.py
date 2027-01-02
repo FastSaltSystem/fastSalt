@@ -25,6 +25,7 @@ from textual_graphics import reactor_geometry as geo
 from textual_graphics.reactor_air import build_air_system
 from textual_graphics.installation_utilities import cut, polar
 from plant_geometry import group, geom, mat, smooth, sweep, fitted_view
+sys.path.insert(0, str(ROOT.parent / "site/reactor-building/structure/geometry"))
 from building_interface import INLET, EXHAUST
 from site_collections import append_groups
 from cooling_interface import GROUPS, DUCTS, SLEEVE, category

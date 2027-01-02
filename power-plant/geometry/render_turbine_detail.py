@@ -8,6 +8,7 @@ sys.path[:0]=[str(ROOT/'src'),str(ROOT/'models'),str(ROOT/'scripts')]
 from textual_graphics.static_scene import SceneBuilder
 from turbine_equipment import add_equipment
 from turbine_pipe_geometry import add_piping
+sys.path.insert(0, str(ROOT.parent / "site/reactor-building/geometry"))
 from build_wistr import camera
 from render_pms import text_on_camera
 import wistr_site as site

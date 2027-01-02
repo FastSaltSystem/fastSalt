@@ -10,7 +10,7 @@ The [current layout](../geometry/turbine-layout.json) has 30 equipment boxes and
 | --- | --- |
 | Power Plant | Turbine hall and machinery, internal piping, main steam and feedwater runs to the gallery, and the [connection coordinates and checks](../geometry/turbine_interface.py) |
 | [Steam generator gallery](../../heat-transport/steam-generator-gallery/README.md) | Cross headers, generator branches and their connections to the six installed generators |
-| [Site](../../site/README.md) | Shared placement and building interfaces, including the [control annex study](../../geometry/docs/control-annex.md) |
+| [Site](../../site/README.md) | Shared placement and building interfaces, including the [control annex study](../../site/service-buildings/geometry/docs/control-annex.md) |
 
 The October piping study assumed three generator branches. The present gallery has three pairs of generators. Check the [installed routing](../../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md) before applying a study dimension to an individual branch.
 

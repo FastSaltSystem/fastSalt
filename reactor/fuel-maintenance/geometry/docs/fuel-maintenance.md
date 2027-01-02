@@ -2,7 +2,7 @@
 
 [Compact model](../../../../geometry/outputs/fuel-maintenance/WISTR-fuel-maintenance.blend) · [Full model](../../../../geometry/outputs/fuel-maintenance/WISTR-fuel-maintenance-full.blend) · [Build checks](../../../../geometry/outputs/fuel-maintenance/checks.json)
 
-Open the Compact file for review. The four scenes use the same objects. The standalone file omits the vessel and catwalk. Open [reactor site](../../../../geometry/docs/reactor-site.md) scene 04 to see the installation.
+Open the Compact file for review. The four scenes use the same objects. The standalone file omits the vessel and catwalk. Open [reactor site](../../../../site/reactor-building/geometry/docs/reactor-site.md) scene 04 to see the installation.
 
 | Scene | What to look for |
 | --- | --- |
@@ -28,7 +28,7 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P ../react
 
 The [interface](../fuel_interface.py) resolves sectors, storage compartments, pressure units and instrument tags from the P&ID. It assigns objects to seven collections. The earlier studies share the geometry routines for [equipment](../fuel_equipment.py), [curved tanks](../fuel_tanks.py), [pressure mounts](../fuel_mounts.py), [gas services](../fuel_gas.py), [heated pairs](../fuel_pairs.py) and [tank air hardware](../fuel_tank_air.py). The final geometry uses the [tall tank variant](tank-air.md). The intermediate storage envelope and original plug bend are retained to reproduce the installed coordinates.
 
-The Full model supplies the site. The vessel, sector plugs, catwalk, common service tray and structural openings stay outside the assembly. The site checks all 24 bracket footprints and both baffle opening sets. Profiles are compared by tag because the standalone collections change the traversal order. The [site](../../../../geometry/docs/reactor-site.md) builds the common tray from the same channel layout as the gas lines.
+The Full model supplies the site. The vessel, sector plugs, catwalk, common service tray and structural openings stay outside the assembly. The site checks all 24 bracket footprints and both baffle opening sets. Profiles are compared by tag because the standalone collections change the traversal order. The [site](../../../../site/reactor-building/geometry/docs/reactor-site.md) builds the common tray from the same channel layout as the gas lines.
 
 ## Verification
 
@@ -41,7 +41,7 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P ../react
 python3 scripts/rebuild_plant.py plant --from fuel-maintenance --run
 ```
 
-Blender 5.2.2 reproduced all 1,093 Full meshes from D-096 at `0786af8`, including the stored transforms, topology, material appearance, modifiers and visibility. The [checker](../check_fuel_system.py) also verifies the installed finish names. The [site comparison](../../../../geometry/docs/reactor-site.md#verification) matched 3,370 objects across six collections. Both Compact and Full installations matched the existing `absorber-interiors` geometry fingerprints, with 9,412 objects and 7,643 meshes each. The pump, insulation, gallery and frame check reports were unchanged, including the [existing inspection access finding](../../../../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md#scope-of-checks).
+Blender 5.2.2 reproduced all 1,093 Full meshes from D-096 at `0786af8`, including the stored transforms, topology, material appearance, modifiers and visibility. The [checker](../check_fuel_system.py) also verifies the installed finish names. The [site comparison](../../../../site/reactor-building/geometry/docs/reactor-site.md#verification) matched 3,370 objects across six collections. Both Compact and Full installations matched the existing `absorber-interiors` geometry fingerprints, with 9,412 objects and 7,643 meshes each. The pump, insulation, gallery and frame check reports were unchanged, including the [existing inspection access finding](../../../../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md#scope-of-checks).
 
 The P&ID review, curved storage study, heated pair routes, tall tank comparison and tank fit JSON files matched their earlier versions byte for byte.
 

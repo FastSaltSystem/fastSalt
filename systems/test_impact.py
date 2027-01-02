@@ -162,8 +162,29 @@ class ImpactTests(unittest.TestCase):
             target.unlink()
             self.assertEqual(changed(), {rel})
 
+    def test_site_ownership(self):
+        for key in ("gas-services", "reactor-building", "site"):
+            for stage, folder in self.data[key]["first_look"].items():
+                with self.subTest(stage=stage):
+                    self.assertTrue(folder.startswith("site/"))
+                    for section in ("design", "calculations", "verification"):
+                        self.assertTrue((register.HUB / folder / section / "README.md").is_file())
+                    self.assertIn("plant", self.plan(self.builders[stage])["build"])
+
+    def test_fuel_cycle_shares_site_views(self):
+        for key in ("fuel-conversion", "fuel-recycling"):
+            self.assertTrue(self.data[key]["folder"].startswith("fuel-cycle/"))
+            self.assertFalse(self.data[key]["stages"])
+            self.assertEqual(register.overview_folders(self.data, key), self.data["site"]["first_look"])
+
+    def test_site_layout_consumers(self):
+        layout = "site/reactor-building/structure/geometry/reactor_building_layout.py"
+        p = self.plan(impact.selector(layout))
+        self.assertTrue({"gas-services", "reactor-building", "site-buildings"} <= set(p["roots"]))
+        self.assertIn("plant", p["build"])
+
     def test_site_split(self):
-        p = self.plan("models:scripts/build_site_buildings.py")
+        p = self.plan("hub:site/service-buildings/geometry/build_site_buildings.py")
         self.assertEqual(list(p["build"]), ["site-buildings", "reactor-site", "install-gallery",
                                           "pumps", "insulation", "plant"])
         self.assertEqual(p["geometry_only"], ["site-buildings"])
@@ -270,8 +291,8 @@ class ImpactTests(unittest.TestCase):
 
     def test_local_seals_and_shared_gas_have_distinct_builds(self):
         for source, start in (("hub:heat-transport/coolant-pump/geometry/build_gallery_pumps.py", "pumps"),
-                              ("models:scripts/gas_interface.py", "gas-services"),
-                              ("models:scripts/build_gas_services.py", "gas-services")):
+                              ("hub:site/gas-services/geometry/gas_interface.py", "gas-services"),
+                              ("hub:site/gas-services/geometry/build_gas_services.py", "gas-services")):
             p = self.plan(source)
             self.assertEqual(p["roots"], [start])
             self.assertEqual(set(p["tasks"]), {"seals", "pid", "summary"})

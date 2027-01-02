@@ -20,6 +20,7 @@ import wistr_installation as installation
 from textual_graphics.static_scene import SceneBuilder
 from textual_graphics.blender_detail import add_detail_argument, save_model, build_input
 from textual_graphics.installation_piping import insulated_route
+sys.path.insert(0, str(ROOT.parent / "site/reactor-building/geometry"))
 from build_wistr import palette, camera
 from render_pms import text_on_camera
 from site_envelope import envelope

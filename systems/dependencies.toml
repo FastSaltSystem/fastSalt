@@ -46,7 +46,9 @@ files = ["hub:heat-transport/coolant-storage/parameters.toml#capacity_screen.fre
 # Additional inputs shared by builders. A builder itself is always detected.
 [build]
 install-gallery = ["hub:heat-transport/coolant-storage/geometry/storage_installation.py", "models:scripts/site_collections.py"]
-vessel-cooling = ["models:scripts/site_collections.py", "models:models/wistr_reactor.py",
+vessel-cooling = ["hub:site/reactor-building/structure/geometry/reactor_building_layout.py",
+ "hub:site/reactor-building/structure/geometry/building_interface.py",
+ "models:scripts/site_collections.py", "models:models/wistr_reactor.py",
  "models:src/textual_graphics/reactor_air.py",
  "hub:reactor/vessel-cooling/geometry/contoured_baffle.py",
  "hub:reactor/vessel-cooling/geometry/cooling_interface.py",
@@ -61,19 +63,22 @@ vessel-well = ["models:models/wistr_reactor.py",
  "hub:reactor/vessel-cooling/geometry/well_geometry.py",
  "hub:reactor/vessel-cooling/geometry/well_passages.py",
  "hub:reactor/vessel/geometry/vessel_interface.py"]
-absorber-system = ["models:models/wistr_reactor.py",
+absorber-system = ["hub:site/reactor-building/structure/geometry/reactor_building_layout.py",
+ "models:models/wistr_reactor.py",
  "hub:reactor/absorber/design/pid/absorber-system.toml",
  "hub:reactor/absorber/geometry/absorber_bottom_feed.py",
  "hub:reactor/absorber/geometry/absorber_equipment.py",
  "hub:reactor/absorber/geometry/absorber_interface.py",
  "hub:reactor/absorber/geometry/absorber_maintenance.py",
  "hub:reactor/absorber/geometry/absorber_network.py"]
-sector-caps = ["models:models/wistr_reactor.py",
+sector-caps = ["hub:site/reactor-building/structure/geometry/reactor_building_layout.py",
+ "models:models/wistr_reactor.py",
  "models:src/textual_graphics/reactor_lifting.py",
  "hub:reactor/vessel-cooling/geometry/contoured_baffle.py",
  "hub:reactor/vessel/insulated-covers/geometry/cover_envelopes.py",
  "hub:reactor/vessel/sector-caps/geometry/sector_interface.py"]
-reactor-core = ["models:models/wistr_reactor.py",
+reactor-core = ["hub:site/reactor-building/structure/geometry/reactor_building_layout.py",
+ "models:models/wistr_reactor.py",
  "models:src/textual_graphics/reactor_tubing.py",
  "hub:reactor/core/geometry/core_interface.py",
  "hub:reactor/vessel/sector-caps/geometry/sector_interface.py"]
@@ -97,8 +102,16 @@ turbine-d096 = ["models:models/wistr_site.py", "hub:power-plant/geometry/turbine
  "hub:power-plant/geometry/turbine-layout.json", "hub:power-plant/geometry/turbine_piping.py",
  "hub:power-plant/geometry/turbine_equipment.py", "hub:power-plant/geometry/turbine_pipe_geometry.py",
  "hub:power-plant/calculations/power-cycle/motor-equipment-sizing.json"]
-site-buildings = ["models:models/wistr_site.py"]
-fuel-maintenance = ["models:models/wistr_reactor.py", "models:models/wistr_site.py",
+reactor-building = ["hub:site/reactor-building/structure/geometry/reactor_building_layout.py",
+ "hub:site/reactor-building/structure/geometry/building_interface.py",
+ "hub:site/reactor-building/structure/geometry/support_geometry.py"]
+site-buildings = ["models:src/textual_graphics/building_annex.py",
+ "hub:site/reactor-building/structure/geometry/reactor_building_layout.py",
+ "hub:site/service-buildings/geometry/wistr_attached_services_draft.py",
+ "hub:site/service-buildings/geometry/site_buildings_interface.py",
+ "models:models/wistr_site.py"]
+fuel-maintenance = ["hub:site/reactor-building/structure/geometry/reactor_building_layout.py",
+ "models:models/wistr_reactor.py", "models:models/wistr_site.py",
  "hub:reactor/fuel-maintenance/design/pid/pid.toml",
  "hub:reactor/fuel-maintenance/geometry/compact_tanks.py",
  "hub:reactor/fuel-maintenance/geometry/fuel_equipment.py",
@@ -109,7 +122,7 @@ fuel-maintenance = ["models:models/wistr_reactor.py", "models:models/wistr_site.
  "hub:reactor/fuel-maintenance/geometry/fuel_tank_air.py",
  "hub:reactor/fuel-maintenance/geometry/fuel_tanks.py",
  "hub:reactor/fuel-maintenance/geometry/tall_tanks.py"]
-pumps = ["models:scripts/site_collections.py", "models:scripts/gas_interface.py", "hub:heat-transport/coolant-pump/geometry/coolant_pump_fit.py", "hub:heat-transport/coolant-pump/geometry/pump_row.py"]
+pumps = ["models:scripts/site_collections.py", "hub:site/gas-services/geometry/gas_interface.py", "hub:heat-transport/coolant-pump/geometry/coolant_pump_fit.py", "hub:heat-transport/coolant-pump/geometry/pump_row.py"]
 coolant-storage = ["hub:heat-transport/coolant-storage/parameters.toml", "hub:heat-transport/coolant-storage/calculations/coolant-inventory-results.json",
  "hub:heat-transport/steam-generator/calculations/installed-hydraulics/results.json"]
 insulated-covers = ["models:models/wistr_reactor.py", "hub:design/engineering/insulation.toml",
@@ -117,8 +130,11 @@ insulated-covers = ["models:models/wistr_reactor.py", "hub:design/engineering/in
  "hub:reactor/vessel-cooling/geometry/contoured_baffle.py",
  "hub:reactor/vessel/insulated-covers/geometry/cover_envelopes.py"]
 insulation = ["hub:design/engineering/insulation.toml"]
-reactor-site = ["models:scripts/site_collections.py", "hub:design/pids/coolant-system/coolant-gallery.toml", "models:scripts/coolant_symbols.py",
- "models:scripts/site_services.py",
+reactor-site = ["hub:site/reactor-building/structure/geometry/reactor_building_layout.py",
+ "hub:site/service-buildings/geometry/site_buildings_interface.py",
+ "hub:site/reactor-building/structure/geometry/building_interface.py",
+ "models:scripts/site_collections.py", "hub:design/pids/coolant-system/coolant-gallery.toml", "models:scripts/coolant_symbols.py",
+ "hub:site/reactor-building/geometry/site_services.py",
  "hub:reactor/absorber/geometry/absorber_interface.py",
  "hub:reactor/core/geometry/core_interface.py",
  "hub:reactor/fuel-maintenance/geometry/fuel_gas.py",
@@ -129,8 +145,10 @@ reactor-site = ["models:scripts/site_collections.py", "hub:design/pids/coolant-s
  "hub:reactor/vessel/geometry/vessel_interface.py",
  "hub:reactor/vessel/insulated-covers/geometry/cover_envelopes.py",
  "hub:reactor/vessel/sector-caps/geometry/sector_interface.py"]
-gas-services = ["hub:design/pids/coolant-system/coolant-gallery.toml", "hub:heat-transport/coolant-pump/geometry/pump_row.py",
- "models:scripts/gas_interface.py", "models:scripts/nitrogen_draft.py", "models:scripts/coolant_symbols.py",
+gas-services = ["hub:site/reactor-building/structure/geometry/reactor_building_layout.py",
+ "hub:site/service-buildings/geometry/wistr_attached_services_draft.py",
+ "hub:design/pids/coolant-system/coolant-gallery.toml", "hub:heat-transport/coolant-pump/geometry/pump_row.py",
+ "hub:site/gas-services/geometry/gas_interface.py", "hub:site/gas-services/geometry/nitrogen_draft.py", "models:scripts/coolant_symbols.py",
  "models:models/wistr_coolant_pid_draft.py"]
 
 # A modified source can block circulation until the shared record is reconciled.

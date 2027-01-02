@@ -21,11 +21,6 @@ SOURCE = HERE / "subsystems.toml"
 GEOMETRY_LINK = "../geometry"
 
 
-def model_root(row):
-    """Subsystem-owned geometry paths start at the repository root."""
-    return HUB if "folder" in row else MODELS
-
-
 def model_files(models):
     return {path.relative_to(models).as_posix()
             for folder in ("scripts", "src", "models", "docs", "tests", "references", "results")
@@ -48,7 +43,7 @@ def check_views(data, current):
             continue
         if not views or "shared_view" in row or not views.keys() <= set(current).intersection(row["stages"]):
             raise ValueError(f"Invalid FirstLook stage for {key}")
-        if "folder" in row and row["folder"] != next(iter(views.values())):
+        if row["folder"] != next(iter(views.values())):
             raise ValueError(f"FirstLook must accompany the {key} guide")
         for folder in views.values():
             guide = (HUB / folder / "README.md").resolve()
@@ -85,23 +80,23 @@ def check(data, models):
     for key, row in data.items():
         if not row["name"] or not row["scope"] or not row["hub"] or not row["models"]:
             raise ValueError(f"Incomplete record for {key}")
-        if "folder" in row:
-            folder = row["folder"]
-            if not (HUB / folder / "README.md").is_file():
-                raise ValueError(f"Missing subsystem guide for {key}")
-            views = row["first_look"]
-            if any(not Path(view).is_relative_to(folder) for view in views.values()):
-                raise ValueError(f"FirstLook outside {folder}")
-            for stage in row["stages"]:
-                # Historical builders can live alongside any of the owner's assemblies.
-                allowed = [views[stage]] if stage in views else views.values()
-                if not any(builders[stage].startswith(f"hub:{path}/geometry/") for path in allowed):
-                    raise ValueError(f"{stage} builder outside the geometry folders for {key}")
+        folder = row.get("folder")
+        if not folder or not (HUB / folder / "README.md").is_file():
+            raise ValueError(f"Missing subsystem guide for {key}")
+        views = row.get("first_look", {})
+        if any(not Path(view).is_relative_to(folder) for view in views.values()):
+            raise ValueError(f"FirstLook outside {folder}")
+        for stage in row["stages"]:
+            # Historical builders can live alongside any of the owner's assemblies.
+            allowed = [views[stage]] if stage in views else views.values()
+            prefixes = tuple(impact.selector((Path(path) / "geometry").as_posix() + "/") for path in allowed)
+            if not builders[stage].startswith(prefixes):
+                raise ValueError(f"{stage} builder outside the geometry folders for {key}")
         for other in row["review"]:
             if other not in data or other == key:
                 raise ValueError(f"Invalid review reference {key} -> {other}")
         for target in row["models"].values():
-            if not (model_root(row) / target).is_file():
+            if not (HUB / target).is_file():
                 raise ValueError(f"{key} missing model source {target}")
         for target in row["hub"].values():
             path, _, anchor = target.partition("#")
@@ -208,7 +203,7 @@ def render(data, count, earlier, records):
             "| Record | Where to look |", "| --- | --- |",
             f"| {label} | " + links(guides, "../") + " |",
             "| Engineering | " + links(item["hub"], "../") + " |",
-            "| Geometry | " + links(item["models"], "../" if "folder" in item else GEOMETRY_LINK + "/") + " |",
+            "| Geometry | " + links(item["models"], "../") + " |",
             f"| Build stages | {labels} |", f"| Review after a change | {recipients} |",
             *([f"| Open findings | {pending} |"] if pending else []), "",
         ])
@@ -281,6 +276,7 @@ def local_view(data, models, records):
                 "Plan": "outputs/site-buildings/plan.png",
                 "Receiving doors": "outputs/site-buildings/doors.png",
                 "Building checks": "outputs/site-buildings/checks.json",
+                "Building guide": "../site/service-buildings/geometry/docs/site-buildings.md",
             } if key == "site" else {
                 "Independent core": "outputs/reactor-core/WISTR-reactor-core.blend",
                 "Six sectors": "outputs/reactor-core/sectors.png",
@@ -289,7 +285,7 @@ def local_view(data, models, records):
                 "Service tubes": "outputs/reactor-core/tubes.png",
                 "Installed frames": "outputs/reactor-core/frames.png",
                 "Core checks": "outputs/reactor-core/checks.json",
-                "Core guide": "docs/reactor-core.md",
+                "Core guide": "../reactor/core/geometry/docs/reactor-core.md",
                 "Reactor study": "outputs/reactor-study/wistr-reactor-study.blend",
                 "Fuel tank sector supports": "outputs/sector-caps/WISTR-sector-caps.blend",
                 "Support on fuel tank": "outputs/sector-caps/fuel-sector.png",
@@ -300,15 +296,15 @@ def local_view(data, models, records):
                 "Annotated plan": "outputs/gas-services/distribution.png",
                 "Room feeds": "outputs/gas-services/rooms.png",
                 "Interfaces": "outputs/gas-services/checks.json",
-                "Build guide": "docs/gas-services.md",
+                "Build guide": "../site/gas-services/geometry/docs/gas-services.md",
             } if key == "gas-services" else {
                 "Building structure": "outputs/reactor-building/WISTR-reactor-building.blend",
                 "Structure overview": "outputs/reactor-building/structure.png",
-                "Structure guide": "docs/reactor-building.md",
+                "Structure guide": "../site/reactor-building/structure/geometry/docs/reactor-building.md",
                 "Assembled site": "outputs/reactor-site/WISTR-reactor-site.blend",
                 "Plan": "outputs/reactor-site/plan.png",
                 "Site checks": "outputs/reactor-site/checks.json",
-                "Build guide": "docs/reactor-site.md",
+                "Build guide": "../site/reactor-building/geometry/docs/reactor-site.md",
             } if key == "reactor-building" else {
                 "Vessel cooling": "outputs/vessel-cooling/WISTR-vessel-cooling.blend",
                 "Overview": "outputs/vessel-cooling/overview.png",
@@ -318,14 +314,14 @@ def local_view(data, models, records):
                 "Rim collector": "outputs/vessel-cooling/collector.png",
                 "Section": "outputs/vessel-cooling/section.png",
                 "Geometry counts": "outputs/vessel-cooling/checks.json",
-                "Build guide": "docs/vessel-cooling.md",
+                "Build guide": "../reactor/vessel-cooling/geometry/docs/vessel-cooling.md",
             } if key == "vessel-cooling" else {
                 "Vessel and well": "outputs/vessel-well/WISTR-vessel-well.blend",
                 "Section": "outputs/vessel-well/section.png",
                 "Vessel": "outputs/vessel-well/vessel.png",
                 "Well": "outputs/vessel-well/well.png",
                 "Geometry counts": "outputs/vessel-well/checks.json",
-                "Build guide": "docs/vessel-well.md",
+                "Build guide": "../reactor/vessel/geometry/docs/vessel-well.md",
                 "Insulation covers": "outputs/insulated-covers/WISTR-removable-covers.blend",
                 "Lift": "outputs/insulated-covers/lift.png",
                 "Fixed outlet": "outputs/insulated-covers/outlet.png",
@@ -338,14 +334,14 @@ def local_view(data, models, records):
                 "One sector": "outputs/sector-caps/sector.png",
                 "Plug detail": "outputs/sector-caps/plug.png",
                 "Cap checks": "outputs/sector-caps/checks.json",
-                "Cap guide": "docs/sector-caps.md",
+                "Cap guide": "../reactor/vessel/sector-caps/geometry/docs/sector-caps.md",
             } if key == "reactor-vessel" else {
                 "Standalone model": "outputs/absorber-system/WISTR-absorber-system.blend",
                 "Internal tanks": "outputs/absorber-system/interior.png",
                 "One tank": "outputs/absorber-system/station.png",
                 "Services": "outputs/absorber-system/services.png",
                 "Checks": "outputs/absorber-system/checks.json",
-                "Build guide": "docs/absorber-system.md",
+                "Build guide": "../reactor/absorber/geometry/docs/absorber-system.md",
             } if key == "absorber" else {
                 "Standalone model": "outputs/fuel-maintenance/WISTR-fuel-maintenance.blend",
                 "Overview": "outputs/fuel-maintenance/overview.png",
@@ -353,7 +349,7 @@ def local_view(data, models, records):
                 "One tank": "outputs/fuel-maintenance/tank.png",
                 "Tank cutaway": "outputs/fuel-maintenance/cutaway.png",
                 "Checks": "outputs/fuel-maintenance/checks.json",
-                "Build guide": "docs/fuel-maintenance.md",
+                "Build guide": "../reactor/fuel-maintenance/geometry/docs/fuel-maintenance.md",
             } if key == "fuel-maintenance" else {
                 "Standalone model": "outputs/coolant-storage-standalone/WISTR-coolant-storage.blend",
                 "Plan": "outputs/coolant-storage-standalone/plan.png",
@@ -374,7 +370,7 @@ def local_view(data, models, records):
         rows.append(f"""<section id="{key}"><h2>{escape(item["name"])}</h2>
 <p>{escape(item["scope"])}</p>
 <dl>{overview}<dt>Engineering</dt><dd>{links(HUB, item["hub"])}</dd>
-<dt>Geometry</dt><dd>{links(model_root(item), item["models"])}</dd>
+<dt>Geometry</dt><dd>{links(HUB, item["models"])}</dd>
 {working}{findings}<dt>Build stages</dt><dd>{stages}</dd>
 <dt>Related systems</dt><dd>{review}</dd></dl></section>""")
     text = """<!doctype html><html lang="en"><meta charset="utf-8">

@@ -15,6 +15,7 @@ sys.path[:0] = [str(ROOT.parent / folder) for folder in (
 )]
 import absorber_layout as layout
 import core_interface as core
+sys.path.insert(0, str(ROOT.parent / "site/reactor-building/geometry"))
 from check_reactor_site import compare, record
 from geometry_signature import signature
 from sector_interface import support_sector

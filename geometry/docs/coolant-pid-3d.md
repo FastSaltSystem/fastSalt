@@ -10,11 +10,11 @@ G-403 (magenta) leaves B-401 in coolant preparation, passes along the exterior a
 
 The illustrated return uses the G-400 allowance of 50 mm OD with 25 mm radial insulation. Its centerline is 4.48 m above the floor over the doors, leaving 0.23 m over the 4.2 m opening. The builder checks the endpoints, route clearances and door crossing. The [P&ID](../../design/pids/coolant-system/README.md#coolant-gas-return) leaves physical sizing and treatment equipment open.
 
-Rebuild the coolant scene, [control annex](control-annex.md), absorber review and [reservoir maintenance scene](../../reactor/absorber/geometry/docs/plenum-reservoirs.md) in sequence. Then run Blender in background mode with `--python-exit-code 1 --python scripts/build_coolant_gas_return.py` from `geometry/`. The separate October nitrogen previews below predate G-403.
+Rebuild the coolant scene, [control annex](../../site/service-buildings/geometry/docs/control-annex.md), absorber review and [reservoir maintenance scene](../../reactor/absorber/geometry/docs/plenum-reservoirs.md) in sequence. Then run Blender in background mode with `--python-exit-code 1 --python ../site/gas-services/geometry/build_coolant_gas_return.py` from `geometry/`. The separate October nitrogen previews below predate G-403.
 
 ## Earlier layout
 
-14 October 2026 — D-067 and D-068, draft. This continues the [compact service layout](compact-services-draft.md). It reads the current P&ID TOML and shared engineering model rather than the preserved Revision A PDF or CSVs.
+14 October 2026 — D-067 and D-068, draft. This continues the [compact service layout](../../site/service-buildings/geometry/docs/compact-services-draft.md). It reads the current P&ID TOML and shared engineering model rather than the preserved Revision A PDF or CSVs.
 
 ## Review files
 

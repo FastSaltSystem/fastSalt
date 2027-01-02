@@ -44,11 +44,11 @@ The [Python build map](../models/plant_build.py) groups the current construction
 | Historical fuel, catwalk and vessel studies | `fuel`, `storage`, `well`, `pressure`, `catwalk`, `absorber-gas`, `fuel-pairs`, `tanks`, `baffle`, `compact-well`, `collector`, `air-path`, `passages`, `fins`, `covers`, `clearances` | Retained for comparison through the earlier gallery build. |
 | [Vessel cooling](../../reactor/vessel-cooling/geometry/docs/vessel-cooling.md) | `vessel-cooling` | Builds the fins, baffles, divider, closure, collector and ducts using only `vessel-well` and local sources. |
 | Steam generator tube bundles | `tube-layout`, `bundles` | Independent Python geometry in four stages. |
-| [Reactor building structure](reactor-building.md) | `reactor-building` | Shell, floor, access, stair and air openings. One stage with no input models. |
-| [Site and service buildings](site-buildings.md) | `site-buildings` | Shared service rooms, receiving apron, roof and two stacks. One stage with no input models. |
+| [Reactor building structure](../../site/reactor-building/structure/geometry/docs/reactor-building.md) | `reactor-building` | Shell, floor, access, stair and air openings. One stage with no input models. |
+| [Site and service buildings](../../site/service-buildings/geometry/docs/site-buildings.md) | `site-buildings` | Shared service rooms, receiving apron, roof and two stacks. One stage with no input models. |
 | [Reactor vessel and well](../../reactor/vessel/geometry/docs/vessel-well.md) | `vessel-well` | Fixed vessel, nozzles, supports, spider and concrete well. One stage with local interface dimensions and no input scenes. |
 | [Insulation and lifting](../../reactor/vessel/insulated-covers/geometry/docs/insulation-fit.md#standalone-covers) | `insulated-covers` | One stage from Python and the shared insulation specification. The six covers and fixed outlet have separate collections. |
-| [Reactor building and site](reactor-site.md) | `reactor-site` | Combines the building, vessel, fixed services, covers and air ducts using [Python site services](../scripts/site_services.py), the coolant P&ID, `reactor-building`, `site-buildings`, `vessel-well`, `vessel-cooling`, `reactor-core`, `sector-caps`, `absorber-system`, `fuel-maintenance` and `insulated-covers`. |
+| [Reactor building and site](../../site/reactor-building/geometry/docs/reactor-site.md) | `reactor-site` | Combines the building, vessel, fixed services, covers and air ducts using [Python site services](../../site/reactor-building/geometry/site_services.py), the coolant P&ID, `reactor-building`, `site-buildings`, `vessel-well`, `vessel-cooling`, `reactor-core`, `sector-caps`, `absorber-system`, `fuel-maintenance` and `insulated-covers`. |
 | Steam generator modules | `five`, `upper`, `lower`, `module`, `bank` | Independent D-096 module and ten-module bank. The earlier `ten` is retained for comparison. |
 | Independent gallery | `gallery-d096` | Six preferred banks, gallery equipment and building. No site input. |
 | Coolant preparation and storage | `coolant-storage` | Builds TK-401, local services, silo and preparation room from the [storage record](../../heat-transport/coolant-storage/parameters.toml) and [tank deductions](../../heat-transport/coolant-storage/calculations/coolant-inventory-results.json). The [installed inventory](../../heat-transport/steam-generator/calculations/installed-hydraulics/results.json) drives the charge, target and surplus. Refresh both balances before rebuilding. |
@@ -56,13 +56,13 @@ The [Python build map](../models/plant_build.py) groups the current construction
 | Gallery installation | `install-gallery` | Joins the gallery, storage, turbine, circulation and reactor site models. |
 | Earlier studies | `gallery`, `routes`, `air`, `fans`, `branches`, `counterflow`, `casing`, `inlet`, `exhaust`, `base`, `seats`, `panels`, `ten`, `tees`, `upper-tees`, `banks`, `plenum`, `bracing`, `cross-bracing`, `frame` | Retained for historical comparisons outside the current plant build. |
 | Coolant circulation | `pump`, `circulation` | Three loops and pump frames. Only the pump stage supplies Blender geometry. |
-| [Gas Services](gas-services.md) | `gas-services` | One stage from Python and the shared coolant P&ID. Includes the bulk source, room header, coolant return and pump headers. |
+| [Gas Services](../../site/gas-services/geometry/docs/gas-services.md) | `gas-services` | One stage from Python and the shared coolant P&ID. Includes the bulk source, room header, coolant return and pump headers. |
 | [Pump installation](../../heat-transport/coolant-pump/geometry/docs/gallery-pumps.md) | `pumps` | Joins `install-gallery` and `gas-services` with six pump branches and three regulators. |
 | Plant assembly | `insulation`, `plant` | Combines the installed equipment, revised covers and preferred modules. |
 
 ## Standalone Gas Services
 
-Run `python3 scripts/rebuild_plant.py gas-services --run` with empty outputs. The [standalone model](gas-services.md) shares 73 objects with installation scenes 10 and 11, including the three nitrogen room feeds. After a gas-only change, `python3 scripts/rebuild_plant.py plant --from gas-services --run` runs four stages through the final plant.
+Run `python3 scripts/rebuild_plant.py gas-services --run` with empty outputs. The [standalone model](../../site/gas-services/geometry/docs/gas-services.md) shares 73 objects with installation scenes 10 and 11, including the three nitrogen room feeds. After a gas-only change, `python3 scripts/rebuild_plant.py plant --from gas-services --run` runs four stages through the final plant.
 
 ## Standalone coolant circulation
 
@@ -166,11 +166,11 @@ On 1 January 2027 Blender 5.2.2 built all ten gallery stages with empty outputs 
 
 ### Reactor building and site verification
 
-The [empty building](reactor-building.md#verification) and [site buildings](site-buildings.md#verification) now build separately. The 544 building objects include the circular crane. Both detail levels matched all 3,385 objects in seven site collections. Open scene 20 for the crane above the vessel and pump piping.
+The [empty building](../../site/reactor-building/structure/geometry/docs/reactor-building.md#verification) and [site buildings](../../site/service-buildings/geometry/docs/site-buildings.md#verification) now build separately. The 544 building objects include the circular crane. Both detail levels matched all 3,385 objects in seven site collections. Open scene 20 for the crane above the vessel and pump piping.
 
 The [vessel and well](../../reactor/vessel/geometry/docs/vessel-well.md#verification) built without earlier models or the shared repository. All 61 structural parts matched D-096. The [vessel cooling](../../reactor/vessel-cooling/geometry/docs/vessel-cooling.md#verification) stage added 49 matching parts. The site contained all 3,370 objects and reproduced both installed plant geometry records.
 
-The [insulated covers](../../reactor/vessel/insulated-covers/geometry/docs/insulation-fit.md#standalone-covers) built independently with empty outputs. The [site](reactor-site.md) now builds in ten stages with nine component models and 19 shared parts generated directly in Python. The earlier `fins`, `covers` and `clearances` stages remain available through the historical gallery build.
+The [insulated covers](../../reactor/vessel/insulated-covers/geometry/docs/insulation-fit.md#standalone-covers) built independently with empty outputs. The [site](../../site/reactor-building/geometry/docs/reactor-site.md) now builds in ten stages with nine component models and 19 shared parts generated directly in Python. The earlier `fins`, `covers` and `clearances` stages remain available through the historical gallery build.
 
 The [absorber system](../../reactor/absorber/geometry/docs/absorber-system.md#verification) built independently with only Python and the absorber P&ID. The site imports the Full assembly. All 676 original absorber meshes matched D-096. The 174 additional internal meshes matched the reservoir maintenance model. Both detail levels reproduced the original clean-build fingerprints when those additions were isolated. The additional `absorber-interiors-compact` and `absorber-interiors-full` records check the complete installation with 9,412 objects and 7,643 meshes.
 
@@ -180,7 +180,7 @@ The [sector caps and plugs](../../reactor/vessel/sector-caps/geometry/docs/secto
 
 The [fuel maintenance system](../../reactor/fuel-maintenance/geometry/docs/fuel-maintenance.md#verification) built from an empty output directory with only Python source and the fuel P&ID. The seven installed collections matched all 1,093 D-096 meshes. The site imports these collections once and checks the vessel interfaces.
 
-Before restoring the internal tanks, with four component inputs, the [standalone site](reactor-site.md#verification) matched all 3,196 objects in the six D-096 site collections. The five stages from `reactor-site` reproduced both clean-build geometry records. The pump, insulation, gallery and frame reports were unchanged. The current plant skips six historical gallery stages.
+Before restoring the internal tanks, with four component inputs, the [standalone site](../../site/reactor-building/geometry/docs/reactor-site.md#verification) matched all 3,196 objects in the six D-096 site collections. The five stages from `reactor-site` reproduced both clean-build geometry records. The pump, insulation, gallery and frame reports were unchanged. The current plant skips six historical gallery stages.
 
 ### Independent circulation verification
 
@@ -221,11 +221,11 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 python3 -m unittest discover -s tests -p test_plant_build.py
 ```
 
-The current `building-access-compact` and `building-access-full` records include the circular crane, nitrogen branches and [corrected building access](reactor-building.md#equipment-entrance-and-laydown-jambs). Both contain 37 scenes, 9,433 objects, 7,659 meshes and 60 installed generator modules. Earlier records remain available for historical comparisons.
+The current `building-access-compact` and `building-access-full` records include the circular crane, nitrogen branches and [corrected building access](../../site/reactor-building/structure/geometry/docs/reactor-building.md#equipment-entrance-and-laydown-jambs). Both contain 37 scenes, 9,433 objects, 7,659 meshes and 60 installed generator modules. Earlier records remain available for historical comparisons.
 
 The [small reference file](../models/plant-d096-geometry.json) records the original D-096 Full geometry and the accepted Compact trial. It compares mesh coordinates and vertex indices, object names, transforms, parents, instances, material assignments, collection membership and counts. Changes in names, ordering within meshes or floating-point rounding can trigger review. It does not compare rendered pixels or qualify engineering performance. Use `--print-only` for a candidate record and review differences before updating any reference.
 
 ### Next steps
 
-1. **Deferred owner decision.** The [site comparison](reactor-site.md#assembly-boundary) confirmed the earlier control annex is absent from D-096. Resolve this separately from the geometry reorganization.
+1. **Deferred owner decision.** The [site comparison](../../site/reactor-building/geometry/docs/reactor-site.md#assembly-boundary) confirmed the earlier control annex is absent from D-096. Resolve this separately from the geometry reorganization.
 2. **Keep presentation work optional.** Some intermediate builders still read earlier HTML pages or generate stills. Move that work after geometry and checks. Retire obsolete construction steps only after their replacements reproduce the required geometry.

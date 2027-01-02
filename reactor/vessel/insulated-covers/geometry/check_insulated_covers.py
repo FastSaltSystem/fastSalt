@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path[:0] = [str(Path(__file__).resolve().parents[4] / folder) for folder in (
     "geometry/scripts",
 )]
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "site/reactor-building/geometry"))
 from check_reactor_site import compare, record
 
 

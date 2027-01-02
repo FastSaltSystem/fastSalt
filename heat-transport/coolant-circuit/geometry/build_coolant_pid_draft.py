@@ -9,6 +9,9 @@ sys.path[:0]=[str(ROOT/p) for p in ('src','models','scripts')]
 import wistr_coolant_pid_draft as cfg
 import wistr_installation as layout
 import wistr_site as site
+sys.path.insert(0, str(ROOT.parent / "site/gas-services/geometry"))
+sys.path.insert(0, str(ROOT.parent / "site/reactor-building/geometry"))
+sys.path.insert(0, str(ROOT.parent / "site/service-buildings/geometry"))
 import nitrogen_draft
 from coolant_symbols import route, bind, symbols, transfer_path
 from textual_graphics.shared_coolant import HUB,coolant,ENGINEERING
@@ -303,7 +306,7 @@ def main():
         symbols(b,data,F,cfg.RELIEF['scope'])
         bpy.context.view_layer.update();bpy.ops.wm.save_as_mainfile(filepath=str(out/'geometry-checkpoint.blend'));(out/'geometry-checkpoint.json').write_text(json.dumps(data,default=list))
     assert fingerprint()==data['original_main_signature'],'Main circulation geometry changed'
-    data['source_hashes']={str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p.relative_to(HUB)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (source,Path(__file__),ROOT/'models/wistr_coolant_pid_draft.py',ROOT/'scripts/nitrogen_draft.py',ROOT/'scripts/coolant_symbols.py',HUB/cfg.PID,HUB/'heat-transport/coolant-circuit/parameters.toml')}
+    data['source_hashes']={str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p.relative_to(HUB)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (source,Path(__file__),ROOT/'models/wistr_coolant_pid_draft.py',HUB/'site/gas-services/geometry/nitrogen_draft.py',ROOT/'scripts/coolant_symbols.py',HUB/cfg.PID,HUB/'heat-transport/coolant-circuit/parameters.toml')}
     assert data['model']==model(),'P&ID changed since checkpoint; rebuild geometry'
     data['nitrogen_checks']=nitrogen_draft.check(data,F)
     data['topology_checks']=topology_check(data);data['route_pair_checks']=route_pair_check(data)

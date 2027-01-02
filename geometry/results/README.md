@@ -8,7 +8,7 @@ Selected views can be opened directly on GitHub. Click an image to inspect it at
 
 ![Plant cutaway with turbine hall, reactor building and attached control annex](2026-10-15/control-annex/site.png)
 
-The control-annex composition includes the reactor building, steam power plant and service-building reservations. Roofs and walls are hidden selectively. This is the most recent complete-site view in this gallery. [Design and checks](../docs/control-annex.md) · [Snapshot provenance](2026-10-15/README.md).
+The control-annex composition includes the reactor building, steam power plant and service-building reservations. Roofs and walls are hidden selectively. This is the most recent complete-site view in this gallery. [Design and checks](../../site/service-buildings/geometry/docs/control-annex.md) · [Snapshot provenance](2026-10-15/README.md).
 
 ## Control annex — 14 October 2026 draft
 

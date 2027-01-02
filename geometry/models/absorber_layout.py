@@ -1,4 +1,8 @@
 """Shared installation datum and absorber module envelopes."""
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "site/reactor-building/structure/geometry"))
 from reactor_building_layout import CATWALK
 
 ORIGIN_Z = -8.32

@@ -1,6 +1,6 @@
 # Attached coolant tank bay and three-item laydown draft
 
-The [shared-wall annex and cylindrical silo draft](attached-services-draft.md) supersedes this square-bay arrangement while retaining its three-item laydown.
+The [shared-wall annex and cylindrical silo draft](../../site/service-buildings/geometry/docs/attached-services-draft.md) supersedes this square-bay arrangement while retaining its three-item laydown.
 
 14 October 2026 — D-064. The owner requested moving TK-401 toward coolant preparation and selected an attached bay for this draft. The laydown must accommodate one insulation cover, one sector cap and one top reflector at the same time.
 

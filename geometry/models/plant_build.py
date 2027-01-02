@@ -36,7 +36,7 @@ step("reactor", "reactor/core/geometry/build_reactor", "reactor-study/wistr-reac
      "cassette", "--build-only", "manifest.json reactor-study-report.json")
 
 group = "Buildings and turbine plant"
-step("installation", "build_wistr", "installation-under-cover-bundles/wistr-installation-full.blend",
+step("installation", "site/reactor-building/geometry/build_wistr", "installation-under-cover-bundles/wistr-installation-full.blend",
      "reactor", "--build-only --output outputs/installation-under-cover-bundles --detail full",
      "wistr-model-report.json")
 step("turbine", "power-plant/geometry/build_site", "site-45-bends/fast-salt-site-full.blend",
@@ -44,20 +44,20 @@ step("turbine", "power-plant/geometry/build_site", "site-45-bends/fast-salt-site
      "site-report.json turbine-piping.json")
 step("tank-bay", "heat-transport/coolant-storage/geometry/build_tank_bay_draft", "site-tank-bay-draft/fast-salt-tank-bay.blend",
      "turbine", "--build-only", "tank-bay-report.json")
-step("services", "build_attached_services_draft", "site-attached-services/fast-salt-attached-services.blend",
+step("services", "site/service-buildings/geometry/build_attached_services_draft", "site-attached-services/fast-salt-attached-services.blend",
      "tank-bay", "--build-only")
-step("compact-services", "build_compact_services_draft", "site-compact-services/fast-salt-compact-services.blend",
+step("compact-services", "site/service-buildings/geometry/build_compact_services_draft", "site-compact-services/fast-salt-compact-services.blend",
      "services", "--build-only")
 step("coolant-layout", "heat-transport/coolant-circuit/geometry/build_coolant_pid_draft", "site-coolant-pid/fast-salt-coolant-pid.blend",
      "compact-services", "--build-only")
-step("site", "build_control_annex", "site-control-annex/fast-salt-control-annex.blend",
+step("site", "site/service-buildings/geometry/build_control_annex", "site-control-annex/fast-salt-control-annex.blend",
      "coolant-layout", "--build-only")
 
 group = "Absorbers and gas services"
 step("absorber-layout", "reactor/absorber/geometry/build_absorber_review", "absorber-review/fast-salt-absorber-review.blend", "site")
 step("absorbers", "reactor/absorber/geometry/build_plenum_reservoirs", "absorber-reservoir-maintenance/WISTR-reservoir-maintenance.blend",
      "absorber-layout", "--maintenance-ports")
-step("coolant-gas", "build_coolant_gas_return", "site-coolant-pid/WISTR-coolant-gas-return.blend", "absorbers")
+step("coolant-gas", "site/gas-services/geometry/build_coolant_gas_return", "site-coolant-pid/WISTR-coolant-gas-return.blend", "absorbers")
 
 group = "Fuel maintenance and catwalk"
 step("fuel", "reactor/fuel-maintenance/geometry/build_fuel_maintenance", "fuel-maintenance-pid/WISTR-fuel-maintenance.blend",
@@ -67,7 +67,7 @@ step("storage", "reactor/fuel-maintenance/geometry/build_curved_storage", "vesse
 step("well", "reactor/vessel-cooling/geometry/build_storage_well", "storage-well/WISTR-storage-well.blend", "fuel storage", "--build-only")
 step("pressure", "reactor/fuel-maintenance/geometry/build_catwalk_pressure", "catwalk-pressure/WISTR-catwalk-pressure.blend",
      "well fuel storage", "--build-only")
-step("catwalk", "build_catwalk_gas", "catwalk-gas-channel/WISTR-catwalk-gas-channel.blend",
+step("catwalk", "site/gas-services/geometry/build_catwalk_gas", "catwalk-gas-channel/WISTR-catwalk-gas-channel.blend",
      "pressure fuel storage", "--build-only")
 step("absorber-gas", "reactor/absorber/geometry/build_absorber_gas", "absorber-gas/WISTR-absorber-gas.blend", "catwalk", "--build-only")
 step("fuel-pairs", "reactor/fuel-maintenance/geometry/build_fuel_pairs", "fuel-pairs/WISTR-fuel-pairs.blend",
@@ -83,7 +83,7 @@ step("compact-well", "reactor/vessel-cooling/geometry/build_compact_well", "comp
 step("passages", "reactor/vessel-cooling/geometry/build_second_baffle", "wide-turn/WISTR-wide-turn.blend", "compact-well fuel-pairs", "--wide")
 step("fins", "reactor/vessel-cooling/geometry/build_vessel_fins", "double-fins/WISTR-double-fins.blend", "passages", "--double")
 step("covers", "reactor/vessel/insulated-covers/geometry/build_removable_covers", "removable-covers/WISTR-removable-covers.blend", "fins")
-step("clearances", "build_support_clearances", "support-clearances/WISTR-support-clearances.blend", "covers")
+step("clearances", "site/reactor-building/structure/geometry/build_support_clearances", "support-clearances/WISTR-support-clearances.blend", "covers")
 step("insulated-covers", "reactor/vessel/insulated-covers/geometry/build_removable_covers", "insulated-covers/WISTR-removable-covers-full.blend",
      args="--insulated --build-only", reports="fit.json")
 
@@ -94,9 +94,9 @@ step("top-headers", "heat-transport/steam-generator/geometry/build_sg_top", "sg-
 step("bundles", "heat-transport/steam-generator/geometry/build_sg_repeat", "sg-repeat/sg-repeat.blend", "top-headers", "--build-only")
 
 group = "Reactor building and site"
-step("reactor-building", "build_reactor_building", "reactor-building/WISTR-reactor-building-full.blend",
+step("reactor-building", "site/reactor-building/structure/geometry/build_reactor_building", "reactor-building/WISTR-reactor-building-full.blend",
      args="--build-only", reports="checks.json")
-step("site-buildings", "build_site_buildings", "site-buildings/WISTR-site-buildings-full.blend",
+step("site-buildings", "site/service-buildings/geometry/build_site_buildings", "site-buildings/WISTR-site-buildings-full.blend",
      args="--build-only", reports="checks.json")
 step("vessel-well", "reactor/vessel/geometry/build_vessel_well", "vessel-well/WISTR-vessel-well-full.blend",
      args="--build-only", reports="checks.json")
@@ -110,7 +110,7 @@ step("reactor-core", "reactor/core/geometry/build_reactor_core", "reactor-core/W
      args="--build-only", reports="checks.json")
 step("sector-caps", "reactor/vessel/sector-caps/geometry/build_sector_caps", "sector-caps/WISTR-sector-caps-full.blend",
      args="--build-only", reports="checks.json")
-step("reactor-site", "build_reactor_site", "reactor-site/WISTR-reactor-site-full.blend",
+step("reactor-site", "site/reactor-building/geometry/build_reactor_site", "reactor-site/WISTR-reactor-site-full.blend",
      "reactor-building site-buildings vessel-well vessel-cooling insulated-covers absorber-system fuel-maintenance sector-caps reactor-core", "--build-only", "checks.json")
 
 group = "Earlier gallery and connections"
@@ -177,7 +177,7 @@ step("frame", "heat-transport/steam-generator-gallery/geometry/build_sg_transver
      "cross-bracing")
 
 group = "Gas services"
-step("gas-services", "build_gas_services", "gas-services/WISTR-gas-services-full.blend",
+step("gas-services", "site/gas-services/geometry/build_gas_services", "gas-services/WISTR-gas-services-full.blend",
      args="--build-only", reports="checks.json")
 
 group = "Pump gas services"

@@ -13,6 +13,7 @@ from textual_graphics.assembly_model import document,write,read
 from textual_graphics.static_scene import SceneBuilder
 from textual_graphics.coolant_scene import build_coolant
 from coolant_assembly import build_model,reactor_interface
+sys.path.insert(0, str(ROOT.parent / "site/reactor-building/geometry"))
 from build_wistr import palette,steam_generator
 import wistr_installation as layout
 

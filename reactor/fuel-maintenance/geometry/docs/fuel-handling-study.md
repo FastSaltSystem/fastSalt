@@ -2,13 +2,13 @@
 
 **Historical alternative.** D-045 replaces this direction with rectangular
 site-layout placeholders and camera observation as a working concept. See the
-[current site draft](../../../../geometry/docs/site-study.md#current-rectangular-reservations-and-fuel-inout--d-045).
+[current site draft](../../../../site/service-buildings/geometry/docs/site-study.md#current-rectangular-reservations-and-fuel-inout--d-045).
 
 **Basis corrected after presentation review, 12 October 2026.** The 28 m
 horseshoe, seven bays, shielding bands and 8 m height below are a reference
 comparison only. They are not the current sizing basis for the liquid-salt
 refiner. Conversion is a separate building; this building refines crude salt
-and recycles returned WISTR fuel. See the [presentation review](../../../../design/conversion-refining-review.md).
+and recycles returned WISTR fuel. See the [presentation review](../../../../fuel-cycle/design/conversion-refining-review.md).
 No replacement building dimensions are established yet.
 
 12 October 2026 — D-044. The owner added radioactive fuel return for recycling

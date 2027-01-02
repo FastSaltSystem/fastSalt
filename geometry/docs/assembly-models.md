@@ -10,11 +10,11 @@
 
 | Layer | File | Responsibility |
 | --- | --- | --- |
-| Geometry dimensions and layout choices | [Installation](../models/wistr_installation.py) and [building](../models/reactor_building_layout.py) | Current geometry inputs and provisional assumptions |
+| Geometry dimensions and layout choices | [Installation](../models/wistr_installation.py) and [building](../../site/reactor-building/structure/geometry/reactor_building_layout.py) | Current geometry inputs and provisional assumptions |
 | Assembly authoring | [coolant_assembly.py](../models/coolant_assembly.py) | Repetition, hierarchy, named ports, nozzle assignment and geometric route rules |
 | General static assembly API | [assembly_model.py](../src/textual_graphics/assembly_model.py) | Compose local frames, resolve port positions, detach documents, validate and exchange TOML |
 | Blender adapter | [coolant_scene.py](../src/textual_graphics/coolant_scene.py) | Create existing pump and pipe geometry from resolved data |
-| Generator geometry | [build_wistr.py](../scripts/build_wistr.py) | Consume resolved generator placements and geometry parameters |
+| Generator geometry | [build_wistr.py](../../site/reactor-building/geometry/build_wistr.py) | Consume resolved generator placements and geometry parameters |
 | Resolved working document | [coolant.resolved.toml](../outputs/coolant-assembly/coolant.resolved.toml) | Generated, inspectable snapshot; excluded from Git |
 
 Edit Python to express the 3D design intent. Generated TOML is a delivery and inspection format, not a second source that must be edited in parallel. The [shared coolant engineering source](../../design/engineering/README.md) now supplies main-circulation topology, IDs, pipe dimensions and pump inputs to both this builder and the P&ID (D-053). The [P&ID view TOML](../../design/pids/coolant-system/coolant-gallery.toml) retains diagram-specific data and unmigrated systems.
@@ -69,7 +69,7 @@ The normal installation build now resolves the Python coolant model once, suppli
 ```sh
 /Applications/Blender.app/Contents/MacOS/Blender \
   --background --factory-startup --python-exit-code 1 \
-  --python scripts/build_wistr.py -- --build-only \
+  --python ../site/reactor-building/geometry/build_wistr.py -- --build-only \
   --coolant-model outputs/coolant-assembly/coolant.resolved.toml \
   --output outputs/coolant-architecture-installation
 ```

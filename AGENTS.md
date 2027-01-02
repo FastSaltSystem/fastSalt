@@ -1,5 +1,7 @@
 # Project guidance
 
+[Buildings and services](site/README.md) owns the building, structure, shared gas services and service rooms. [Fuel cycle](fuel-cycle/README.md) owns the shared source review. Both fuel cycle areas use the service buildings view. Use repository-relative file paths in the subsystem register.
+
 The [Power Plant](power-plant/README.md) owns the steam cycle, steam and feedwater piping studies, turbine hall and its two connections to the gallery. Keep the common turbine interface in `power-plant/geometry/turbine_interface.py` and the gallery branches in Heat Transport.
 
 The [Reactor subsystems](reactor/README.md) own their studies, P&IDs and geometry. Keep sector caps and insulated covers under the vessel. Shared insulation inputs stay in `design/engineering/insulation.toml`.
