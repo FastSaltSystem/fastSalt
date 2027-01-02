@@ -319,7 +319,7 @@ def render():
  'The red dashed arrow shows the proposed trip function. TT-701AR measures reservoir temperature separately.'
  ],12,17)
  d.footer()
- d=Drawing(2,'Circuit repetition and operating functions','A = primary, B = secondary; radial centre/outer assignment remains to be confirmed')
+ d=Drawing(2,'Circuit repetition and operating functions','A = primary (inner chamber)     B = secondary (outer chamber)')
  d.text(40,145,'GAS ROUTING FUNCTION',14,weight=True)
  d.table(40,160,[140,235,745],['Position','Connected ports','Intended effect'],[
  ['Remove','P-A and R-S','Pressure on absorber; salt returns to reservoir; reservoir gas enters surge vessel'],
@@ -341,7 +341,7 @@ def render():
  ],12,23)
  d.footer()
  g=b['geometry']
- d=Drawing(3,'Reservoir elevation and module capacity','Blender model b5812b2   /   The capacity screen excludes the new maintenance lines. Elevations use the installation datum.')
+ d=Drawing(3,'Reservoir elevation and module capacity','D-121 absorber tanks   /   Volumes exclude maintenance lines. Elevations use the installation datum.')
 
  d.text(45,149,'VERTICAL GEOMETRY',14,weight=True)
  # Elevation labels follow the same inputs as the worksheet.
@@ -353,9 +353,10 @@ def render():
  d.rect(100,230,108,74,fill='#f3e1d7',stroke=SALT)
  d.text(154,257,'Reservoir',12,INK,True,'middle')
  d.text(154,280,f"{1000*r['reservoir_gross_m3']:.1f} L",12,anchor='middle')
- d.rect(100,367,108,248,fill='#edf3f6')
+ d.rect(100,367,108,18,fill='#d4d9de')
+ d.text(154,380,'Top reflector',10,INK,True,'middle')
  d.rect(100,385,108,230,fill='#d6e5e6',stroke=GAS)
- for yy,label,key in [(230,'Reservoir top','reservoir_top_z_m'),(304,'Reservoir bottom','reservoir_bottom_z_m'),(367,'Plenum floor / tank top','absorber_top_z_m'),(385,'Active core top','core_top_z_m'),(615,'Chamber / core bottom','core_bottom_z_m')]:
+ for yy,label,key in [(230,'Reservoir top','reservoir_top_z_m'),(304,'Reservoir bottom','reservoir_bottom_z_m'),(367,'Plenum floor','plenum_floor_z_m'),(385,'Tank / core top','absorber_top_z_m'),(615,'Chamber / core bottom','core_bottom_z_m')]:
   y={367:355,385:402}.get(yy,yy)
   d.line([(208,yy),(223,y),(236,y)],MUTED,1)
   d.text(244,y+4,f"{label}   {g[key]:.2f} m",12)
@@ -363,25 +364,26 @@ def render():
  d.text(156,484,'Active core',12,INK,True,'middle')
  d.text(156,506,f"{g['active_height_m']:.2f} m",12,anchor='middle')
  d.text(245,466,'RESERVOIR BOTTOM ABOVE',11,MUTED,True)
- for j,(label,key) in enumerate([('Plenum floor','absorber_top_z_m'),('Active core top','core_top_z_m'),('Core bottom','core_bottom_z_m')]):
+ for j,(label,key) in enumerate([('Plenum floor','plenum_floor_z_m'),('Tank / core top','absorber_top_z_m'),('Core bottom','core_bottom_z_m')]):
   d.text(245,491+j*25,label,12)
   d.text(453,491+j*25,f"{g['reservoir_bottom_z_m']-g[key]:.2f} m",12,INK,True,'end')
  d.text(173,648,'Intentional low point below core',11,SALT)
  d.text(530,149,'VOLUMES PER ASSEMBLY / CIRCUIT',14,weight=True)
  d.table(530,165,[330,270],['Item','Volume'],[
- ['Absorber tank (both chambers)',f"{1000*r['absorber_tank_gross_m3']:.1f} L gross"],['Active-height absorber tank envelope',f"{1000*r['absorber_tank_active_gross_m3']:.1f} L gross"],['Source primary + secondary',f"{1000*r['required_primary_secondary_m3']:.1f} L salt"],['3 mm wall/partition trial',f"{1000*r['absorber_tank_trial_net_active_m3']:.1f} L active capacity"],['Each hot-plenum reservoir',f"{1000*r['reservoir_gross_m3']:.1f} L bounding cylinder"],['Each module lower cylinder',f"{1000*r['module_lower_gross_m3']:.1f} L gross"]],29,12)
- d.text(530,403,'IDEAL GAS SPACE PER MODULE',14,weight=True)
+ ['Absorber tank (both chambers)',f"{1000*r['absorber_tank_gross_m3']:.1f} L gross"],['A inner / B outer clear volume',f"{1000*r['primary_active_m3']:.1f} L / {1000*r['secondary_active_m3']:.1f} L"],['Injection study charges A / B',f"{1000*b['architecture']['primary_volume_m3']:.1f} L / {1000*b['architecture']['secondary_volume_m3']:.1f} L"],['2 mm walls, 1 mm partition',f"{1000*r['absorber_tank_net_active_m3']:.1f} L active capacity"],['Each hot-plenum reservoir',f"{1000*r['reservoir_gross_m3']:.1f} L bounding cylinder"],['Each module lower cylinder',f"{1000*r['module_lower_gross_m3']:.1f} L gross"]],29,12)
+ d.text(530,403,'GAS VOLUMES WITH INJECTION STUDY CHARGES',14,weight=True)
  d.table(530,420,[180,140,140,140],['Case','Pressure vessel','Surge vessel','Total'],[
- [c['chamber'].title()+(' active' if c['case']=='active_band' else ' + gas'),f"{1000*c['pressure_vessel_m3']:.1f} L",f"{1000*c['surge_vessel_m3']:.1f} L",f"{1000*c['gas_vessels_total_m3']:.1f} L"] for c in r['cases']],29,12)
- d.texts(530,590,['+ gas = 0.25 m upper space retained as gas, not salt.',
- 'All four totals exceed the lower cylinder alone.',
- 'The module envelope is unchanged. Internal fit remains open.'],12,20)
+ [c['chamber'].title(),f"{1000*c['pressure_vessel_m3']:.1f} L",f"{1000*c['surge_vessel_m3']:.1f} L",f"{1000*c['gas_vessels_total_m3']:.1f} L"] for c in r['cases']],29,12)
+ d.texts(530,536,['Both totals exceed the lower cylinder alone. Internal fit remains open.',
+ 'The top 250 mm and outer 300 mm are solid reflector pieces.',
+ 'The gas lines enter the tank through two holes in the top strip.',
+ 'These gas estimates retain the earlier charges for comparison.'],12,20)
  d.texts(45,686,[
  'Gas-space estimates use equal-temperature isothermal balances, source-derived density, zero heel and prefilled salt lines.',
- 'Both cases exclude the bottom reflector from chamber volume. Salt in the low points is treated as fixed line inventory.',
+ 'The clear volumes exclude walls, the divider and reflectors. Salt in the low points is treated as fixed line inventory.',
  'No updated injection time: viscosity, hydraulic length, gas restrictions and required shutdown time remain unresolved.',
  'Source: AbsorberSaltInjectionTime.docx, pp. 1-6. See the editable Hurmet worksheet for equations, assumptions and checks.',
- 'The reservoir volume uses a bounding cylinder. Rounded ends, walls and fittings reduce usable capacity.'
+ f"Six tanks, A / B: {r['michigan_comparison']['primary']['model_total_L']:,.2f} / {r['michigan_comparison']['secondary']['model_total_L']:,.2f} L clear. Michigan W11 Table 1 reports {b['sources']['michigan']['primary_total_L']} / {b['sources']['michigan']['secondary_total_L']:,} L of absorber salt."
  ],12,20)
  d.footer();draw_services(m,l);draw_controls(m,l,records);base.PDF.save()
  (OUT/'expanded-model.json').write_text(json.dumps(records,indent=2)+'\n')

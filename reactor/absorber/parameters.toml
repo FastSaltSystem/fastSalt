@@ -1,12 +1,28 @@
 schema_version = 1
 status = "Preliminary capacity and functional topology review; no shutdown performance qualification"
-date = "2026-12-26"
+date = "2027-01-02"
 
 [sources.document]
 path = "/Users/thomaswielenga/Documents/Ideas/Nuclear Reactor/WISTR/Calc/AbsorberSaltInjectionTime.docx"
 sha256 = "bd7edfd44c101a481ba6451588c56e90e3f1de18e49bc3c6bc066f689ab6b14a"
 reported_primary_time_s = 18.2
 reported_secondary_time_s = 22.2
+
+# Historical comparison only. Injection workbook links to cached Tanks_abs
+# cells in PoisonSalts.xlsx. The two Calca notes give the individual spans.
+[sources.sizing]
+notes = ["Absorber sizing.calca", "Absorber sizing 2.calca"]
+workbook = "AbsorberSaltInjectionTime.xlsx"
+workbook_sha256 = "185d6d149aea05056bec0868cb700e9edeedc49f25eed38b94493b27f6f27ff0"
+height_m = 3.4
+width_m = 0.057
+primary_length_m = 0.82
+secondary_length_m = 1.0
+
+[sources.michigan]
+reference = "W10 Table 33 and W11 Table 1, totals across six tanks"
+primary_total_L = 955
+secondary_total_L = 1183
 
 [sources.geometry]
 scene = "../fastSaltModels/outputs/absorber-bottom-feed/WISTR-bottom-feed.blend"
@@ -29,7 +45,7 @@ primary_volume_m3 = 0.1589
 secondary_volume_m3 = 0.1938
 volume_basis = "Document volumes per chamber, confirmed by owner 2026-10-15; no new neutronic sufficiency assessment"
 salt_entry = "Dedicated external runs within the vessel from reservoir bottoms to chamber undersides. Intentional low points below the active core."
-radial_assignment = "Primary/secondary assignment to centre/outer tube pairs unresolved"
+radial_assignment = "A primary inner (centre pair), B secondary outer (outer pair), W10 Fig. 81 and W11"
 
 [geometry]
 reactor_origin_z_m = -8.32
@@ -39,9 +55,21 @@ active_height_m = 3.4
 observed_absorber_bottom_z_m = -7.27
 absorber_bottom_z_m = -7.27
 chamber_bottom_basis = "Owner 2026-10-15: at active-core bottom, excluding bottom reflector"
-absorber_top_z_m = -3.62
-absorber_radial_length_m = 2.1
-absorber_width_m = 0.08
+absorber_top_z_m = -3.87
+plenum_floor_z_m = -3.62
+# D-121. Outside end faces measured from the core axis.
+absorber_inner_radius_m = 0.060
+absorber_outer_radius_m = 1.900
+secondary_pair_end_offset_m = 0.060
+reflector_gas_hole_diameter_m = 0.026
+# W11 Table 1. Outside width = inside width + both side walls.
+absorber_inner_width_m = 0.05715
+absorber_wall_m = 0.002
+absorber_partition_m = 0.001
+# Approximate radius read from W10 Fig. 81 using its horizontal cm scale.
+absorber_partition_radius_m = 0.88
+sector_clearance_m = 0.003
+tank_audit = "reactor/absorber/calculations/absorber-tanks-audit.json"
 reservoir_bottom_z_m = -3.00
 reservoir_top_z_m = -2.11
 reservoir_location = "Hot plenum beneath the spider"
@@ -53,7 +81,7 @@ module_box_dimensions_m = [0.765, 0.81, 1.5]
 salt_tube_od_m = 0.05
 gas_tube_od_m = 0.025
 visual_tube_wall_m = 0.002
-scope = "In-vessel reservoir envelopes and catwalk module envelopes. Bottom reflector volume excluded by owner. Wall thickness, partition and upper gas volume remain provisional."
+scope = "In-vessel reservoir envelopes and catwalk module envelopes. Bottom reflector volume excluded by owner. W11 tank width and wall thickness. Figure-derived divider radius. The top reflector replaces the former upper space. The charge study is a separate historical comparison."
 
 [screen]
 gravity_m_s2 = 9.81
@@ -67,7 +95,5 @@ temperature_model = "Isothermal equal-temperature ideal gas, as in source; hot/c
 pressure_tank_basis = "Pressure-gas volume equal to chamber salt volume, retained from document"
 reservoir_gas_basis = "Bounding cylinder around the rounded reservoir, charge equal to chamber volume, zero heel, gas headspace initially at surge pressure"
 salt_line_basis = "Initially salt-filled line with unchanged holdup; no line inventory debit in baseline"
-absorber_tank_wall_trial_m = 0.003
-absorber_tank_wall_trial_status = "Capacity sensitivity only, not adopted metal thickness"
 reservoir_working_fraction_trial = 0.8
 reservoir_working_fraction_trial_status = "Illustrative gross-volume allowance, not qualified usable capacity"

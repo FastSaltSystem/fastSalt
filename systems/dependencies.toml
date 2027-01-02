@@ -63,7 +63,8 @@ vessel-well = ["models:models/wistr_reactor.py",
  "hub:reactor/vessel-cooling/geometry/well_geometry.py",
  "hub:reactor/vessel-cooling/geometry/well_passages.py",
  "hub:reactor/vessel/geometry/vessel_interface.py"]
-absorber-system = ["hub:site/reactor-building/structure/geometry/reactor_building_layout.py",
+absorber-system = ["hub:reactor/absorber/tank_dimensions.py", "hub:reactor/absorber/parameters.toml",
+ "hub:site/reactor-building/structure/geometry/reactor_building_layout.py",
  "models:models/wistr_reactor.py",
  "hub:reactor/absorber/design/pid/absorber-system.toml",
  "hub:reactor/absorber/geometry/absorber_bottom_feed.py",
@@ -77,10 +78,16 @@ sector-caps = ["hub:site/reactor-building/structure/geometry/reactor_building_la
  "hub:reactor/vessel-cooling/geometry/contoured_baffle.py",
  "hub:reactor/vessel/insulated-covers/geometry/cover_envelopes.py",
  "hub:reactor/vessel/sector-caps/geometry/sector_interface.py"]
-reactor-core = ["hub:site/reactor-building/structure/geometry/reactor_building_layout.py",
+reactor-core = ["hub:reactor/absorber/geometry/absorber_bottom_feed.py",
+ "hub:reactor/absorber/tank_dimensions.py", "hub:reactor/absorber/parameters.toml",
+ "hub:site/reactor-building/structure/geometry/reactor_building_layout.py",
  "models:models/wistr_reactor.py",
  "models:src/textual_graphics/reactor_tubing.py",
  "hub:reactor/core/geometry/core_interface.py",
+ "hub:reactor/core/geometry/coolant_lattice.py",
+ "hub:reactor/core/calculations/core-coolant-loss-results.json",
+ "models:src/textual_graphics/perforated.py",
+ "models:src/textual_graphics/reactor_geometry.py",
  "hub:reactor/vessel/sector-caps/geometry/sector_interface.py"]
 tube-layout = ["hub:heat-transport/steam-generator/parameters.toml", "hub:design/engineering/fast_salt_engineering/steam_generator.py",
  "hub:heat-transport/steam-generator/geometry/sg_dimensions.py", "hub:heat-transport/steam-generator/geometry/sg_detail_review.py"]
@@ -449,7 +456,9 @@ action = "Review"
 title = "Absorber model, capacity and P&ID"
 record = "reactor/absorber/verification/README.md"
 stages = ["absorber-system"]
-inputs = ["hub:reactor/absorber/parameters.toml", "hub:reactor/absorber/calculations/absorber_capacity.py",
+inputs = ["hub:reactor/absorber/parameters.toml", "hub:reactor/absorber/tank_dimensions.py",
+ "models:models/wistr_reactor.py", "hub:reactor/absorber/calculations/absorber-tanks-audit.json",
+ "hub:reactor/absorber/calculations/audit_absorber_tanks.py", "hub:reactor/absorber/calculations/absorber_capacity.py",
  "hub:reactor/absorber/calculations/absorber-capacity-results.json", "hub:reactor/absorber/calculations/absorber-plenum-audit.json",
  "hub:reactor/absorber/design/pid/build.py", "hub:reactor/absorber/design/pid/layout.toml"]
 why = "Compare the capacity record with the model measurements and check all five drawing sheets."

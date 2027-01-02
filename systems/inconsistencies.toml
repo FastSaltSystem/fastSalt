@@ -130,7 +130,7 @@ id = "INC-013"
 title = "Core flow area in the Michigan report"
 status = "Verification"
 systems = ["reactor-core", "coolant", "coolant-pump"]
-finding = "The reported 3.86 m² differs from 3.783 m² using the selected count and bore. The engineering study uses the latter. The illustrative Blender passage count is a separate simplification."
+finding = "The reported 3.86 m² differs from 3.783 m² using the selected count and bore. The engineering study uses the latter. The standalone Blender core now reads the same tube count and bore as the loss study. The area discrepancy remains open."
 next = "Obtain the applicable source dimensions or area definition. Document the reason for the difference and verify which basis feeds the core loss, inventory and pressure studies."
 sources = ["reactor/core/calculations/core-coolant-loss-check.md#results", "reactor/core/geometry/docs/reactor-core.md", "design/design-basis.md#core-hydraulic-basis--d-060-14-october-2026"]
 
@@ -236,3 +236,23 @@ systems = ["fuel-maintenance", "reactor-core", "reactor-vessel"]
 finding = "D-105 assumes that withdrawal leaves the core subcritical and specifies temporary fuel-line plugs when a sector tank is removed. The tank capacity calculation addresses neither shutdown margin nor plug isolation."
 next = "Link the reviewed shutdown-margin assessment for the stored configuration and the evidence for isolation during sector removal. Distinguish these from backflow monitoring with the sector connected."
 sources = ["decisions/index.md#d-105--fuel-storage-elevation-and-sector-removal", "reactor/fuel-maintenance/design/pid/README.md#operating-modes-and-protection-review", "calculations/geometry-reconciliation.md#fuel-maintenance"]
+
+[[item]]
+id = "INC-025"
+title = "WISTR tube pattern and installed hardware"
+status = "Correction"
+systems = ["reactor-core", "absorber", "reactor-vessel", "fuel-maintenance"]
+finding = "The 61.15 mm tank now clears each sector by 3 mm. The 62 mm lower collars extend 0.425 mm beyond each tank face. The standalone model moves two Figure 81 tube positions per sector within R6 to clear the outer wall at the assumed grid origin. The current service tubes, lifting hardware and frame also intersect coolant tubes in the seated core."
+next = "Confirm the outer rows and grid origin. Check the lower collar fit and reconcile service routes and pickups with the working array. Recheck the static geometry and the extraction study before using this layout for a fit review."
+sources = ["reactor/core/geometry/docs/reactor-core.md#interfaces", "reactor/core/geometry/build_reactor_core.py", "reactor/absorber/geometry/build_absorber_system.py", "decisions/index.md#d-117--wistr-core-tube-layout"]
+
+[[item]]
+id = "INC-026"
+title = "Secondary absorber chamber beyond the active core radius"
+status = "Closed"
+systems = ["absorber", "reactor-core"]
+finding = "The previous 2,200 mm outer face left 57.87 L of secondary capacity outside the active radius. The previous roof also extended into the top reflector layer."
+next = "D-121 replaces both extensions with reflectors. The measured cavities are 158.66 L and 197.48 L per tank. Both standalone models agree with the revised dimensions. Keep the injection study charges separate from the geometric and Michigan comparisons."
+sources = ["decisions/index.md#d-121--absorber-tanks-and-reflectors", "reactor/absorber/calculations/README.md#chamber-volume-comparison", "reactor/absorber/calculations/absorber-capacity-results.json", "reactor/absorber/parameters.toml", "reactor/absorber/geometry/docs/absorber-system.md"]
+closed = 2027-01-02
+evidence = "reactor/absorber/calculations/absorber-tanks-audit.json"

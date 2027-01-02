@@ -15,6 +15,11 @@ sys.path[:0] = [str(ROOT.parent / folder) for folder in (
 )]
 import absorber_layout as layout
 import core_interface as core
+import coolant_lattice as lattice
+import wistr_reactor as reactor
+import numpy as np
+sys.path.insert(0,str(ROOT.parent / 'reactor/absorber/calculations'))
+from audit_absorber_tanks import measure
 sys.path.insert(0, str(ROOT.parent / "site/reactor-building/geometry"))
 from check_reactor_site import compare, record
 from geometry_signature import signature
@@ -97,15 +102,58 @@ def study(path):
     return result
 
 
+def check_banks():
+    d = reactor.dimensions()
+    expected = np.array(lattice.centres())
+    amounts = lattice.verify(d,reactor.CORE['sectors'])
+    source = D.objects['Coolant bank 1'].data
+    xyz = np.empty(len(source.vertices)*3,dtype=np.float32)
+    source.vertices.foreach_get('co',xyz)
+    rings = xyz.reshape(len(expected),2,2,16,3)
+    assert np.allclose(rings[:,:,:,:,:2].mean(axis=3),expected[:,None,None,:],atol=1e-6,rtol=0)
+    distances = np.linalg.norm(rings[:,:,:,:,:2]-expected[:,None,None,None,:],axis=-1)
+    assert np.allclose(distances,np.array([lattice.OD,lattice.BORE])[:,None]/2,atol=1e-6,rtol=0)
+    assert np.allclose(rings[:,:,:,:,2],np.array([d['bottom_reflector_z'],d['hot_plenum_z']])[:,None,None],atol=1e-6)
+    for i in core.SUPPORTS:
+        bank = D.objects[f'Coolant bank {i}']
+        assert bank.data == source and bank['tube_count']==len(expected)
+        angle = math.radians(layout.ROTATION+60*(i-1))
+        assert (bank.matrix_world @ Vector((1,0,0))-Vector((math.cos(angle),math.sin(angle),layout.ORIGIN_Z))).length<1e-5
+        for part in ('core','bottom_reflector','top_reflector'):
+            ob = D.objects[f'reactor.sector_{i}.{part}']
+            assert ob.data == D.objects[f'reactor.sector_1.{part}'].data
+            assert np.allclose(ob.matrix_world,bank.matrix_world,atol=1e-6), (ob.name, ob.matrix_world, bank.matrix_world)
+    print('Checked OD, bore, pitch and sector placement for',amounts['total_aligned_passages'],'tubes.',flush=True)
+
+
 def check(path, reference, welds, detailed):
     load(path)
-    assert len(D.scenes) == 7 and all(sc.camera for sc in D.scenes)
-    assert set(D.collections.keys()) == set(core.GROUPS.values())
+    assert len(D.scenes) == 15 and all(sc.camera for sc in D.scenes)
+    bpy.context.window.scene = D.scenes["02 | Core and reflectors"]
+    bpy.context.view_layer.update()
+    check_banks()
+    measure(check_ports=False)
+    assert set(core.GROUPS.values()) <= set(D.collections.keys())
     views = sorted(D.scenes, key=lambda sc: sc.name)
-    expected_counts = (150, 228, 33, 13, 6, 12, 36)
+    expected_counts = (156, 252, 34, 19, 91, 12, 36, 7, 7, 22, 11, 7+len(D.collections["Review | sector 1 hardware"].objects), 21, 91, 18)
+    for i in range(1,7):
+        end = D.objects[f'Tank inner end {i}']
+        assert end.name in views[13].objects
+        assert abs(min(v.co.x for v in end.data.vertices)-lattice.tank.START)<1e-6
+        outer = D.objects[f'Tank outer end {i}']
+        assert abs(max(v.co.x for v in outer.data.vertices)-lattice.tank.END)<1e-6
+        for part in ('rectangular_tank','radial_reflector','top_reflector'):
+            item = D.objects[f'reactor.absorber_{i}.{part}']
+            assert item.name in views[1].objects and item.name in views[14].objects
+        assert D.objects[f'reactor.absorber_{i}.top_reflector']['through_hole_count']==2
+        plate = D.objects[f'Tank partition {i}']
+        assert np.allclose(plate.matrix_basis,D.objects[f'Coolant bank {i}'].matrix_basis,atol=1e-6)
+        radii = [v.co.x for v in plate.data.vertices]
+        assert abs((min(radii)+max(radii))/2-lattice.tank.DIVIDER)<1e-6
+        assert abs(max(radii)-min(radii)-lattice.tank.THICKNESS)<1e-6
     for scene, count in zip(views, expected_counts, strict=True):
         assert sum(o.type == 'MESH' for o in scene.objects) == count, scene.name
-    assert set(views[-1].collection.children.keys()) == set(core.SUPPORTS.values())
+    assert set(views[6].collection.children.keys()) == set(core.SUPPORTS.values())
     items, frames, offsets = {}, {}, {}
     for key,name in core.GROUPS.items():
         for ob in D.collections[name].objects:
@@ -125,13 +173,17 @@ def check(path, reference, welds, detailed):
                 center = sum(ring, Vector()) / len(ring)
                 pair = key[0], ob['pair_number'], ob['connection_type']
                 offsets[pair] = (center-welds[pair]).xy.length
-    assert len(items) == len(D.meshes) == 228
+    assert len(items) == 228
     compare(frames, reference)
     assert offsets.keys() == welds.keys() and max(offsets.values()) < 1e-5, offsets
     print(f'{path.name}: 36 support parts matched D-096 and 36 plug axes agreed '
           f'within {1000*max(offsets.values()):.5f} mm in plan.', flush=True)
-    compare(items, detailed)
-    print(f'Matched {len(items)} seated meshes against the reactor study.')
+    replaced = {f'reactor.sector_{i}.{part}' for i in core.SUPPORTS
+                for part in ('core','bottom_reflector','top_reflector')}
+    assert items.keys() == detailed.keys()
+    unchanged = items.keys() - replaced
+    compare({k:items[k] for k in unchanged}, {k:detailed[k] for k in unchanged})
+    print(f'Matched {len(unchanged)} retained meshes against the reactor study.')
 
 
 if __name__ == '__main__':

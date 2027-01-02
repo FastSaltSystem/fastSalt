@@ -39,16 +39,16 @@ Open `FirstLook.blend` beside the guide for each model. The [Compact build](../g
 
 ### Reactor core
 
-The reactor-core target builds six seated fuel sectors, reflectors, service tubes, tubing support frames and the illustrative coolant passage pattern directly from Python. Each sector carries its frame during removal. All 228 meshes match the historical reactor study. D-096 imports only the six frames (36 parts) from this assembly. Use vessel-well for the installed structure.
+The reactor-core target builds six seated fuel sectors, reflectors, service tubes, tubing support frames and the 24,576 hollow coolant tubes. Scenes 02 and 15 include the six absorber tanks and their top and radial reflectors. See the core guide for WISTR dimensions, row placement and hardware conflicts. The historical lifting study keeps its illustrative pattern. D-096 imports only the six frames (36 parts) from this assembly. Use vessel-well for the installed structure.
 
 | Record | Where to look |
 | --- | --- |
 | FirstLook guides | [reactor-core](../reactor/core/README.md) |
 | Engineering | [Subsystem](../reactor/core/README.md) · [Verification](../reactor/core/verification/README.md) · [Design basis](../design/design-basis.md) · [Core loss](../reactor/core/calculations/core-coolant-loss-check.md) · [University studies](../research/studies.md) |
-| Geometry | [Core guide](../reactor/core/geometry/docs/reactor-core.md) · [Builder](../reactor/core/geometry/build_reactor_core.py) · [Interfaces](../reactor/core/geometry/core_interface.py) · [Comparison](../reactor/core/geometry/check_reactor_core.py) · [Sector caps](../reactor/vessel/sector-caps/geometry/docs/sector-caps.md) · [Layout](../geometry/models/wistr_reactor.py) · [Tubes](../geometry/src/textual_graphics/reactor_tubing.py) |
+| Geometry | [Core guide](../reactor/core/geometry/docs/reactor-core.md) · [Tube layout](../reactor/core/geometry/coolant_lattice.py) · [Builder](../reactor/core/geometry/build_reactor_core.py) · [Interfaces](../reactor/core/geometry/core_interface.py) · [Comparison](../reactor/core/geometry/check_reactor_core.py) · [Sector caps](../reactor/vessel/sector-caps/geometry/docs/sector-caps.md) · [Layout](../geometry/models/wistr_reactor.py) · [Tubes](../geometry/src/textual_graphics/reactor_tubing.py) |
 | Build stages | `reactor-core`, `reactor` |
 | Review after a change | [Reactor vessel](#reactor-vessel), [Absorber system](#absorber), [Fuel maintenance](#fuel-maintenance), [Coolant circuit](#coolant), [Coolant preparation and storage](#coolant-storage) |
-| Open findings | [INC-013](inconsistencies.md#inc-013) · [INC-014](inconsistencies.md#inc-014) · [INC-018](inconsistencies.md#inc-018) · [INC-020](inconsistencies.md#inc-020) · [INC-024](inconsistencies.md#inc-024) |
+| Open findings | [INC-013](inconsistencies.md#inc-013) · [INC-014](inconsistencies.md#inc-014) · [INC-018](inconsistencies.md#inc-018) · [INC-020](inconsistencies.md#inc-020) · [INC-024](inconsistencies.md#inc-024) · [INC-025](inconsistencies.md#inc-025) |
 
 <a id="reactor-vessel"></a>
 
@@ -63,13 +63,13 @@ The vessel structure includes the shell, spider, nozzles, supports and concrete 
 | Geometry | [Sector caps](../reactor/vessel/sector-caps/geometry/docs/sector-caps.md) · [Cap builder](../reactor/vessel/sector-caps/geometry/build_sector_caps.py) · [Cap check](../reactor/vessel/sector-caps/geometry/check_sector_caps.py) · [Vessel and well](../reactor/vessel/geometry/docs/vessel-well.md) · [Builder](../reactor/vessel/geometry/build_vessel_well.py) · [Crossings](../reactor/vessel/geometry/vessel-crossings.json) · [Geometry check](../reactor/vessel/geometry/check_vessel_well.py) · [Vessel](../geometry/src/textual_graphics/reactor_geometry.py) · [Lifting](../geometry/src/textual_graphics/reactor_lifting.py) · [Fit](../reactor/vessel/insulated-covers/geometry/docs/insulation-fit.md) · [Cover builder](../reactor/vessel/insulated-covers/geometry/build_removable_covers.py) · [Cover check](../reactor/vessel/insulated-covers/geometry/check_insulated_covers.py) |
 | Build stages | `vessel-well`, `sector-caps`, `cover`, `cassette`, `covers`, `insulated-covers` |
 | Review after a change | [Reactor core](#reactor-core), [Absorber system](#absorber), [Fuel maintenance](#fuel-maintenance), [Vessel cooling](#vessel-cooling), [Coolant circuit](#coolant), [Reactor building](#reactor-building) |
-| Open findings | [INC-012](inconsistencies.md#inc-012) · [INC-024](inconsistencies.md#inc-024) |
+| Open findings | [INC-012](inconsistencies.md#inc-012) · [INC-024](inconsistencies.md#inc-024) · [INC-025](inconsistencies.md#inc-025) |
 
 <a id="absorber"></a>
 
 ### Absorber system
 
-The absorber-system target builds six internal tank envelopes, twelve hot-plenum reservoirs, twelve catwalk modules and their connections from Python and the P&ID. The site imports the Full assembly. The earlier studies supply context and verification.
+The absorber-system target builds six 61.15 mm wide tanks with one divider and two reflector pieces each, twelve hot-plenum reservoirs, twelve catwalk modules and their connections from Python and the P&ID. The site imports the Full assembly. The earlier studies supply context and verification.
 
 | Record | Where to look |
 | --- | --- |
@@ -78,7 +78,7 @@ The absorber-system target builds six internal tank envelopes, twelve hot-plenum
 | Geometry | [Standalone guide](../reactor/absorber/geometry/docs/absorber-system.md) · [Builder](../reactor/absorber/geometry/build_absorber_system.py) · [Comparison](../reactor/absorber/geometry/check_absorber_system.py) · [Reservoirs](../reactor/absorber/geometry/docs/plenum-reservoirs.md) · [Services](../reactor/absorber/geometry/docs/absorber-gas.md) |
 | Build stages | `absorber-system`, `absorber-layout`, `absorbers`, `absorber-gas` |
 | Review after a change | [Reactor core](#reactor-core), [Reactor vessel](#reactor-vessel), [Gas services](#gas-services), [Reactor building](#reactor-building) |
-| Open findings | [INC-018](inconsistencies.md#inc-018) · [INC-020](inconsistencies.md#inc-020) |
+| Open findings | [INC-018](inconsistencies.md#inc-018) · [INC-020](inconsistencies.md#inc-020) · [INC-025](inconsistencies.md#inc-025) |
 
 <a id="fuel-maintenance"></a>
 
@@ -93,7 +93,7 @@ The fuel-maintenance target builds six vessel-mounted tanks, 18 transfer circuit
 | Geometry | [Standalone guide](../reactor/fuel-maintenance/geometry/docs/fuel-maintenance.md) · [Builder](../reactor/fuel-maintenance/geometry/build_fuel_system.py) · [Comparison](../reactor/fuel-maintenance/geometry/check_fuel_system.py) · [Tank layout](../reactor/fuel-maintenance/geometry/docs/tank-air.md) · [Connections](../reactor/fuel-maintenance/geometry/docs/fuel-pairs.md) · [Pressure units](../reactor/fuel-maintenance/geometry/docs/catwalk-pressure.md) |
 | Build stages | `fuel-maintenance`, `fuel`, `storage`, `pressure`, `fuel-pairs`, `tanks` |
 | Review after a change | [Reactor core](#reactor-core), [Reactor vessel](#reactor-vessel), [Vessel cooling](#vessel-cooling), [Gas services](#gas-services), [Fuel refining and recycling](#fuel-recycling) |
-| Open findings | [INC-017](inconsistencies.md#inc-017) · [INC-024](inconsistencies.md#inc-024) |
+| Open findings | [INC-017](inconsistencies.md#inc-017) · [INC-024](inconsistencies.md#inc-024) · [INC-025](inconsistencies.md#inc-025) |
 
 <a id="vessel-cooling"></a>
 
@@ -277,7 +277,7 @@ The site-buildings target builds the shared gas treatment and fuel recycling roo
 
 ### Integrated plant
 
-Cross-system fit, shared insulation and final D-096 assembly. Inspect scene 11 for the complete installation and scene 20 for the open reactor building. All 3,385 site objects match in Compact and Full, including 174 internal absorber meshes and 17 crane objects. The plant contains 37 scenes and 60 installed generator modules.
+Cross-system fit, shared insulation and final D-096 assembly. Inspect scene 11 for the complete installation and scene 20 for the open reactor building. The previous 3,385-object comparison predates D-121. Rebuild the site before comparing the additional twelve absorber reflector pieces. The plant contains 37 scenes and 60 installed generator modules.
 
 | Record | Where to look |
 | --- | --- |

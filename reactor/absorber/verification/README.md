@@ -1,6 +1,6 @@
 # Absorber system verification
 
-Compared 676 installed meshes with D-096 and 174 internal parts with the maintenance study. The capacity worksheet passed 60 numerical comparisons. Rebuilt all five P&ID sheets.
+The standalone Compact and Full checks covered six tanks, twelve reflector pieces, twelve gas passages and 24 tank openings. The 808 unchanged parts match the v0.2 reference. All twelve measured volumes match the calculation. Hurmet passed 45 equation checks. All five P&ID sheets were rebuilt. The plant still needs regeneration and an installed comparison.
 
 From the repository root, check the required sources and rebuild the viewing model.
 

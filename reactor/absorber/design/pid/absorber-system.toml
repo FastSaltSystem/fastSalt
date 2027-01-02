@@ -1,10 +1,10 @@
 schema_version = 1
-revision = "E-draft"
-date = "2026-12-26"
+revision = "F-draft"
+date = "2027-01-02"
 status = "Functional draft for discussion"
 engineering = "../../parameters.toml"
 # Expand tags across assemblies 701..706 and chamber suffixes A/B.
-# A/B identifies primary/secondary, not yet centre/outer physical positions.
+# A is the inner primary chamber. B is the outer secondary chamber.
 assemblies = [701, 702, 703, 704, 705, 706]
 chambers = ["A", "B"]
 
@@ -160,7 +160,7 @@ maintenance = "Define testing, isolation and return to service."
 review = ["Sensed medium, location and trip setpoint", "Response time, reset and command priority", "Channel independence and shared failures"]
 
 [unresolved]
-items = ["Valve hardware, Cv, actuation, verification of de-energized position and command logic", "Required insertion time and absorber worth", "Pressure ratings and overpressure paths", "Separate primary/secondary chamber partitions, upper gas space and radial assignment", "Compressor flow, recovery time and nonreturn/isolation hardware", "Nitrogen charging pressure/flow and backflow arrangement; treatment inlet capacity/backpressure and internal module service access", "Salt composition, density, viscosity and temperature", "Gas temperatures, chamber headspace and gas-line restriction", "Hydraulic length and inventory of modeled bottom feeds", "Thermal conditions, monitoring and remote disconnect design"]
+items = ["Valve hardware, Cv, actuation, verification of de-energized position and command logic", "Required insertion time and absorber worth", "Pressure ratings and overpressure paths", "Confirm usable charge, gas holdup and line volumes for the divided tanks", "Compressor flow, recovery time and nonreturn/isolation hardware", "Nitrogen charging pressure/flow and backflow arrangement; treatment inlet capacity/backpressure and internal module service access", "Salt composition, density, viscosity and temperature", "Gas temperatures, chamber headspace and gas-line restriction", "Hydraulic length and inventory of modeled bottom feeds", "Thermal conditions, monitoring and remote disconnect design"]
 
 
 [gas_services]

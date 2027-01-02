@@ -6,6 +6,16 @@
 
 [D-105](decisions/index.md#d-105--fuel-storage-elevation-and-sector-removal) retains the current fuel maintenance tanks and specifies temporary fuel-line plugs during sector tank removal. [Shutdown margin and sector isolation](systems/inconsistencies.md#inc-024) remain to be verified.
 
+## WISTR core layout
+
+[The standalone core](reactor/core/README.md) uses the 22 mm triangular lattice with 24,576 tubes. The existing hardware has [fit conflicts](systems/inconsistencies.md#inc-025). [D-117](decisions/index.md#d-117--wistr-core-tube-layout) records the scope. The v0.2 snapshot is unchanged.
+
+[D-118](decisions/index.md#d-118--absorber-tank-width) brings all six installed absorber tanks to 61.15 mm overall width. [Core scenes 05 and 10](reactor/core/README.md) show the nominal 3 mm gaps.
+
+[D-119](decisions/index.md#d-119--single-absorber-tank-divider) adds one vertical divider per tank and moves the inner pair of connections into the primary chamber. Open [absorber scene 05](reactor/absorber/README.md) or [core scene 13](reactor/core/README.md).
+
+[D-121](decisions/index.md#d-121--absorber-tanks-and-reflectors) retains the 60 mm inner radius and ends the six absorber tanks at the active core boundary. [Core scene 15](reactor/core/README.md) shows the attached top and radial reflector pieces. The [capacity comparison](reactor/absorber/calculations/README.md#chamber-volume-comparison) gives 158.66 L primary and 197.48 L secondary. [INC-026](systems/inconsistencies.md#inc-026) is closed for geometry. The core and absorber exports are current. The full plant export predates this change.
+
 ## Outside review v0.2 - 2 January 2027
 
 The [v0.2 baseline](results/2027-01-02/README.md) records D-096 through D-116 at [f33748a](https://github.com/FastSaltSystem/fastSalt/tree/f33748aec6243348502a38a0b1cbc04aa165d8b7). The [release](https://github.com/FastSaltSystem/fastSalt/releases/tag/v0.2) provides the offline review and the Compact models separately. The [review log](collaboration/review-log-v0.2.md) tracks responses to the 14 verification items and the open control room decision.

@@ -161,7 +161,13 @@ def check_sources(names, root):
             "static_scene.py", "reactor_geometry.py", "reactor_plugs.py", "reactor_tubing.py",
             "reactor_checks.py", "reactor_handling.py", "blender_adapter.py", "blender_detail.py",
             "perforated.py"))
+    if {"reactor-core","absorber-system"}.intersection(names):
+        files.extend((hub / "reactor/absorber/tank_dimensions.py",
+                      hub / "reactor/absorber/parameters.toml"))
     if "reactor-core" in names:
+        files.extend((hub / "reactor/absorber/geometry/absorber_bottom_feed.py",
+                      hub / "reactor/core/geometry/coolant_lattice.py",
+                      hub / "reactor/core/calculations/core-coolant-loss-results.json"))
         files.append(root / "src/textual_graphics/reactor_extraction.py")
     if {"reactor-core", "sector-caps"}.intersection(names):
         files.append(root / "src/textual_graphics/reactor_lifting.py")

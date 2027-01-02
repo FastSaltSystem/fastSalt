@@ -7,7 +7,7 @@ from textual_graphics.installation_bundles import jacket, fixed_frames
 from textual_graphics.reactor_checks import closed_mesh
 
 
-def build_equipment(b,site,mods,*,bottom,maintenance_ports,pid=None):
+def build_equipment(b,site,mods,*,bottom,maintenance_ports,pid=None,divided=False):
     O=bpy.data.objects
     if bottom:import absorber_bottom_feed as feed
     if maintenance_ports:import absorber_maintenance as service
@@ -91,7 +91,7 @@ def build_equipment(b,site,mods,*,bottom,maintenance_ports,pid=None):
         inv=tr.inverted()
         assert abs(tr.translation.z+8.32)<1e-5
         if bottom:
-            receiver,strip=feed.prepare(b,O,root,i)
+            receiver,strip=feed.prepare(b,O,root,i,divided=divided)
             strips.append(strip)
         plug=O[f'reactor.absorber_plug_{i}']
         body=O[plug.name+'.stepped_body']
@@ -122,7 +122,8 @@ def build_equipment(b,site,mods,*,bottom,maintenance_ports,pid=None):
                 x=old['connection_point'][0]
                 level=old['floor_run_height']
                 bpy.data.objects.remove(old,do_unlink=True)
-                prefix=[(x,0,4.70),(x,0,level)]
+                top = receiver.get('tank_top_z', 4.70) if bottom else 4.70
+                prefix=[(x,0,top),(x,0,level)]
                 if suffix=='b':
                     if bottom:
                         prefix,level=feed.route(pair,x)

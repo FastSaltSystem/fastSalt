@@ -2,7 +2,7 @@
 
 [30 December review PDF](../../../../results/2026-12-30/drawings/WISTR-absorber-PID.pdf) · [15 October review snapshot](../../../../results/2026-10-15/README.md#absorber). Links into `outputs/` below refer to local builds and are not hosted on GitHub.
 
-Revision E, 26 December 2026. D-081 adds one proposed high-temperature switch per chamber and a fifth sheet for control and protection. Revision D (D-080) moved the twelve maintenance connections introduced in D-079 to the bottoms of the hot-plenum reservoirs. Revision B (D-078) updated the D-070 capacity screen and D-071 gas services for the [in-vessel reservoir model](https://github.com/FastSaltSystem/fastSaltModels/blob/b5812b2/docs/plenum-reservoirs.md). The original process and gas service tags are unchanged.
+Revision F, 2 January 2027. D-121 updates the tank boundaries, reflector locations and volume comparison on Sheet 3. Revision E, 26 December 2026. D-081 adds one proposed high-temperature switch per chamber and a fifth sheet for control and protection. Revision D (D-080) moved the twelve maintenance connections introduced in D-079 to the bottoms of the hot-plenum reservoirs. Revision B (D-078) updated the D-070 capacity screen and D-071 gas services for the [in-vessel reservoir model](https://github.com/FastSaltSystem/fastSaltModels/blob/b5812b2/docs/plenum-reservoirs.md). The original process and gas service tags are unchanged.
 
 ## Review
 
@@ -11,13 +11,13 @@ Revision E, 26 December 2026. D-081 adds one proposed high-temperature switch pe
 - [Hurmet worksheet](../../calculations/Absorber%20capacity%20and%20gas%20modules%20-%20Hurmet.md) and [browser preview](../../calculations/outputs/absorber-capacity/absorber-capacity.html)
 - [Calculation results](../../calculations/absorber-capacity-results.json) and [Hurmet checks](../../calculations/absorber-capacity-hurmet-checks.json)
 - [Expanded register](outputs/current/register.csv) and [topology checks](outputs/current/checks.json)
-- [Blender bottom-feed scene](../../../../geometry/outputs/absorber-bottom-feed/WISTR-bottom-feed.blend) and [measured dimensions](../../calculations/absorber-plenum-audit.json)
+- [Blender absorber assembly](../../../../geometry/outputs/absorber-system/WISTR-absorber-system-full.blend), [tank measurements](../../calculations/absorber-tanks-audit.json) and [plenum equipment measurements](../../calculations/absorber-plenum-audit.json)
 
 ## Confirmed arrangement
 
-Each of six narrow in-core absorber tanks contains independent primary and secondary chambers, with source salt volumes of 0.1589 and 0.1938 m³ respectively. Each chamber has its own salt reservoir in the hot plenum and a gas module on the catwalk. Absorber salt moves into and out of the chambers; the tanks remain stationary. A/B tags identify primary/secondary; mapping to the current centre/outer tube pairs is not yet confirmed.
+Each of six narrow in-core absorber tanks contains independent primary and secondary chambers, with source salt volumes of 0.1589 and 0.1938 m³ respectively. Each chamber has its own salt reservoir in the hot plenum and a gas module on the catwalk. Absorber salt moves into and out of the chambers; the tanks remain stationary. A identifies the inner primary chamber and B the outer secondary chamber.
 
-The owner requires external bottom-fed salt lines, not internal dip tubes. The chamber bottom is at the active-core bottom, Z = -7.27 m, excluding the 0.30 m bottom reflector. Filling therefore does not first fill a liquid pocket below the core. The existing top boundary is retained at Z = -3.62 m; the active-core top is -3.87 m. The upper 0.25 m is screened as gas space, not an additional salt charge. The physical partition and upper gas volumes remain provisional.
+Each tank spans Z = −7.27 to −3.87 m. One full-height 1 mm divider separates the chambers. The top reflector extends to the hot plenum floor at −3.62 m, with two gas passages per tank. The tank ends at 1,900 mm radius. A separate 300 mm radial reflector continues to 2,200 mm. Both reflector pieces are excluded from chamber volume.
 
 Each 50 mm OD salt line runs inside the vessel from a reservoir bottom to the underside of a chamber. The low point below the active core is intentional. Two 25 mm OD process gas tubes per circuit cross the spider, one from each gas space. The proposed instrument connections are schematic. Sheet 4 covers separate gas services to the modules.
 
@@ -33,20 +33,19 @@ The `[controls]` section of [the circuit definition](absorber-system.toml) recor
 
 Sheet 1 shows a second connection at the bottom of reservoir RS-701A. Line L-M-701A passes through the spider plug to external isolation valve V-701AM and terminates at MP-701A for filling or draining during major maintenance. The existing 50 mm reservoir line remains separate. Sheet 2 lists all twelve sets of tags, one for each primary and secondary chamber. Each of the six plugs therefore carries four gas tubes and two dedicated maintenance lines. There is no common salt manifold or permanent transfer line to another building.
 
-The drawing assumes normally closed isolation valves. Line size, heat tracing, plug details and remote connection hardware are open. The [Revision D Blender variant](../../../../geometry/outputs/absorber-reservoir-maintenance/WISTR-reservoir-maintenance.blend) shows these connections with a provisional 25 mm OD and illustrative capped ports. Inner A and outer B are provisional tag positions. The Revision B worksheet excludes the additional inventory in these lines. The schematic does not establish complete drainage.
+The drawing assumes normally closed isolation valves. Line size, heat tracing, plug details and remote connection hardware are open. The [Revision D Blender variant](../../../../geometry/outputs/absorber-reservoir-maintenance/WISTR-reservoir-maintenance.blend) shows these connections with a provisional 25 mm OD and illustrative capped ports. The current model uses inner A and outer B. The Revision B worksheet excludes the additional inventory in these lines. The schematic does not establish complete drainage.
 
 ## Capacity findings
 
 Each rounded reservoir fits in a 680 mm diameter by 890 mm high cylinder. The bottom is at Z = −3.00 m, 0.62 m above the plenum floor and 0.87 m above the active core. The top is at −2.11 m. The 323.2 L bounding cylinder gives 258.6 L at the trial 80% allowance. Each source charge is smaller than that allowance. Actual internal capacity, line inventory, residual salt and thermal expansion still need review.
 
-The 613.2 L in-core tank envelope is unchanged. Its active band occupies 571.2 L gross. With the trial 3 mm wall and partition, the estimate is 526.1 L for a combined charge of 352.7 L.
+Each 61.15 mm wide tank has a 382.55 L exterior envelope. The cavities measure 158.66 L in A and 197.48 L in B before fittings. The [calculation](../../calculations/README.md#chamber-volume-comparison) compares these with the Michigan totals and the earlier injection charges separately. The historical primary charge exceeds the cavity by 0.24 L.
 
 | Combined ideal pressure and surge volumes per module | Primary | Secondary |
 | --- | ---: | ---: |
-| Active band only | 1,022.3 L | 1,182.2 L |
-| With upper gas space | 1,049.3 L | 1,212.5 L |
+| Historical study charges | 1,022.3 L | 1,182.2 L |
 
-All four results exceed the unchanged 643.4 L lower cylinder. The upper box has 929.5 L gross before equipment. The fit of two gas vessels, compressor and fittings remains open. The worksheet retains the earlier equal-temperature assumption and uses a bounding cylinder for the reservoir. The pressure vessel volume equals the charge. No new module envelope or pressure setting has been adopted.
+Both results exceed the unchanged 643.4 L lower cylinder. The upper box has 929.5 L gross before equipment. The fit of two gas vessels, compressor and fittings remains open. The worksheet retains the earlier equal-temperature assumption and uses a bounding cylinder for the reservoir. The pressure vessel volume equals the charge. No new module envelope or pressure setting has been adopted.
 
 These are equal-temperature isothermal balances with density inferred from the report's pressure/head, zero heel and initially filled salt piping. Actual hot/cold gas temperatures, additional gas lines and physical gas volumes require review. Equilibrium at exactly full is not a liquid-carryover protection scheme. Calculated pressures are not selected settings.
 
@@ -72,7 +71,7 @@ The reported 18.2/22.2 s times are preserved as historical results. No updated t
 
 [Engineering basis](../../parameters.toml) stores source hashes, measured geometry, owner changes and calculation assumptions. [System TOML](absorber-system.toml) defines a reusable circuit and six-by-two repetition. [Layout TOML](layout.toml) places it independently. The builder reuses the coolant drawing primitives without modifying the coolant system.
 
-The current audit records all 12 reservoirs, 12 module cylinders, 12 control enclosures and six tank envelopes. To refresh it after a model change, run Blender from the hub with `--background --factory-startup --disable-autoexec --python-exit-code 1 --python reactor/absorber/calculations/audit_absorber_plenum.py`. Review the measured dimensions and update the scene hash in the engineering basis. The older audit remains available for the historical model.
+After rebuilding the Full absorber model, run `blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python reactor/absorber/calculations/audit_absorber_tanks.py` from the repository root. The tank audit replaces the six historical tank dimensions. The plenum audit remains the source for the unchanged reservoirs, module cylinders and control enclosures.
 
 Run `python reactor/absorber/calculations/absorber_capacity.py` from the hub, then `node reactor/absorber/calculations/check_absorber_capacity.cjs` with `HURMET_ENGINE` and `TEMML_ENGINE` set to the project bundles. The pinned Hurmet engine is commit `8e82edefe91f1fff5d79df046880fcb5375ed1c4`, with the hash recorded in the check report. Run `python reactor/absorber/design/pid/build.py` with ReportLab available to recreate PDF, SVGs and registers. Working outputs remain ignored.
 

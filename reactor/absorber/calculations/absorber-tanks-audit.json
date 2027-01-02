@@ -1,0 +1,192 @@
+{
+  "scene": "geometry/outputs/absorber-system/WISTR-absorber-system-full.blend",
+  "columns": [
+    "name",
+    "radial_m",
+    "width_m",
+    "height_m",
+    "bottom_z_m",
+    "top_z_m"
+  ],
+  "objects": [
+    [
+      "reactor.absorber_1.rectangular_tank",
+      1.84,
+      0.06115,
+      3.4,
+      -7.27,
+      -3.87
+    ],
+    [
+      "reactor.absorber_2.rectangular_tank",
+      1.84,
+      0.06115,
+      3.4,
+      -7.27,
+      -3.87
+    ],
+    [
+      "reactor.absorber_3.rectangular_tank",
+      1.84,
+      0.06115,
+      3.4,
+      -7.27,
+      -3.87
+    ],
+    [
+      "reactor.absorber_4.rectangular_tank",
+      1.84,
+      0.06115,
+      3.4,
+      -7.27,
+      -3.87
+    ],
+    [
+      "reactor.absorber_5.rectangular_tank",
+      1.84,
+      0.06115,
+      3.4,
+      -7.27,
+      -3.87
+    ],
+    [
+      "reactor.absorber_6.rectangular_tank",
+      1.84,
+      0.06115,
+      3.4,
+      -7.27,
+      -3.87
+    ]
+  ],
+  "chambers": [
+    {
+      "tank": 1,
+      "chamber": "primary",
+      "inside_m": [
+        0.8175,
+        0.05715,
+        3.396
+      ],
+      "volume_L": 158.6615445
+    },
+    {
+      "tank": 1,
+      "chamber": "secondary",
+      "inside_m": [
+        1.0175,
+        0.05715,
+        3.396
+      ],
+      "volume_L": 197.4778245
+    },
+    {
+      "tank": 2,
+      "chamber": "primary",
+      "inside_m": [
+        0.8175,
+        0.05715,
+        3.396
+      ],
+      "volume_L": 158.6615445
+    },
+    {
+      "tank": 2,
+      "chamber": "secondary",
+      "inside_m": [
+        1.0175,
+        0.05715,
+        3.396
+      ],
+      "volume_L": 197.4778245
+    },
+    {
+      "tank": 3,
+      "chamber": "primary",
+      "inside_m": [
+        0.8175,
+        0.05715,
+        3.396
+      ],
+      "volume_L": 158.6615445
+    },
+    {
+      "tank": 3,
+      "chamber": "secondary",
+      "inside_m": [
+        1.0175,
+        0.05715,
+        3.396
+      ],
+      "volume_L": 197.4778245
+    },
+    {
+      "tank": 4,
+      "chamber": "primary",
+      "inside_m": [
+        0.8175,
+        0.05715,
+        3.396
+      ],
+      "volume_L": 158.6615445
+    },
+    {
+      "tank": 4,
+      "chamber": "secondary",
+      "inside_m": [
+        1.0175,
+        0.05715,
+        3.396
+      ],
+      "volume_L": 197.4778245
+    },
+    {
+      "tank": 5,
+      "chamber": "primary",
+      "inside_m": [
+        0.8175,
+        0.05715,
+        3.396
+      ],
+      "volume_L": 158.6615445
+    },
+    {
+      "tank": 5,
+      "chamber": "secondary",
+      "inside_m": [
+        1.0175,
+        0.05715,
+        3.396
+      ],
+      "volume_L": 197.4778245
+    },
+    {
+      "tank": 6,
+      "chamber": "primary",
+      "inside_m": [
+        0.8175,
+        0.05715,
+        3.396
+      ],
+      "volume_L": 158.6615445
+    },
+    {
+      "tank": 6,
+      "chamber": "secondary",
+      "inside_m": [
+        1.0175,
+        0.05715,
+        3.396
+      ],
+      "volume_L": 197.4778245
+    }
+  ],
+  "reflectors_checked": 12,
+  "gas_passages_checked": 12,
+  "inlet_collar_od_m": 0.062,
+  "inner_radius_m": 0.06,
+  "outer_radius_m": 1.9,
+  "divider_radius_m": 0.88,
+  "divider_thickness_m": 0.001,
+  "partitions_checked": 6,
+  "through_ports_checked": 24
+}
