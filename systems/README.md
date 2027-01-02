@@ -15,7 +15,7 @@ The [v0.1 review](../results/2026-12-30/README.md) preserves D-093. Check the re
 
 ## Where to start
 
-- **Change tracking.** [Tube dimensions](steam-generator-impact.md) · [Pump geometry](pump-impact.md) · [Coolant routing](circulation-impact.md) · [Parameter register](coolant-parameters.md) · [Run the tracker](tracking.md). Compare an edit with the pinned model and follow the affected calculations, P&ID and interfaces.
+- **Change tracking.** [Tube dimensions](steam-generator-impact.md) · [Pump geometry](pump-impact.md) · [Coolant routing](circulation-impact.md) · [Storage](storage-impact.md) · [Shaft diameter](shaft-impact.md) · [Main bore](bore-impact.md) · [Parameter register](coolant-parameters.md) · [Run the tracker](tracking.md). Compare an edit with the pinned model and follow the affected calculations, P&ID and interfaces.
 - **Steam generator example.** Build `module` for the five-section unit, `bank` for a ten-module generator or `gallery-d096` for the six-generator gallery. All three build without the site. The `install-gallery` stage connects the gallery to the site. The `plant` stage checks the installed banks.
 - **Coolant storage example.** Run `python3 scripts/rebuild_plant.py coolant-storage --run` from fastSaltModels with the sibling fastSalt inputs. The tank, silo and preparation room build in one stage.
 - **Turbine example.** Run `python3 scripts/rebuild_plant.py turbine-d096 --run` from fastSaltModels. The [turbine plant](#power-plant) uses the sibling fastSalt sizing file and no Blender inputs.
@@ -119,7 +119,7 @@ TK-401, transfer connections, preparation space and inventory. The tank-bay stag
 
 | Record | Where to look |
 | --- | --- |
-| Engineering | [Tank inputs](../design/engineering/coolant-storage.toml) · [Inventory](../calculations/reactor/coolant-inventory-check.md) · [P&ID](../design/pids/coolant-system/README.md) |
+| Engineering | [Parameter register](../systems/coolant-parameters.md) · [Inventory source](../calculations/reactor/coolant_inventory.py) · [Core channels](../calculations/reactor/core-coolant-loss-results.json) · [Tank inputs](../design/engineering/coolant-storage.toml) · [Inventory](../calculations/reactor/coolant-inventory-check.md) · [P&ID](../design/pids/coolant-system/README.md) |
 | Geometry | [Tank and silo](https://github.com/FastSaltSystem/fastSaltModels/blob/33c0391f6c5c0a8967b4a03ec2ecf3886482042d/docs/coolant-storage-fit.md) · [Builder](https://github.com/FastSaltSystem/fastSaltModels/blob/33c0391f6c5c0a8967b4a03ec2ecf3886482042d/scripts/build_coolant_storage.py) · [Installation](https://github.com/FastSaltSystem/fastSaltModels/blob/33c0391f6c5c0a8967b4a03ec2ecf3886482042d/scripts/storage_installation.py) · [Storage comparison](https://github.com/FastSaltSystem/fastSaltModels/blob/33c0391f6c5c0a8967b4a03ec2ecf3886482042d/scripts/check_coolant_storage.py) |
 | Build stages | `tank-bay`, `coolant-storage` |
 | Review after a change | [Coolant circuit](#coolant), [Gas services](#gas-services), [Reactor building](#reactor-building), [Site and service buildings](#site) |
@@ -262,6 +262,10 @@ Run with Python 3.11 or later from the fastSalt root. The lookup works without B
 
 ```sh
 python3 systems/register.py affected steam-generator
+python3 systems/register.py impact shaft
+python3 systems/register.py impact bore
+python3 systems/register.py impact storage
+python3 systems/register.py impact allowance
 python3 systems/register.py impact pump
 python3 systems/register.py impact circulation
 python3 systems/register.py impact steam-generator

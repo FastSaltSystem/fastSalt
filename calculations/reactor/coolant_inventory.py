@@ -48,7 +48,16 @@ ROUTES=SG/'modular-pump/routes.json'
 SUPPORT=SG/'modular-generator/sg-open-plenum/expected.json'
 
 
-def extract(models,hub):
+def channel_dimensions(path):
+    core=json.loads(path.read_text())['inputs']
+    count,bore=core['TubeCount'],core['TubeBore']
+    if (count['unit'] or bore['unit']!='m' or type(count['value']) is not int or count['value']<=0
+            or type(bore['value']) not in (int,float) or not 0<bore['value']<math.inf):
+        raise ValueError('Expected a positive channel count and a bore in metres')
+    return count['value'],bore['value']
+
+
+def extract(models,hub,*,channels=None):
     c = load_circulation(hub/'design/engineering/coolant-system.toml')
     sys.path[:0]=[str(models/'src'),str(models/'models')]
     import wistr_reactor as reactor
@@ -78,6 +87,9 @@ def extract(models,hub):
     storagepath=hub/'design/engineering/coolant-storage.toml'
     storage=tomllib.loads(storagepath.read_text())
     tank=storage['equipment']['TK-401'];cap=storage['capacity_screen']
+    fill=storage['temperatures']['fill_and_storage_K']
+    corepath=hub/'calculations/reactor/core-coolant-loss-results.json'
+    count,bore=channels if channels is not None else channel_dimensions(corepath)
     inputs={
       'Legs':(reactor.CONNECTIONS['count_per_level'],''),
       'LowerRadius':(d['vessel_inner_radius'],'m'),'ReflectorRadius':(d['reflector_radius'],'m'),
@@ -85,7 +97,7 @@ def extract(models,hub):
       'DownHeight':(d['hot_plenum_z']-p['downcomer_roof_thickness']-ly['bottom_plenum'],'m'),
       'HotHeight':(ly['hot_plenum'],'m'),'CoreHeight':(reactor.CORE['height'],'m'),
       'LowerReflector':(ly['bottom_reflector'],'m'),'UpperReflector':(ly['top_reflector'],'m'),
-      'CoreFlowArea':(24576*math.pi*.014**2/4,'m2'),
+      'CoreFlowArea':(count*math.pi*bore**2/4,'m2'),
       'UnitsPerLoop':(2,''),'ModuleCount':(10,''),'LegsPerModule':(720,''),'LegVolume':(leg,'m3'),
       'ActiveSpan':(2.214,'m'),'UpperRadius':(.181,'m'),'LowerChamberRadius':(.179,'m'),
       'BridgesPerModule':(3,''),'CrossBore':(.2,'m'),'CrossSpan':(.5398,'m'),
@@ -104,11 +116,11 @@ def extract(models,hub):
       'Jacket':(tank['radial_insulation_m']+tank['cladding_m'],'m'),
       'TankWall':(cap['radial_wall_allowance_m'],'m'),'TankEndAllowance':(cap['total_end_height_allowance_m'],'m'),
       'FreeboardFraction':(cap['freeboard_fraction'],''),'HeelFraction':(cap['heel_fraction'],''),'InventoryMargin':(cap['inventory_uncertainty_fraction'],''),
-      'FillTemperature':(723.15,'K'),'StoreTemperature':(723.15,'K'),
+      'FillTemperature':(fill,'K'),'StoreTemperature':(fill,'K'),
       'HotTemperature':(c.hot,'K'),'ColdTemperature':(c.cold,'K'),
       'DensityIntercept':(c.density_intercept,"'kg/m3'"),'DensitySlope':(c.density_slope,"'kg.m-3.K-1'"),
     }
-    sources=[PROFILES,ROUTES,SUPPORT,storagepath,hub/'design/engineering/fast_salt_engineering/circulation.py',models/'models/wistr_reactor.py',
+    sources=[PROFILES,ROUTES,SUPPORT,storagepath,corepath,hub/'design/engineering/fast_salt_engineering/circulation.py',models/'models/wistr_reactor.py',
              *[models/'scripts'/f'build_{n}.py' for n in
                ('sg_five','sg_ten','sg_upper_tees','sg_salt_tees','sg_modular_gallery','salt_pump')],
              ROOT.parent/'steam-generator/counterflow/counterflow-sizing/study.py']
@@ -116,7 +128,8 @@ def extract(models,hub):
 
 
 def publish(models,hub,out):
-    inputs,routes,sources,extra=extract(models,hub)
+    count,bore=channel_dimensions(hub/'calculations/reactor/core-coolant-loss-results.json')
+    inputs,routes,sources,extra=extract(models,hub,channels=(count,bore))
     out.mkdir(parents=True,exist_ok=True);md=[];values={};checks={}
     def text(s):md.append(s.strip())
     def inp(n):
@@ -127,7 +140,7 @@ def publish(models,hub,out):
         # Simple arithmetic only; equivalent Hurmet and Python expressions.
         value=eval(expr.replace('^','**'),{'__builtins__':{},'pi':math.pi,'sqrt':math.sqrt},values)
         calc(n,expr,value,u)
-    text('''---------------
+    text(f'''---------------
 decimalFormat: 1,000,000.
 fontSize: 12
 pageSize: letter
@@ -144,7 +157,7 @@ Three circuits serve two 50-section, 10 m counterflow generators apiece. This wo
 
 Bottom plenum and hot plenum are gross fluid envelopes, without deductions for supports, links and service hardware. The downcomer excludes the 40 mm separator thickness and starts above the bottom plenum, avoiding overlap. These are conservative geometric allowances, not exact net cavities.
 
-Use 24,576 × 14 mm reactor channels, giving **3.78318 m²**, consistently with the checked core pressure-loss calculation. Extend the area through the current 3.4 m core and 0.30/0.25 m reflectors. The report's tabulated 3.86 m² differs by about 2%; the active estimate uses count and bore. Do not count the fuel volume as coolant. The coarse Blender hole pattern is illustrative and is not used as the engineering tube count.''')
+Use {count:,} × {bore*1000:g} mm reactor channels, giving **{inputs['CoreFlowArea'][0]:.5f} m²**, consistently with the checked core pressure-loss calculation. Extend the area through the current {inputs['CoreHeight'][0]:g} m core and {inputs['LowerReflector'][0]:.2f}/{inputs['UpperReflector'][0]:.2f} m reflectors. The report's tabulated 3.86 m² differs by about {abs(3.86/inputs['CoreFlowArea'][0]-1):.0%}; the active estimate uses count and bore. Do not count the fuel volume as coolant. The coarse Blender hole pattern is illustrative and is not used as the engineering tube count.''')
     for n in ['Legs','LowerRadius','ReflectorRadius','HotRadius','BottomHeight','DownHeight','HotHeight','CoreHeight','LowerReflector','UpperReflector','CoreFlowArea']:inp(n)
     C('BottomVolume','pi * LowerRadius^2 * BottomHeight','m3')
     C('DownVolume','pi * (LowerRadius^2 - ReflectorRadius^2) * DownHeight','m3')
@@ -183,9 +196,9 @@ The modular pump route export counts nine routes per circuit, including both com
     C('OutletLength','OutletReach - sqrt(CollectorID^2 - MainBore^2) / 2','m')
     C('PumpVolume','Legs * pi * (CollectorID^2 * CollectorHeight + MainBore^2 * (InletLength + OutletLength)) / 4','m3')
     C('LoopVolume','ReactorVolume + SGVolume + PipeVolume + PumpVolume + ServiceVolume','m3')
-    text('''## Fixed charge and expansion
+    text(f'''## Fixed charge and expansion
 
-Use 450 °C for cold fill and normal storage. Density follows the counterflow sizing study in kelvin. Hot and cold piping, plenums and nozzles use their respective temperatures. Pumps, services and downcomer use cold conditions. Channels and generator internals use the mean. Metal dimensions are held fixed. The 890 K case applies the hot density to the entire charge including any salt already transferred.''')
+Use {inputs['FillTemperature'][0]-273.15:g} °C for cold fill and normal storage. Density follows the counterflow sizing study in kelvin. Hot and cold piping, plenums and nozzles use their respective temperatures. Pumps, services and downcomer use cold conditions. Channels and generator internals use the mean. Metal dimensions are held fixed. The {inputs['HotTemperature'][0]:g} K case applies the hot density to the entire charge including any salt already transferred.''')
     for n in ['FillTemperature','StoreTemperature','HotTemperature','ColdTemperature','DensityIntercept','DensitySlope']:inp(n)
     C('MeanTemperature','(HotTemperature + ColdTemperature) / 2','K')
     for n,t in [('FillDensity','FillTemperature'),('StoreDensity','StoreTemperature'),('HotDensity','HotTemperature'),('ColdDensity','ColdTemperature'),('MeanDensity','MeanTemperature')]:C(n,f'DensityIntercept - DensitySlope * {t}',"'kg/m3'")
@@ -201,9 +214,9 @@ Use 450 °C for cold fill and normal storage. Density follows the counterflow si
     C('NormalDrainVolume','NormalLoopMass / StoreDensity','m3')
     C('FullDrainStore','ChargeMass / StoreDensity','m3')
     C('FullDrainHot','ChargeMass / HotDensity','m3')
-    text('''## Tank capacity
+    text(f'''## Tank capacity
 
-Reserve 20% of internal cylinder volume for freeboard and 5% for a heel. Apply 10% uncertainty once to the all-hot charge. Wall and end deductions are space allowances. No credit for head volume or salt left in the loop.''')
+Reserve {100*inputs['FreeboardFraction'][0]:g}% of internal cylinder volume for freeboard and {100*inputs['HeelFraction'][0]:g}% for a heel. Apply {100*inputs['InventoryMargin'][0]:g}% uncertainty once to the all-hot charge. Wall and end deductions are space allowances. No credit for head volume or salt left in the loop.''')
     for n in ['TankOD','TankHeight','TankWall','TankEndAllowance','FreeboardFraction','HeelFraction','InventoryMargin','Jacket','OldDiameter','OldHeight']:inp(n)
     C('OutsideDiameter','TankOD + 2 * Jacket','m')
     C('TankID','TankOD - 2 * TankWall','m')
@@ -224,7 +237,7 @@ Reserve 20% of internal cylinder volume for freeboard and 5% for a heel. Apply 1
     assert math.isclose(values['NormalDrainVolume']+values['NormalExpansionVolume'],values['FullDrainStore'])
     # Extra scenarios use the same charge definition and remain externally computed.
     sensitivity=[]
-    for temp in (698.15,723.15,773.15,values['ColdTemperature']):
+    for temp in (698.15,values['FillTemperature'],773.15,values['ColdTemperature']):
         rho=values['DensityIntercept']-values['DensitySlope']*temp;mass=values['LoopVolume']*rho
         sensitivity.append(dict(fill_temperature_K=temp,normal_expansion_m3=(mass-values['NormalLoopMass'])/values['StoreDensity'],hot_drain_m3=mass/values['HotDensity']))
     results={'status':'Modular six-generator gallery, gross cavity allowances','inputs':{n:{'value':v,'unit':u} for n,(v,u) in inputs.items()},'routes':routes,'geometry_notes':extra,'hurmet_checks':checks,'fill_temperature_sensitivity':sensitivity,'sources':[{ 'path':str(p.relative_to(hub)) if p.is_relative_to(hub) else '../fastSaltModels/'+str(p.relative_to(models)), 'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sources]}

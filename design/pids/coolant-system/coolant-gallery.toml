@@ -75,7 +75,7 @@ status = "Owner-specified reversible positive-displacement pump; duty and detail
 type = "tank"
 name = "Coolant storage"
 ports = ["bottom", "gas_return"]
-radial_insulation_mm = 350
+shared_insulation = true
 status = "Established concept; insulation is a visual allowance"
 
 [equipment.J-401]

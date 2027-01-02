@@ -12,6 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "design/engineering
 from fast_salt_engineering.circulation import from_record
 
 BASIS = "design/engineering/coolant-system.toml"
+STORAGE = "design/engineering/coolant-storage.toml"
+CORE = "calculations/reactor/core-coolant-loss-results.json"
 PUMP = "calculations/steam-generator/modular-pump"
 
 
@@ -151,7 +153,8 @@ def compare_files(hub, models, local):
         sheet(branches, side + "Cover", "mm", 1000 * cover)
 
     group("Pressure references", "Gauge pressure, port elevations, core loss and individual pump results for A, B and C.")
-    pid = tomllib.loads((hub / "design/pids/coolant-system/coolant-gallery.toml").read_text())["gas_pressure_control"]
+    drawing = tomllib.loads((hub / "design/pids/coolant-system/coolant-gallery.toml").read_text())
+    pid = drawing["gas_pressure_control"]
     top = quantity(normal, "gas_top_pressure", "Pa_g")
     check("P&ID reference", "gauge", pid["bias_pressure_reference"])
     check("P&ID bias", top, pid["bias_pressure_Pa"], "Pa(g)")
@@ -217,6 +220,55 @@ def compare_files(hub, models, local):
     sheet(pedestal, "PadID", "mm", inputs.spacer_id_mm)
     sheet(pedestal, "PadOD", "mm", inputs.spacer_od_mm)
     sheet(pedestal, "Stud", "mm", inputs.stud_mm)
+
+    group("Coolant inventory", "Core channels, reflectors and cold charge conditions in the saved inventory.")
+    core = json.loads((hub / CORE).read_text())["inputs"]
+    area = quantity(core, "TubeCount", "") * math.pi * quantity(core, "TubeBore", "m")**2 / 4
+    check("Core channel area", area, quantity(dims, "CoreFlowArea", "m2"), "m²")
+    for src, dest in (("CoreLength", "CoreHeight"), ("BottomReflector", "LowerReflector"),
+                      ("TopReflector", "UpperReflector")):
+        check(dest, quantity(core, src, "m"), quantity(dims, dest, "m"), "m")
+    storage = tomllib.loads((hub / STORAGE).read_text())
+    for field in ("FillTemperature", "StoreTemperature"):
+        check(field, storage["temperatures"]["fill_and_storage_K"], quantity(dims, field, "K"), "K")
+
+    tank = storage["equipment"]["TK-401"]
+    cap = storage["capacity_screen"]
+    saved = inventory["hurmet_checks"]
+    group("TK-401 storage", f'Working volume {saved["TankWorking"]:,.1f} m³, '
+          f'required {saved["RequiredWorking"]:,.1f} m³, surplus {saved["WorkingSurplus"]:,.1f} m³.')
+    symbol = drawing["equipment"]["TK-401"]
+    if symbol.get("shared_insulation") is not True or "radial_insulation_mm" in symbol:
+        issues.append("The P&ID must import TK-401 insulation from the storage record.")
+    jacket = tank["radial_insulation_m"] + tank["cladding_m"]
+    for key, value in (("TankOD", tank["bare_diameter_m"]), ("TankHeight", tank["bare_height_m"]),
+                       ("Jacket", jacket), ("TankWall", cap["radial_wall_allowance_m"]),
+                       ("TankEndAllowance", cap["total_end_height_allowance_m"])):
+        check(key, value, quantity(dims, key, "m"), "m")
+    for key, source in (("FreeboardFraction", "freeboard_fraction"), ("HeelFraction", "heel_fraction"),
+                        ("InventoryMargin", "inventory_uncertainty_fraction")):
+        check(key, cap[source], quantity(dims, key, ""))
+    check("Clad diameter", tank["bare_diameter_m"] + 2 * jacket, saved["OutsideDiameter"], "m")
+    diameter = tank["bare_diameter_m"] - 2 * cap["radial_wall_allowance_m"]
+    height = tank["bare_height_m"] - cap["total_end_height_allowance_m"]
+    check("TankID", diameter, saved["TankID"], "m")
+    working = math.pi * diameter**2 * height / 4 * (1 - cap["freeboard_fraction"] - cap["heel_fraction"])
+    required = saved["FullDrainHot"] * (1 + cap["inventory_uncertainty_fraction"])
+    check("Working volume", working, saved["TankWorking"], "m³")
+    check("Required volume", required, saved["RequiredWorking"], "m³")
+    check("Surplus", working - required, saved["WorkingSurplus"], "m³")
+    if working < required:
+        issues.append("Working volume is below the requirement for the saved hot drain.")
+
+    layout = models / "outputs/coolant-storage-standalone/layout.json"
+    if local and layout.is_file():
+        group("Local TK-401 export", "Standalone Blender dimensions and volumes against the saved inventory.")
+        data = json.loads(layout.read_text())
+        for key, expected in (("bare_diameter_m", tank["bare_diameter_m"]),
+                              ("bare_height_m", tank["bare_height_m"]),
+                              ("insulated_od_m", saved["OutsideDiameter"]),
+                              ("working_m3", saved["TankWorking"]), ("surplus_m3", saved["WorkingSurplus"])):
+            check(key, expected, data[key])
 
     report = models / "outputs/coolant-circulation/checks.json"
     if local and report.is_file():

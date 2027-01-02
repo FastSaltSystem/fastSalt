@@ -43,7 +43,7 @@ def load(path):
     if 'shared_engineering' in data:
         source=(path.parent/data['shared_engineering']['model']).resolve()
         try:
-            data=shared_coolant.merge_pid(data,shared_coolant.read(source))
+            data=shared_coolant.merge_pid(data,shared_coolant.read(source),source.with_name('coolant-storage.toml'))
         except ValueError as error:
             raise ModelError(str(error)) from error
     return data

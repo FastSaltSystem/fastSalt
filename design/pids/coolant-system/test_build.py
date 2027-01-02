@@ -9,6 +9,20 @@ class ModelWorkflowTests(unittest.TestCase):
         self.model=build.load(build.ROOT/'coolant-gallery.toml')
         self.layout=build.load(build.ROOT/'gallery-layout.toml')
 
+    def test_storage_insulation(self):
+        self.assertEqual(self.model["equipment"]["TK-401"]["radial_insulation_mm"], 350)
+        self.assertIn("storage_sha256", self.model["shared_provenance"])
+        view = build.parse((build.ROOT/"coolant-gallery.toml").read_text())
+        source = build.shared_coolant.read()
+        with tempfile.TemporaryDirectory() as tmp:
+            storage = Path(tmp)/"coolant-storage.toml"
+            storage.write_text("[equipment.TK-401]\nradial_insulation_m = 0.360\n")
+            model = build.shared_coolant.merge_pid(view, source, storage)
+            self.assertEqual(model["equipment"]["TK-401"]["radial_insulation_mm"], 360)
+            view["equipment"]["TK-401"]["radial_insulation_mm"] = 350
+            with self.assertRaisesRegex(ValueError, "override"):
+                build.shared_coolant.merge_pid(view, source, storage)
+
     def test_return_cannot_join_clean_nitrogen(self):
         self.model['lines']['G-403']['to']='B-602.nitrogen_makeup'
         with self.assertRaisesRegex(build.ModelError,'G-403: gas interface'):

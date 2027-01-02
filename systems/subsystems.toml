@@ -54,7 +54,7 @@ review = ["reactor-core", "reactor-vessel", "coolant-pump", "coolant-storage", "
 [coolant-storage]
 name = "Coolant preparation and storage"
 scope = "TK-401, transfer connections, preparation space and inventory. The tank-bay stage models an earlier enclosure. Use coolant-storage for the current tank and silo. This target builds in one step from the tank inputs and inventory results. Site piping and adjacent buildings join at install-gallery."
-hub = {"Tank inputs"="design/engineering/coolant-storage.toml", "Inventory"="calculations/reactor/coolant-inventory-check.md", "P&ID"="design/pids/coolant-system/README.md"}
+hub = {"Parameter register"="systems/coolant-parameters.md", "Inventory source"="calculations/reactor/coolant_inventory.py", "Core channels"="calculations/reactor/core-coolant-loss-results.json", "Tank inputs"="design/engineering/coolant-storage.toml", "Inventory"="calculations/reactor/coolant-inventory-check.md", "P&ID"="design/pids/coolant-system/README.md"}
 models = {"Tank and silo"="docs/coolant-storage-fit.md", "Builder"="scripts/build_coolant_storage.py", "Installation"="scripts/storage_installation.py", "Storage comparison"="scripts/check_coolant_storage.py"}
 stages = ["tank-bay", "coolant-storage"]
 review = ["coolant", "gas-services", "reactor-building", "site"]

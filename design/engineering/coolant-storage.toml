@@ -13,3 +13,7 @@ total_end_height_allowance_m = 0.10
 freeboard_fraction = 0.20
 heel_fraction = 0.05
 inventory_uncertainty_fraction = 0.10
+
+[temperatures]
+# The current inventory study uses the same condition for both.
+fill_and_storage_K = 723.15

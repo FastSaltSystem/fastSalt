@@ -2,7 +2,9 @@
 from pathlib import PurePosixPath
 from urllib.parse import quote
 import os
+import math
 import subprocess
+import tomllib
 
 
 def ordered(graph, roots):
@@ -24,6 +26,52 @@ def ordered(graph, roots):
 
     for name in roots:
         visit(name)
+    return result
+
+
+def parameter_index(rules):
+    index = {}
+    for group in rules.get("parameters", []):
+        for key in group["keys"]:
+            token = group["file"] + "#" + key
+            if token in index:
+                raise ValueError(f"Duplicate parameter {token}")
+            index[token] = group
+    return index
+
+
+def leaves(table, prefix=()):
+    # Tuple paths keep quoted keys containing literal dots distinct.
+    for key, value in table.items():
+        path = prefix + (key,)
+        if isinstance(value, dict) and value:
+            yield from leaves(value, path)
+        else:
+            yield path, value
+
+
+def parameter_changes(root, rev, paths, rules):
+    """Narrow a hub diff only when every edit is a known numeric value."""
+    result = set(paths)
+    fields = {}
+    for token in parameter_index(rules):
+        name, key = token.split("#", 1)
+        fields.setdefault(name.removeprefix("hub:"), {})[tuple(key.split("."))] = key
+    for path in paths & fields.keys():
+        try:
+            raw = subprocess.check_output(["git", "-C", str(root), "show", f"{rev}:{path}"],
+                                          stderr=subprocess.DEVNULL)
+            before = dict(leaves(tomllib.loads(raw.decode())))
+            after = dict(leaves(tomllib.loads((root / path).read_text(encoding="utf-8"))))
+        except (OSError, ValueError, subprocess.CalledProcessError):
+            continue
+        if before.keys() != after.keys():
+            continue
+        edits = {k for k in before if type(before[k]) != type(after[k]) or before[k] != after[k]}
+        if edits and edits <= fields[path].keys() and all(
+                type(row[k]) in (int, float) and math.isfinite(row[k]) for k in edits for row in (before, after)):
+            result.remove(path)
+            result.update(path + "#" + fields[path][k] for k in edits)
     return result
 
 
@@ -52,14 +100,23 @@ def validate(rules, data, current, files, hub):
             source(name)
     if stages - set(current):
         raise ValueError(f"Unknown or historical stages in current rules: {sorted(stages-set(current))}")
+    parameters = parameter_index(rules)
+    for group in rules.get("parameters", []):
+        name = group["file"]
+        source(name)
+        if (not name.startswith("hub:") or not name.endswith(".toml") or not group["keys"]
+                or not group["tasks"] or set(group["tasks"]) - work.keys()
+                or set(group.get("stages", [])) - set(current)):
+            raise ValueError(f"Invalid parameter rule for {name}")
     for key, example in rules["examples"].items():
         if not example["title"] or not example["files"]:
             raise ValueError(f"Incomplete example {key}")
         for name in example["files"]:
-            source(name)
+            if name not in parameters:
+                source(name)
 
 
-def changed(root, base):
+def changed(root, base, rules=None):
     """Include both sides of renames, deletions, staged and unstaged edits and new files."""
     def paths(*args):
         raw = subprocess.check_output(["git", "-C", str(root), *args])
@@ -67,17 +124,22 @@ def changed(root, base):
 
     rev = subprocess.check_output(["git", "-C", str(root), "rev-parse", "--verify",
                                    "--end-of-options", base + "^{commit}"], text=True).strip()
-    return (paths("diff", "--no-ext-diff", "--no-renames", "--name-only", "-z", rev, "--")
-            | paths("ls-files", "--others", "--exclude-standard", "-z"))
+    files = (paths("diff", "--no-ext-diff", "--no-renames", "--name-only", "-z", rev, "--")
+             | paths("ls-files", "--others", "--exclude-standard", "-z"))
+    return parameter_changes(root, rev, files, rules) if rules else files
 
 
 def plan(files, current, dependencies, builders, rules):
     """Follow actual model edges and declared engineering edges separately."""
     files = set(files)
+    selected = {k: g for k, g in parameter_index(rules).items() if k in files}
+    whole_stages = set()
     mapped, direct, build = set(), {}, {}
     for stage in current:
         inputs = {"models:" + builders[stage], *rules["build"].get(stage, [])}
-        hits = sorted(files & inputs)
+        if files & inputs:
+            whole_stages.add(stage)
+        hits = sorted((files & inputs) | {k for k, g in selected.items() if stage in g.get("stages", [])})
         if hits:
             mapped.update(hits)
             direct[stage] = hits
@@ -95,11 +157,11 @@ def plan(files, current, dependencies, builders, rules):
         sources = set(row.get("inputs", []))
         if row["action"] == "Recalculate":
             sources.add("hub:" + row["record"])
-        hits = sorted(files & sources)
+        hits = sorted((files & sources) | {k for k, g in selected.items() if key in g["tasks"]})
         mapped.update(hits)
         engineering_inputs.update(hits)
         # The pump builder and hydraulic calculation both have the key "pump".
-        triggers = ["stage " + s if s in work else s for s in row.get("stages", []) if s in direct]
+        triggers = ["stage " + s if s in work else s for s in row.get("stages", []) if s in whole_stages]
         parents = [dep for dep in graph[key] if dep in tasks]
         if hits or triggers or parents:
             tasks[key] = dict(row, via=hits + triggers + parents)
@@ -170,7 +232,7 @@ def browser(out, plans, data, revision, models, hub, hub_base, models_base, audi
     def file_link(name):
         repo, path = name.split(":", 1)
         root = models if repo == "models" else hub
-        target = root / path
+        target = root / path.partition("#")[0]
         return link(target, name) if target.is_file() else escape(name)
 
     def items(names):
