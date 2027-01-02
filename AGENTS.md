@@ -1,6 +1,6 @@
 # Project guidance
 
-This repository owns documentation, calculation results, publications, interfaces, and shared decisions. The sibling `fastSaltModels` repository participates in the same Fast Salt System project and keeps its own Git history.
+This repository owns documentation, calculation results, publications, interfaces, and shared decisions. The geometry sources, build guides and tests live under `geometry/`. Read `geometry/AGENTS.md` before changing models.
 
 Start with [README.md](README.md) and [STATUS.md](STATUS.md). Consult the relevant design, interface, calculation, and decision records before changing shared assumptions.
 
@@ -9,4 +9,4 @@ Start with [README.md](README.md) and [STATUS.md](STATUS.md). Consult the releva
 - Record cross-component decisions in `decisions/index.md`; update `STATUS.md` when work changes status.
 - Distinguish reported research, design targets, provisional assumptions, and visual geometry. Do not infer new research results from graphics.
 - Keep generated working outputs out of Git. Preserve named deliverable snapshots deliberately.
-- Review and commit each repository separately. Do not discard unrelated changes.
+- Review related calculations and geometry together in a single pull request. Do not discard unrelated changes.

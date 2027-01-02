@@ -55,7 +55,7 @@ def verify(name):
     compare(json.loads((src/name).read_text()),json.loads((out/name).read_text()))
 
 if options.blender:
-    models = src.parents[3] / "fastSaltModels"
+    models = src.parents[2] / "geometry"
     cmd = [options.blender,"--background","--factory-startup","--disable-autoexec","--python-exit-code","1"]
     run("manifold-shoulders",*cmd,str(models/"baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend"),"-P","fit.py")
     verify("manifold-shoulders/fit.json")

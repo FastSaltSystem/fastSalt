@@ -95,7 +95,7 @@ The [university register](../research/studies.md) and [MSU project brief](../col
 
 ## Reproduce
 
-Install the [P&ID dependencies](../design/pids/coolant-system/requirements.txt) for drawing checks. Use the [pump study environment](steam-generator/modular-pump/README.md#reproduction-and-checks) with HURMET_RUNTIME set, NumPy and SciPy installed, and fastSaltModels beside fastSalt. From the fastSalt root run the following commands. The gallery and tank checks compare the published worksheets by default. Use their `--refresh` option for intentional updates.
+Install the [P&ID dependencies](../design/pids/coolant-system/requirements.txt) for drawing checks. Use the [pump study environment](steam-generator/modular-pump/README.md#reproduction-and-checks) with HURMET_RUNTIME set, NumPy and SciPy installed. From the fastSalt root run the following commands. The gallery and tank checks compare the published worksheets by default. Use their `--refresh` option for intentional updates.
 
 ```sh
 python3 -B calculations/reactor/coolant_inventory.py
@@ -114,6 +114,6 @@ After [building the D-093 models](https://github.com/FastSaltSystem/fastSaltMode
 
 ```sh
 python3 -B calculations/check_geometry.py
-blender --background --factory-startup --disable-autoexec ../fastSaltModels/outputs/insulation-fit/WISTR-insulation-fit.blend --python-exit-code 1 -P calculations/steam-generator/modular-pump/extract.py -- --verify
-blender --background --factory-startup --disable-autoexec ../fastSaltModels/outputs/insulated-covers/WISTR-removable-covers.blend --python-exit-code 1 -P calculations/reactor/cover_geometry.py
+blender --background --factory-startup --disable-autoexec geometry/outputs/insulation-fit/WISTR-insulation-fit.blend --python-exit-code 1 -P calculations/steam-generator/modular-pump/extract.py -- --verify
+blender --background --factory-startup --disable-autoexec geometry/outputs/insulated-covers/WISTR-removable-covers.blend --python-exit-code 1 -P calculations/reactor/cover_geometry.py
 ```

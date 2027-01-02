@@ -116,6 +116,16 @@ def validate(rules, data, current, files, hub):
                 source(name)
 
 
+def selector(path):
+    """Keep rule names stable while using a single repository-relative diff."""
+    if path.startswith(("models:", "hub:")):
+        return path
+    path = path.removeprefix("./")
+    if path.startswith("geometry/"):
+        return "models:" + path.removeprefix("geometry/")
+    return "hub:" + path
+
+
 def changed(root, base, rules=None):
     """Include both sides of renames, deletions, staged and unstaged edits and new files."""
     def paths(*args):
@@ -188,10 +198,10 @@ def work_rows(plan, data):
                row["record"], ", ".join(via), row["why"])
 
 
-def report(plan, data, revision, title):
-    lines = [f"# {title}", "", f"Model reference {revision[:7]} · D-096 · Review plan only", ""]
+def report(plan, data, title):
+    lines = [f"# {title}", "", "Local geometry · D-096 · Review plan only", ""]
     if not plan["files"]:
-        return "\n".join(lines + ["No changed files in either checkout for the selected comparison.", ""])
+        return "\n".join(lines + ["No changed files in this checkout for the selected comparison.", ""])
     inputs = sorted(set(plan["files"]) - set(plan["unmapped"]))
     if inputs:
         lines += ["## Inputs covered by rules", ""] + [f"- `{s}`" for s in inputs]
@@ -205,7 +215,7 @@ def report(plan, data, revision, title):
         lines += ["| Stage | Subsystem | Trigger |", "|---|---|---|"]
         lines += [f"| `{stage}` | {owner} | {via} |" for stage, owner, via in describe(plan, data)]
         suffix = " --from " + plan["roots"][0] if len(plan["roots"]) == 1 else ""
-        lines += ["", "Preview in fastSaltModels after checking reused inputs.", "",
+        lines += ["", "Preview in `geometry/` after checking reused inputs.", "",
                   f"`python3 scripts/rebuild_plant.py plant{suffix} --check`", ""]
         if not suffix:
             lines += ["Several branches changed. The command checks the whole plant.", ""]
@@ -221,7 +231,7 @@ def report(plan, data, revision, title):
     return "\n".join(lines)
 
 
-def browser(out, plans, data, revision, models, hub, hub_base, models_base, audit):
+def browser(out, plans, data, models, hub, base, audit):
     """Self-contained local report. Paths are relative to the report, never remote."""
     from datetime import datetime
     from html import escape
@@ -245,13 +255,12 @@ def browser(out, plans, data, revision, models, hub, hub_base, models_base, audi
         tabs.append(f'<button type="button" data-panel="{id_}">{escape(title)}</button>')
         lines = [f'<section id="{id_}"><h2>{escape(title)}</h2>']
         if key == "changes":
-            lines.append(f'<p>Local snapshot against fastSalt <code>{escape(hub_base)}</code> and '
-                         f'fastSaltModels <code>{escape(models_base[:12])}</code>. '
+            lines.append(f'<p>Local snapshot against fastSalt <code>{escape(base)}</code>. '
                          'Refresh with <code>python3 systems/register.py --local</code>.</p>')
         else:
             lines.append('<p>Example only. No files were changed to generate this plan.</p>')
         if not plan["files"]:
-            lines.append('<p>No changed files in either checkout for this comparison.</p>')
+            lines.append('<p>No changed files in this checkout for this comparison.</p>')
         else:
             actions = [r["action"] for r in plan["tasks"].values()]
             counts = [("Build stages", len(plan["build"])), ("Input checks", actions.count("Check inputs")),
@@ -287,7 +296,7 @@ def browser(out, plans, data, revision, models, hub, hub_base, models_base, audi
     label = f"Parameter checks ({failed} to review)" if failed else "Parameter checks"
     tabs.append(f'<button type="button" data-panel="parameters">{label}</button>')
     lines = ['<section id="parameters"><h2>Coolant parameter checks</h2>',
-             '<p>Current files in both checkouts. These comparisons check shared inputs and saved records. '
+             '<p>Current files in this checkout. These comparisons check shared inputs and saved records. '
              'They do not evaluate the engineering studies. See ' +
              link(hub / "systems/coolant-parameters.md", "the coolant parameter register") + '.</p>']
     for label, detail, issues in audit:
@@ -299,6 +308,6 @@ def browser(out, plans, data, revision, models, hub, hub_base, models_base, audi
         lines.append('</div></article>')
     sections.append("".join(lines) + '</section>')
     template = (hub / "systems/impact.html").read_text()
-    out.write_text(template.replace("@REV@", revision[:7]).replace("@WHEN@", datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z"))
+    out.write_text(template.replace("@WHEN@", datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z"))
                    .replace("@TABS@", "".join(tabs)).replace("@SECTIONS@", "\n".join(sections)))
     print(out)

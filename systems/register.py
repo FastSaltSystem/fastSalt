@@ -5,7 +5,6 @@ import json
 from collections import Counter
 from pathlib import Path
 import re
-import subprocess
 import tomllib
 from urllib.parse import quote
 
@@ -16,22 +15,22 @@ else:
 
 HERE = Path(__file__).resolve().parent
 HUB = HERE.parent
-MODELS = HUB.parent / "fastSaltModels"
+MODELS = HUB / "geometry"
 INDEX = HERE / "README.md"
 SOURCE = HERE / "subsystems.toml"
-REPO = "https://github.com/FastSaltSystem/fastSaltModels/blob/"
+GEOMETRY_LINK = "../geometry"
 
 
-def git(root, *args):
-    return subprocess.check_output(["git", "-C", str(root), *args], text=True)
+def model_files(models):
+    return {path.relative_to(models).as_posix()
+            for folder in ("scripts", "src", "models", "docs", "tests", "references", "results")
+            for path in (models / folder).rglob("*") if path.is_file()}
 
 
-def check(data, revision, models):
-    """Compare with the exact model revision without importing its Python scripts."""
-    if not re.fullmatch("[a-f0-9]{40}", revision):
-        raise ValueError("Pin a full fastSaltModels commit ID")
-    files = set(git(models, "ls-tree", "-r", "--name-only", revision).splitlines())
-    tree = ast.parse(git(models, "show", revision + ":models/plant_build.py"))
+def check(data, models):
+    """Parse this checkout's build map without executing Blender code."""
+    files = model_files(models)
+    tree = ast.parse((models / "models/plant_build.py").read_text())
     calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call)
              and isinstance(n.func, ast.Name) and n.func.id == "step"]
     dependencies = {}
@@ -81,7 +80,7 @@ def check(data, revision, models):
     return current, earlier, dependencies, builders, rules
 
 
-def render(data, revision, count, earlier):
+def render(data, count, earlier):
     def related(key):
         return f'[{data[key]["name"]}](#{key})'
 
@@ -97,7 +96,7 @@ def render(data, revision, count, earlier):
         "inputs, calculations and Blender geometry. **Review after a change** identifies "
         "the first places to check. The author of a change decides which studies need to be rerun.",
         "",
-        f"Working design **D-096** · Model source [`{revision[:7]}`]({REPO}{revision}/models/plant_build.py) "
+        "Working design **D-096** · [Geometry source](../geometry/models/plant_build.py) "
         "· [Engineering decisions](../decisions/index.md) · [Maintenance instructions](#maintaining-the-register)",
         "",
         "The [v0.1 review](../results/2026-12-30/README.md) preserves D-093. "
@@ -109,16 +108,16 @@ def render(data, revision, count, earlier):
         "## Where to start",
         "",
         "- **Change tracking.** [Tube dimensions](steam-generator-impact.md) · [Pump geometry](pump-impact.md) · [Coolant routing](circulation-impact.md) · [Storage](storage-impact.md) · [Shaft diameter](shaft-impact.md) · [Main bore](bore-impact.md) · [Parameter register](coolant-parameters.md) · [Run the tracker](tracking.md). "
-        "Compare an edit with the pinned model and follow the affected calculations, P&ID and interfaces.",
+        "Compare an edit with the current model and follow the affected calculations, P&ID and interfaces.",
         "- **Steam generator example.** Build `module` for the five-section unit, `bank` for a ten-module "
         "generator or `gallery-d096` for the six-generator gallery. All three build without the site. "
         "The `install-gallery` stage connects the gallery to the site. The `plant` stage checks the installed banks.",
         "- **Coolant storage example.** Run `python3 scripts/rebuild_plant.py coolant-storage --run` "
-        "from fastSaltModels with the sibling fastSalt inputs. The tank, silo and preparation room build in one stage.",
+        "from `geometry/`. The tank, silo and preparation room build in one stage.",
         "- **Turbine example.** Run `python3 scripts/rebuild_plant.py turbine-d096 --run` "
-        "from fastSaltModels. The [turbine plant](#power-plant) uses the sibling fastSalt sizing file and no Blender inputs.",
+        "from `geometry/`. The [turbine plant](#power-plant) uses the power-cycle sizing file and no Blender inputs.",
         "- **Coolant circulation example.** Run `python3 scripts/rebuild_plant.py circulation --run` "
-        "from fastSaltModels to build [all three loops](#coolant) and the pump row without the site or gallery.",
+        "from `geometry/` to build [all three loops](#coolant) and the pump row without the site or gallery.",
         "- **Reactor building example.** Run `python3 scripts/rebuild_plant.py reactor-building --run` "
         "for the [empty building](#reactor-building). Use `reactor-site` to include its contents without the gallery.",
         "- **Site buildings example.** Run `python3 scripts/rebuild_plant.py site-buildings --run` for the "
@@ -137,9 +136,9 @@ def render(data, revision, count, earlier):
         "the [fuel maintenance system](#fuel-maintenance) in one stage. Scene 02 shows all services and scene 04 shows a tank cutaway.",
         "- **Gas services example.** Run `python3 scripts/rebuild_plant.py gas-services --run` to build "
         "[shared gas services](#gas-services). Scene 03 identifies the pump connections. Scene 04 adds the two room feeds for review.",
-        f"- **Build map.** The pinned revision covers {count} current plant stages and {len(earlier)} earlier stages. "
+        f"- **Build map.** The build map covers {count} current plant stages and {len(earlier)} earlier stages. "
         + "Historical targets include " + ", ".join(f"`{name}`" for name in earlier) + ".",
-        "- **Open access issue.** The [gallery check](" + REPO + revision +
+        "- **Open access issue.** The [gallery check](" + GEOMETRY_LINK +
         "/docs/sg-gallery-d096.md#scope-of-checks) found clear plug travel but frame interference "
         "on eight of 80 straight tool approaches in the repeated bank. Review the module and support frame together.",
         "- **Shared information.** Keep values in the linked engineering sources. "
@@ -154,35 +153,35 @@ def render(data, revision, count, earlier):
             f'<a id="{key}"></a>', "", f'### {item["name"]}', "", item["scope"], "",
             "| Record | Where to look |", "| --- | --- |",
             "| Engineering | " + links(item["hub"], "../") + " |",
-            "| Geometry | " + links(item["models"], REPO + revision + "/") + " |",
+            "| Geometry | " + links(item["models"], GEOMETRY_LINK + "/") + " |",
             f"| Build stages | {labels} |", f"| Review after a change | {recipients} |", "",
         ])
     lines.extend([
         "## Maintaining the register", "",
         "Edit [subsystems.toml](subsystems.toml) and regenerate this page. "
         "Each Blender stage appears once under its main responsibility. A stage can build parts "
-        "of several systems. The [build map](" + REPO + revision + "/models/plant_build.py) "
+        "of several systems. The [build map](" + GEOMETRY_LINK + "/models/plant_build.py) "
         "determines actual build order. Review links can run in both directions.",
         "",
         "Run with Python 3.11 or later from the fastSalt root. The lookup works without Blender "
-        "or a second checkout. Regeneration and checks use the pinned commit in the sibling fastSaltModels clone.",
+        "or a second checkout. Run the Blender commands above from `geometry/`.",
         "", "```sh", "python3 systems/register.py affected steam-generator",
         "python3 systems/register.py impact shaft", "python3 systems/register.py impact bore",
         "python3 systems/register.py impact storage", "python3 systems/register.py impact allowance",
         "python3 systems/register.py impact pump", "python3 systems/register.py impact circulation",
         "python3 systems/register.py impact steam-generator", "python3 systems/register.py impact changes",
         "python3 systems/register.py --local", "python3 systems/register.py --write", "python3 systems/register.py --check", "```", "",
-        "Use `--local` to refresh the local register and the change report in `systems/outputs/impact.html` for both working trees.", "",
-        "When adopting a new model revision, update `model_revision` and review the affected entries. "
-        "The check verifies paths, stage ownership, review references, [dependency rules](dependencies.toml) and the generated pages. It also compares selected coolant inputs and saved results across the two working trees. "
+        "Use `--local` to refresh the local register and the change report in `systems/outputs/impact.html`.", "",
+        "When changing the build map, review stage ownership and the affected entries. "
+        "The check verifies paths, stage ownership, review references, [dependency rules](dependencies.toml) and the generated pages. It also compares selected coolant inputs and saved results in the working tree. "
         "Engineering applicability and completeness of review links require human review.",
         "",
     ])
     return "\n".join(lines)
 
 
-def local_view(data, revision, models):
-    """Write a portable browser index beside the two local checkouts."""
+def local_view(data, models):
+    """Write a portable browser index for this checkout."""
     from html import escape
     from os.path import relpath
 
@@ -323,32 +322,29 @@ aside{padding:12px 16px;background:#fff1d6;color:#674413;margin-bottom:4px}
 @media(max-width:780px){main,dl{display:block}nav{position:static;max-height:none;columns:2;font-size:14px}dt{margin-top:10px}}
 @media print{nav{display:none}main{display:block}section{break-inside:avoid}}
 </style><header><small>FAST SALT SYSTEM &nbsp; / &nbsp; D-096</small><h1>Subsystem register</h1>
-<p>Follow the source files across both local checkouts. Review links identify related systems that may need attention.</p>
-<small>Model reference @REV@ · Links open local working files</small></header>
+<p>Follow the source files in this checkout. Review links identify related systems that may need attention.</p>
+<small>Geometry in this checkout · Links open local working files</small></header>
 <main><nav aria-label="Subsystems">@NAV@</nav><div>
 <p><strong><a href="impact.html">Change report · Working files, pump and generator examples, parameter checks →</a></strong></p>
 <aside><strong>Open gallery issue</strong> · Eight of 80 straight tool approaches intersect the end bracing.
 The plugs clear their travel checks. See the <a href="#steam-generator-gallery">gallery</a> and
 <a href="#steam-generator">module</a> together.</aside>@ROWS@</div></main></html>"""
-    out.write_text(text.replace("@REV@", revision[:7]).replace("@NAV@", "".join(map(jump, data)))
+    out.write_text(text.replace("@NAV@", "".join(map(jump, data)))
                    .replace("@ROWS@", "\n".join(rows)))
     print(out)
 
 
 def main():
     data = tomllib.loads(SOURCE.read_text())
-    revision = data.pop("model_revision")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--models", type=Path, default=MODELS)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--write", action="store_true")
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--local", action="store_true", help="Build a local browser view")
     parser.add_argument("action", nargs="?", choices=["affected", "impact"])
     parser.add_argument("key", nargs="?", help="Subsystem for affected, or example name / changes for impact")
-    parser.add_argument("--file", action="append", help="models:PATH or hub:PATH, optionally with #dotted.key for tracked TOML inputs")
-    parser.add_argument("--hub-base", default="HEAD", help="fastSalt commit for change detection")
-    parser.add_argument("--models-base", default=revision, help="fastSaltModels commit for change detection")
+    parser.add_argument("--file", action="append", help="Repository path (also models:PATH or hub:PATH), optionally with #dotted.key for tracked TOML inputs")
+    parser.add_argument("--base", "--hub-base", default="HEAD", help="fastSalt commit for change detection")
     parser.add_argument("--json", action="store_true", help="Print a machine-readable impact plan")
     args = parser.parse_args()
     if args.action and (args.write or args.local or args.check):
@@ -363,14 +359,13 @@ def main():
             print(f'  {key:26s} {data[key]["name"]}')
         print("Check the integrated plant for changes to shared interfaces or installed geometry.")
         return
-    current, earlier, deps, builders, rules = check(data, revision, args.models)
+    current, earlier, deps, builders, rules = check(data, MODELS)
 
     def evaluate(files):
         return impact.plan(files, current, deps, builders, rules)
 
     def changed_files():
-        return ({"hub:" + f for f in impact.changed(HUB, args.hub_base, rules)}
-                | {"models:" + f for f in impact.changed(args.models, args.models_base)})
+        return {impact.selector(f) for f in impact.changed(HUB, args.base, rules)}
 
     examples = {}
     for name, example in rules["examples"].items():
@@ -380,9 +375,9 @@ def main():
         examples[name] = (example["title"], plan)
     if args.action == "impact":
         if args.file:
-            if args.key or any(not f.startswith(("models:", "hub:")) for f in args.file):
-                parser.error("Use impact --file models:PATH or --file hub:PATH without a scenario")
-            title, plan = "Selected files", evaluate(args.file)
+            if args.key:
+                parser.error("Use --file without a scenario")
+            title, plan = "Selected files", evaluate(impact.selector(f) for f in args.file)
         elif args.key in (None, "changes"):
             title, plan = "Working changes", evaluate(changed_files())
         elif args.key in examples:
@@ -390,18 +385,18 @@ def main():
         else:
             parser.error("Choose changes or " + ", ".join(examples))
         if args.json:
-            print(json.dumps(dict(title=title, revision=revision, **plan), indent=2))
+            print(json.dumps(dict(title=title, geometry_root="geometry", **plan), indent=2))
         else:
-            print(impact.report(plan, data, revision, title))
+            print(impact.report(plan, data, title))
         return
     print(f"Checked {len(data)-1} subsystems, plant integration, {len(current)} current and "
           f"{len(earlier)} historical stages and {len(rules['work'])} engineering actions.")
-    audit = coolant_audit.compare(HUB, args.models, local=args.local)
+    audit = coolant_audit.compare(HUB, MODELS, local=args.local)
     if args.local:
-        local_view(data, revision, args.models.resolve())
+        local_view(data, MODELS)
         plans = {**examples, "changes": ("Working changes", evaluate(changed_files()))}
-        impact.browser(HERE / "outputs" / "impact.html", plans, data, revision, args.models.resolve(),
-                       HUB, args.hub_base, args.models_base, audit)
+        impact.browser(HERE / "outputs" / "impact.html", plans, data, MODELS,
+                       HUB, args.base, audit)
         return
     issues = [f"{label}: {issue}" for label, _, errors in audit for issue in errors]
     if issues:
@@ -418,11 +413,11 @@ def main():
         if type(records[file].get(tuple(key.split(".")))) not in (float, int):
             parser.error(f"Missing or nonnumeric parameter {token}")
     print(f"Checked {len(impact.parameter_index(rules))} tracked numeric parameters.")
-    pages = {INDEX: render(data, revision, len(current), earlier)}
+    pages = {INDEX: render(data, len(current), earlier)}
     for key in ("steam-generator", "pump", "circulation", "storage", "shaft", "bore"):
         title, example = examples[key]
         pages[HERE / f"{key}-impact.md"] = ("<!-- Generated by register.py from dependencies.toml -->\n"
-                                            + impact.report(example, data, revision, title))
+                                            + impact.report(example, data, title))
     for page, content in pages.items():
         if args.write:
             page.write_text(content)

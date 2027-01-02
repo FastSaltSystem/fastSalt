@@ -1,6 +1,6 @@
 from pathlib import Path
 import bpy,bmesh,json
-repo=next(a for a in Path.cwd().parents if a.name=='calculations').parents[1]/'fastSaltModels'
+repo=next(a for a in Path.cwd().parents if a.name=='calculations').parent/'geometry'
 # Standalone full five-section D-095 welded set, access variant and one circular repeat.
 data=[]
 for kind,p in [('welded','baselines/sg-lower-covers-2026-12-31/WISTR-lower-assembly.blend'),('access','baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend'),('round','outputs/sg-skirtless/WISTR-skirtless.blend')]:

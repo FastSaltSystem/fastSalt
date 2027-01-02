@@ -16,13 +16,13 @@ The [current model](https://github.com/FastSaltSystem/fastSaltModels/blob/2b7c8f
 
 Doubling the fin count adds **261 kW (12.0%)** relative to the 100 mm pitch layout. The air mass flow rises by 1.6%. Most of the gain comes from the 18.5 °C rise in exhaust temperature. If the air film coefficient on the closer fin faces drops by 20%, the estimate falls to 2.33 MW.
 
-![Spacing behind a maintenance tank](../../../fastSaltModels/outputs/double-fins/passage.png)
+![Spacing behind a maintenance tank](../../geometry/outputs/double-fins/passage.png)
 
 The 5 mm thick fins project 50 mm from the wall, including behind the six maintenance tanks. Nominal pitch is 50 mm. The lower and upper banks have 408 and 474 occupied positions. After bracket and nozzle cutouts their combined length is 2,345.9 m. Their broad faces add 234.6 m². At 89.6% fin efficiency, subtracting the root footprints leaves **198.4 m² of additional effective convective area**.
 
 ## Where the air picks up heat
 
-![Air path before installation of fins, showing the enlarged floor passages](../../../fastSaltModels/outputs/wide-turn/path.png)
+![Air path before installation of fins, showing the enlarged floor passages](../../geometry/outputs/wide-turn/path.png)
 
 | Air leaving each section | Air (°C) | Heat pickup (kW) |
 | --- | ---: | ---: |

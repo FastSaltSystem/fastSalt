@@ -175,7 +175,7 @@ Use these deliberately broad coefficient cases for uncertainty in unselected fit
 
 - Owner-selected UM case and [core loss](../reactor/Core%20coolant%20pressure%20loss%20-%20Hurmet.md), D-060. Core loss is imported explicitly and must be recalculated if flow, tube count/bore or temperature changes.
 - [Adopted counterSG workbook](sources/counterSG.xlsx), sheet counter: AC20 salt-tube count, AC8 bore, Y66 length. The two salt inlet/outlet labels were corrected with no numerical/formula change. `counter_sg_basis.py` independently reproduces all 62 length increments. [Source record](sources/README.md). The original Generator sizing Hurmet sheet remains historical.
-- Current resolved geometry from `fastSaltModels/models/coolant_assembly.py` and `wistr_installation.py`; isolated nozzle bore remains a provisional 1.33 m (1.4 m OD less 35 mm walls), differing from the installation's 1.425 m main bore. Transition details are included only in provisional local terms.
+- Current resolved geometry from `geometry/models/coolant_assembly.py` and `wistr_installation.py`; isolated nozzle bore remains a provisional 1.33 m (1.4 m OD less 35 mm walls), differing from the installation's 1.425 m main bore. Transition details are included only in provisional local terms.
 - [NASA KSC-STD-Z-0017 Rev A](https://standards.nasa.gov/sites/default/files/standards/KSC/A/0/KSC-STD-Z-0017_RevA_Final.pdf), §§7.4–8.1: Colebrook/Darcy methods, accounting for fitting losses, and representative clean stainless roughness. Local coefficients chosen here are engineering assumptions, not values certified by that standard for this plant.
 
 The calculation is suitable for a preliminary power budget. Detailed SG collectors, valve selection, actual bends, restrictions, bypass/flow balance, pump efficiency/curve/NPSH, off-normal states and variable-density network closure remain unresolved. No motor downsizing, Blender change, pressure-protection design or SG failure assessment is made. D-063 supersedes the D-061 SG geometry and adopts this preliminary duty into the shared graphics/P&ID model; existing 2 MW motor reservations and geometric envelopes are retained.
@@ -193,7 +193,7 @@ Run `python calculations/steam-generator/coolant_pump_itemized.py`, then `node c
         rise=v['PumpRise']-v['SGFriction']-v['CorePassageLoss']+sgfr+corefr
         sensitivity.append({'tube_roughness_m':rough,'SG_friction_kPa':sgfr/1000,'core_with_ends_kPa':corefr/1000,'total_electrical_MW':3*rise*v['PumpVolumeFlow']/.8/.96/1e6})
     sources=[core_path,sg_path,HERE/'counter_sg_basis.py',models/'models/wistr_installation.py',models/'models/coolant_assembly.py',report_path]
-    result_data={'date':'2026-10-14','status':'Preliminary itemized normal-duty power; no blanket allowance or motor selection','inputs':{n:{'value':x,'unit':u} for n,(x,u) in inp.items()},'hurmet_checks':checks,'routes':routes,'roughness_sensitivity_external':sensitivity,'efficiency_sensitivity_external':[{'pump_efficiency':eta,'motor_efficiency':.96,'total_electrical_MW':v['TotalHydraulic']/eta/.96/1e6} for eta in [.75,.8,.85]],'sources':[{'path':str(p.relative_to(hub)) if p.is_relative_to(hub) else '../fastSaltModels/'+str(p.relative_to(models)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sources]}
+    result_data={'date':'2026-10-14','status':'Preliminary itemized normal-duty power; no blanket allowance or motor selection','inputs':{n:{'value':x,'unit':u} for n,(x,u) in inp.items()},'hurmet_checks':checks,'routes':routes,'roughness_sensitivity_external':sensitivity,'efficiency_sensitivity_external':[{'pump_efficiency':eta,'motor_efficiency':.96,'total_electrical_MW':v['TotalHydraulic']/eta/.96/1e6} for eta in [.75,.8,.85]],'sources':[{'path':str(p.relative_to(hub)) if p.is_relative_to(hub) else str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sources]}
     out.mkdir(parents=True,exist_ok=True)
     write_worksheet(out/'Itemized coolant pump estimate - Hurmet.md', '\n\n'.join(md)+'\n')
     (out/'coolant-pump-itemized-results.json').write_text(json.dumps(result_data,indent=2)+'\n')
@@ -202,4 +202,4 @@ Run `python calculations/steam-generator/coolant_pump_itemized.py`, then `node c
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--hub',type=Path,default=HERE.parents[1]);p.add_argument('--models',type=Path);p.add_argument('--output',type=Path,default=HERE)
-    a=p.parse_args();publish(a.hub.resolve(),(a.models or a.hub.parent/'fastSaltModels').resolve(),a.output.resolve())
+    a=p.parse_args();publish(a.hub.resolve(),(a.models or a.hub/'geometry').resolve(),a.output.resolve())

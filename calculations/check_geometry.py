@@ -1,10 +1,10 @@
-"""Verify the saved comparison inputs against local fastSaltModels reports."""
+"""Verify the saved comparison inputs against local geometry reports."""
 import json
 import tomllib
 from pathlib import Path
 
 here=Path(__file__).resolve().parent
-out=here.parents[1]/'fastSaltModels/outputs'
+out=here.parent/'geometry/outputs'
 def read(path):
     return json.loads(path.read_text())
 

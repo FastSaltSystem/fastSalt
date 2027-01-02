@@ -1,6 +1,6 @@
 # Contributing
 
-The public project uses the `fastSalt` and `fastSaltModels` repositories under the FastSaltSystem organization. Licensing choices remain pending; preserve the existing terms and credits of referenced material.
+The public project uses the `FastSaltSystem/fastSalt` repository. [Model contribution and checkpoint policy](geometry/CONTRIBUTING.md). Licensing choices remain pending; preserve the existing terms and credits of referenced material.
 
 ## Propose a change
 
@@ -13,7 +13,7 @@ Use branches and pull requests for changes to protected `main`. Contributors wit
 
 Start from updated `main`, create a descriptive branch, make a focused change, run the relevant checks, and push the branch. In the pull request, explain the change, its source basis and verification. Resolve review comments before merging. An approval count is not currently required by the initial protection setup; maintainers can strengthen review requirements as the team grows.
 
-Open separate, linked pull requests when a change affects both repositories. Keep unrelated local work out of the commits.
+Include related calculations, geometry, tests and documentation in one pull request. Run `python3 systems/register.py impact changes --base origin/main` to plan verification. Keep unrelated local work out of the commits.
 
 ## Research and publication records
 

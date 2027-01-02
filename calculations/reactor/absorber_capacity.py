@@ -41,7 +41,7 @@ def main():
  audit_path=ROOT/b['sources']['geometry']['audit']
  audit=json.loads(audit_path.read_text())
  assert audit['sha256']==b['sources']['geometry']['sha256']
- assert audit['scene']==b['sources']['geometry']['scene']
+ assert audit['scene'].replace('../fastSaltModels/', 'geometry/')==b['sources']['geometry']['scene'].replace('../fastSaltModels/', 'geometry/')
  objs={name:row for name,*row in audit['objects']}
  assert len(objs)==len(audit['objects'])==42
  def check(name,*expected):
