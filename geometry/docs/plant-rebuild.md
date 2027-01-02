@@ -95,7 +95,7 @@ Open [WISTR-standalone-gallery.blend](../outputs/sg-gallery-standalone/WISTR-sta
 
 The tenth stage reads the full `bank` and two gas receiver collections from `bundles`. This stage uses the shared coolant record and requires no site scene or checkpoint. After a gallery-only edit, `python3 scripts/rebuild_plant.py gallery-d096 --from gallery-d096 --run` reuses these two local inputs. The [frame and panels](../scripts/sg_gallery_frame.py), [air systems and shell](../scripts/sg_gallery_air.py), [pipe connections](../scripts/sg_gallery_services.py) and [cutaways](../scripts/sg_gallery_views.py) are local Python geometry. The six instances share one ten-module source.
 
-The [installation step](../scripts/install_sg_gallery.py) keeps the site runs to the reactor and turbine and joins them at the gallery collectors and cross headers. It uses the full gallery, including its fitted end insulation. The later insulation step verifies the end panels against the shared basis before completing the plant. Both gallery and plant run [the same checks](../scripts/sg_gallery_checks.py) for plug travel, tool approach and installed interfaces. The [straight tool access issue](sg-gallery-d096.md#scope-of-checks) remains open.
+The [installation step](../scripts/install_sg_gallery.py) keeps the site runs to the reactor and turbine and joins them at the gallery collectors and cross headers. It uses the full gallery, including its fitted end insulation. The later insulation step verifies the end panels against the shared basis before completing the plant. Both gallery and plant run [the same checks](../scripts/sg_gallery_checks.py) for plug travel, tool approach and installed interfaces. The [maintenance access check](sg-gallery-d096.md#maintenance-access) includes the angled approach at the end modules.
 
 An optional comparison uses an existing D-096 installation as evidence after the build. From `geometry/`, after retrieving that historical checkpoint, run
 
@@ -144,11 +144,11 @@ This example rebuilds both sets of covers, the D-096 module, its bank and the in
 
 ## Verification and remaining work
 
-On 1 January 2027 Blender 5.2.2 built all ten gallery stages with empty outputs and no sibling hub. The six banks matched D-096 at 33,170 mesh placements each. The largest coordinate difference across the 39 gallery collections was 0.00763 mm. All 54 checked connection faces agreed within 0.003 mm. The eight straight tool approach conflicts per bank remain unchanged.
+On 1 January 2027 Blender 5.2.2 built all ten gallery stages with empty outputs and no sibling hub. The six banks matched D-096 at 33,170 mesh placements each. The largest coordinate difference across the 39 gallery collections was 0.00763 mm. All 54 checked connection faces agreed within 0.003 mm. The same eight end ports per bank require the [angled approach](sg-gallery-d096.md#maintenance-access) in the current check.
 
 ### Reactor building and site verification
 
-The [empty building](reactor-building.md#verification) and [site buildings](site-buildings.md#verification) now build separately. The 546 building objects include the circular crane. Both detail levels matched all 3,387 objects in seven site collections. Open scene 20 for the crane above the vessel and pump piping.
+The [empty building](reactor-building.md#verification) and [site buildings](site-buildings.md#verification) now build separately. The 544 building objects include the circular crane. Both detail levels matched all 3,385 objects in seven site collections. Open scene 20 for the crane above the vessel and pump piping.
 
 The [vessel and well](vessel-well.md#verification) built without earlier models or the shared repository. All 61 structural parts matched D-096. The [vessel cooling](vessel-cooling.md#verification) stage added 49 matching parts. The site contained all 3,370 objects and reproduced both installed plant geometry records.
 
@@ -166,7 +166,7 @@ Before restoring the internal tanks, with four component inputs, the [standalone
 
 ### Independent circulation verification
 
-A source-only build reproduced all 99 circulation objects and 725 shared pump parts in the prior clean D-096 plant. All 42 interface checks passed. Rebuilding the affected installation stages reproduced both `clean-build-compact` and `clean-build-full` exactly. The pump, gallery and frame reports were byte-identical. The original straight inspection access issue remains. See [comparison commands and tolerances](coolant-circulation.md#verification).
+A source-only build reproduced all 99 circulation objects and 725 shared pump parts in the prior clean D-096 plant. All 42 interface checks passed. Rebuilding the affected installation stages reproduced both `clean-build-compact` and `clean-build-full` exactly. The pump, gallery and frame reports were byte-identical. The vertical access result is retained for comparison with D-108. See [comparison commands and tolerances](coolant-circulation.md#verification).
 
 ### Independent turbine verification
 
@@ -203,9 +203,11 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 python3 -m unittest discover -s tests -p test_plant_build.py
 ```
 
+The current `building-access-compact` and `building-access-full` records include the circular crane, nitrogen branches and [corrected building access](reactor-building.md#equipment-entrance-and-laydown-jambs). Both contain 37 scenes, 9,433 objects, 7,659 meshes and 60 installed generator modules. Earlier records remain available for historical comparisons.
+
 The [small reference file](../models/plant-d096-geometry.json) records the original D-096 Full geometry and the accepted Compact trial. It compares mesh coordinates and vertex indices, object names, transforms, parents, instances, material assignments, collection membership and counts. Changes in names, ordering within meshes or floating-point rounding can trigger review. It does not compare rendered pixels or qualify engineering performance. Use `--print-only` for a candidate record and review differences before updating any reference.
 
 ### Next steps
 
-1. **Review the control room location.** The [site comparison](reactor-site.md#assembly-boundary) confirmed the earlier control annex is absent from D-096. Resolve this separately from the geometry reorganization.
+1. **Deferred owner decision.** The [site comparison](reactor-site.md#assembly-boundary) confirmed the earlier control annex is absent from D-096. Resolve this separately from the geometry reorganization.
 2. **Keep presentation work optional.** Some intermediate builders still read earlier HTML pages or generate stills. Move that work after geometry and checks. Retire obsolete construction steps only after their replacements reproduce the required geometry.

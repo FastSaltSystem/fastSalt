@@ -22,7 +22,7 @@ The added ports use short hollow collars. The plugs and saddle envelopes borrow 
 
 The builder bores each half shell and checks the shell and collar meshes for open edges. It probes the eight new bores and checks the 315 nominal hole positions and adjacent sheet material on each of the four drilled fields. The greatest horizontal distance from a tube center to its nearest entry falls from 1,309.9 to 484.1 mm. This distance excludes insertion depth, obstacles and tool articulation.
 
-The standalone checks include 180 mm of downward plug travel and a 160 mm diameter approach from 1.4 m below the top of the tube sheet. The earlier 35 mm approach clearance used the [prior frame](sg-cross-braced-plenum.md). The [current gallery check](sg-gallery-d096.md#scope-of-checks) finds conflicts with the later transverse braces at both ends.
+The standalone checks include 180 mm of downward plug travel and a 160 mm diameter approach from 1.4 m below the top of the tube sheet. The earlier 35 mm approach clearance used the [prior frame](sg-cross-braced-plenum.md). The installed end braces obstruct a straight approach. The [angled approach](sg-gallery-d096.md#maintenance-access) clears them and the floor shoes.
 
 For plugging, a separate tool study should check entry through the smaller 63 mm bore, a turn inside the half shell, alignment with the outermost tube holes and reaction support. The present study does not demonstrate plugging reach.
 

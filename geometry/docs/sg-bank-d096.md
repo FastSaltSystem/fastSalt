@@ -36,4 +36,4 @@ The [comparison](../scripts/sg_bank_geometry.py) checks mesh coordinates, face i
 
 The clean build in Blender 5.2.2 matched all 33,170 mesh placements per generator exactly. The maximum gas coordinate difference was 0.00477 mm. Reusing the insulated site for the final plant step reproduced both tracked geometry fingerprints and both installation reports. The older row and gallery studies also reproduced their check reports.
 
-These checks establish geometric agreement. The [existing frame interference](sg-gallery-d096.md#scope-of-checks) still affects eight of 80 straight inspection-tool approaches per generator, four at each end. The standalone model excludes those gallery braces.
+These checks establish geometric agreement. The installed gallery uses an [angled approach](sg-gallery-d096.md#maintenance-access) at four inspection ports at each end to clear the braces. The standalone model excludes those gallery braces.
