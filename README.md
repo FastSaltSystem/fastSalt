@@ -14,7 +14,7 @@ For an offline copy, download **WISTR-review-v0.1.zip** from the [v0.1 release](
 
 | I want to… | Start with |
 | --- | --- |
-| Find a subsystem and what a change affects | [Subsystem register](systems/README.md) · [Change tracker](systems/tracking.md) · [Steam generator example](systems/steam-generator-impact.md) |
+| Find a subsystem and what a change affects | [Subsystem register](systems/README.md) · [Change tracker](systems/tracking.md) · [Steam generator example](systems/steam-generator-impact.md) · [Pump and circulation parameters](systems/coolant-parameters.md) |
 | Understand the system | [System overview](design/system-overview.md) and [design basis](design/design-basis.md) |
 | Read the coolant, absorber or fuel-maintenance P&IDs | [December PDFs and revision notes](results/2026-12-30/README.md#drawings-in-this-review) |
 | See the power cycle | [Motor-driven feed-pump cycle diagram](results/README.md#steam-power-cycle--11-october-2026) |

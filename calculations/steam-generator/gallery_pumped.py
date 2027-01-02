@@ -1,18 +1,23 @@
 """Three prescribed equal salt flows, common inlet and fan limits, SI except MW and kW."""
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'design/engineering'))
+from fast_salt_engineering.circulation import load as load_circulation
+CIRC = load_circulation()
+
 import json
 from scipy.optimize import brentq
 from gallery_fans import (ANNEX,MAINS,a,c,COUNT,AREA,EXTRA_K,FAN_EFF,DRIVE_EFF,
                           RATED_P,RATED_Q,FREEZE,MOTOR_KW)
 OUT=Path(__file__).resolve().parent/'outputs/gallery-pumped'
-FLOW=18500.
-PUMP_EFF=.8
-MOTOR_EFF=.96
+FLOW=float(CIRC.total_flow)
+PUMP_EFF=CIRC.pump_efficiency
+MOTOR_EFF=CIRC.motor_efficiency
 
 def coupled(fraction,pressure,n=128,*,mains=MAINS,**opts):
     salt=FLOW*fraction
     tin=opts.get('air_in',298.15)
-    hot=opts.get('hot',890.)
+    hot=opts.get('hot',CIRC.hot)
     rho=a.rho(tin)
     air=27*(1+pressure/303)**.5
     for _ in range(15):
@@ -98,7 +103,7 @@ dateFormat: yyyy-mm-dd
     add('The Python solver fixes the salt flow, solves the air flow against the fan envelope and computes the pressure rise required in each coolant circuit. The steam side is inactive. Totals cover all six generators.')
     add('## Reference conditions')
     val('Nominal',FLOW,'kg/s')
-    val('Hot',890,'K')
+    val('Hot',CIRC.hot,'K')
     val('Inlet',298.15,'K')
     val('PumpEfficiency',PUMP_EFF)
     val('MotorEfficiency',MOTOR_EFF)

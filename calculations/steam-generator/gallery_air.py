@@ -1,12 +1,16 @@
-"""Still-air SG gallery screening calculation, SI. Standard library, Python 3.10+.
+"""Still-air SG gallery screening calculation, SI. Standard library, Python 3.11+.
 The source is a prescribed hot temperature, not a solved coolant circuit.
 See gallery-air.md for geometry basis and limitations.
 """
 from math import exp, log, pi, sqrt, sin, cos, hypot
 from pathlib import Path
 import json
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'design/engineering'))
+from fast_salt_engineering.circulation import load as load_circulation
+CIRC = load_circulation()
 
-p, R, g, Pr = 101325., 287.05, 9.80665, .70
+p, R, g, Pr = 101325., 287.05, CIRC.gravity, .70
 legs, rows, groups = 2, 273, 3
 count = legs*rows*groups
 L, z0, lip = 8.085, 1.422, 35.

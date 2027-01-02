@@ -1,7 +1,12 @@
 """Stationary pump pedestal screening, SI unless marked. Run with design.py and cooling.py."""
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'design/engineering'))
+from fast_salt_engineering.circulation import load as load_circulation
+CIRC = load_circulation()
+
 from math import pi,log
 import csv
-from pathlib import Path
 import numpy as np
 from cooling import solve
 from scipy.optimize import brentq
@@ -40,11 +45,11 @@ def original_cooling():
     return threshold
 
 original_threshold=original_cooling()
-n=16
-r=.512
-length=.110
-pad=pi/4*(.080**2-.042**2)
-stud=pi/4*.024**2
+n=CIRC.spacer_count
+r=CIRC.spacer_pitch_radius_mm/1000
+length=CIRC.spacer_height_mm/1000
+pad=pi/4*((CIRC.spacer_od_mm/1000)**2-(CIRC.spacer_id_mm/1000)**2)
+stud=pi/4*(CIRC.stud_mm/1000)**2
 b,h,t=.060,.120,.012
 key=b*h-(b-2*t)*(h-2*t)
 I=(b*h**3-(b-2*t)*(h-2*t)**3)/12
@@ -98,11 +103,11 @@ Tc=results['96 added fins'][3]
 dr=r*(18e-6*(537-20)-17e-6*(Tc-20))
 mismatch=length*(14-9.9)*1e-6*((537+Tc)/2-20)
 print('growth mm, axial difference mm, stud-only tension change kN',dr*1000,mismatch*1000,mismatch*180e9*353e-6/.178/1000)
-W=25000*9.81
+W=25000*CIRC.rounded_gravity
 X=50000
 M=.3*W*2.3+X*1.02
 P=.3*W+X
-torque=1e6/(460*pi/30)
+torque=1e6/(CIRC.speed_rpm*pi/30)
 T=42000.
 # 100 kN downward or upward axial reaction. Linear reactions, rigid rings.
 def structure(weight=W,thrust=100000.,lever=2.3,clamp=75000.):
@@ -115,15 +120,15 @@ def structure(weight=W,thrust=100000.,lever=2.3,clamp=75000.):
           (clamp+max(0,-fmin))/353,6*fmax*(r-.4135)/(.15*.068**2)*1e-6]
 save('reactions','case,min_pad_kN,max_pad_kN,pad_MPa,pad_shortening_mm,stud_envelope_MPa,foot_strip_MPa',{
 '25 t nominal':structure(),'50 kN retained':structure(clamp=50000.),
-'100 kN retained':structure(clamp=100000.),'35 t and 150 kN':structure(35000*9.81,150000.),
+'100 kN retained':structure(clamp=100000.),'35 t and 150 kN':structure(35000*CIRC.rounded_gravity,150000.),
 '25 t and 250 kN':structure(thrust=250000.),
-'35 t and 250 kN':structure(35000*9.81,250000.)})
+'35 t and 250 kN':structure(35000*CIRC.rounded_gravity,250000.)})
 print('W M P torque',W,M,P,torque)
 # Illustrate the sensitivity to a compliant spring in series with the stud.
 axial=180e9*353e-6/.178
 spr=50e6
 print('stud w/ spring, kN preload change',mismatch/(1/axial+1/spr)/1e3)
-print('minimum clamp at 35 t and 250 kN',-(35000*9.81-250000)/n/1e3+2*(.3*35000*9.81*2.3+50000*1.02)/(n*r)/1e3)
+print('minimum clamp at 35 t and 250 kN',-(35000*CIRC.rounded_gravity-250000)/n/1e3+2*(.3*35000*CIRC.rounded_gravity*2.3+50000*1.02)/(n*r)/1e3)
 print('seat sliding drag kN at nominal weight, downward thrust, assumed mu=.15',.15*(75000*n+W+100000)/1e3)
 def guide(f):
     arm=.130

@@ -33,7 +33,7 @@ def validate(model):
     def require(ok, message):
         if not ok:
             raise ValueError(message)
-    require(model.get('schema_version') == 2, 'Unsupported coolant schema')
+    require(model.get('schema_version') in (2, 3), 'Unsupported coolant schema')
     require(model['system']['active_case'] == 'normal', 'Only the normal case has view adapters')
     def quantity(item, unit):
         value = item['value']
@@ -83,9 +83,28 @@ def segments(connection):
     return result+[(start,connection['to'])]
 
 
+def resolve(record):
+    """Expand a raw catalog for the two view adapters without reading result files."""
+    model = deepcopy(record)
+    if model['schema_version'] == 3:
+        if __package__:
+            from .circulation import from_record
+        else:  # direct command-line export
+            from circulation import from_record
+        inputs = from_record(model)
+        specs = model['specifications']
+        common = specs.pop('common')
+        for spec in specs.values():
+            spec.update(deepcopy(common))
+        normal = model['cases']['normal']
+        normal['mass_flow'] = dict(normal['total_mass_flow'], value=inputs.flow,
+                                   locator='LoopMass per circuit')
+    return validate(model)
+
+
 def read(path=DEFAULT_MODEL):
     path=Path(path).resolve()
-    model=validate(tomllib.loads(path.read_text()))
+    model=resolve(tomllib.loads(path.read_text()))
     hub=path.parents[2]
     # A worksheet edit cannot silently become an adopted graphics/design input.
     for name,source in model['sources'].items():

@@ -10,9 +10,9 @@ import tomllib
 from urllib.parse import quote
 
 if __package__:
-    from . import impact
+    from . import coolant_audit, impact
 else:
-    import impact
+    import coolant_audit, impact
 
 HERE = Path(__file__).resolve().parent
 HUB = HERE.parent
@@ -72,6 +72,10 @@ def check(data, revision, models):
                     raise ValueError(f"{key} missing section {target}")
     current = impact.ordered(dependencies, ["plant"])
     rules = tomllib.loads((HERE / "dependencies.toml").read_text())
+    # The circulation adapter pins the approved source files. A change to a
+    # worksheet requires adoption review before it can drive a geometry rebuild.
+    basis = tomllib.loads((HUB / coolant_audit.BASIS).read_text())
+    rules["work"]["adoption"]["inputs"].extend("hub:" + v["path"] for v in basis["sources"].values())
     impact.validate(rules, data, current, files, HUB)
     earlier = [name for name in dependencies if name not in current]
     return current, earlier, dependencies, builders, rules
@@ -104,7 +108,7 @@ def render(data, revision, count, earlier):
         " · ".join([related(k) for k in data][11:]), "",
         "## Where to start",
         "",
-        "- **Change tracking.** [Tube dimension example](steam-generator-impact.md) · [Run the tracker](tracking.md). "
+        "- **Change tracking.** [Tube dimensions](steam-generator-impact.md) · [Pump geometry](pump-impact.md) · [Coolant routing](circulation-impact.md) · [Parameter register](coolant-parameters.md) · [Run the tracker](tracking.md). "
         "Compare an edit with the pinned model and follow the affected calculations, P&ID and interfaces.",
         "- **Steam generator example.** Build `module` for the five-section unit, `bank` for a ten-module "
         "generator or `gallery-d096` for the six-generator gallery. All three build without the site. "
@@ -163,11 +167,12 @@ def render(data, revision, count, earlier):
         "Run with Python 3.11 or later from the fastSalt root. The lookup works without Blender "
         "or a second checkout. Regeneration and checks use the pinned commit in the sibling fastSaltModels clone.",
         "", "```sh", "python3 systems/register.py affected steam-generator",
+        "python3 systems/register.py impact pump", "python3 systems/register.py impact circulation",
         "python3 systems/register.py impact steam-generator", "python3 systems/register.py impact changes",
         "python3 systems/register.py --local", "python3 systems/register.py --write", "python3 systems/register.py --check", "```", "",
         "Use `--local` to refresh the local register and the change report in `systems/outputs/impact.html` for both working trees.", "",
         "When adopting a new model revision, update `model_revision` and review the affected entries. "
-        "The check verifies paths, stage ownership, review references, [dependency rules](dependencies.toml) and both generated pages. "
+        "The check verifies paths, stage ownership, review references, [dependency rules](dependencies.toml) and the generated pages. It also compares selected coolant inputs and saved results across the two working trees. "
         "Engineering applicability and completeness of review links require human review.",
         "",
     ])
@@ -314,7 +319,7 @@ aside{padding:12px 16px;background:#fff1d6;color:#674413;margin-bottom:4px}
 <p>Follow the source files across both local checkouts. Review links identify related systems that may need attention.</p>
 <small>Model reference @REV@ · Links open local working files</small></header>
 <main><nav aria-label="Subsystems">@NAV@</nav><div>
-<p><strong><a href="impact.html">Change report · Working files and steam generator examples →</a></strong></p>
+<p><strong><a href="impact.html">Change report · Working files, pump and generator examples, parameter checks →</a></strong></p>
 <aside><strong>Open gallery issue</strong> · Eight of 80 straight tool approaches intersect the end bracing.
 The plugs clear their travel checks. See the <a href="#steam-generator-gallery">gallery</a> and
 <a href="#steam-generator">module</a> together.</aside>@ROWS@</div></main></html>"""
@@ -384,16 +389,22 @@ def main():
         return
     print(f"Checked {len(data)-1} subsystems, plant integration, {len(current)} current and "
           f"{len(earlier)} historical stages and {len(rules['work'])} engineering actions.")
+    audit = coolant_audit.compare(HUB, args.models, local=args.local)
     if args.local:
         local_view(data, revision, args.models.resolve())
         plans = {**examples, "changes": ("Working changes", evaluate(changed_files()))}
         impact.browser(HERE / "outputs" / "impact.html", plans, data, revision, args.models.resolve(),
-                       HUB, args.hub_base, args.models_base)
+                       HUB, args.hub_base, args.models_base, audit)
         return
-    title, example = examples["steam-generator"]
-    pages = {INDEX: render(data, revision, len(current), earlier),
-             HERE / "steam-generator-impact.md": "<!-- Generated by register.py from dependencies.toml -->\n"
-             + impact.report(example, data, revision, title)}
+    issues = [f"{label}: {issue}" for label, _, errors in audit for issue in errors]
+    if issues:
+        parser.error("Review coolant parameter differences before publishing.\n" + "\n".join(issues))
+    print(f"Checked {len(audit)} groups of coolant inputs and saved results.")
+    pages = {INDEX: render(data, revision, len(current), earlier)}
+    for key in ("steam-generator", "pump", "circulation"):
+        title, example = examples[key]
+        pages[HERE / f"{key}-impact.md"] = ("<!-- Generated by register.py from dependencies.toml -->\n"
+                                            + impact.report(example, data, revision, title))
     for page, content in pages.items():
         if args.write:
             page.write_text(content)

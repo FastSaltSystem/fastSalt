@@ -1,5 +1,7 @@
 # Shared coolant engineering model
 
+**Schema 3.** See the [parameter register](../../systems/coolant-parameters.md) for the editable circulation inputs. The [input reader](fast_salt_engineering/circulation.py) supplies the existing Python studies and Blender without loading published results. The full view reader also checks source hashes and expands the common specification and per-circuit flow for consumers. Julia reads the normal case, gallery and pinned pressure result directly.
+
 **D-088 · Gallery storage.** The [six-generator balance](../../calculations/reactor/coolant-inventory-check.md) supersedes the compact inventory and tank sizes below. TK-401 is 11.5 m in diameter and 16 m high with 1,227.9 m³ of working capacity.
 
 **Gallery view, 30 December 2026.** [D-091](../../decisions/index.md#d-091--modular-gallery-pump-duty-and-pressures) applies the [modular duty](../../calculations/steam-generator/modular-pump/README.md) and [normal pressures](../../calculations/reactor/coolant-pressure-check.md) to the six-generator P&ID. The shared gallery record pins both worksheets and the pressure results. Each circuit supplies its own rise and port pressures. The adapter checks the 0.90 m lift, calculates head and powers, and retains the 2 MW motor envelope.
@@ -24,7 +26,7 @@ flowchart TD
 | Information | Authoritative location |
 | --- | --- |
 | Main coolant equipment IDs, ports and process connections | This TOML's `components` and `connections` tables |
-| Adopted bore, wall and insulation allowances | `specifications.hot` and `specifications.cold` |
+| Main bore and wall, branch bore and insulation | `specifications.common`, `gallery.branch_bore_mm`, `specifications.hot` and `specifications.cold` |
 | Adopted normal hydraulics, temperatures, flow/pump inputs and target generator duty | `cases.normal` and `gallery.circuits` |
 | Conditional pressure used for wall screening | `cases.wall_screening`; deliberately separate from operating conditions |
 | Calculation equations and published results | Referenced Hurmet worksheets in `calculations/steam-generator/` |
@@ -32,10 +34,10 @@ flowchart TD
 | Drawing positions and schematic routes | [P&ID layout](../pids/coolant-system/gallery-layout.toml) |
 | Equipment shapes, placements and geometric routes | [Graphics Python](../../../fastSaltModels/models/coolant_assembly.py) and [installation layout](../../../fastSaltModels/models/wistr_installation.py) |
 
-Each shared quantity records `value`, `unit`, `status`, `source` and a worksheet `locator`. A compact example of its meaning is:
+Each worksheet-backed quantity records `value`, `unit`, `status`, `source` and a worksheet `locator`. A compact example of its meaning is:
 
 ```toml
-[specifications.hot.wall]
+[specifications.common.wall]
 value = 0.025
 unit = "m"
 status = "conditional_dimension"
@@ -47,7 +49,7 @@ The implemented schema uses explicit tables. It does not evaluate expressions in
 
 ## Calculation adoption and change review
 
-The existing coolant worksheets use Hurmet. [D-097](../../calculations/README.md#new-engineering-studies) sets the workflow for new studies. The [subsystem register](../../systems/README.md#coolant) links the circuit to its related equipment. The shared model contains selected, explicitly adopted values; it does not parse saved Hurmet math or execute calculations. The adapter only converts units and repeats the existing pump arithmetic. In particular, the pressure-screening assumption is not promoted to a system design pressure, and the 17 m visual SG casing does not revise the worksheet's tube length or pressure drop.
+The existing coolant worksheets use Hurmet. [D-097](../../calculations/README.md#new-engineering-studies) sets the workflow for new studies. The [subsystem register](../../systems/README.md#coolant) links the circuit to its related equipment. The shared model records inputs and explicitly adopted results. It does not parse saved Hurmet math. The view adapter converts units and computes the existing pump duty. In particular, the pressure-screening assumption is not promoted to a system design pressure, and the 17 m visual SG casing does not revise the worksheet's tube length or pressure drop.
 
 Each source entry pins the worksheet's SHA-256 hash. If a worksheet changes, builds stop with a review message. Recalculate and review the worksheet, update the adopted values and their locators/status as appropriate, then update the source hash deliberately. Even a prose-only change requires acknowledgement; the hash detects a revision, not the significance of that revision. Hash agreement establishes traceability, not numerical or engineering qualification. Do not automatically refresh hashes to suppress an error.
 

@@ -5,13 +5,15 @@ Geometry remains a layout estimate, not measured internal fluid volume.
 """
 
 # Shared Hurmet publication style; calculation inputs retain full precision.
-import sys as _hurmet_sys
-from pathlib import Path as _HurmetPath
-_hurmet_sys.path.insert(0, str(_HurmetPath(__file__).resolve().parents[1]))
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'design/engineering'))
+from fast_salt_engineering.circulation import load as load_circulation
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from hurmet_style import write_worksheet
 
-from pathlib import Path
-import argparse,hashlib,json,math,sys,tomllib
+import argparse,hashlib,json,math,tomllib
 ROOT=Path(__file__).resolve().parent
 
 def leg_volume():
@@ -47,10 +49,11 @@ SUPPORT=SG/'modular-generator/sg-open-plenum/expected.json'
 
 
 def extract(models,hub):
+    c = load_circulation(hub/'design/engineering/coolant-system.toml')
     sys.path[:0]=[str(models/'src'),str(models/'models')]
     import wistr_reactor as reactor
     routes={name:dict(length_m=r['length'],start_m=r['ends'][0],end_m=r['ends'][1],
-                      bore_m=1. if name.endswith(' tie') else 1.425)
+                      bore_m=c.branch if name.endswith(' tie') else c.main)
             for name,r in json.loads(ROUTES.read_text()).items()}
     assert len(routes)==27
     for k in 'ABC':
@@ -63,7 +66,7 @@ def extract(models,hub):
                 assert abs(x-(-38.8692+11.65))<.0001 and abs(z-(-6.21+2.11))<.0001
         discharge=routes[k+' cold']['end_m']
         inlet=routes[k+' suction']['end_m']
-        assert math.dist(discharge,[inlet[0]+1.18,inlet[1],inlet[2]+.90])<.0001
+        assert math.dist(discharge,[inlet[0]+c.outlet_reach_m,inlet[1],inlet[2]+c.rise])<.0001
     def length(hot,tie):
         return sum(q['length_m'] for n,q in routes.items()
                    if ('hot' in n)==hot and ('tie' in n)==tie)
@@ -89,23 +92,23 @@ def extract(models,hub):
       'CrossRise':(14.006-13.58,'m'),'PlugReach':(.104,'m'),
       'HeaderPair':(headers,'m3'),'MeanHeaderBore':(mean_bore,'m'),
       'DropBore':(.325,'m'),'DropRise':(2.11-.247,'m'),'DropAllowance':(.50,'m'),
-      'MainBore':(1.425,'m'),'BranchBore':(1,'m'),
+      'MainBore':(c.main,'m'),'BranchBore':(c.branch,'m'),
       'HotLength':(length(True,False),'m'),'ColdLength':(length(False,False),'m'),
       'HotTies':(length(True,True),'m'),'ColdTies':(length(False,True),'m'),
       'NozzleBore':(reactor.CONNECTIONS['pipe_diameter']-2*.035,'m'),
       'EndRadius':(sum(ends)/len(ends),'m'),
       'CollectorID':(2*1.075,'m'),'CollectorHeight':(.836+.780,'m'),
-      'InletLength':(.120,'m'),'OutletReach':(1.18,'m'),'ServiceVolume':(2,'m3'),
+      'InletLength':(c.inlet_length_m,'m'),'OutletReach':(c.outlet_reach_m,'m'),'ServiceVolume':(2,'m3'),
       'TankOD':(tank['bare_diameter_m'],'m'),'TankHeight':(tank['bare_height_m'],'m'),
       'OldDiameter':(8.2,'m'),'OldHeight':(16,'m'),
       'Jacket':(tank['radial_insulation_m']+tank['cladding_m'],'m'),
       'TankWall':(cap['radial_wall_allowance_m'],'m'),'TankEndAllowance':(cap['total_end_height_allowance_m'],'m'),
       'FreeboardFraction':(cap['freeboard_fraction'],''),'HeelFraction':(cap['heel_fraction'],''),'InventoryMargin':(cap['inventory_uncertainty_fraction'],''),
       'FillTemperature':(723.15,'K'),'StoreTemperature':(723.15,'K'),
-      'HotTemperature':(890,'K'),'ColdTemperature':(810,'K'),
-      'DensityIntercept':(2112.68,"'kg/m3'"),'DensitySlope':(.5635,"'kg.m-3.K-1'"),
+      'HotTemperature':(c.hot,'K'),'ColdTemperature':(c.cold,'K'),
+      'DensityIntercept':(c.density_intercept,"'kg/m3'"),'DensitySlope':(c.density_slope,"'kg.m-3.K-1'"),
     }
-    sources=[PROFILES,ROUTES,SUPPORT,storagepath,models/'models/wistr_reactor.py',
+    sources=[PROFILES,ROUTES,SUPPORT,storagepath,hub/'design/engineering/fast_salt_engineering/circulation.py',models/'models/wistr_reactor.py',
              *[models/'scripts'/f'build_{n}.py' for n in
                ('sg_five','sg_ten','sg_upper_tees','sg_salt_tees','sg_modular_gallery','salt_pump')],
              ROOT.parent/'steam-generator/counterflow/counterflow-sizing/study.py']
@@ -166,7 +169,7 @@ Use the flooded support study convention. Count crossover bores to the plug nose
     C('SGVolumeEach','TubeBank + Chambers + Crossovers + HeaderPair + DropBank','m3')
     C('SGVolume','Generators * SGVolumeEach','m3')
     # Independent cold flooded salt mass in the historical gravity study.
-    assert math.isclose(values['SGVolumeEach']*(2112.68-.5635*723.15),
+    assert math.isclose(values['SGVolumeEach']*(inputs['DensityIntercept'][0]-inputs['DensitySlope'][0]*723.15),
                         json.loads(SUPPORT.read_text())['Salt'],rel_tol=1e-9)
     text('''### Piping, pumps and services
 
@@ -221,8 +224,8 @@ Reserve 20% of internal cylinder volume for freeboard and 5% for a heel. Apply 1
     assert math.isclose(values['NormalDrainVolume']+values['NormalExpansionVolume'],values['FullDrainStore'])
     # Extra scenarios use the same charge definition and remain externally computed.
     sensitivity=[]
-    for temp in (698.15,723.15,773.15,810):
-        rho=2112.68-.5635*temp;mass=values['LoopVolume']*rho
+    for temp in (698.15,723.15,773.15,values['ColdTemperature']):
+        rho=values['DensityIntercept']-values['DensitySlope']*temp;mass=values['LoopVolume']*rho
         sensitivity.append(dict(fill_temperature_K=temp,normal_expansion_m3=(mass-values['NormalLoopMass'])/values['StoreDensity'],hot_drain_m3=mass/values['HotDensity']))
     results={'status':'Modular six-generator gallery, gross cavity allowances','inputs':{n:{'value':v,'unit':u} for n,(v,u) in inputs.items()},'routes':routes,'geometry_notes':extra,'hurmet_checks':checks,'fill_temperature_sensitivity':sensitivity,'sources':[{ 'path':str(p.relative_to(hub)) if p.is_relative_to(hub) else '../fastSaltModels/'+str(p.relative_to(models)), 'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sources]}
     write_worksheet(out/'Coolant inventory and storage capacity - Hurmet.md', '\n\n'.join(md)+'\n')

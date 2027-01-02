@@ -39,9 +39,13 @@ def build(name, refresh):
         if f.is_file() and f.suffix in (".py", ".json", ".csv", ".txt", ".md"):
             shutil.copyfile(f, work / ("source.txt" if f.name == "worksheet.txt" else f.name))
 
+    env = os.environ.copy()
+    env["PYTHONPATH"] = os.pathsep.join(filter(None, (
+        str(HERE.parents[2] / "design/engineering"), env.get("PYTHONPATH"))))
+
     def run(script, log):
         with (work / log).open("w") as stdout:
-            subprocess.run([sys.executable, "-B", script + ".py"], cwd=work, check=True, stdout=stdout)
+            subprocess.run([sys.executable, "-B", script + ".py"], cwd=work, check=True, stdout=stdout, env=env)
 
     run(MODELS[name], "run.txt")
     if name not in SHEETS:

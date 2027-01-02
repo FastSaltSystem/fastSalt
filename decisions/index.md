@@ -1303,3 +1303,9 @@ The [access and mass studies](../calculations/steam-generator/secondary-access/R
 This supersedes [D-003](#d-003--prefer-hurmet-for-official-calculation-results) for new work. Retain existing studies in their original formats until a deliberate migration includes a comparison against the original results. Python remains in use for geometry, P&IDs and automation. Preserve specialist solver inputs and results in their native formats.
 
 See the [calculation conventions](../calculations/README.md) and [pump power example](../calculations/steam-generator/modular-pump/julia-trial/README.md). The example uses the existing D-091 pressure losses and checks the power balance. It leaves the design basis unchanged.
+
+## D-098 — Shared coolant circulation inputs
+
+Use [coolant-system.toml](../design/engineering/coolant-system.toml) for the current pump and circulation inputs across both repositories. Define the common main bore and wall once. Derive circuit flow, port rise and jacket dimensions. Retain individual pressure results, the P&ID gas-bias setting and historical comparisons in their original roles. The [parameter register](../systems/coolant-parameters.md) maps the owners and checks.
+
+The migration preserved the numerical pressure and inventory results and the seven pump worksheets. The Blender comparison matched 99 circulation objects and 725 pump parts. All 39 gallery collections passed the D-096 comparison within 0.01 mm.

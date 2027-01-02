@@ -1,7 +1,12 @@
 """Full-load and air cooling comparisons for the paired 1 m branches. SI except MW, kW."""
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'design/engineering'))
+from fast_salt_engineering.circulation import load as load_circulation
+CIRC = load_circulation()
+
 import json
 import math
-from pathlib import Path
 from gallery_annex_flow import ANNEX, MAINS, balance, a, c
 from gallery_pumped import FLOW, PUMP_EFF, MOTOR_EFF, coupled
 from gallery_branches import MAIN, BRANCH
@@ -11,7 +16,7 @@ from gallery_50mw import target
 HERE=Path(__file__).resolve().parent
 OUT=HERE/'outputs/gallery-reflow'
 # Common length in each loop, hot + cold branches in series, and the
-# flow-weighted length of the 1.425 m headers carrying one branch flow.
+# flow-weighted length of the headers carrying one branch flow.
 SNAPSHOT=((52.983324,28.68425,52.32925),2.7584,2.6851)
 
 def geometry(path):
@@ -40,12 +45,12 @@ def geometry(path):
 def normal(lengths,diam=.62,branch=6.,split=0.,k=3.,cooling=None):
     # Hydraulic screen with imposed normal temperatures. Equal heat per metre
     # in each formed leg sets the centre of heat rejection at mid-height.
-    hot,cold=890.,810.
+    hot,cold=CIRC.hot,CIRC.cold
     mean=(hot+cold)/2
     if cooling is None:
         cooling=ANNEX.base+a.z0+ANNEX.length/2
     total=FLOW
-    flow=total/3
+    flow=total/CIRC.loops
     unit=flow/2
     tube_flow=unit/(9*ANNEX.rows)
     area,perimeter=a.formed
@@ -62,7 +67,7 @@ def normal(lengths,diam=.62,branch=6.,split=0.,k=3.,cooling=None):
     loops=[]
     head=a.g*(c.density(cold)-c.density(hot))*(cooling-c.core_z)
     for length in lengths:
-        loss=dict(base,common=c.tube(flow,MAIN,length,3.1,mean))
+        loss=dict(base,common=c.tube(flow,MAIN,length,CIRC.main_k,mean))
         rise=sum(loss.values())-head
         hyd=rise*flow/c.density(cold)/1e6
         loops.append(dict(loss=loss,head=head,rise=rise,hydraulicMW=hyd,cold=cold,salt=flow))
@@ -128,20 +133,20 @@ dateFormat: yyyy-mm-dd
     val('PlantFlow',FLOW,'kg/s')
     val('Supply',new['hot'],'K')
     val('ReturnTemp',new['cold'],'K')
-    val('MeanCp',c.saltcp(850)/1000,'kJ/kg/K')
+    val('MeanCp',c.saltcp(CIRC.mean)/1000,'kJ/kg/K')
     calc('ThermalPower','PlantFlow * MeanCp * (Supply - ReturnTemp)','MW',new['thermalMW'])
     calc('LoopMass','PlantFlow / 3','kg/s',FLOW/3)
     calc('UnitMass','LoopMass / 2','kg/s',FLOW/6)
-    val('MeanDensity',c.density(850),'kg/m3')
-    val('InletDensity',c.density(810),'kg/m3')
+    val('MeanDensity',c.density(CIRC.mean),'kg/m3')
+    val('InletDensity',c.density(CIRC.cold),'kg/m3')
     val('Fittings',3)
     add('Each path includes one hot and one cold branch. Both carry the flow for one generator. Velocities use the mean salt density.')
     for label,d,length,case in [('Old',.62,6.,old),('New',BRANCH,results['new']['options']['branch_length'],new)]:
         val(label+'Bore',d*1000,'mm')
         val(label+'Length',length,'m')
-        v=4*FLOW/6/(math.pi*d*d*c.density(850))
+        v=4*FLOW/6/(math.pi*d*d*c.density(CIRC.mean))
         calc(label+'Speed',f'4 * UnitMass / (pi * {label}Bore^2 * MeanDensity)','m/s',v)
-        val(label+'Darcy',(.79*math.log(v*d*c.density(850)/c.viscosity(850))-1.64)**-2)
+        val(label+'Darcy',(.79*math.log(v*d*c.density(CIRC.mean)/c.viscosity(CIRC.mean))-1.64)**-2)
         calc(label+'Loss',f'({label}Darcy * {label}Length / {label}Bore + Fittings) * MeanDensity * {label}Speed^2 / 2','kPa',case['loops'][0]['loss']['branches']/1000)
     add('## Three pumps with the revised routing')
     val('PumpEfficiency',PUMP_EFF)

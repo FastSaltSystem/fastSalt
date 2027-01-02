@@ -1,0 +1,34 @@
+# Coolant pumps and circulation · shared parameters
+
+[Shared coolant record](../design/engineering/coolant-system.toml) · [Input reader](../design/engineering/fast_salt_engineering/circulation.py) · [Pump change](pump-impact.md) · [Routing change](circulation-impact.md) · [Tracker guide](tracking.md)
+
+Edit the three D-096 circulation pumps P-101 through P-103 and their common pipe specifications in the shared coolant record. The gas bias remains in the coolant P&ID. P-401 transfers stored coolant and has a separate duty.
+
+## Where to make a change
+
+| Quantity | Editable location | Where it goes |
+|---|---|---|
+| Main bore and wall | `specifications.common` in metres | Both legs, pump inlet, branch study, main loss and inventory, jacket radii, P&ID and Blender |
+| Branch bore | `gallery.branch_bore_mm` | Six pairs of ties, branch sizing check, inventory, pressure, gallery circulation and coastdown |
+| Insulation | `specifications.hot.insulation` and `specifications.cold.insulation` | Separate jacket radii for each side and the pump discharge transition |
+| Plant mass flow and efficiencies | `cases.normal` | Divide total flow by the circuit count and each circuit flow by two. The Julia balance reads total flow and efficiencies directly. |
+| Supply and return temperatures | `cases.normal` in K | Thermal sizing, inventory, pressure and pump calculations. The temperature calculated by the thermal solver remains an independent check. |
+| Density and gravity | `hydraulics.density_intercept`, `hydraulics.density_slope`, `gallery.gravity_m_s2` | Subtract slope times temperature in K from the intercept to obtain kg/m³. The support and thermal screens retain their two-decimal gravity convention. |
+| Crossover pressure | [P&ID gas pressure control](../design/pids/coolant-system/coolant-gallery.toml) | The pressure study reads the gauge reference. The shared case records the adopted result. |
+| Pump ports | `gallery.suction_z_m`, `gallery.discharge_z_m` above the original floor and `pump_geometry` for the inlet length and outlet reach | Compute the relative rise from the two elevations. Blender supplies the row X, pitch and site datum. Compare with the saved endpoints. |
+| Rotor and shaft | `pump_geometry` for nominal rpm and shaft diameters in mm. The input reader defines the hub and tip profiles. | Pump geometry, shaft, bearings and coastdown. The impeller sizing estimate remains independent of nominal speed. |
+| Pedestal | `pump_geometry` for spacer count, pitch radius, height, diameters and stud size | Pump hardware, installed counts, support and bearing studies |
+| Main and branch losses | `hydraulics.main_k` and `hydraulics.branch_k` | [Duty](../calculations/steam-generator/modular-pump/study.py), [pressure allocation](../calculations/reactor/coolant_pressure_profile.py) and [installed gallery](../calculations/steam-generator/modular-generator/gallery_check.py) |
+
+## Review a change
+
+1. Run `python3 systems/register.py impact --file hub:design/engineering/coolant-system.toml`. The tracker works at file level. A change to this file lists seven model stages even if only one field changed.
+2. Review the [inventory](../calculations/reactor/coolant-inventory-check.md), [pump studies](../calculations/steam-generator/modular-pump/README.md), [pressure balance](../calculations/reactor/coolant-pressure-check.md), [Julia check](../calculations/steam-generator/modular-pump/julia-trial/README.md) and P&ID as indicated. The pressure result records a fingerprint of the shared inputs. It excludes result pins so the shared file can pin the pressure result in return.
+3. Run `python3 systems/register.py --check` to compare the inputs, archived route geometry, published values and source hashes. A changed input can invalidate a saved result. Review the difference before replacing a worksheet or adopting a new hash. Regenerate the pump, circulation and gallery in fastSaltModels when their geometry changes.
+4. Run `python3 systems/register.py --local` and open **Parameter checks**. When a local circulation export exists, this adds a check of its catalog hash, main pipe dimensions and endpoints of the nine main runs. The full Blender comparison checks meshes separately.
+
+## Records kept for comparison
+
+The [inventory](../calculations/reactor/coolant-inventory-results.json) and [27 routes](../calculations/steam-generator/modular-pump/routes.json) retain their original provenance. The inventory references the pump at [c2833be](https://github.com/FastSaltSystem/fastSaltModels/blob/c2833be/scripts/build_salt_pump.py). The [pressure results](../calculations/reactor/coolant-pressure-results.json) preserve individual pump rises and port pressures. The shared normal case retains adopted cold density and gas bias for the P&ID and comparison. Motor rating, calculated electrical demand and coastdown motor inertia have separate purposes.
+
+The stepped generator headers, vessel nozzles, historical reference cases, sensitivity cases and regression expectations remain separate from the main and branch specifications. Detailed clearances and check fixtures still require review if a dimension changes. The existing inspection-tool clearance warning at the two end modules remains open.

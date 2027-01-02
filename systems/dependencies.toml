@@ -15,21 +15,77 @@ files = ["models:scripts/build_sg_secondary_access.py"]
 title = "Updated coolant inventory results"
 files = ["hub:calculations/reactor/coolant-inventory-results.json"]
 
+[examples.pump]
+title = "Pump geometry"
+files = ["models:scripts/build_salt_pump.py"]
+
+[examples.circulation]
+title = "Coolant routing"
+files = ["models:scripts/coolant_routes.py"]
+
+[examples.seals]
+title = "Pump seal connections"
+files = ["models:scripts/build_gallery_pumps.py"]
+
 # Additional inputs shared by builders. A builder itself is always detected.
 [build]
 tube-layout = ["models:scripts/sg_dimensions.py", "models:scripts/sg_detail_review.py"]
 five = ["models:scripts/sg_components.py"]
 lower = ["models:scripts/sg_headers.py"]
 bank = ["models:scripts/sg_row.py"]
-gallery-d096 = ["models:scripts/sg_gallery_frame.py", "models:scripts/sg_gallery_air.py",
+pump = ["models:scripts/pump_row.py", "hub:design/engineering/coolant-system.toml", "hub:design/engineering/fast_salt_engineering/circulation.py"]
+gallery-d096 = ["models:scripts/pump_row.py", "hub:design/engineering/coolant-system.toml", "hub:design/engineering/fast_salt_engineering/circulation.py",
+ "models:scripts/sg_gallery_frame.py", "models:scripts/sg_gallery_air.py",
  "models:scripts/sg_gallery_services.py", "models:scripts/sg_gallery_views.py",
  "models:scripts/sg_gallery_checks.py", "models:scripts/sg_bank_geometry.py", "models:scripts/coolant_headers.py"]
-circulation = ["models:scripts/coolant_headers.py", "hub:design/engineering/coolant-system.toml"]
+circulation = ["models:scripts/coolant_headers.py", "models:scripts/coolant_routes.py",
+ "models:scripts/coolant_interface.py", "models:scripts/coolant_pump_fit.py", "models:scripts/pump_row.py",
+ "models:models/wistr_site.py", "models:src/textual_graphics/shared_coolant.py",
+ "hub:design/engineering/fast_salt_engineering/coolant.py", "hub:design/engineering/coolant-system.toml", "hub:design/engineering/fast_salt_engineering/circulation.py"]
+turbine-d096 = ["models:models/wistr_site.py"]
+site-buildings = ["models:models/wistr_site.py"]
+fuel-maintenance = ["models:models/wistr_site.py"]
+pumps = ["models:scripts/gas_interface.py", "models:scripts/coolant_pump_fit.py", "models:scripts/pump_row.py"]
 coolant-storage = ["hub:design/engineering/coolant-storage.toml", "hub:calculations/reactor/coolant-inventory-results.json"]
 insulated-covers = ["hub:design/engineering/insulation.toml"]
 insulation = ["hub:design/engineering/insulation.toml"]
-reactor-site = ["hub:design/pids/coolant-system/coolant-gallery.toml"]
-gas-services = ["hub:design/pids/coolant-system/coolant-gallery.toml"]
+reactor-site = ["hub:design/pids/coolant-system/coolant-gallery.toml", "models:scripts/coolant_symbols.py"]
+gas-services = ["hub:design/pids/coolant-system/coolant-gallery.toml", "models:scripts/pump_row.py",
+ "models:scripts/gas_interface.py", "models:scripts/nitrogen_draft.py", "models:scripts/coolant_symbols.py",
+ "models:models/wistr_coolant_pid_draft.py"]
+
+# A modified source can block circulation until the shared record is reconciled.
+# register.py adds its [sources] paths to this action without adopting new hashes.
+[work.adoption]
+owner = "coolant"
+action = "Check inputs"
+title = "Shared coolant values and source hashes"
+record = "design/engineering/coolant-system.toml"
+inputs = ["hub:design/engineering/coolant-system.toml", "hub:design/engineering/fast_salt_engineering/circulation.py",
+ "hub:design/engineering/fast_salt_engineering/coolant.py",
+ "models:src/textual_graphics/shared_coolant.py"]
+why = "Compare the saved values and pinned sources before building circulation or publishing the P&ID. Resolve differences before refreshing a hash."
+
+[work.routes]
+owner = "coolant"
+action = "Check inputs"
+title = "Pump dimensions and circulation routes"
+record = "calculations/steam-generator/modular-pump/routes.json"
+stages = ["pump", "circulation", "install-gallery"]
+inputs = ["hub:calculations/steam-generator/modular-pump/extract.py",
+ "hub:calculations/steam-generator/modular-pump/routes.json"]
+why = "Compare pump volume assumptions, port offsets and the 27 saved route lengths and endpoints with the installed model. Check bore and jacket separately. Use extract.py with --verify for a compatible Blender file."
+
+[work.fit]
+owner = "coolant-pump"
+action = "Review"
+title = "Pump fit and vessel connections"
+record = "systems/coolant-parameters.md"
+after = ["routes"]
+inputs = ["models:scripts/check_coolant_circulation.py", "models:scripts/check_salt_pump.py",
+ "models:scripts/check_gallery_pumps.py"]
+why = "Check the cartridge, frame, jacket and nozzle clearances on all three loops. Compare the standalone and installed connections, including the six vessel ends."
+
 
 [work.profiles]
 owner = "steam-generator"
@@ -45,7 +101,8 @@ action = "Recalculate"
 title = "Counterflow sizing and heat transfer"
 record = "calculations/steam-generator/counterflow/counterflow-sizing/study.py"
 after = ["profiles"]
-inputs = ["hub:calculations/steam-generator/counterflow/straight-support-stability/inputs.json",
+inputs = ["hub:design/engineering/coolant-system.toml", "hub:design/engineering/fast_salt_engineering/circulation.py",
+ "hub:calculations/steam-generator/counterflow/straight-support-stability/inputs.json",
  "hub:calculations/steam-generator/counterflow/counterflow-sizing/thermal.py",
  "hub:calculations/steam-generator/counterflow/counterflow-sizing/water.csv",
  "hub:calculations/steam-generator/counterflow/counterflow-sizing/model.json",
@@ -58,7 +115,7 @@ owner = "steam-generator-gallery"
 action = "Check inputs"
 title = "Installed geometry and pipe routes"
 record = "calculations/steam-generator/modular-generator/installed-geometry.json"
-stages = ["upper", "lower", "bank", "gallery-d096", "circulation"]
+stages = ["upper", "lower", "bank", "gallery-d096"]
 inputs = ["hub:calculations/steam-generator/modular-generator/installed-geometry.json"]
 after = ["profiles"]
 why = "Check the module pitch, headers, branch lengths and openings against the installed bank before reusing the saved geometry and routes."
@@ -68,12 +125,12 @@ owner = "coolant-storage"
 action = "Recalculate"
 title = "Coolant inventory and storage allowance"
 record = "calculations/reactor/coolant_inventory.py"
-after = ["takeoff"]
+after = ["takeoff", "routes"]
 inputs = ["hub:calculations/steam-generator/modular-pump/routes.json",
  "hub:calculations/steam-generator/modular-generator/sg-open-plenum/expected.json",
  "hub:calculations/steam-generator/counterflow/straight-support-stability/inputs.json",
  "hub:design/engineering/coolant-storage.toml"]
-why = "Recheck the salt volume in all six generators and the total hot charge. Reconcile the saved inputs before publishing the inventory."
+why = "Check the pump cavities, routes and six generators against the inventory inputs. Recalculate the charge if the wetted geometry changes."
 
 [work.tank]
 owner = "coolant-storage"
@@ -91,7 +148,12 @@ title = "Pump head and electrical power"
 record = "calculations/steam-generator/modular-pump/study.py"
 after = ["inventory", "sizing"]
 inputs = ["hub:calculations/reactor/coolant-inventory-results.json",
- "hub:calculations/steam-generator/gallery_reflow.py"]
+ "hub:calculations/steam-generator/modular-pump/routes.json",
+ "hub:calculations/steam-generator/gallery_reflow.py", "hub:calculations/steam-generator/gallery_pumped.py",
+ "hub:calculations/steam-generator/gallery_branches.py", "hub:calculations/steam-generator/gallery_coupled.py",
+ "hub:calculations/steam-generator/gallery_annex_flow.py", "hub:calculations/steam-generator/gallery_air.py",
+ "hub:calculations/steam-generator/gallery_louvres.py", "hub:calculations/steam-generator/gallery_fans.py",
+ "hub:calculations/steam-generator/gallery_50mw.py"]
 why = "The pump study combines the counterflow model with the routes and inventory. Reconcile its saved pump worksheet before calculating station pressures."
 
 [work.pressure]
@@ -109,8 +171,46 @@ action = "Recalculate"
 title = "Pump coastdown"
 record = "calculations/steam-generator/modular-pump/coastdown.py"
 after = ["pressure"]
-inputs = ["hub:calculations/reactor/coolant-pressure-results.json"]
-why = "The transient starts from the nominal pressure and flow results."
+inputs = ["hub:calculations/reactor/coolant-pressure-results.json",
+ "hub:calculations/steam-generator/modular-pump/routes.json",
+ "hub:calculations/steam-generator/counterflow/straight-support-stability/inputs.json"]
+stages = ["pump"]
+why = "Compare the rotor profile, shaft, speed and path inertance with the pump and routes before using the nominal pressure and flow results."
+
+[work.pedestal]
+owner = "coolant-pump"
+action = "Recalculate"
+title = "Bearing cooling and pedestal loads"
+record = "calculations/steam-generator/modular-pump/support.py"
+stages = ["pump"]
+inputs = ["hub:calculations/steam-generator/modular-pump/cooling.py",
+ "models:scripts/coolant_pump_fit.py"]
+why = "Check the spacer and guide dimensions, shaft heat path and loads. The support study calls the bearing cooling solver."
+
+[work.pump_sheets]
+owner = "coolant-pump"
+action = "Recalculate"
+title = "Impeller, shaft, gas cushion and pump worksheets"
+record = "calculations/steam-generator/modular-pump/design.py"
+after = ["pump", "pedestal", "coastdown"]
+inputs = ["hub:calculations/steam-generator/modular-pump/check.cjs",
+ "hub:calculations/steam-generator/modular-pump/Coolant pump shaft - Hurmet.md",
+ "hub:calculations/steam-generator/modular-pump/Coolant pump gas cushion - Hurmet.md",
+ "hub:calculations/steam-generator/modular-pump/Coolant pump impellers - Hurmet.md",
+ "hub:calculations/steam-generator/modular-pump/Coolant pump pedestal - Hurmet.md",
+ "hub:calculations/steam-generator/modular-pump/Coolant pump bearing cooling - Hurmet.md",
+ "hub:calculations/steam-generator/modular-pump/Coolant pump coastdown - Hurmet.md"]
+why = "Compare the calculated duty and rotor assumptions with the standalone pump. The worksheet generator runs the underlying studies together. Review the generated copies before refreshing the seven published sheets."
+
+[work.seals]
+owner = "gas-services"
+action = "Review"
+title = "Pump seal supply, return and regulators"
+record = "design/pids/coolant-system/README.md"
+stages = ["pump", "pumps", "gas-services"]
+after = ["pressure"]
+inputs = ["models:scripts/check_gallery_pumps.py", "hub:calculations/steam-generator/modular-pump/Coolant pump gas cushion - Hurmet.md"]
+why = "Trace the seal supply, return and sensing connections at P-101 through P-103 to the shared headers. Compare PDCV-604A through C and the gas cushion assumptions with the P&ID."
 
 [work.balance]
 owner = "coolant-pump"
@@ -119,7 +219,13 @@ title = "Shared coolant inputs and Julia pump report"
 record = "calculations/steam-generator/modular-pump/julia-trial/README.md"
 after = ["pressure"]
 inputs = ["hub:calculations/reactor/coolant-pressure-results.json", "hub:design/engineering/coolant-system.toml",
- "hub:calculations/steam-generator/modular-pump/julia-trial/PumpPower.jl"]
+ "hub:calculations/steam-generator/modular-pump/julia-trial/PumpPower.jl",
+ "hub:calculations/steam-generator/modular-pump/julia-trial/Pump power.jl",
+ "hub:calculations/steam-generator/modular-pump/julia-trial/report.jl",
+ "hub:calculations/steam-generator/modular-pump/julia-trial/report.qmd",
+ "hub:calculations/steam-generator/modular-pump/julia-trial/Project.toml",
+ "hub:calculations/steam-generator/modular-pump/julia-trial/Manifest.toml",
+ "hub:calculations/steam-generator/modular-pump/julia-trial/test.jl"]
 why = "Check the adopted values and source hashes in coolant-system.toml before refreshing the Unitful, Quarto and Pluto comparison."
 
 [work.gallery]
@@ -129,6 +235,7 @@ title = "Natural circulation, heat removal and support loads"
 record = "calculations/steam-generator/modular-generator/gallery_check.py"
 after = ["pressure", "takeoff"]
 inputs = ["hub:calculations/reactor/coolant-inventory-results.json", "hub:calculations/reactor/coolant-pressure-results.json",
+ "hub:calculations/steam-generator/modular-pump/routes.json",
  "hub:calculations/steam-generator/modular-generator/installed-geometry.json",
  "hub:calculations/steam-generator/modular-generator/bundle_check.py",
  "hub:calculations/steam-generator/counterflow/counterflow-natural/circulation.py",
@@ -150,8 +257,9 @@ owner = "coolant"
 action = "Review"
 title = "Coolant P&ID"
 record = "design/pids/coolant-system/README.md"
-after = ["pressure", "takeoff"]
-inputs = ["hub:calculations/reactor/coolant-pressure-results.json", "hub:design/engineering/coolant-system.toml"]
+after = ["pressure", "takeoff", "seals", "adoption"]
+inputs = ["hub:calculations/reactor/coolant-pressure-results.json", "hub:design/engineering/coolant-system.toml",
+ "hub:design/pids/coolant-system/build.py", "hub:design/pids/coolant-system/gallery-layout.toml"]
 why = "Compare pump duty, branches, tags and sensing points with the current drawing before editing it."
 
 [work.gas]
@@ -176,6 +284,6 @@ owner = "plant"
 action = "Review"
 title = "Design basis and published results"
 record = "calculations/geometry-reconciliation.md"
-after = ["gallery", "access", "balance", "tank", "coastdown", "turbine", "gas", "pid"]
+after = ["fit", "pump_sheets", "gallery", "access", "balance", "tank", "coastdown", "turbine", "gas", "pid"]
 inputs = ["hub:calculations/steam-generator/modular-generator/gallery-check.json"]
 why = "Compare the current summary with the reviewed results. Preserve dated releases and record any new design decision separately."

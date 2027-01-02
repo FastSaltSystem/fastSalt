@@ -6,9 +6,11 @@ from math import pi
 from scipy.optimize import root as find, brentq
 import resistance as inlet
 from resistance import load,root,mu,rho
+from fast_salt_engineering.circulation import load as load_circulation
+CIRC = load_circulation()
 old=load('prior.json')
 gal=load('gallery.json')
-g=9.80665
+g=CIRC.gravity
 z0=gal['deck_above_grade']+gal['tube_sheet_above_deck']+inlet.geo['approach'][-1]['z']+.00001
 L=gal['active_leg_m']
 N=gal['air_tubes']//2
@@ -17,7 +19,7 @@ A=inlet.geo['area']; P=inlet.geo['perimeter']; D=4*A/P
 airLength=inlet.length
 assert (Ns,N,L)==(3600,1600,10) and abs(z0-5.122)<1e-5
 def ar(d):return pi*d*d/4
-def density(t):return 2112.68-.5635*t
+density=CIRC.density
 def visc(t):return .00070645*np.exp(1204.1/t)
 def cp(t):return 1437.88-.5*t
 def acp(t):return 1005+.08*(t-300)+.00022*(t-300)**2
@@ -75,7 +77,7 @@ def distribute(m,t):
         dh=pi*dia/(pi+2)
         tot+=dp(m/(2*n),t,dh,gal['bank_m']/(6*n),1.,ar(dia)/2)
     return tot+drop
-def solve(hot=890.,tin=298.15,pump=5.,crown=2.,film=1.,bridge=2000.,flat=100.,slotK=1.5,
+def solve(hot=CIRC.hot,tin=298.15,pump=5.,crown=2.,film=1.,bridge=2000.,flat=100.,slotK=1.5,
           manifold=1.,transition=(2300.,4000.),contact_arc=34.03,fric=1.,n=128,seed=None,heat_z=3.53,ratio=1.,fixed=0.,aspect="similar",gallery=None):
     assert ratio>0 and 0<=fixed<=1
     area=2.02*1.12*ratio
@@ -130,7 +132,7 @@ def solve(hot=890.,tin=298.15,pump=5.,crown=2.,film=1.,bridge=2000.,flat=100.,sl
         ret=cooled(hot,2*Q.sum()/loop.sum())
         tm=(hot+cold)/2
         center=base+dz*(ts[:,0]-ts[:,1]).sum(axis=1)/(hot-cold)
-        head=g*.5635*((hot-cold)*(center-heat_z)+(ret-cold)*(heat_z-1.83))
+        head=g*CIRC.density_slope*((hot-cold)*(center-heat_z)+(ret-cold)*(heat_z-1.83))
         flux=m[:,None,None]/(Ns*A)
         ReS=flux*D/visc(ts)
         straight=(64/ReS*dz/D*flux**2/(2*density(ts))).sum(axis=(1,2))
@@ -138,12 +140,13 @@ def solve(hot=890.,tin=298.15,pump=5.,crown=2.,film=1.,bridge=2000.,flat=100.,sl
         if gallery is not None:
             distribution=gallery.distribution(loop,hot,cold,cross,manifold,dp)
         else:
+            # Retain the dated non-modular comparison network.
             distribution=dict(crossover=manifold*dp(m/25,cross,.2,.144+pi*.165+.2098,3.),
                 headers=manifold*(distribute(m,hot)+distribute(m,cold)),
                 mains=dp(loop,tm,1.425,mains,3.1)+dp(loop,tm,1.33,4.53,1.5)+dp(m,tm,1.,connection,3.)+dp(m,tm,1.425,9.,0.))
         salt=dict(core=common+np.zeros(3),straight=straight,ends=ends(m/Ns,(hot+cross)/2)+ends(m/Ns,(cross+cold)/2),
              **distribution,
-             stopped=dp(loop,cold,1.425,0.,pump))
+             stopped=dp(loop,cold,CIRC.main,0.,pump))
         ao=out[:,:,-1]
         mix=mixed((af*H(ao)).sum(axis=1)/af.sum(axis=1))
         fpair=2*af.sum(axis=1)

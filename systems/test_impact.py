@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 import re
 import subprocess
+import shutil
 import sys
 import tempfile
 import tomllib
@@ -67,6 +68,119 @@ class ImpactTests(unittest.TestCase):
         self.assertFalse(p["build"])
         self.assertIn("pressure", p["tasks"])
         self.assertNotIn("inventory", p["tasks"])
+
+    def test_standalone_pump(self):
+        p = self.plan("models:scripts/build_salt_pump.py")
+        self.assertEqual(list(p["build"]), ["pump", "circulation", "install-gallery", "pumps", "insulation", "plant"])
+        self.assertEqual(p["tasks"]["routes"]["via"], ["stage pump"])
+        for task in ("routes", "fit", "inventory", "pump", "pressure", "coastdown", "balance",
+                     "pedestal", "pump_sheets", "seals", "pid", "gallery", "tank"):
+            self.assertIn(task, p["tasks"])
+        self.assertNotIn("sizing", p["tasks"])
+        self.assertNotIn("turbine", p["tasks"])
+        self.assertEqual(list(p["tasks"])[-1], "summary")
+
+    def test_routing_and_shared_pump_row(self):
+        for script in ("coolant_routes", "coolant_interface", "build_coolant_circulation"):
+            p = self.plan(f"models:scripts/{script}.py")
+            self.assertEqual(p["roots"], ["circulation"])
+            self.assertIn("routes", p["tasks"])
+            self.assertNotIn("pedestal", p["tasks"])
+            self.assertNotIn("pump", p["build"])
+        row = self.plan("models:scripts/pump_row.py")
+        self.assertEqual(set(row["roots"]), {"gas-services", "gallery-d096", "pump"})
+        self.assertIn("seals", row["tasks"])
+        self.assertIn("pedestal", self.plan("models:scripts/coolant_pump_fit.py")["tasks"])
+        self.assertEqual(set(self.plan("models:scripts/coolant_headers.py")["roots"]),
+                         {"gallery-d096", "circulation"})
+
+    def test_local_seals_and_shared_gas_have_distinct_builds(self):
+        for name, start in (("build_gallery_pumps", "pumps"), ("gas_interface", "gas-services"),
+                            ("build_gas_services", "gas-services")):
+            p = self.plan(f"models:scripts/{name}.py")
+            self.assertEqual(p["roots"], [start])
+            self.assertEqual(set(p["tasks"]), {"seals", "pid", "summary"})
+            self.assertNotIn("pump", p["build"])
+
+    def test_saved_routes_and_pressure(self):
+        p = self.plan("hub:calculations/steam-generator/modular-pump/routes.json")
+        self.assertFalse(p["build"])
+        for key in ("inventory", "pump", "coastdown"):
+            self.assertIn(p["files"][0], p["tasks"][key]["via"])
+        p = self.plan("hub:calculations/reactor/coolant-pressure-results.json")
+        self.assertIn("adoption", p["tasks"])
+        self.assertIn("balance", p["tasks"])
+        self.assertNotIn("pressure", p["tasks"])
+        self.assertFalse(p["build"])
+
+    def test_shared_record_and_pinned_sources(self):
+        p = self.plan("hub:design/engineering/coolant-system.toml")
+        self.assertEqual(set(p["roots"]), {"gallery-d096", "pump"})
+        self.assertEqual(p["roots"], self.plan("hub:design/engineering/fast_salt_engineering/circulation.py")["roots"])
+        for task in ("sizing", "inventory", "pump", "pressure", "coastdown", "balance", "pid"):
+            self.assertIn(task, p["tasks"])
+        basis = tomllib.loads((register.HUB / register.coolant_audit.BASIS).read_text())
+        for source in basis["sources"].values():
+            self.assertIn("adoption", self.plan("hub:" + source["path"])["tasks"])
+        p = self.plan("hub:design/pids/coolant-system/coolant-gallery.toml")
+        self.assertEqual(set(p["roots"]), {"reactor-site", "gas-services"})
+        self.assertIn("pressure", p["tasks"])
+
+    def test_thermal_and_report_edits_are_scoped(self):
+        base = "hub:calculations/steam-generator/modular-pump/"
+        for source, expected in (("cooling.py", {"pedestal", "pump_sheets", "summary"}),
+                                 ("julia-trial/report.qmd", {"balance", "summary"}),
+                                 ("coastdown.py", {"coastdown", "pump_sheets", "summary"})):
+            p = self.plan(base + source)
+            self.assertFalse(p["build"])
+            self.assertEqual(set(p["tasks"]), expected)
+        for file in (register.HUB / register.coolant_audit.PUMP).glob("*.py"):
+            self.assertFalse(self.plan(base + file.name)["unmapped"])
+
+    def test_differences_and_missing_values_are_visible(self):
+        # Copy just the selected files under test. The originals stay untouched.
+        with tempfile.TemporaryDirectory() as tmp:
+            hub = Path(tmp) / "fastSalt"
+            models = Path(tmp) / "fastSaltModels"
+            def change(root, file, old, new):
+                target = (hub if root == register.HUB else models) / file
+                target.parent.mkdir(parents=True, exist_ok=True)
+                text = (root / file).read_text()
+                self.assertIn(old, text)
+                target.write_text(text.replace(old, new, 1))
+            # Small fixture consisting only of the audited sources.
+            basis = tomllib.loads((register.HUB / register.coolant_audit.BASIS).read_text())
+            pressure = json.loads((register.HUB / "calculations/reactor/coolant-pressure-results.json").read_text())
+            paths = {r["path"] for r in basis["sources"].values()} | set(pressure["sources"])
+            paths.update([register.coolant_audit.BASIS, "design/pids/coolant-system/coolant-gallery.toml",
+                          "calculations/reactor/coolant_inventory.py",
+                          "calculations/steam-generator/gallery_branches.py",
+                          "calculations/steam-generator/modular-generator/gallery_check.py"])
+            paths.update(str(p.relative_to(register.HUB)) for p in
+                         (register.HUB / register.coolant_audit.PUMP).iterdir() if p.suffix in (".md", ".py"))
+            for path in paths:
+                (hub / path).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(register.HUB / path, hub / path)
+            for path in ("scripts/build_salt_pump.py", "scripts/coolant_headers.py", "scripts/pump_row.py",
+                         "scripts/coolant_pump_fit.py", "models/wistr_site.py"):
+                (models / path).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(self.models / path, models / path)
+            def issues():
+                return {key for key, _, items in register.coolant_audit.compare(hub, models) if items}
+            self.assertEqual(issues(), set())
+            source = hub / register.coolant_audit.BASIS
+            source.write_text(source.read_text().replace("value = 1.425", "value = 1.400"))
+            self.assertEqual(issues(), {"Pipe sizes", "Routes and pump row", "Shared source revisions"})
+            change(self.models, "scripts/pump_row.py", "6.3702", "6.3712")
+            source.write_text(source.read_text().replace("shaft_id_mm = 150", "shaft_id_mm = 152")
+                              .replace("value = 18500", "value = 18501")
+                              .replace("spacer_height_mm = 110", "spacer_height_mm = 111"))
+            change(register.HUB, "design/pids/coolant-system/coolant-gallery.toml",
+                   'bias_pressure_reference = "gauge"', 'bias_pressure_reference = "absolute"')
+            self.assertEqual(issues(), {"Routes and pump row", "Shaft and speed", "Shared source revisions",
+                                       "Operating inputs", "Pressure references", "Pipe sizes", "Pedestal spacers"})
+            change(self.models, "scripts/pump_row.py", "PUMP_X", "RENAMED_X")
+            self.assertEqual(issues(), {"Coolant audit incomplete"})
 
     def test_multiple_roots_and_shared_descendants(self):
         p = self.plan("models:scripts/sg_dimensions.py", "models:scripts/coolant_headers.py")
