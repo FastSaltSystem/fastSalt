@@ -10,6 +10,9 @@ out=src/'sg-five'
 out.mkdir(exist_ok=True)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sg_components import build_module_parts
+from sg_dimensions import SG
+WATER, STEAM = SG.secondary.water, SG.secondary.steam
+INNER, OUTER = SG.secondary.inner_axis_mm/1000, SG.secondary.outer_axis_mm/1000
 from sg_dimensions import STOCK_LENGTH, SECTION_PITCH
 bpy.ops.wm.read_factory_settings(use_empty=True)
 build_module_parts(root)
@@ -94,7 +97,7 @@ def clipped(c,o,lo,hi,vertical=False):
     return a
 
 pitch=SECTION_PITCH
-E=2.5*pitch
+E=SG.bundle.module_m/2
 extra=.140
 stations=[j*pitch for j in range(-2,3)]
 navy=mat('Structural rail','355165')
@@ -387,9 +390,9 @@ for o in col('Support | braced transverse frame').objects:
 signals=[]
 pairs=[]
 for s,service,d,r,sz,a,b,m,bright in [
-    (-1,'Feedwater',.2144,.1969,-.569,.0325,.045,water,ice),
-    (1,'Steam',.2846,.2262,-.609,.0375,.058,steam,amber)]:
-    rail=.815+r+.05
+    (-1,'Feedwater',WATER.sheet_m,WATER.radius_m,-.569,WATER.service_id_mm/2000,WATER.service_od_mm/2000,water,ice),
+    (1,'Steam',STEAM.sheet_m,STEAM.radius_m,-.609,STEAM.service_id_mm/2000,STEAM.service_od_mm/2000,steam,amber)]:
+    rail=OUTER+r+.05
     slab(feet,service+' seat',s,rail-.05,rail+.05,-E,E,-d-.14,-d+.09,teal,.002)
     slab(feet,service+' sole',s,rail-.12,rail+.12,-E,E,-.65-extra,-.605-extra,navy,.002)
     for i,y in enumerate(stations):
@@ -400,7 +403,7 @@ for s,service,d,r,sz,a,b,m,bright in [
     slab(feet,service+' sill',s,1.10,1.13,-E,E,-.06,.041,teal,.001)
     slab(feet,service+' lower salt bearing',s,1.10,1.13,-E,E,.041,.057952,rim,.001)
     panel=slab(apron,service+' air skirt',s,1.245,1.254,-E,E,-.65-extra,-.077,gray,0)
-    for x,tag,y in [(.335,'inner',-pitch/2),(.815,'outer',pitch/2)]:
+    for x,tag,y in [(INNER,'inner',-pitch/2),(OUTER,'outer',pitch/2)]:
         label=service+' '+tag
         c=Vector((s*x,0,-d))
         shell=half(heads,label+' half shell',c,-Z,X,r,.1525,m)
@@ -414,9 +417,9 @@ for s,service,d,r,sz,a,b,m,bright in [
              [(-.018,b+.021),(.018,b+.021),(.018,b+.008),(-.018,b+.008)]],navy)
         pairs.append((shell,branch,c,y,D,a,s,sz))
         signals.append([label,y,2*a,2*b,sz])
-    salt=half(bottom,service+' bank | salt shell',X*(s*1.13)+Z*.247,X*s,Z,.189,.179,salty)
-    cut(salt,X*(s*1.13)+Z*.247,X*s,Z,Y,.1625,.30)
-    nozzle(bottom,service+' bank | salt stub',X*(s*1.13)+Z*.247,X*s,Z,0,.189,.1625,.1775,salty,.32)
+    salt=half(bottom,service+' bank | salt shell',X*(s*SG.salt.lower_sheet_x_mm/1000)+Z*(SG.salt.lower_axis_z_mm/1000),X*s,Z,SG.salt.radius_mm/1000,SG.salt.lower_m/2,salty)
+    cut(salt,X*(s*SG.salt.lower_sheet_x_mm/1000)+Z*(SG.salt.lower_axis_z_mm/1000),X*s,Z,Y,SG.header.drop_m/2,.30)
+    nozzle(bottom,service+' bank | salt stub',X*(s*SG.salt.lower_sheet_x_mm/1000)+Z*(SG.salt.lower_axis_z_mm/1000),X*s,Z,0,SG.salt.radius_mm/1000,SG.header.drop_m/2,SG.header.drop_od_mm/2000,salty,.32)
 for o in col('Lower | split headers').objects:
     if 'blind end' in o.name:
         sign=1 if bounds(o)[1][0]>0 else -1
@@ -541,7 +544,7 @@ for shell,branch,c,y,D,a,s,sz in pairs:
         for p in obj.data.polygons:
             if abs(p.center.y-face)<.00001 and p.normal.y<-.999:
                 p.material_index=0;p.use_smooth=False
-    r=.1969 if s<0 else .2262
+    r=WATER.radius_m if s<0 else STEAM.radius_m
     block(sliceheads,'Tube sheet section',c.x-r,c.x+r,face,E,c.z,0,silver,.0008)
 bpy.data.objects.remove(mask,do_unlink=True)
 bpy.data.objects.remove(back,do_unlink=True)

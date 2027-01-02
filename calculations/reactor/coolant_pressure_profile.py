@@ -3,7 +3,9 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'design/engineering'))
 from fast_salt_engineering.circulation import load as load_circulation
+from fast_salt_engineering import steam_generator
 CIRC = load_circulation()
+GEN = steam_generator.load()
 
 import hashlib
 import json
@@ -40,10 +42,10 @@ def load_pump():
 
 
 def geometry(p):
-    # Modular bank datum -6.210 m and crossover +14.006 m relative to bank.
+    # Keep the D-091 tee pressure datum until the installed reference is reviewed.
     # Original floor -9.100 m. All heights here are above this floor.
-    floor = -9.10
-    z = dict(TopZ=-6.21+14.006-floor, BottomZ=.78+.75/2,
+    floor = GEN.gallery.grade_z_m
+    z = dict(TopZ=GEN.gallery.bank_z_m+GEN.reference.tee_axis_z_m-floor, BottomZ=.78+.75/2,
              HeatingZ=p.prev.c.core_z, CoolingZ=float(p.zmean))
     for k in 'ABC':
         for key, path, end in [
@@ -69,14 +71,14 @@ def cold_leg(p, z):
     t = s.v['S']
     mid = (t[1:]+t[:-1])/2
     diameter = 4*s.sa/s.sp
-    cold_length = 10*np.diff(np.minimum(x, 1))
+    cold_length = GEN.bundle.active_leg_m*np.diff(np.minimum(x, 1))
     def drag(length):
         return float(np.sum(s.resist(p.m/s.ns, s.density(mid), mid, s.sa, diameter, length)))
-    check(drag(10*np.diff(x)), s.formed)
+    check(drag(GEN.bundle.active_leg_m*np.diff(x)), s.formed)
     # Normalize the small mismatch between the 809.95 K thermal outlet and
     # 810 K duty. Use the same temperature-weighted elevations as study.py.
     weights = np.diff(t) / (t[-1]-t[0])
-    fraction = cold_length / (10*np.diff(x))
+    fraction = cold_length / (GEN.bundle.active_leg_m*np.diff(x))
     zm = (p.z[1:]+p.z[:-1])/2
     check(float(weights @ zm), z['CoolingZ'])
     # Express cold-side descent as cold density over the full height minus
@@ -90,9 +92,9 @@ def cold_generator_loss(p, formed, scale):
     ends = s.ends(p.m/s.ns, s.cold).mean()
     fittings = sum(s.resist(p.m/s.ns, s.density(s.cold), s.cold, area, d, k=k)
                    for area, d, k in [(s.A,s.D,1.5),(s.oval,.016,1)])
-    drop = p.loss(p.m/10,p.cold,.325,2.204,2*scale)
+    drop = p.loss(p.m/GEN.bundle.modules,p.cold,GEN.header.drop_m,GEN.reference.drop_m,GEN.reference.drop_k*scale)
     return float(formed + ends + scale*fittings + p.header(p.cold,scale) + drop
-                 + p.chamber(.358,10,p.cold,scale) + p.chamber(.362,30,p.cross,scale))
+                 + p.chamber(GEN.salt.lower_m,GEN.bundle.modules,p.cold,scale) + p.chamber(GEN.salt.upper_m,GEN.crossover.count,p.cross,scale))
 
 
 def pipes(p, k, scale, loop):
@@ -264,7 +266,8 @@ if __name__ == '__main__':
              SG/'counterflow/counterflow-sizing/thermal.py', SG/'counterflow/counterflow-sizing/water.csv',
              SG/'counterflow/straight-support-stability/inputs.json', SG/'gallery_pumped.py',
              SG/'gallery_reflow.py', SG/'gallery_branches.py', SG/'gallery_air.py', Path(__file__),
-             ROOT/'design/engineering/fast_salt_engineering/circulation.py']
+             ROOT/'design/engineering/fast_salt_engineering/circulation.py',
+             steam_generator.DEFAULT_MODEL, Path(steam_generator.__file__)]
     data['circulation_inputs_sha256'] = CIRC.fingerprint()
     data['sources'] = {str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
     OUT.mkdir(parents=True,exist_ok=True)

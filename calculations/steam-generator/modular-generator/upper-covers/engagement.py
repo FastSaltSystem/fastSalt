@@ -3,17 +3,25 @@ from pathlib import Path
 from math import pi,sqrt,isclose
 import json,re
 from screen import calc
+import sys
+# This study runs both from its source folder and an isolated working directory.
+hub = next(p for p in Path(__file__).resolve().parents if (p/'design/engineering/steam-generator.toml').is_file())
+sys.path.insert(0, str(hub/'design/engineering'))
+from fast_salt_engineering import steam_generator, circulation
+GEN = steam_generator.load()
+CIRC = circulation.load()
+f=GEN.cover
 
 D=Path(__file__).resolve().parent
 OUT=D.parents[1]/'outputs/upper-threads'
 OUT.mkdir(exist_ok=True, parents=True)
 g=json.loads((D/'geometry.json').read_text())
-assert g['cover_size_mm']==[478,2334,60] and g['seal_free_mm']==4.7625
-assert (g['stud'],g['studs_per_cover'],g['embed_envelope_mm'],g['blind_envelope_mm'],g['stationary_rim_mm'])==('M18',64,36,43,55)
+assert g['cover_size_mm']==[f.width_mm,f.length_mm,f.thickness_mm] and g['seal_free_mm']==f.seal_free_mm
+assert (g['stud'],g['studs_per_cover'],g['embed_envelope_mm'],g['blind_envelope_mm'],g['stationary_rim_mm'])==(f'M{f.thread_mm}',2*(f.per_long_edge+f.extra_per_end),f.engagement_mm,f.blind_depth_mm,f.rim_mm)
 rho=float(re.search(r'CrossDensity = ([.\d]+)',(D.parents[1]/'counterflow/Counterflow sizing - Hurmet.md').read_text()).group(1))
-T=(2112.68-rho)/.5635-273.15
+T=(CIRC.density_intercept-rho)/CIRC.density_slope-273.15
 assert round(T)==592
-n,side,end,nom,highstress,_,_,combined=calc(18,27,5,x=24.5)
+n,side,end,nom,highstress,_,_,combined=calc(f.thread_mm,f.per_long_edge-1,f.extra_per_end+1,x=(f.width_mm-GEN.salt.shell_od_mm)/2-f.edge_distance_mm)
 P=.1*197*max(side,end)/1000
 F=1.1*nom+P
 assert n==64 and isclose(F,combined*.192) and isclose(nom*1.1,highstress*.192)

@@ -1,11 +1,12 @@
 """D-096 transverse links, removable panels and open plenum steelwork."""
 import bpy
 from mathutils import Vector
+from sg_dimensions import SG
 from sg_components import block, group, geom, instance, mat, oldbounds as bounds
 
 from sg_row import fastener, part, step, stations, joints, planes, levels, X
 
-def links_and_panels(row=6.4):
+def links_and_panels(row=SG.gallery.pitch_m):
     Y=Vector((0,1,0))
     cross=mat('Row strut','177d84')
     brace=mat('Diagonal brace','e05924')
@@ -58,19 +59,19 @@ def links_and_panels(row=6.4):
     jacket=group('K | Removable side panel envelopes')
     for s in [-1,1]:
         for i,y in enumerate(stations):
-            part(jacket,'Lower panel',(s*2.40,y,1.0),(.4,step-.014,3.56),panel,.009)
-            part(jacket,'Shoulder',(s*1.72,y,2.98),(1.76,step-.014,.40),panel2,.008)
+            part(jacket,'Lower panel',(s*2.40,y,1.0),(SG.side_m,step-.014,3.56),panel,.009)
+            part(jacket,'Shoulder',(s*1.72,y,2.98),(1.76,step-.014,SG.side_m),panel2,.008)
             y0,y1=joints[i:i+2]
             y0+=.18 if y0 in planes else .007
             y1-=.18 if y1 in planes else .007
             for j in range(6):
-                part(jacket,'Upper lift-out panel',(s*1.04,(y0+y1)/2,3.18+1.895*(j+.5)),(.4,y1-y0,1.883),panel,.008)
+                part(jacket,'Upper lift-out panel',(s*1.04,(y0+y1)/2,3.18+1.895*(j+.5)),(SG.side_m,y1-y0,1.883),panel,.008)
         for y in planes:
             for lo,hi in zip([3.18]+[z+.115 for z in levels],[z-.115 for z in levels]+[14.55]):
-                part(jacket,'Fixed strip',(s*1.04,y,(lo+hi)/2),(.4,.34,hi-lo),panel2,.006)
+                part(jacket,'Fixed strip',(s*1.04,y,(lo+hi)/2),(SG.side_m,.34,hi-lo),panel2,.006)
             for z in levels:
                 for q in [-1,1]:
-                    part(jacket,'Stub reveal',(s*1.04,y+q*.13,z),(.4,.080,.23),panel2)
+                    part(jacket,'Stub reveal',(s*1.04,y+q*.13,z),(SG.side_m,.080,.23),panel2)
     return pair,jacket
 
 
@@ -82,9 +83,10 @@ def underframe(sills):
     col=bpy.data.collections.__getitem__
     half=11.75
     gapend=11.70
-    depth=.50
-    flange=.026
-    post_y=[-11.40,-7.08,-2.36,2.36,7.08,11.40]
+    depth=SG.frame.depth_mm/1000
+    flange=SG.frame.flange_mm/1000
+    post_y=SG.frame.stations
+    post_half=SG.frame.post_width_mm/2000
     # X is across a generator. Local Y runs from reactor end to turbine end.
     ochre=mat('Central girder','d38a2b')
     blue=mat('Outrigger girder','2c6596')
@@ -101,7 +103,7 @@ def underframe(sills):
         x,_,z=bounds(find(sills,seat))
         near(z[0],top)
         axis=round(sum(x)/2,5)
-        web_half=.010 if side==0 else .008
+        web_half=(SG.frame.center_web_mm if side==0 else SG.frame.side_web_mm)/2000
         halfwidth=width/2+.010
         left,right=axis-halfwidth,axis+halfwidth
         assert left<x[0]<x[1]<right
@@ -117,7 +119,7 @@ def underframe(sills):
                 block(frame,key+' | bearing stiffener',low,high,y-.008,y+.008,top-depth+flange,top-flange,m,.002)
             cap=top-depth
             block(legs,key+' | cap',left,right,y-.17,y+.17,cap-.028,cap,shoe,.004)
-            block(legs,key+' | post',axis-.105,axis+.105,y-.105,y+.105,ground+.034,cap-.028,iron,.009)
+            block(legs,key+' | post',axis-post_half,axis+post_half,y-post_half,y+post_half,ground+.034,cap-.028,iron,.009)
             block(legs,key+' | shoe',axis-.192,axis+.192,y-.205,y+.205,ground,ground+.034,shoe,.005)
             for a in (-1,1):
                 for b in (-1,1):
@@ -145,7 +147,7 @@ def underframe(sills):
     orange=mat('End diagonals','e55b2a')
     clay=mat('Brace end plates','a9411e')
     cut=mat('Cut steel','92adc2')
-    wall=.016
+    wall=SG.frame.post_wall_mm/1000
     size=.100
     pad=.012
 
@@ -160,7 +162,7 @@ def underframe(sills):
             j=(i+1)%4
             faces.extend([(i,j,j+8,i+8),(j+4,i+4,i+12,j+12),
                           (j,i,i+4,j+4),(i+8,j+8,j+12,i+12)])
-        mesh=bpy.data.meshes.new(o.name+' | SHS 210 x 16')
+        mesh=bpy.data.meshes.new(o.name+f' | SHS {SG.frame.post_width_mm} x {SG.frame.post_wall_mm}')
         mesh.from_pydata(pts,[],faces)
         mesh.materials.append(o.active_material)
         mesh.materials.append(cut)
@@ -181,7 +183,7 @@ def underframe(sills):
         side=Vector((-u.y,u.x,0))
         ends=[]
         for s,post,z in [(1,p,-3.27),(-1,q,-1.505)]:
-            c=Vector((post.x,post.y,z))+s*u*(.105+pad/2)
+            c=Vector((post.x,post.y,z))+s*u*(post_half+pad/2)
             d=Vector((abs(u.x)*pad/2+abs(side.x)*.08,abs(u.y)*pad/2+abs(side.y)*.08,.148))
             block(braces,name+' | pad',c.x-d.x,c.x+d.x,c.y-d.y,c.y+d.y,c.z-d.z,c.z+d.z,clay,.002)
             ends.append(c+s*u*pad/2)
@@ -215,7 +217,7 @@ def underframe(sills):
         # Separate planes allow the X members to pass without a mesh intersection.
         s=1 if end>start else -1
         x=s*offset
-        y=start+s*.105
+        y=start+s*post_half
         y0=y+s*pad
         y1=end-s*.36
         z1=foot-pad

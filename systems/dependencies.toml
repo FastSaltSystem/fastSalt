@@ -5,7 +5,7 @@
 
 [examples.steam-generator]
 title = "Steam generator tube dimensions"
-files = ["models:scripts/sg_dimensions.py"]
+files = ["hub:design/engineering/steam-generator.toml#tube.pitch_mm"]
 
 [examples.access]
 title = "Inspection port geometry"
@@ -51,20 +51,22 @@ vessel-well = ["models:models/wistr_reactor.py"]
 absorber-system = ["models:models/wistr_reactor.py"]
 sector-caps = ["models:models/wistr_reactor.py"]
 reactor-core = ["models:models/wistr_reactor.py"]
-tube-layout = ["models:scripts/sg_dimensions.py", "models:scripts/sg_detail_review.py"]
+tube-layout = ["hub:design/engineering/steam-generator.toml", "hub:design/engineering/fast_salt_engineering/steam_generator.py",
+ "models:scripts/sg_dimensions.py", "models:scripts/sg_detail_review.py"]
 five = ["models:scripts/sg_components.py"]
-lower = ["models:scripts/sg_headers.py"]
+lower = ["models:scripts/sg_headers.py", "hub:design/engineering/coolant-system.toml"]
 bank = ["models:scripts/sg_row.py"]
 pump = ["models:scripts/pump_row.py", "hub:design/engineering/coolant-system.toml", "hub:design/engineering/fast_salt_engineering/circulation.py"]
-gallery-d096 = ["models:scripts/pump_row.py", "hub:design/engineering/coolant-system.toml", "hub:design/engineering/fast_salt_engineering/circulation.py",
+gallery-d096 = ["models:scripts/turbine_interface.py", "hub:design/engineering/insulation.toml",
+ "models:scripts/pump_row.py", "hub:design/engineering/coolant-system.toml", "hub:design/engineering/fast_salt_engineering/circulation.py",
  "models:scripts/sg_gallery_frame.py", "models:scripts/sg_gallery_air.py",
  "models:scripts/sg_gallery_services.py", "models:scripts/sg_gallery_views.py",
  "models:scripts/sg_gallery_checks.py", "models:scripts/sg_bank_geometry.py", "models:scripts/coolant_headers.py"]
-circulation = ["models:scripts/coolant_headers.py", "models:scripts/coolant_routes.py",
+circulation = ["hub:design/engineering/steam-generator.toml", "hub:design/engineering/fast_salt_engineering/steam_generator.py", "models:scripts/coolant_headers.py", "models:scripts/coolant_routes.py",
  "models:scripts/coolant_interface.py", "models:scripts/coolant_pump_fit.py", "models:scripts/pump_row.py",
  "models:models/wistr_site.py", "models:src/textual_graphics/shared_coolant.py",
  "hub:design/engineering/fast_salt_engineering/coolant.py", "hub:design/engineering/coolant-system.toml", "hub:design/engineering/fast_salt_engineering/circulation.py"]
-turbine-d096 = ["models:models/wistr_site.py"]
+turbine-d096 = ["models:models/wistr_site.py", "models:scripts/turbine_interface.py"]
 site-buildings = ["models:models/wistr_site.py"]
 fuel-maintenance = ["models:models/wistr_reactor.py", "models:models/wistr_site.py"]
 pumps = ["models:scripts/storage_installation.py", "models:scripts/gas_interface.py", "models:scripts/coolant_pump_fit.py", "models:scripts/pump_row.py"]
@@ -124,6 +126,7 @@ title = "Counterflow sizing and heat transfer"
 record = "calculations/steam-generator/counterflow/counterflow-sizing/study.py"
 after = ["profiles"]
 inputs = ["hub:design/engineering/coolant-system.toml", "hub:design/engineering/fast_salt_engineering/circulation.py",
+ "hub:design/engineering/steam-generator.toml", "hub:design/engineering/fast_salt_engineering/steam_generator.py",
  "hub:calculations/steam-generator/counterflow/straight-support-stability/inputs.json",
  "hub:calculations/steam-generator/counterflow/counterflow-sizing/thermal.py",
  "hub:calculations/steam-generator/counterflow/counterflow-sizing/water.csv",
@@ -279,6 +282,17 @@ inputs = ["hub:calculations/reactor/coolant-inventory-results.json", "hub:calcul
  "hub:calculations/steam-generator/modular-generator/sg-open-plenum/study.py", "hub:design/engineering/insulation.toml"]
 why = "Use the installed gallery review for the air and salt paths, flooded weight and supports. Keep the earlier studies as historical comparisons."
 
+[work.manifold_mass]
+owner = "steam-generator"
+action = "Review"
+title = "Manifold mass and support loads"
+record = "systems/steam-generator-parameters.md"
+stages = ["upper", "lower", "module"]
+after = ["profiles"]
+inputs = ["hub:calculations/steam-generator/secondary-access/skirtless-mass/compare.py",
+ "hub:calculations/steam-generator/modular-generator/upper-covers/engagement.py"]
+why = "Compare cover, elbow and access hardware mass to the earlier weight export before accepting support loads."
+
 [work.access]
 owner = "steam-generator-gallery"
 action = "Review"
@@ -320,7 +334,7 @@ owner = "plant"
 action = "Review"
 title = "Design basis and published results"
 record = "calculations/geometry-reconciliation.md"
-after = ["storage_fit", "fit", "pump_sheets", "gallery", "access", "balance", "tank", "coastdown", "turbine", "gas", "pid"]
+after = ["storage_fit", "fit", "pump_sheets", "gallery", "access", "manifold_mass", "balance", "tank", "coastdown", "turbine", "gas", "pid"]
 inputs = ["hub:calculations/steam-generator/modular-generator/gallery-check.json"]
 why = "Compare the current summary with the reviewed results. Preserve dated releases and record any new design decision separately."
 
@@ -377,7 +391,7 @@ tasks = ["adoption", "routes", "pedestal", "seals"]
 [[parameters]]
 file = "hub:design/engineering/coolant-system.toml"
 keys = ["gallery.branch_bore_mm"]
-stages = ["circulation", "gallery-d096"]
+stages = ["lower", "circulation", "gallery-d096"]
 tasks = ["adoption", "routes", "takeoff"]
 
 [[parameters]]
@@ -405,3 +419,147 @@ tasks = ["adoption", "pump"]
 file = "hub:design/engineering/coolant-system.toml"
 keys = ["pump_geometry.speed_rpm"]
 tasks = ["adoption", "pedestal", "coastdown", "seals"]
+
+# D-096 generator. Changes to array-valued inputs use the whole-file plan.
+
+[[parameters]]
+file = "hub:design/engineering/steam-generator.toml"
+keys = [
+    "bundle.modules", "bundle.sections_per_module", "bundle.salt_rows_per_side",
+    "bundle.salt_per_row", "bundle.air_per_row", "bundle.water_per_row",
+    "tube.pitch_mm", "tube.sheet_pitch_mm", "tube.hole_mm",
+    "tube.od_mm", "tube.id_mm", "tube.saddle_radius_mm",
+    "tube.half_width_mm", "tube.saddle_height_mm", "tube.top_blend_mm",
+    "tube.edge_blend_mm", "tube.inner_scale", "secondary.bore_mm",
+    "secondary.inner_axis_mm", "secondary.outer_axis_mm", "secondary.spread_mm",
+    "secondary.water.sheet_mm", "secondary.water.wall_mm", "secondary.steam.sheet_mm",
+    "secondary.steam.wall_mm", "reference.profile_leg_m",
+]
+stages = ["tube-layout"]
+tasks = ["profiles"]
+
+[[parameters]]
+file = "hub:design/engineering/steam-generator.toml"
+keys = [
+    "bundle.module_pitch_mm",
+]
+stages = ["lower"]
+tasks = ["takeoff", "access", "manifold_mass", "gas"]
+
+[[parameters]]
+file = "hub:design/engineering/steam-generator.toml"
+keys = [
+    "bundle.active_start_mm", "salt.sheet_mm", "salt.lower_sheet_x_mm",
+]
+stages = ["tube-bends"]
+tasks = ["profiles", "takeoff", "access"]
+
+[[parameters]]
+file = "hub:design/engineering/steam-generator.toml"
+keys = [
+    "bundle.first_band_mm", "bundle.band_pitch_mm", "salt.upper_wall_mm", "salt.upper_axis_mm",
+]
+stages = ["top-headers"]
+tasks = ["profiles", "takeoff", "access", "gas"]
+
+[[parameters]]
+file = "hub:design/engineering/steam-generator.toml"
+keys = [
+    "bundle.active_leg_m", "salt.shell_od_mm", "salt.lower_wall_mm", "salt.upper_sheet_z_mm",
+    "crossover.bend_radius_mm", "crossover.straight_mm",
+]
+stages = ["bundles"]
+tasks = ["profiles", "takeoff", "access", "gas"]
+
+[[parameters]]
+file = "hub:design/engineering/steam-generator.toml"
+keys = [
+    "bundle.bands", "salt.lower_axis_z_mm", "crossover.per_module",
+    "crossover.bore_mm", "crossover.od_mm", "crossover.tap_od_mm", "crossover.tap_id_mm",
+    "crossover.gas_od_mm", "crossover.gas_id_mm", "crossover.gas_clearance_mm",
+]
+stages = ["five"]
+tasks = ["profiles", "takeoff", "access", "gas"]
+
+[[parameters]]
+file = "hub:design/engineering/steam-generator.toml"
+keys = [
+    "crossover.gas_offset_mm", "cover.width_mm", "cover.length_mm",
+    "cover.thickness_mm", "cover.neck_mm", "cover.rim_mm",
+    "cover.seal_free_mm", "cover.groove_width_mm", "cover.groove_depth_mm",
+    "cover.thread_mm", "cover.engagement_mm", "cover.blind_depth_mm",
+    "cover.edge_distance_mm", "cover.per_long_edge", "cover.extra_per_end",
+]
+stages = ["upper"]
+tasks = ["access", "takeoff", "manifold_mass", "gas"]
+
+[[parameters]]
+file = "hub:design/engineering/steam-generator.toml"
+keys = [
+    "header.length_mm", "header.axis_x_mm", "header.axis_z_mm",
+]
+stages = ["lower", "circulation"]
+tasks = ["takeoff", "routes", "access", "manifold_mass"]
+
+[[parameters]]
+file = "hub:design/engineering/steam-generator.toml"
+keys = [
+    "header.drops_per_size", "header.reducer_mm", "header.drop_id_mm",
+    "header.drop_od_mm", "header.elbow_radius_mm", "header.flange_od_mm",
+    "header.flange_thickness_mm", "header.flange_bolts", "header.flange_pitch_diameter_mm",
+]
+stages = ["lower"]
+tasks = ["takeoff", "access", "manifold_mass"]
+
+[[parameters]]
+file = "hub:design/engineering/steam-generator.toml"
+keys = [
+    "secondary.inspection_offset_mm", "secondary.water.inspection_id_mm", "secondary.steam.inspection_id_mm",
+]
+stages = ["module"]
+tasks = ["access", "manifold_mass"]
+
+[[parameters]]
+file = "hub:design/engineering/steam-generator.toml"
+keys = [
+    "secondary.water.service_id_mm", "secondary.water.service_od_mm", "secondary.steam.service_id_mm",
+    "secondary.steam.service_od_mm",
+]
+stages = ["five"]
+tasks = ["access", "manifold_mass", "turbine"]
+
+[[parameters]]
+file = "hub:design/engineering/steam-generator.toml"
+keys = [
+    "frame.depth_mm", "frame.flange_mm", "frame.center_web_mm",
+    "frame.side_web_mm", "frame.post_width_mm", "frame.post_wall_mm",
+    "frame.outer_post_m",
+]
+stages = ["gallery-d096"]
+tasks = ["access", "gallery"]
+
+[[parameters]]
+file = "hub:design/engineering/steam-generator.toml"
+keys = [
+    "gallery.bank_x_m", "gallery.bank_z_m", "gallery.grade_z_m",
+    "gallery.pitch_m",
+]
+stages = ["gallery-d096", "circulation"]
+tasks = ["routes", "takeoff", "access", "gas"]
+
+[[parameters]]
+file = "hub:design/engineering/steam-generator.toml"
+keys = [
+    "thermal.water_in_K", "thermal.steam_out_K", "thermal.contact_W_m2K",
+    "thermal.cp_intercept_J_kgK", "thermal.cp_slope_J_kgK2", "thermal.viscosity_factor_Pa_s",
+    "thermal.viscosity_exponent_K",
+]
+tasks = ["sizing", "gallery"]
+
+[[parameters]]
+file = "hub:design/engineering/steam-generator.toml"
+keys = [
+    "reference.tee_axis_z_m", "reference.blind_reach_m", "reference.inventory_drop_allowance_m",
+    "reference.crossover_k", "reference.drop_k",
+]
+tasks = ["inventory", "pump", "gallery"]

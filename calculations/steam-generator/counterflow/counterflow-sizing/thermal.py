@@ -5,47 +5,38 @@ from pathlib import Path
 from scipy.optimize import brentq
 from scipy.integrate import cumulative_trapezoid
 from fast_salt_engineering.circulation import load as load_circulation
+from fast_salt_engineering import steam_generator
 CIRC = load_circulation()
+GEN = steam_generator.load()
 root=Path(__file__).resolve().parent
 T,H,R,C,M,K=np.loadtxt(root/'water.csv',delimiter=',').T
 def w(t,x):return np.interp(t,T,x)
 density=CIRC.density
-def cp(t):return 1437.88-.5*t
-def mu(t):return .00070645*np.exp(1204.1/t)
+def cp(t):return GEN.thermal.cp_intercept_J_kgK-GEN.thermal.cp_slope_J_kgK2*t
+def mu(t):return GEN.thermal.viscosity_factor_Pa_s*np.exp(GEN.thermal.viscosity_exponent_K/t)
 I=cumulative_trapezoid(R,T,initial=0.)
 def integral(t):
  j=np.searchsorted(T,t)-1
  return I[j]+.5*(t-T[j])*(R[j]+w(t,R))
-g=CIRC.rounded_gravity; D=.020; A=pi*D**2/4; Duty=250e6
-mw=Duty/(1000*(w(830,H)-w(560,H)))
-ms=CIRC.flow/2
+g=CIRC.rounded_gravity; D=GEN.tube.id_mm/1000; A=pi*D**2/4; Duty=GEN.duty_W
+rin=D/2
+rout=GEN.tube.od_mm/2000
+wall=(GEN.tube.od_mm-GEN.tube.id_mm)/2000
+rmid=(GEN.tube.od_mm+GEN.tube.id_mm)/4000
+tin,tout=GEN.thermal.water_in_K,GEN.thermal.steam_out_K
+mw=Duty/(1000*(w(tout,H)-w(tin,H)))
+ms=CIRC.flow/GEN.per_loop
 def sout(q,flow):
  return CIRC.hot-2*q/flow/(cp(CIRC.hot)+np.sqrt(cp(CIRC.hot)**2+q/flow))
 data=json.load(open(root/'inputs.json'))
 geom=json.load(open(root/'model.json'))
-def profile():
- # 48-point Blender section and angle of unblended saddle in build_sg_detail.py
- t=np.arange(48)*pi/24
- u=np.array([np.cos(t),np.sin(t)]).T
- lo=np.zeros(48);hi=lo+20
- def blend(x,y,b):return np.minimum(x,y)-np.maximum(b-np.abs(x-y),0)**2/(4*b)
- top=15.2+(49.2-np.sqrt(3)*24.6)/2
- for _ in range(40):
-  r=(lo+hi)/2;x,y=abs(u*r[:,None]).T
-  h=blend(24.6-np.sqrt(np.maximum(12.23**2-(12.3-x)**2,0)),top,2.9)
-  ok=blend(12.03-x,h-y,1.55)>0
-  lo=np.where(ok,r,lo);hi=np.where(ok,hi,r)
- v=u*lo[:,None]*.000835
- p=np.linalg.norm(np.roll(v,1,axis=0)-v,axis=1).sum()
- a=np.sum(v[:,0]*np.roll(v[:,1],-1)-v[:,1]*np.roll(v[:,0],-1))/2
- arc=np.rad2deg(np.arccos((24.6-top+2.9)/12.23)-np.arcsin((12.3-12.03+1.55)/12.23))
- return a,p,arc
-sa,sp,arc=profile()
+sa,sp,arc=steam_generator.formed_section(GEN.tube)
 def counts(rows):
  assert rows%2==0
- boxes=(rows+7)//8
- return rows*9,14*(rows+boxes),8*rows,(rows+boxes)*.0492
-def evaluate(rows=364,hc=3700,angle=arc,case='normal',step=.5,legacy=False,film=1.,load=1.):
+ b=GEN.bundle
+ boxes=(rows+b.salt_rows_per_side-1)//b.salt_rows_per_side
+ return rows*b.salt_per_row,b.water_per_row*(rows+boxes),2*b.air_per_row*rows,(rows+boxes)*(GEN.tube.row_mm/1000)
+def evaluate(rows=364,hc=GEN.thermal.contact_W_m2K,angle=arc,case='normal',step=.5,legacy=False,film=1.,load=1.):
  # Heat from hot salt in series through two equal-length banks, ignoring heat at bends.
  ns,nw,_,_=counts(rows)
  flow=ms; water=mw; area=sa; per=sp
@@ -55,10 +46,10 @@ def evaluate(rows=364,hc=3700,angle=arc,case='normal',step=.5,legacy=False,film=
  d=4*area/per
  arcsize=np.deg2rad(angle)
  ncontact=4*ns/nw
- width=.012*arcsize*ncontact
+ width=rout*arcsize*ncontact
  flux=water/nw/A
  gs=flow/ns/area
- b=np.linspace(560,830,round(270/step)+1) if load==1 else np.linspace(560,np.interp(w(560,H)+load*(w(830,H)-w(560,H)),H,T),round(270/step)+1)
+ b=np.linspace(tin,tout,round((tout-tin)/step)+1) if load==1 else np.linspace(tin,np.interp(w(tin,H)+load*(w(tout,H)-w(tin,H)),H,T),round((tout-tin)/step)+1)
  h=w(b,H)
  s=sout((h[-1]-h)*1000*water,flow)
  q=np.diff(h)*1000*water/nw
@@ -88,13 +79,13 @@ def evaluate(rows=364,hc=3700,angle=arc,case='normal',step=.5,legacy=False,film=
    kw=np.interp(tc,[300,400,500,600,700],[14.5,15.7,17.1,18.4,20.2])
    km=18.3+.018*(tc-500)
    def fin(h,length,kcond):
-    v=length/2*np.sqrt(h/(.002*kcond))
+    v=length/2*np.sqrt(h/(wall*kcond))
     return np.tanh(v)/v
    free=2*pi-ncontact*arcsize
-   pw=.01*(2*pi-free+free/3*(fin(hw,.011*free/3,kw)+2*fin(hw,.022*free/3,kw)))
-   fs=min(1.,4*.012*arcsize/(per*.012/.010 if legacy else per/.835))
-   ps=per*ns/nw*(fs+(1-fs)*fin(hs,(.011*pi/3 if legacy else per*(1-fs)/2),km))
-   rr=np.array([1/(pw*hw),1/(ps*hs),.002/width*(1/kw+1/km),np.full_like(S,1/(hc*width))])
+   pw=rin*(2*pi-free+free/3*(fin(hw,rmid*free/3,kw)+2*fin(hw,2*rmid*free/3,kw)))
+   fs=min(1.,4*rout*arcsize/(per*rout/rin if legacy else per/GEN.tube.inner_scale))
+   ps=per*ns/nw*(fs+(1-fs)*fin(hs,(rmid*pi/3 if legacy else per*(1-fs)/2),km))
+   rr=np.array([1/(pw*hw),1/(ps*hs),wall/width*(1/kw+1/km),np.full_like(S,1/(hc*width))])
    qr=lm/rr.sum(axis=0)
    nxt=bulk+qr*rr[0]
    if np.max(abs(tw-nxt))<1e-6:break

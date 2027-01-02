@@ -2,6 +2,8 @@
 import sys, json
 import numpy as np
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from sg_dimensions import SG
 from math import cos, sin, sqrt, pi
 import bpy, bmesh
 from mathutils import Vector, Matrix
@@ -126,11 +128,15 @@ def combine(obj,tool,op,openings):
 X,Y,Z=Vector((1,0,0)),Vector((0,1,0)),Vector((0,0,1))
 
 # Dimensions in mm relative to the old tube sheet face. Blender coordinates in metres.
-deck=13.580
-hubs=(-269.9,269.9)
-free=25.4*3/16
-depth=3.91
-width=6.35
+cover=SG.cover
+cross=SG.crossover
+deck=SG.salt.upper_sheet_z_mm/1000
+seat=cover.face_mm
+lip=cover.lift_mm
+hubs=(-SG.salt.upper_axis_mm,SG.salt.upper_axis_mm)
+free=cover.seal_free_mm
+depth=cover.groove_depth_mm
+width=cover.groove_width_mm
 brass=mat('C jacket | highlight','ffb327')
 spring=mat('Spring | highlight','9ee0e8')
 fixed=mat('Stationary rim','527c98')
@@ -151,12 +157,12 @@ for c in sorted(module.children,key=lambda c:c.name):
         bridges=[]
         for o in c.objects:
             if o.name.startswith(('Upper half','Crossover')):
-                a=o.copy();top.objects.link(a);a.location.z+=.120
+                a=o.copy();top.objects.link(a);a.location.z+=lip/1000
                 if o.name.startswith('Crossover'):bridges.append(a)
     elif c.name.startswith('11 |'):
         for o in c.objects:
             if bounds(o)[2][0]>13:
-                a=o.copy();top.objects.link(a);a.location.z+=.12
+                a=o.copy();top.objects.link(a);a.location.z+=lip/1000
             else:base.objects.link(o)
     else:base.children.link(c)
 assert len(base.objects)==4 and len(top.objects)==9 and len(bridges)==3
@@ -184,10 +190,10 @@ green=mat('Fixed collector','008974')
 pipe=mat('Cover gas branches','15afa1')
 gold=mat('Disconnect sleeves','f5ad34')
 dark=mat('Gas ferrules','3d5667')
-header_x=-665
-gas_z=14493
-crown_z=14126
-cross_y=(-885.6,0,885.6)
+header_x=-cross.gas_offset_mm
+gas_z=cross.gas_z_mm
+crown_z=cross.axis_mm
+cross_y=(-2*SG.bundle.pitch_m*1000,0,2*SG.bundle.pitch_m*1000)
 fixed_face=-586
 moving_face=-570
 gas_source=col('06 | Three crossovers and gas line')
@@ -196,7 +202,7 @@ cap=next(o for o in gas_source.objects if 'Closed far' in o.name)
 # Rotate the ported tube about its axis to present the original tap bores
 # horizontally toward the module center. Keep the end cap and axial spacing.
 transform=(Matrix.Translation((header_x*.001,0,gas_z*.001)) @
-           Matrix.Rotation(-pi/2,4,'Y') @ Matrix.Translation((0,0,-14.373)))
+           Matrix.Rotation(-pi/2,4,'Y') @ Matrix.Translation((0,0,(lip-gas_z)/1000)))
 header=run.copy();line.objects.link(header)
 header.matrix_basis=transform@run.matrix_basis
 header.name='L-101AG | fixed side header'
@@ -228,7 +234,7 @@ def gas_route(y,r):
     # Cope the riser to the original curved crossover. Sweep the branch over
     # the near shell and terminate it outside the entire flange footprint.
     angles=np.arange(48)*pi/24
-    route=[[(r*cos(a),y+r*sin(a),crown_z+sqrt(107**2-(r*sin(a))**2)) for a in angles]]
+    route=[[(r*cos(a),y+r*sin(a),crown_z+sqrt((cross.od_mm/2)**2-(r*sin(a))**2)) for a in angles]]
     bend=65
     for t in np.linspace(0,pi/2,25):
         route.append([(-bend+(bend+r*cos(a))*cos(t),y+r*sin(a),
@@ -236,11 +242,11 @@ def gas_route(y,r):
     route.append([(moving_face,y+r*sin(a),gas_z+r*cos(a)) for a in angles])
     return route
 def fixed_tail(y,r):
-    return [[(header_x+sqrt(25**2-(r*sin(a))**2),y+r*cos(a),gas_z+r*sin(a))
+    return [[(header_x+sqrt((cross.gas_od_mm/2)**2-(r*sin(a))**2),y+r*cos(a),gas_z+r*sin(a))
              for a in np.arange(48)*pi/24],xring(fixed_face,y,r)]
 for i,y in enumerate(cross_y,1):
     for g,name,path in [(line,'Fixed branch',fixed_tail),(branches,'L-101AG | bent tap',gas_route)]:
-        obj=sweep(g,name+' %02d'%i,path(y,12.5)+path(y,9.5)[::-1],pipe if g==branches else green)
+        obj=sweep(g,name+' %02d'%i,path(y,cross.tap_od_mm/2)+path(y,cross.tap_id_mm/2)[::-1],pipe if g==branches else green)
         for face in obj.data.polygons:
             face.use_smooth=abs(face.normal.x)<.999
     ferrule(line,'Fixed ferrule',fixed_face-18,fixed_face,y,18,dark)
@@ -255,8 +261,8 @@ def rounded(x,y,r,z):
 
 def seal_path(dr,z):
     return rounded(197+dr,1125+dr,35+dr,z)
-def opening(z):return rounded(181,1107,4,z)
-def edge(z,s=0):return rounded(239-s,1167-s,14-s,z)
+def opening(z):return rounded(SG.salt.upper_m*500,SG.bundle.module_m*500,4,z)
+def edge(z,s=0):return rounded(cover.width_mm/2-s,cover.length_mm/2-s,14-s,z)
 def foot(z):return rounded(189,1117,5,z)
 def slot(side,z):return seal_path(side*width/2,z)
 def repeat(o,x,extra=0):
@@ -267,9 +273,11 @@ def repeat(o,x,extra=0):
     return [o,b]
 
 stations=[]
+dx_bolt=cover.width_mm/2-cover.edge_distance_mm
+dy_bolt=cover.length_mm/2-cover.edge_distance_mm
 for side in (-1,1):
-    stations.extend((side*213.5,y) for y in np.linspace(-1141.5,1141.5,28))
-    stations.extend((x,side*1141.5) for x in np.linspace(-213.5,213.5,6)[1:-1])
+    stations.extend((side*dx_bolt,y) for y in np.linspace(-dy_bolt,dy_bolt,cover.per_long_edge))
+    stations.extend((x,side*dy_bolt) for x in np.linspace(-dx_bolt,dx_bolt,cover.extra_per_end+2)[1:-1])
 assert len(set(stations))==64
 all_xy=[(x+h,y) for h in hubs for x,y in stations]
 reference=src.parents[1]/'calculations/steam-generator/outputs/upper-studs/fit.json'
@@ -278,12 +286,12 @@ if compare_studs:
     assert np.allclose(all_xy,json.loads(reference.read_text())['64-M18-24.5']['studs'])
 
 # Blind bores are major-diameter envelopes, not machined thread profiles.
-embed=36
-blind_depth=43
+embed=cover.engagement_mm
+blind_depth=cover.blind_depth_mm
 def flange(g,name,loops,m):
     blind=tapped and g==body
     radius=.009 if blind else .010
-    bottom=(60-blind_depth)*.001 if blind else -.010
+    bottom=(seat-blind_depth)*.001 if blind else -.010
     plate=sweep(g,name,loops,m)
     v=[];f=[]
     for x,y in stations:
@@ -297,11 +305,11 @@ def flange(g,name,loops,m):
         hit=tree(plate).ray_cast((x*.001,y*.001,.14),-Z,.15)[0]
         if blind:assert hit and abs(hit.z-bottom)<1e-5
         else:assert hit is None
-    return repeat(plate,269.9)
-low=flange(body,'55 mm rim and 5 mm neck',[opening(0),foot(0),foot(5),
-    edge(5,1.5),edge(6.5),edge(59.5),edge(60,.5),opening(60)],fixed)
-high=flange(top,'60 mm grooved cover',[opening(60),slot(-1,60),slot(-1,60+depth),
-    slot(1,60+depth),slot(1,60),edge(60,.5),edge(60.5),edge(118.5),edge(120,1.5),opening(120)],moving)
+    return repeat(plate,hubs[1])
+low=flange(body,'55 mm rim and 5 mm neck',[opening(0),foot(0),foot(cover.neck_mm),
+    edge(cover.neck_mm,1.5),edge(cover.neck_mm+1.5),edge(seat-.5),edge(seat,.5),opening(seat)],fixed)
+high=flange(top,'60 mm grooved cover',[opening(seat),slot(-1,seat),slot(-1,seat+depth),
+    slot(1,seat+depth),slot(1,seat),edge(seat,.5),edge(seat+.5),edge(lip-1.5),edge(lip,1.5),opening(lip)],moving)
 cache.clear()
 for h in hubs:
     for sign in (-1,1):
@@ -315,9 +323,9 @@ nuts=group('N | Upper nuts and washers') if tapped else hardware
 fasteners=group('M18 | Top hardware') if tapped else kit
 profile=[(8,-22),(9,-21),(9,146),(8,147)]
 if tapped:
-    profile=[(8,60-embed),(9,61-embed),(9,144),(6,147)]
+    profile=[(8,seat-embed),(9,seat+1-embed),(9,144),(6,147)]
 stud=sweep(kit,'M18 | nominal major diameter',[circular(r,z) for r,z in profile],steel,True)
-for face,s in ([(120,1)] if tapped else [(5,-1),(120,1)]):
+for face,s in ([(lip,1)] if tapped else [(5,-1),(lip,1)]):
     sweep(fasteners,'Washer 34 OD',[circular(r,face+s*z) for r,z in
           [(9.5,0),(16.5,0),(17,.5),(17,2.5),(16.5,3),(9.5,3)]],nickel)
     def nutrow(r,z):
@@ -339,8 +347,8 @@ def jacket(h):
 for g,h,offset in [(seated,depth,0),(loose,free,.18)]:
     for name,profile,m in [('3/16 in C-ring',jacket(h),brass),
              ('Energizer envelope',[(1.655*cos(t),h/2+1.655*sin(t)) for t in np.arange(24)*pi/12],spring)]:
-        o=sweep(g,name,[seal_path(dr,60+z) for dr,z in profile],m)
-        repeat(o,269.9,offset)
+        o=sweep(g,name,[seal_path(dr,seat+z) for dr,z in profile],m)
+        repeat(o,hubs[1],offset)
 raised=group('G | Lifted covers')
 retained=[hardware] if tapped else []
 assembled=[hardware,nuts] if tapped else [hardware]
@@ -387,7 +395,7 @@ for x,y in all_xy:
     for o in low+high:
         hit=tree(o).ray_cast((x*.001,y*.001,deck+.14),-Z,.16)[0]
         if hit is not None:
-            assert tapped and o in low and abs(hit.z-deck-.001*(60-blind_depth))<1.e-5
+            assert tapped and o in low and abs(hit.z-deck-.001*(seat-blind_depth))<1.e-5
             hits+=1
     assert hits==int(tapped)
     if tapped:
@@ -457,7 +465,7 @@ for y in cross_y:
         for a,b in zip(route,route[1:]):clear_ray(gas_parts,a,b)
 clear_ray(gas_parts,(header_x,-1100,gas_z),(header_x,1100,gas_z))
 
-checks=dict(**path_clearance,gap_between_covers=hubs[1]-hubs[0]-dx,at_module_pitch=2360-dy,
+checks=dict(**path_clearance,gap_between_covers=hubs[1]-hubs[0]-dx,at_module_pitch=SG.bundle.module_pitch_mm-dy,
             below_hood_rail_datum=round((14.55-assembled_z*.001)*1000,2),
             stud_tip_above_crossarm=(deck-max(arms))*1000+bottomtip,
             upper_hardware=hardware_check(top,13700-.01,13580+toptip),
@@ -523,14 +531,14 @@ if tapped:
         return block(cut,name,x1*.001,x2*.001,0,.025,z1*.001,z2*.001,m,0)
     # x=0 stud axis, salt on the left. Section planes stop at the bore.
     section('Stationary rim with blind hole',[(-32.5,5),(25.5,5),(25.5,60),(9,60),
-            (9,60-blind_depth),(-9,60-blind_depth),(-9,60),(-32.5,60)],0,25,fixed,cut)
+            (9,seat-blind_depth),(-9,seat-blind_depth),(-9,60),(-32.5,60)],0,25,fixed,cut)
     slab('Cover outboard',10,25.5,60,120,moving)
     section('Cover inboard',[(-32.5,60),(-16.5-w,60),(-16.5-w,60+depth),(-16.5+w,60+depth),
             (-16.5+w,60),(-10,60),(-10,120),(-32.5,120)],0,25,moving,cut)
     section('Jacket',[(-16.5+x,60+z) for x,z in jacket(depth)],0,25,brass,cut)
     section('Spring envelope',[(-16.5+1.65*cos(a),60+depth/2+1.65*sin(a)) for a in np.arange(32)*pi/16],0,25,spring,cut)
     thread=mat('Thread zone highlight','d39243')
-    slab('Embedded stud',-9,9,60-embed,60,thread)
+    slab('Embedded stud',-9,9,seat-embed,60,thread)
     for j in range(14):
         slab('Pitch mark',-9,9,25+2.5*j,25.48+2.5*j,steel).location.y=-.0001
     slab('Stud core',-9,9,60,147,steel)

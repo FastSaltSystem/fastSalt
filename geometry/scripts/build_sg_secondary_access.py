@@ -4,6 +4,10 @@ import sys
 import json, math, bpy, bmesh
 from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from sg_dimensions import SG
+WATER, STEAM = SG.secondary.water, SG.secondary.steam
+INNER, OUTER = SG.secondary.inner_axis_mm/1000, SG.secondary.outer_axis_mm/1000
 from math import cos,sin,pi,sqrt
 build_only = '--build-only' in sys.argv
 root=Path(__file__).resolve().parents[1]
@@ -99,21 +103,22 @@ win.view_layer.update()
 report={'scope':'Five-section geometry only. No pressure, tooling or plugging qualification.','manifolds':{}}
 hardware=[]
 for s,name,d,R,ri,foot,tip,rise,lip,oldface in [
-        (-1,'Feedwater',.2144,.1969,.0315,.088,.072,.045,.054,-.684),
-        (1,'Steam',.2846,.2262,.0365,.125,.103,.055,.067,-.744)]:
-    for bank,where,tee in [('inner',.335,-.2214),('outer',.815,.2214)]:
+        (-1,'Feedwater',WATER.sheet_m,WATER.radius_m,WATER.inspection_id_mm/2000,.088,.072,.045,.054,-.684),
+        (1,'Steam',STEAM.sheet_m,STEAM.radius_m,STEAM.inspection_id_mm/2000,.125,.103,.055,.067,-.744)]:
+    for bank,where,tee in [('inner',INNER,-SG.bundle.pitch_m/2),('outer',OUTER,SG.bundle.pitch_m/2)]:
         x=s*where;label=name+' '+bank
         o=shells.objects[label+' half shell']
         plug=col(12).objects[label+' | inspection plug']
-        locs=[-.615,tee,.615]
+        offset=SG.secondary.inspection_offset_mm/1000
+        locs=[-offset,tee,offset]
         sheet=[v for v in col(1).objects if label.replace('Feedwater','Feed')+' sheet' in v.name]
         assert len(sheet)==5,(label,[v.name for v in col(1).objects][:18])
         faces=[tree(v) for v in sheet]
         distances=[]
         for j in range(-22,23):
-            y=.0492*j
+            y=SG.tube.row_mm/1000*j
             for k in range(-3,4):
-                u=x+.042*k
+                u=x+SG.tube.sheet_pitch_mm/1000*k
                 assert not any(b.ray_cast((u,y,-d-.001),(0,0,1),.002)[0] for b in faces),(label,j,k)
                 assert any(b.ray_cast((u+.014,y,-d-.001),(0,0,1),.002)[0] for b in faces),(label,j,k,'sheet')
                 distances.append([math.hypot(u-x,y-l) for l in locs])

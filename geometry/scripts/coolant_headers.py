@@ -3,10 +3,11 @@ import math
 from math import cos, sin, pi
 
 from mathutils import Vector
+from sg_dimensions import SG
 from pump_row import circulation_source
 from plant_geometry import group, mat, geom, sweep
 
-ROWS = {tag: round((2.5-i)*6.4, 2) for i, tag in enumerate('A1 A2 B1 B2 C1 C2'.split())}
+ROWS = {tag: round(((SG.banks-1)/2-i)*SG.gallery.pitch_m, 6) for i, tag in enumerate('A1 A2 B1 B2 C1 C2'.split())}
 # X, Z and insulated radius. Both builders use these same gallery interfaces.
 CIRC = circulation_source().load()
 main_outer = CIRC.main/2 + CIRC.wall
@@ -41,7 +42,7 @@ def salt_tie(col,tag,y,hot):
     name=tag+' '+service+' tie'
     m=next(o for o in col.objects if service+' collector' in o.name).active_material
     side=1 if hot else -1
-    x0=-27.2192
+    x0=SG.gallery.bank_x_m+SG.header.half_m
     axis=y+side*1.6
     length=HEADERS[service][0]-x0
     fall=1.33 if hot else -1.37
@@ -68,7 +69,8 @@ def salt_tie(col,tag,y,hot):
         w=1-ease((x+26.55)/(finish+26.55))
         if 1<=i//48<=5:
             x=x0+.15+(.465,.484,.490,.497,.504)[i//48-1]
-        points[i]=(x,Y+side*.05*w,z+.14*w)
+        points[i]=(x,Y+side*(SG.header.axis_x_mm/1000-1.6)*w,z+(SG.gallery.bank_z_m+SG.header.axis_z_mm/1000+4.24)*w)
     geom(col,name,points,faces,m)
-    t=y+side*1.65
-    line(col,name+' trim',(-26.5842,t,-4.10),(-26.5642,t,-4.10),branch_outer+cover+.025,mat('Trim','718c9e'),40)
+    t=y+side*SG.header.axis_x_mm/1000
+    level=SG.gallery.bank_z_m+SG.header.axis_z_mm/1000
+    line(col,name+' trim',(x0+.635,t,level),(x0+.655,t,level),branch_outer+cover+.025,mat('Trim','718c9e'),40)

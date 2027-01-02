@@ -1,5 +1,7 @@
 # Rebuilding the D-096 plant
 
+The gallery reads [steam-generator.toml](../../design/engineering/steam-generator.toml) through [sg_dimensions.py](../scripts/sg_dimensions.py). Keep the three [engineering records](../../design/engineering/README.md) together. The loader reads them without opening calculated results. Use the [change tracker](../../systems/tracking.md#steam-generator-inputs) to find the first affected build stage. A complete check starts at `tube-layout` and ends at `gallery-d096`.
+
 The pump, circulation and gallery stages use schema 3 of `fastSalt/design/engineering/coolant-system.toml` and its `fast_salt_engineering/circulation.py` reader. Run the commands below from `geometry/`. See the [clean-build verification](consolidation.md). These stages read shared dimensions through [pump_row.py](../scripts/pump_row.py). The circulation view also verifies adopted result hashes. See [circulation checks](coolant-circulation.md).
 
 The current plant is scene **11 | Full installation** in the [D-096 gallery](sg-gallery-d096.md). The `site` and `reactor` targets produce earlier construction stages. Use `plant` to see all later revisions together.

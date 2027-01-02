@@ -8,6 +8,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def bundle(takeoff,inventory):
+    gen=takeoff['GEN']
     # Isolated solver instance so the five-band historical model remains intact.
     path = HERE.parent/'counterflow/straight-support-stability/study.py'
     spec = importlib.util.spec_from_file_location('bundle_solver',path)
@@ -17,12 +18,12 @@ def bundle(takeoff,inventory):
     # drilled sheets and profiled ends move as rigid units above the straight.
     for path in [*model.data['water'],*model.data['salt'].values(),model.data['air']]:
         for point in path:
-            if point[1]>5872:
-                point[1]+=3000
+            if point[1]>gen.bundle.cut_m*1000:
+                point[1]+=gen.bundle.extension_m*1000
     group = takeoff['group']
     support = group('Repeat | support')['items']
     levels = [sum(o[1][2])*500 for o in support if 'common band' in o[0]]
-    assert np.allclose(sorted(levels),2872+1500*np.arange(7))
+    assert np.allclose(sorted(levels),gen.bundle.first_band_mm+gen.bundle.band_pitch_mm*np.arange(gen.bundle.bands))
     model.levels = np.array(sorted(levels))
     bounds = support[0][1]
     assert np.allclose(np.diff(bounds).ravel(),[.193,.4146,12.889])
@@ -33,9 +34,9 @@ def bundle(takeoff,inventory):
     def upper_mass(prefix):
         return sum(takeoff['weight'](o) for o in group(prefix)['items'] if o[1][2][0]>13)
     upper = takeoff['mass']('06 |')+upper_mass('01 |')+upper_mass('11 |')
-    volume = np.pi*.181**2*2.214+inventory['Crossovers']/10
+    volume = np.pi*(gen.salt.upper_m/2)**2*gen.bundle.module_m+inventory['Crossovers']/gen.bundle.modules
     wet = upper+volume*1611.165
-    model.head = wet*model.g/720
+    model.head = wet*model.g/gen.bundle.legs_per_module
     bands = sum(takeoff['weight'](o) for o in support
                 if any(k in o[0] for k in ('common band','outside bearing','across both banks')))
     hardware = bands+takeoff['subset']('Repeat | 126','Air')

@@ -13,11 +13,12 @@ from textual_graphics.blender_detail import add_detail_argument, save_model
 
 import numpy as np
 from math import pi
+from sg_dimensions import SG
 from sg_components import load, clone, group, instance, mat, block
 from sg_row import stations, pipe
 from sg_gallery_frame import links_and_panels, underframe
 from sg_gallery_services import headers, takeoffs
-from coolant_headers import ROWS, salt_tie, ease
+from coolant_headers import ROWS, salt_tie, ease, branch_outer
 
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--build-only',action='store_true')
@@ -72,8 +73,9 @@ def bounds(obj):
 
 rows = ROWS
 tags = list(rows)
-cx,z0=-38.8692,-6.21
-west,east=cx-11.8,cx+11.8
+cx,z0=SG.gallery.bank_x_m, SG.gallery.bank_z_m
+half_run=SG.bundle.half_m
+west,east=cx-half_run,cx+half_run
 
 def place(g,label,source,y):
     ob=instance(g,label,source,(cx,y,z0))
@@ -98,7 +100,7 @@ steam=mat('Module steam','af6190')
 feed=mat('Module feedwater','409bcb')
 for side in (-1,1):
     block(shell,'Collector ledge',*sorted([side*.792,side*.84]),-11.8,11.8,14.48,14.55,grey,.005)
-    a,b=sorted([side*11.80,side*12.256])
+    a,b=sorted([side*half_run,side*(half_run+SG.end_m)])
     # -Y faces the reactor and +Y faces the turbine hall.
     block(shell,'Crown end',-1.24,1.24,a,b,3.18,14.30,case)
     gap=.065 if side==-1 else 0
@@ -120,11 +122,11 @@ for side in (-1,1):
 # The constant-bore branch envelopes land on parallel low-level collecting pipes.
 # Each pair leaves the turbine end between the deck and the lower salt fittings.
 utility=group('Secondary | twenty branch pairs per bank')
-for sign,label,z,r,R,m in [(1,'Steam',-.609,.058,.335,steam),(-1,'Feedwater',-.569,.045,.255,feed)]:
+for sign,label,z,r,R,m in [(1,'Steam',-.609,SG.secondary.steam.service_od_mm/2000,.335,steam),(-1,'Feedwater',-.569,SG.secondary.water.service_od_mm/2000,.255,feed)]:
     pipe(utility,label+' | longitudinal header',[(sign*1.84,y,-.40) for y in (-11.30,11.80)],R,m)
     pipe(utility,label+' | blind end',[(sign*1.84,y,-.40) for y in (-11.32,-11.30)],R+.008,dark)
     for j,q in enumerate(stations):
-        for offset in (-.2214,.2214):
+        for offset in (-SG.bundle.pitch_m/2,SG.bundle.pitch_m/2):
             path=[(sign*(1.45+.39*t),q+offset,z+(-.40-z)*ease(t)) for t in np.linspace(0,1,12)]
             pipe(utility,label+' | module %02d'%(j+1),path,r,m,(0,1,0))
         for s in (-1,1):
@@ -159,7 +161,7 @@ for tag,y in rows.items():
     sites.append(bare)
     cases.append(dressed)
     bottom.append(low)
-    if y<16:place(braces,tag+' north link',portal,y)
+    if y<max(rows.values()):place(braces,tag+' north link',portal,y)
     g=loops['ABC'.index(tag[0])]
     place(allframes,tag+' | Gallery | six open frames',full,y)
     takeoffs(tag,y,west,trunk,racks)
@@ -167,7 +169,7 @@ for tag,y in rows.items():
         salt_tie(g,tag,y,hot)
     for sign,key,service,R,r in [(1,'hot','steam',.6775,.335),(-1,'cold','water',.4375,.255)]:
         obj=get(g,tag+' '+key+' tie')
-        test[tag+' '+key]=port(obj,0,False,(cx+11.65,y+sign*1.65,z0+2.11),.525)
+        test[tag+' '+key]=port(obj,0,False,(cx+SG.header.half_m,y+sign*SG.header.axis_x_mm/1000,z0+SG.header.axis_z_mm/1000),branch_outer)
         srcpipe=get(trunk,tag+' '+service)
         test[tag+' '+service]=port(srcpipe,0,True,(-52.8792,y+sign*.73,-5.45),R)
         transition=get(racks,tag+' | '+service+' transition')
@@ -177,21 +179,21 @@ for tag,y in rows.items():
     ob=D.objects[tag+' bank']
     for obj in localgas.objects:
         clone(connections,obj,name=tag+' | '+obj.name).matrix_basis=ob.matrix_basis@obj.matrix_basis
-    to_gallery=Matrix.Translation((-38.2892,y-.665,-6.21))@Matrix.Rotation(pi/2,4,'Z')@Matrix.Translation((0,-1.854,3.027))
+    to_gallery=Matrix.Translation((cx+.58,y-SG.crossover.gas_offset_mm/1000,z0))@Matrix.Rotation(pi/2,4,'Z')@Matrix.Translation((0,-1.854,3.027))
     for source in sources:
         for obj in source.objects:
             name=obj.name.replace('101A','10'+str('ABC'.index(tag[0])+1)+'AB'[int(tag[1])-1])
             cp=clone(connections,obj,name=tag+' gas | '+name)
             cp.matrix_basis=to_gallery@obj.matrix_basis
             if 'inlet elbow' in name:
-                cp.location.z+=.12
+                cp.location.z+=SG.cover.lift_mm/1000
             if 'to bottom of AC-' in name:
                 cp.data=cp.data.copy()
                 for v in cp.data.vertices:
-                    if (cp.matrix_basis@v.co).z<8.294:v.co.z+=.12
+                    if (cp.matrix_basis@v.co).z<8.294:v.co.z+=SG.cover.lift_mm/1000
                 cp.data.update()
     elbow=next(o for o in connections.objects if o.name.startswith(tag+' gas') and 'inlet elbow' in o.name)
-    test[tag+' gas']=port(elbow,0,False,(-26.8192,y-.665,8.283),.025)
+    test[tag+' gas']=port(elbow,0,False,(-26.8192,y-SG.crossover.gas_offset_mm/1000,z0+SG.crossover.gas_z_mm/1000),SG.crossover.gas_od_mm/2000)
 
 for tag,y in rows.items():
     rail=get(ducts[0],tag+' | seating rail')

@@ -99,6 +99,12 @@ def check_sources(names, root):
     ):
         if stages.intersection(names):
             scripts.update(helpers)
+    if {"tube-layout", "tube-bends", "top-headers", "bundles", "five", "upper", "lower",
+        "module", "bank", "gallery-d096", "install-gallery", "circulation"}.intersection(names) or "sg_dimensions.py" in scripts:
+        scripts.add("sg_dimensions.py")
+        files.extend(hub/"design/engineering"/file for file in (
+            "steam-generator.toml", "coolant-system.toml", "insulation.toml",
+            "fast_salt_engineering/steam_generator.py"))
     if {"installation", "services", "reactor-building", "site-buildings"}.intersection(names):
         files.extend(root / "models" / f for f in ("reactor_building_layout.py", "wistr_air_insulation.py"))
         files.extend(root / "src/textual_graphics" / f for f in (

@@ -3,7 +3,9 @@ import numpy as np, bmesh
 from plant_geometry import group, geom, mat
 from types import SimpleNamespace
 import math, bpy
-from sg_dimensions import SECTION_PITCH, STOCK_LENGTH
+from sg_dimensions import SG, SECTION_PITCH, STOCK_LENGTH
+WATER, STEAM = SG.secondary.water, SG.secondary.steam
+INNER, OUTER = SG.secondary.inner_axis_mm/1000, SG.secondary.outer_axis_mm/1000
 from math import sin, cos, pi
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -47,8 +49,9 @@ def build_section(root, P, L, *, include_collector=True):
     def prev(key):return next(c for c in model if c.name.startswith(key))
     def tree(d):
         return BVHTree.FromPolygons([v.co for v in d.vertices],[p.vertices[:] for p in d.polygons])
-    R_OUT,R_IN=107.,100.
-    BEND=165.
+    cross=SG.crossover
+    R_OUT,R_IN=cross.od_mm/2,cross.bore_mm/2
+    BEND=cross.bend_radius_mm
     pipe_mat=mat('Crossover | copper','cc7131')
     lining=mat('Bore | charcoal','263846')
     header_mat=mat('Salt chambers','24748b')
@@ -83,11 +86,11 @@ def build_section(root, P, L, *, include_collector=True):
         f+=[tuple(range(n-1,-1,-1)),tuple(range(n,2*n))]
         return mesh('Anchor hardware',v,f,m)
 
-    HUB=269.9
-    DECK=13580.
-    R_H=189.
-    W_H=8.
-    SPRING=DECK+R_H+72
+    HUB=SG.salt.upper_axis_mm
+    DECK=SG.salt.upper_sheet_z_mm
+    R_H=SG.salt.radius_mm
+    W_H=SG.salt.upper_wall_mm
+    SPRING=DECK+R_H+cross.straight_mm
     CROWN=SPRING+BEND
     NPIPE=64
     theta=np.arange(NPIPE)*2*pi/NPIPE
@@ -193,9 +196,9 @@ def build_section(root, P, L, *, include_collector=True):
         return d
     bridge=bridge_mesh()
     TAG='SG-101A'
-    TAP_R,TAP_BORE=12.5,9.5
-    COMMON_R,COMMON_BORE=25.,21.
-    GZ=CROWN+R_OUT+260
+    TAP_R,TAP_BORE=cross.tap_od_mm/2,cross.tap_id_mm/2
+    COMMON_R,COMMON_BORE=cross.gas_od_mm/2,cross.gas_id_mm/2
+    GZ=CROWN+R_OUT+cross.gas_clearance_mm
     TAU=np.arange(48)*pi/24
     def gas_mesh(name,profiles,mat):
         # profiles is a list of circumferential stations around a closed wall.
@@ -273,13 +276,13 @@ def build_section(root, P, L, *, include_collector=True):
     bend_r=130.
 
     total=L*1000
-    stations=[(j-12)*885.6 for j in range(25)]
+    stations=[(j-12)*(2*SECTION_PITCH*1000) for j in range(25)]
     upper=group('Crown | crossover ports')
     tube=barrel(total,stations);crown_tree=tree(tube)
     for side in (-1,1):
         put(upper,'Upper half shell',tube,side*HUB)
         for y in stations:
-            assert crown_tree.ray_cast(Vector((0,y/1000,13.58)),Vector((0,0,1)),.22)[0] is None
+            assert crown_tree.ray_cast(Vector((0,y/1000,DECK/1000)),Vector((0,0,1)),.22)[0] is None
     for j,y in enumerate(stations):put(upper,'Crossover %02d'%(j+1),ported,0,y)
     # Collector stands just beyond the reactor-end hood face. A straight takeoff crosses it.
     COL_Y=-total/2-530
@@ -305,7 +308,7 @@ def build_section(root, P, L, *, include_collector=True):
             z=o.matrix_basis.translation.z
             assert abs(o.matrix_basis[2][2]-1)<.0001
             for v in m.vertices:
-                if v.co.z+z>5.872:v.co.z+=3.
+                if v.co.z+z>SG.bundle.cut_m:v.co.z+=SG.bundle.extension_m
             m.update()
             lengthened[o.data]=m
         return lengthened[o.data]
@@ -315,7 +318,7 @@ def build_section(root, P, L, *, include_collector=True):
         for o in chosen:
             ob=clone(module,o,(0,1.5*P,0))
             ob.data=extend(o)
-    for key,z in [('Assembly | Upper sheets',3),('Counterflow | separated',0),('Split | lower outlets',0)]:
+    for key,z in [('Assembly | Upper sheets',SG.bundle.extension_m),('Counterflow | separated',0),('Split | lower outlets',0)]:
         for o in prev(key).objects:
             if not first(o) or (key.startswith('Split') and 'chamber' in o.name):continue
             clone(boxparts,o,(0,1.5*P,z))
@@ -326,14 +329,14 @@ def build_section(root, P, L, *, include_collector=True):
     for key in ['Complete | air closures','Complete | plate']:
         for o in prev(key).objects:
             if 'baseplate' in o.name or 'Joint' in o.name or abs(mid(o,1)-oldY0)>.22:continue
-            clone(section,o,(0,-oldY0,3 if 'Closed top' in o.name else 0))
+            clone(section,o,(0,-oldY0,SG.bundle.extension_m if 'Closed top' in o.name else 0))
     for key in ['Assembly | local bands','Assembly | local bearings']:
         for o in prev(key).objects:
-            if first(o) and abs(mid(o,2)-2.872)<.002:
-                for j in range(7):clone(section,o,(0,1.5*P,1.5*j))
+            if first(o) and abs(mid(o,2)-SG.bundle.first_band_mm/1000)<.002:
+                for j in range(SG.bundle.bands):clone(section,o,(0,1.5*P,SG.bundle.band_pitch_mm/1000*j))
 
     assert len(module.objects)==334
-    assert len([o for o in section.objects if 'common band' in o.name])==7
+    assert len([o for o in section.objects if 'common band' in o.name])==SG.bundle.bands
     return SimpleNamespace(source=prev, mid=mid, origin_y=oldY0, tubes=module, support=section,
                            connections=boxparts, upper=upper, gas=gasparts, collector=collector,
                            gas_material=gas_mat, gas_rim=gas_rim, header_material=header_mat)
@@ -341,10 +344,13 @@ def build_section(root, P, L, *, include_collector=True):
 
 def blind_ends(saltparts,sign,col,header_mat,L):
     # Blind ends on both upper and both lower salt chambers.
-    for x,z in ((.2699,13.58),(1.130,.247)):
+    salt=SG.salt
+    radius=salt.radius_mm/1000
+    for x,z in ((salt.upper_axis_mm/1000,salt.upper_sheet_z_mm/1000),
+                (salt.lower_sheet_x_mm/1000,salt.lower_axis_z_mm/1000)):
         for q in (-1,1):
-            rim=[(sign*(x+.189*math.sin(t)),z+.189*math.cos(t)) if x>1 else
-                 (sign*x+.189*math.cos(t),z+.189*math.sin(t)) for t in np.linspace(0,pi,49)]
+            rim=[(sign*(x+radius*math.sin(t)),z+radius*math.cos(t)) if x>1 else
+                 (sign*x+radius*math.cos(t),z+radius*math.sin(t)) for t in np.linspace(0,pi,49)]
             v=[(xx,q*(L/2+offset),zz) for offset in (0,.010) for xx,zz in rim]
             f=[tuple(range(49)),tuple(range(97,48,-1))]+[(i,i+49,(i+1)%49+49,(i+1)%49) for i in range(49)]
             if q*(sign if x>1 else -1)<0:f=[tuple(reversed(a)) for a in f]
@@ -361,8 +367,8 @@ def transverse_frame():
     seat=mat('Tube sheet bearing','F8B836')
     fix=mat('Foot hardware','455668')
     # One section. Local X is transverse, local Y runs along the bank.
-    for side,s,d,r in [('Feed',-1,.2144,.1969),('Steam',1,.2846,.2262)]:
-        rail=.815+r+.05
+    for side,s,d,r in [('Feed',-1,WATER.sheet_m,WATER.radius_m),('Steam',1,STEAM.sheet_m,STEAM.radius_m)]:
+        rail=OUTER+r+.05
         end=rail-.024
         def part(n,x,X,z,Z,m,w=width,b=.001):
             return slab(frame,side+' | '+n,s,x,X,-w/2,w/2,z,Z,m,b)
@@ -371,19 +377,19 @@ def transverse_frame():
         # The two scallops clear the shells. The outer corner steps under the side seat.
         radius=r+.006
         poly=[(post,high),(post,-d)]
-        for cx,stop in [(.335,0),(.815,math.asin(.146/radius))]:
+        for cx,stop in [(INNER,0),(OUTER,math.asin(.146/radius))]:
             for i in range(65):
                 t=pi-(pi-stop)*i/64
                 poly.append((cx+radius*cos(t),-d-radius*sin(t)))
         poly.extend([(end,-d-.146),(end,high)])
         endplate(frame,side+' | Contoured gusset',s,poly[::-1],-.008,.016,web)
         # The individual sheet edges bear on the cap of the narrow upstand.
-        part('Post pad',post,.335-radius,-d,-d+.012,beam,.078,.0004)
-        part('Post edge lug',post,.335-r,-d+.012,-d+.044,seat,.078,.0006)
-        part('Bearing cap',.335+radius,.815-radius,-d,-d+.025,beam,.078)
-        part('Inner edge lug',.335+r,.574,-d+.025,-d+.057,seat,.075)
-        part('Outer edge lug',.576,.815-r,-d+.025,-d+.057,seat,.075)
-        part('Side rail lug',.815+r,.815+r+.065,-d+.09,-d+.119,seat,.078)
+        part('Post pad',post,INNER-radius,-d,-d+.012,beam,.078,.0004)
+        part('Post edge lug',post,INNER-r,-d+.012,-d+.044,seat,.078,.0006)
+        part('Bearing cap',INNER+radius,OUTER-radius,-d,-d+.025,beam,.078)
+        part('Inner edge lug',INNER+r,.574,-d+.025,-d+.057,seat,.075)
+        part('Outer edge lug',.576,OUTER-r,-d+.025,-d+.057,seat,.075)
+        part('Side rail lug',OUTER+r,OUTER+r+.065,-d+.09,-d+.119,seat,.078)
         for n,N,R,z,Z in [('Washer',32,.026,-.605,-.600),('Nut',6,.020,-.600,-.577),('Stud',24,.011,-.577,-.568)]:
             v=[(s*(rail+.072)+R*cos(2*pi*i/N),R*sin(2*pi*i/N),h) for h in (z,Z) for i in range(N)]
             f=[tuple(reversed(range(N))),tuple(range(N,2*N))]+[(i,(i+1)%N,(i+1)%N+N,i+N) for i in range(N)]

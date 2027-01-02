@@ -1,12 +1,15 @@
 """C and S salt paths in an eight-repeat sample. Dimensions in mm until meshing."""
+import sys
 import bpy
 import bmesh
 from pathlib import Path
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from sg_dimensions import SG
 from math import pi, sin, cos, radians, tan, hypot
-import csv, json, sys
+import csv, json
 
 ROOT = Path(__file__).resolve().parents[1]
 # Keep the original upper-only study available as a reference.
@@ -15,22 +18,22 @@ out = ROOT/'outputs'/('sg-cs-lower' if DIRECT else 'sg-cs')
 out.mkdir(exist_ok=True, parents=True)
 detail = ROOT/'outputs/sg-detail'
 ref = json.loads((detail/'checks.json').read_text())
-assert ref['branch_entry']=='top' and ref['pitch_mm']==[42,49.2]
+assert ref['branch_entry']=='top' and ref['pitch_mm']==[SG.tube.sheet_pitch_mm,SG.tube.row_mm]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.context.preferences.filepaths.save_version=0
 with bpy.data.libraries.load(str(detail/'sg-detail.blend'),link=False) as (src,dst):
     dst.collections=[n for n in src.collections if n[:2] in ('01','03','06','07')]
 water,air,chambers,plates=sorted(dst.collections,key=lambda c:c.name)
 assert len(water.objects)==126 and len(air.objects)==64
-P=24.6
-ROW=49.2
+P=SG.tube.pitch_mm
+ROW=SG.tube.row_mm
 N=48
-FACE=1100.
+FACE=SG.salt.lower_sheet_x_mm-SG.salt.sheet_mm
 R=80.
 INC=radians(2)
-SHIFT=550.
-START=1822+SHIFT
-TOP=START+7000
+START=SG.bundle.active_start_mm
+SHIFT=START-1822
+TOP=START+SG.reference.profile_leg_m*1000
 # Reflect the upper ends about a different datum, dropping the upper bank
 # 800 mm while keeping even the first elbow above the water return bends.
 UPPER_DROP=800.
@@ -40,8 +43,8 @@ GAP=3600.
 X,Y,Z=np.eye(3)
 a=np.arange(N)*2*pi/N
 circle=np.stack([np.cos(a),np.sin(a)],axis=1)
-round_end=np.stack([12*circle,10*circle])
-oval=np.stack([circle*[15.5,7.5],circle*[13.5,5.5]])
+round_end=np.stack([SG.tube.od_mm/2*circle,SG.tube.id_mm/2*circle])
+oval=np.stack([circle*SG.tube.oval_outer_mm/2,circle*SG.tube.oval_inner_mm/2])
 sample=air.objects[0].data
 formed=np.array([tuple(v.co) for v in sample.vertices]).reshape(2,2,N,3)[:,0,:,:2]*1000
 formed-=formed.mean(axis=1,keepdims=True)
@@ -100,7 +103,7 @@ def ease(t):
     return t*t*(3-2*t)
 
 def toe(i):
-    def center(k):return (255 if k<7 else 735)+42*(k%7-3)
+    def center(k):return (SG.secondary.inner_axis_mm if k<7 else SG.secondary.outer_axis_mm)-SG.secondary.spread_mm+SG.tube.sheet_pitch_mm*(k%7-3)
     return (center(int(i))+center(int(i)+1))/2
 
 def end_path(i,side,rank,face,upper_end=False,direct=DIRECT):
@@ -108,14 +111,14 @@ def end_path(i,side,rank,face,upper_end=False,direct=DIRECT):
     v=side*(110+P*i)
     round_bend=upper_end or direct
     x=v if round_bend else side*toe(i)
-    h=80+42*rank
+    h=80+SG.tube.sheet_pitch_mm*rank
     xc=x+face*R*(1-sin(INC))
     zc=h+(FACE-face*xc)*tan(INC)
     path=[]
     def add(px,pz,axis,profile):
         path.append(np.array([px,0,pz])+profile@np.array([axis,Y]))
     # Keep the flattened crossing only in the reference lower geometry.
-    straight=[FACE+30,FACE]
+    straight=[FACE+SG.salt.sheet_mm,FACE]
     if not round_bend:
         straight.extend(np.linspace(FACE-10,FACE-172,10))
     for u in straight:
@@ -164,11 +167,11 @@ def bank(kind,high):
     for row in range(8):
         y=(row-3.5)*ROW
         for level in range(18):
-            z=80+42*level
+            z=80+SG.tube.sheet_pitch_mm*level
             outer=[];inner=[]
-            for depth in (0,30):
-                outer.append([point(y+ROW/2*c/max(abs(c),abs(s)),z+21*s/max(abs(c),abs(s)),depth) for c,s in circle])
-                inner.append([point(y+12.35*c,z+12.35*s/cos(INC),depth) for c,s in circle])
+            for depth in (0,SG.salt.sheet_mm):
+                outer.append([point(y+ROW/2*c/max(abs(c),abs(s)),z+SG.tube.sheet_pitch_mm/2*s/max(abs(c),abs(s)),depth) for c,s in circle])
+                inner.append([point(y+SG.tube.hole_mm/2*c,z+SG.tube.hole_mm/2*s/cos(INC),depth) for c,s in circle])
             bridge(outer[0],inner[0]);bridge(inner[1],outer[1]);bridge(inner[0],inner[1])
             for j in range(N):
                 k=(j+1)%N
@@ -183,8 +186,8 @@ def bank(kind,high):
     for y in (-4*ROW,4*ROW):
         for rad in (378,368):
             for t in np.linspace(0,pi,65):
-                h=437-30*tan(INC)+rad*cos(t)
-                v.append([face*(FACE+30+rad*sin(t)),y,UPPER_DATUM-h if high else h])
+                h=437-SG.salt.sheet_mm*tan(INC)+rad*cos(t)
+                v.append([face*(FACE+SG.salt.sheet_mm+rad*sin(t)),y,UPPER_DATUM-h if high else h])
     for j in range(64):
         for a,b in [(0,130),(130,195),(195,65),(65,0)]:
             f.append((a+j,a+j+1,b+j+1,b+j))
@@ -243,7 +246,7 @@ for kind in 'CS':
         for d,label in zip(bank(kind,high),['sheet','chamber']):
             put(banks[kind],kind+(' upper ' if high else ' lower ')+label,d)
     results=[]
-    assert GAP>2*(FACE+30+378)
+    assert GAP>2*(FACE+SG.salt.sheet_mm+378)
     for j in range(2):
         slots=[i+.5 for i in range(13) if i+1 not in ref['air_slots'][j]]
         assert len(slots)==9
@@ -348,8 +351,8 @@ for kind in 'CS':
             side=-1 if high and kind=='S' else 1
             start=len(v)//2-N if high else 0
             end=sum((v[i].co for i in range(start,start+N)),Vector())/N
-            h=80+42*level-30*tan(INC)
-            target=Vector((side*(FACE+30),0,UPPER_DATUM-h if high else h))/1000
+            h=80+SG.tube.sheet_pitch_mm*level-SG.salt.sheet_mm*tan(INC)
+            target=Vector((side*(FACE+SG.salt.sheet_mm),0,UPPER_DATUM-h if high else h))/1000
             assert (end-target).length<.00001
             assert planes[int(high)].ray_cast(end+o.location,Vector((-side,0,-tan(INC) if high else tan(INC))),.032)[0] is None
     # Check the full fitted surface where each end passes through its side sheet.

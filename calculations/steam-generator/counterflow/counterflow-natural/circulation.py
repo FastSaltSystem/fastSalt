@@ -7,7 +7,9 @@ from scipy.optimize import root as find, brentq
 import resistance as inlet
 from resistance import load,root,mu,rho
 from fast_salt_engineering.circulation import load as load_circulation
+from fast_salt_engineering import steam_generator
 CIRC = load_circulation()
+GEN = steam_generator.load()
 old=load('prior.json')
 gal=load('gallery.json')
 g=CIRC.gravity
@@ -20,8 +22,8 @@ airLength=inlet.length
 assert (Ns,N,L)==(3600,1600,10) and abs(z0-5.122)<1e-5
 def ar(d):return pi*d*d/4
 density=CIRC.density
-def visc(t):return .00070645*np.exp(1204.1/t)
-def cp(t):return 1437.88-.5*t
+def visc(t):return GEN.thermal.viscosity_factor_Pa_s*np.exp(GEN.thermal.viscosity_exponent_K/t)
+def cp(t):return GEN.thermal.cp_intercept_J_kgK-GEN.thermal.cp_slope_J_kgK2*t
 def acp(t):return 1005+.08*(t-300)+.00022*(t-300)**2
 def H(t):return 1005*(t-300)+.04*(t-300)**2+.00022*(t-300)**3/3
 def cooled(t,h):return t-2*h/(cp(t)+np.sqrt(cp(t)**2+h))

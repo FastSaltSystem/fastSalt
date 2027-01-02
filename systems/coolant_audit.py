@@ -10,6 +10,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "design/engineering"))
 from fast_salt_engineering.circulation import from_record
+from fast_salt_engineering import steam_generator
 
 BASIS = "design/engineering/coolant-system.toml"
 STORAGE = "design/engineering/coolant-storage.toml"
@@ -103,6 +104,25 @@ def compare_files(hub, models, local):
                 issues.append(f"{source} needs a local source for {path}")
             elif hashlib.sha256(file.read_bytes()).hexdigest() != expected:
                 issues.append(f"{source} has an earlier hash for {path}")
+
+    gen = steam_generator.load(hub / "design/engineering/steam-generator.toml")
+    group("Steam generator", "Shared dimensions versus the saved tee-based inventory and pressure case.")
+    for name, expected, unit in (
+            ("UnitsPerLoop",gen.per_loop,""), ("ModuleCount",gen.bundle.modules,""),
+            ("ActiveSpan",gen.bundle.module_m,"m"), ("LegsPerModule",gen.bundle.legs_per_module,""),
+            ("BridgesPerModule",gen.crossover.per_module,""), ("CrossBore",gen.crossover.bore_m,"m"),
+            ("CrossSpan",gen.crossover.span_m,"m"), ("UpperRadius",gen.salt.upper_m/2,"m"),
+            ("LowerChamberRadius",gen.salt.lower_m/2,"m"), ("DropBore",gen.header.drop_m,"m"),
+            ("DropRise",gen.header.rise_m,"m"), ("CrossRise",gen.reference.rise_m,"m"),
+            ("PlugReach",gen.reference.blind_reach_m,"m"),
+            ("DropAllowance",gen.reference.inventory_drop_allowance_m,"m")):
+        check(name, expected, quantity(dims,name,unit), unit)
+    check("Active leg", gen.bundle.active_leg_m, inventory["geometry_notes"]["nominal_leg_height_m"], "m")
+    check("Tee pressure reference", gen.gallery.bank_z_m + gen.reference.tee_axis_z_m - gen.gallery.grade_z_m,
+          pressure["elevations_m"]["TopZ"], "m")
+    sheet(duty,"CrossCount","",gen.crossover.count)
+    sheet(duty,"CrossLength","m",gen.reference.cross_m)
+    sheet(duty,"DropLength","m",gen.reference.drop_m)
 
     group("Operating inputs", f'{normal["total_mass_flow"]["value"]:,} kg/s, '
           f'{normal["hot_temperature"]["value"]:g} and {normal["cold_temperature"]["value"]:g} K. '

@@ -7,6 +7,7 @@ from sg_components import group, mat
 
 import numpy as np
 from sg_row import pipe
+from sg_dimensions import SG
 
 def headers():
     common=group('Coolant gas | H-401')
@@ -15,7 +16,7 @@ def headers():
     water=mat('Water header','407fb5')
     edge=mat('Bands','9aa9b2')
     x,z=-25.5692,9.653
-    line(common,'H-401 | gallery interface',(x,-17.25,z),(x,17.25,z),.025,mat('Gas','178369'))
+    line(common,'H-401 | gallery interface',(x,-17.25,z),(x,17.25,z),SG.crossover.gas_od_mm/2000,mat('Gas','178369'))
     for y in (-17.25,17.25):
         line(common,'H-401 | continuation',(x,y-.009,z),(x,y+.009,z),.047,edge)
     for label, (hx, hz, radius, span), finish in (

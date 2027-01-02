@@ -2,19 +2,20 @@
 from math import cos, sin, sqrt, pi
 import bpy, bmesh
 from mathutils import Vector
+from sg_dimensions import SG
 from sg_components import geom
 
-sizes=[.500,.450,.400,.325,.225]
+sizes=[d/2 for d in SG.header.bores]
 
 
 def header_tools(nav, rim, bore):
     """Bind cutting operations to the caller's temporary construction collection."""
     win=bpy.context.window
     X,Y,Z=Vector((1,0,0)),Vector((0,1,0)),Vector((0,0,1))
-    axis=1.650
+    axis=SG.header.axis_x_mm/1000
     join=.740
-    r,R=.1625,.1775
-    H=2.11
+    r,R=SG.header.drop_m/2,SG.header.drop_od_mm/2000
+    H=SG.header.axis_z_mm/1000
     def orient(ob):
         bm=bmesh.new();bm.from_mesh(ob.data)
         bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
@@ -80,7 +81,7 @@ def header_tools(nav, rim, bore):
         knots=[(lo,sizes[0])]
         for j in range(1,(len(ys)+1)//2):
             mid=(ys[2*j-1]+ys[2*j])/2
-            knots.extend([(mid-.20,sizes[j-1]),(mid+.20,sizes[j])])
+            knots.extend([(mid-SG.header.reducer_m/2,sizes[j-1]),(mid+SG.header.reducer_m/2,sizes[j])])
         knots.append((hi,sizes[(len(ys)-1)//2]))
         def span(y,a):
             return circle(Vector((axis,y,H)),Z,X,a)
