@@ -10,6 +10,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parents[3] / folder) for folder in 
     "reactor/vessel/geometry",
     "geometry/scripts",
 )]
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "site/reactor-building/geometry"))
 from check_reactor_site import record, compare, SITE
 from cooling_interface import category, GROUPS, DUCTS, check_sleeve
 from vessel_interface import GROUPS as STRUCTURE, category as structure_category

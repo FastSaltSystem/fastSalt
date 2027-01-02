@@ -6,6 +6,7 @@ ROOT=Path(__file__).resolve().parents[3] / 'geometry'
 sys.path[:0]=[str(ROOT/'src'),str(ROOT/'models'),str(ROOT/'scripts')]
 from textual_graphics.static_scene import SceneBuilder
 from textual_graphics.site_salt_distribution import fuel_bundle
+sys.path.insert(0, str(ROOT.parent / "site/reactor-building/geometry"))
 from build_wistr import camera
 from render_pms import text_on_camera
 import wistr_site as site

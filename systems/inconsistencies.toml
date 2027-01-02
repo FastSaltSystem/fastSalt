@@ -72,9 +72,9 @@ status = "Closed"
 systems = ["gas-services", "site", "fuel-recycling", "coolant"]
 finding = "The original D-096 installation included N-603 to coolant preparation. The N-601 and N-602 branches on Sheet 6 appeared only in Gas Services scene 04."
 next = "D-106 restores N-601 to B-602 in gas treatment and N-602 to B-603 in fuel recycling. Both routes, room interfaces and north wall openings passed the installed model checks."
-sources = ["geometry/docs/gas-services.md#where-to-look", "design/pids/coolant-system/coolant-gallery.toml", "decisions/index.md#d-068--exterior-clean-nitrogen-header-and-separate-service-room-branches", "decisions/index.md#d-106--installed-nitrogen-branches"]
+sources = ["site/gas-services/geometry/docs/gas-services.md#where-to-look", "design/pids/coolant-system/coolant-gallery.toml", "decisions/index.md#d-068--exterior-clean-nitrogen-header-and-separate-service-room-branches", "decisions/index.md#d-106--installed-nitrogen-branches"]
 closed = 2027-01-01
-evidence = "geometry/docs/gas-services.md#verification"
+evidence = "site/gas-services/geometry/docs/gas-services.md#verification"
 
 [[item]]
 id = "INC-008"
@@ -83,7 +83,7 @@ status = "Decision"
 systems = ["site", "reactor-building", "power-plant"]
 finding = "D-069 reserves a control annex at the turbine hall. The installed site omits it although a collection name still mentions the annex."
 next = "Deferred by the owner. When revisiting the control room, confirm whether the earlier reservation still applies after the gallery move. Reconcile the site plan, turbine interface, collection names and installed views with the recorded decision."
-sources = ["geometry/docs/reactor-site.md#assembly-boundary", "geometry/docs/control-annex.md", "decisions/index.md#d-069--attached-control-annex-at-the-turbine-halls-reactor-facing-end"]
+sources = ["site/reactor-building/geometry/docs/reactor-site.md#assembly-boundary", "site/service-buildings/geometry/docs/control-annex.md", "decisions/index.md#d-069--attached-control-annex-at-the-turbine-halls-reactor-facing-end"]
 
 [[item]]
 id = "INC-009"
@@ -92,9 +92,9 @@ status = "Closed"
 systems = ["reactor-building", "site"]
 finding = "The cutaway showed the equipment entrance while the exterior wall blocked it."
 next = "The exterior wall now uses the equipment frame opening at 18°. The 4.50 m by 6.50 m entrance passed the sampled opening and surrounding wall checks in the standalone and installed Compact and Full models."
-sources = ["geometry/scripts/build_reactor_building.py", "geometry/scripts/building_interface.py", "geometry/scripts/check_reactor_building.py"]
+sources = ["site/reactor-building/structure/geometry/build_reactor_building.py", "site/reactor-building/structure/geometry/building_interface.py", "site/reactor-building/structure/geometry/check_reactor_building.py"]
 closed = 2027-01-01
-evidence = "geometry/docs/reactor-building.md#equipment-entrance-and-laydown-jambs"
+evidence = "site/reactor-building/structure/geometry/docs/reactor-building.md#equipment-entrance-and-laydown-jambs"
 
 [[item]]
 id = "INC-010"
@@ -103,9 +103,9 @@ status = "Closed"
 systems = ["reactor-building"]
 finding = "Each laydown entry jamb had a coincident duplicate in the installed model."
 next = "Removed the two extra copies. The original jambs retain their meshes and positions on 1.30 m centers. All 544 building objects and 3,385 site objects match both installations."
-sources = ["geometry/scripts/build_reactor_building.py", "geometry/scripts/building_interface.py", "geometry/scripts/check_reactor_building.py"]
+sources = ["site/reactor-building/structure/geometry/build_reactor_building.py", "site/reactor-building/structure/geometry/building_interface.py", "site/reactor-building/structure/geometry/check_reactor_building.py"]
 closed = 2027-01-01
-evidence = "geometry/docs/reactor-building.md#equipment-entrance-and-laydown-jambs"
+evidence = "site/reactor-building/structure/geometry/docs/reactor-building.md#equipment-entrance-and-laydown-jambs"
 
 [[item]]
 id = "INC-011"
@@ -114,7 +114,7 @@ status = "Verification"
 systems = ["site", "gas-services", "reactor-building"]
 finding = "The original building contains 14 inactive Boolean modifiers with no cutters. Their labels cannot establish which penetrations exist. The assembled pump service cuts are checked separately."
 next = "Compare the required openings with actual cuts in the installed walls. Identify obsolete labels and document each required penetration or approved exclusion, using the verified N-601 and N-602 openings from INC-007 for those two entries."
-sources = ["geometry/docs/site-buildings.md#verification", "geometry/docs/reactor-building.md#assembly-boundary"]
+sources = ["site/service-buildings/geometry/docs/site-buildings.md#verification", "site/reactor-building/structure/geometry/docs/reactor-building.md#assembly-boundary"]
 
 [[item]]
 id = "INC-012"
@@ -123,7 +123,7 @@ status = "Verification"
 systems = ["reactor-building", "reactor-vessel", "site"]
 finding = "D-107 restores the circular crane. Its parked geometry clears the cylindrical wall and the visible equipment checked in scene 11. The cover study uses envelope volume for the pickup position and samples only vertical lift."
 next = "Verify runway supports, actual lift loads, pickup positions and travel to the receiving and laydown positions, including rigging and the moving load."
-sources = ["decisions/index.md#d-107--circular-crane", "geometry/docs/reactor-building.md#circular-crane", "reactor/vessel/insulated-covers/geometry/docs/insulation-fit.md#standalone-covers", "calculations/geometry-reconciliation.md#removable-vessel-covers"]
+sources = ["decisions/index.md#d-107--circular-crane", "site/reactor-building/structure/geometry/docs/reactor-building.md#circular-crane", "reactor/vessel/insulated-covers/geometry/docs/insulation-fit.md#standalone-covers", "calculations/geometry-reconciliation.md#removable-vessel-covers"]
 
 [[item]]
 id = "INC-013"

@@ -64,19 +64,19 @@ def check_sources(names, root):
         ({"gallery-d096", "circulation", "install-gallery"}, {circuit + "coolant_headers.py", "plant_geometry.py"}),
         ({"circulation", "pumps", "install-gallery"}, {pump + "coolant_pump_fit.py", "plant_geometry.py"}),
         ({"circulation", "install-gallery"}, {circuit + "coolant_interface.py", circuit + "coolant_routes.py"}),
-        ({"reactor-site"}, {"site_services.py", "reactor/fuel-maintenance/geometry/fuel_gas.py"}),
-        ({"gas-services", "pumps"}, {"gas_interface.py", "plant_geometry.py"}),
-        ({"gas-services", "coolant-layout"}, {"nitrogen_draft.py"}),
+        ({"reactor-site"}, {"site/reactor-building/geometry/site_services.py", "reactor/fuel-maintenance/geometry/fuel_gas.py"}),
+        ({"gas-services", "pumps"}, {"site/gas-services/geometry/gas_interface.py", "plant_geometry.py"}),
+        ({"gas-services", "coolant-layout"}, {"site/gas-services/geometry/nitrogen_draft.py"}),
         ({"gas-services", "pump", "pumps", "circulation", "gallery-d096", "install-gallery"}, {pump + "pump_row.py"}),
         ({"reactor-site", "coolant-layout", "gas-services"}, {"coolant_symbols.py"}),
         ({"install-gallery", "banks"}, {storage + "storage_installation.py"}),
         ({"install-gallery", "banks", "reactor-site", "pumps"}, {"site_collections.py"}),
-        ({"reactor-site", "site-buildings"}, {"plant_geometry.py", "site_buildings_interface.py"}),
-        ({"reactor-site", "reactor-building"}, {"plant_geometry.py", "building_interface.py"}),
+        ({"reactor-site", "site-buildings"}, {"plant_geometry.py", "site/service-buildings/geometry/site_buildings_interface.py"}),
+        ({"reactor-site", "reactor-building"}, {"plant_geometry.py", "site/reactor-building/structure/geometry/building_interface.py"}),
         ({"vessel-well", "reactor-site"}, {"plant_geometry.py", "reactor/vessel/geometry/vessel_interface.py", "reactor/vessel-cooling/geometry/well_geometry.py", "reactor/vessel-cooling/geometry/contoured_baffle.py"}),
         ({"vessel-cooling", "fins"}, {"reactor/vessel-cooling/geometry/fin_geometry.py"}),
         ({"vessel-cooling", "reactor-site"}, {"reactor/vessel-cooling/geometry/cooling_interface.py"}),
-        ({"vessel-cooling"}, {"reactor/vessel/insulated-covers/geometry/cover_envelopes.py", "site_collections.py", "building_interface.py",
+        ({"vessel-cooling"}, {"reactor/vessel/insulated-covers/geometry/cover_envelopes.py", "site_collections.py", "site/reactor-building/structure/geometry/building_interface.py",
                               "plant_geometry.py", "reactor/vessel/geometry/vessel_interface.py", "reactor/vessel-cooling/geometry/well_geometry.py", "reactor/vessel-cooling/geometry/well_passages.py",
                               "reactor/vessel-cooling/geometry/contoured_baffle.py"}),
         ({"vessel-well", "passages"}, {"reactor/vessel-cooling/geometry/well_geometry.py", "reactor/vessel-cooling/geometry/well_passages.py", "reactor/vessel-cooling/geometry/contoured_baffle.py"}),
@@ -94,7 +94,7 @@ def check_sources(names, root):
         ({"fuel-maintenance", "fuel-pairs"}, {"reactor/fuel-maintenance/geometry/fuel_pairs.py"}),
         ({"fuel-maintenance", "tanks"}, {"reactor/fuel-maintenance/geometry/fuel_tank_air.py", "reactor/fuel-maintenance/geometry/compact_tanks.py", "reactor/fuel-maintenance/geometry/tall_tanks.py"}),
         ({"baffle"}, {"reactor/vessel-cooling/geometry/contoured_baffle.py"}),
-        ({"reactor-building", "clearances"}, {"support_geometry.py"}),
+        ({"reactor-building", "clearances"}, {"site/reactor-building/structure/geometry/support_geometry.py"}),
         ({"plant", "gallery-d096"}, {sg + "sg_bank_geometry.py", gallery + "sg_gallery_checks.py"}),
         ({"gallery-d096"}, {gallery + "sg_gallery_frame.py", gallery + "sg_gallery_air.py", gallery + "sg_gallery_services.py",
                             gallery + "sg_gallery_views.py", sg + "sg_row.py", sg + "sg_components.py", sg + "sg_dimensions.py"}),
@@ -114,26 +114,34 @@ def check_sources(names, root):
         files.extend(hub/"design/engineering"/file for file in (
             "insulation.toml",
             "fast_salt_engineering/steam_generator.py"))
+    if {"installation", "services", "compact-services", "site", "reactor-building", "site-buildings", "reactor-site",
+        "gas-services", "fuel-maintenance", "absorber-system", "sector-caps", "reactor-core", "vessel-cooling"}.intersection(names):
+        files.append(root.parent / "site/reactor-building/structure/geometry/reactor_building_layout.py")
+    if {"compact-services", "site"}.intersection(names):
+        files.append(root.parent / "site/service-buildings/geometry/wistr_compact_services_draft.py")
+    if "site" in names:
+        files.append(root.parent / "site/service-buildings/geometry/wistr_control_annex.py")
     if {"installation", "services", "reactor-building", "site-buildings"}.intersection(names):
-        files.extend(root / "models" / f for f in ("reactor_building_layout.py", "wistr_air_insulation.py"))
+        files.append(root / "models/wistr_air_insulation.py")
         files.extend(root / "src/textual_graphics" / f for f in (
             "static_scene.py", "building_hardware.py", "blender_adapter.py", "blender_detail.py", "air_insulation.py",
             "installation_piping.py"))
     if {"installation", "services", "site-buildings"}.intersection(names):
-        files.extend(root / "models" / f for f in ("wistr_attached_services_draft.py", "wistr_site.py"))
+        files.append(root / "models/wistr_site.py")
         files.append(root / "src/textual_graphics/building_annex.py")
     if {"installation", "reactor-building", "services"}.intersection(names):
         files.append(root / "models/wistr_tank_bay_draft.py")
         files.extend(root / "src/textual_graphics" / f for f in (
             "installation_access.py", "perforated.py",
             "installation_clearance.py", "installation_catwalk.py", "installation_maintenance.py", "installation_stairs.py"))
+    if {"installation", "services", "compact-services", "site", "gas-services", "site-buildings"}.intersection(names):
+        files.append(root.parent / "site/service-buildings/geometry/wistr_attached_services_draft.py")
     if "gas-services" in names:
         files.extend(root / "models" / f for f in (
-            "wistr_attached_services_draft.py", "wistr_coolant_pid_draft.py", "wistr_air_insulation.py"))
+            "wistr_coolant_pid_draft.py", "wistr_air_insulation.py"))
         files.extend(root / "src/textual_graphics" / f for f in (
             "building_hardware.py", "air_insulation.py", "blender_detail.py"))
     if {"reactor-site", "gas-services"}.intersection(names):
-        files.append(root / "models/reactor_building_layout.py")
         files.extend(root / "src/textual_graphics" / f for f in (
             "static_scene.py", "blender_adapter.py", "installation_utilities.py",
             "installation_piping.py", "installation_clearance.py"))
@@ -143,12 +151,12 @@ def check_sources(names, root):
         files.append(root / "models/absorber_layout.py")
     if "fuel-maintenance" in names:
         files.extend(root / "models" / f for f in (
-            "reactor_building_layout.py", "absorber_layout.py", "wistr_site.py", "wistr_reactor.py", "wistr_air_insulation.py"))
+            "absorber_layout.py", "wistr_site.py", "wistr_reactor.py", "wistr_air_insulation.py"))
         files.extend(root / "src/textual_graphics" / f for f in (
             "static_scene.py", "blender_adapter.py", "blender_detail.py", "site_salt_distribution.py",
             "perforated.py", "installation_bundles.py", "installation_clearance.py", "installation_piping.py"))
     if {"absorber-system", "sector-caps", "reactor-core"}.intersection(names):
-        files.extend(root / "models" / f for f in ("reactor_building_layout.py", "wistr_reactor.py", "wistr_air_insulation.py"))
+        files.extend(root / "models" / f for f in ("wistr_reactor.py", "wistr_air_insulation.py"))
         files.extend(root / "src/textual_graphics" / f for f in (
             "static_scene.py", "reactor_geometry.py", "reactor_plugs.py", "reactor_tubing.py",
             "reactor_checks.py", "reactor_handling.py", "blender_adapter.py", "blender_detail.py",
@@ -170,7 +178,7 @@ def check_sources(names, root):
             "reactor_checks.py", "reactor_handling.py", "blender_adapter.py", "blender_detail.py",
             "perforated.py"))
     if "vessel-cooling" in names:
-        files.extend(root / "models" / f for f in ("absorber_layout.py", "reactor_building_layout.py"))
+        files.append(root / "models/absorber_layout.py")
         files.extend(root / "src/textual_graphics" / f for f in ("reactor_air.py", "air_insulation.py"))
     if {"vessel-well", "vessel-cooling"}.intersection(names):
         files.extend(root / "models" / f for f in (

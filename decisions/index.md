@@ -76,7 +76,7 @@ original generator pressure-loss duty plus 50% at unchanged flow, then assume 80
 pump and 96% motor efficiencies. Reserve a 2 MW motor per leg. Physical equipment
 envelopes, header diameters and storage relocations remain draft choices for review.
 See the [pump estimate](../heat-transport/coolant-pump/calculations/Coolant%20pump%20estimate%20-%20Hurmet.md)
-and [installation guide](../geometry/docs/installation.md#earlier-layout-revisions).
+and [installation guide](../site/reactor-building/geometry/docs/installation.md#earlier-layout-revisions).
 
 ## D-006 — Use a single-floor equipment layout
 
@@ -98,7 +98,7 @@ the vessel-top datum. Storage rests on the floor. The existing building envelope
 
 Consequences: updated draft views supersede the previous intermediate-floor
 layout. Support member sizing and piping pressure losses remain to develop.
-See the [current installation guide](../geometry/docs/installation.md).
+See the [current installation guide](../site/reactor-building/geometry/docs/installation.md).
 
 ## D-007 — Lower generators, stacks and crane
 
@@ -253,7 +253,7 @@ preserved; adapt nozzle sleeves only in its installation copy.
 The build records worksheet hashes and selective interference/connection/access
 checks. It does not establish approved pressures/materials, structural span or
 supports, thermal performance, complete lifting paths or pipework fabrication.
-[Dimensions and checks](../geometry/docs/installation.md#insulated-process-piping--11-october-2026).
+[Dimensions and checks](../site/reactor-building/geometry/docs/installation.md#insulated-process-piping--11-october-2026).
 
 ## D-015 — Develop a separate six-sector insulation cover with sliding pickups
 
@@ -430,7 +430,7 @@ inside the turbine building. Keep fuel preparation at envelope level.
 Use a common visual access pad at the existing −9.1 m equipment-floor datum;
 actual site grading remains open. No containment, shielding, transport qualification
 or fuel-processing capacity is implied. See the
-[site guide](../geometry/docs/site-study.md). Earlier checkpoints remain unchanged.
+[site guide](../site/service-buildings/geometry/docs/site-study.md). Earlier checkpoints remain unchanged.
 
 ## D-024 — Start the Rankine cycle from the supplied system diagram
 
@@ -569,7 +569,7 @@ Verification: all bores pass the retained velocity screens in four cases; Hurmet
 save/reopen passes 50 comparisons and two sensitivities; 29 equipment boxes and
 16 service reservations pass selected 3D overlap/containment checks. Source,
 model and scope are recorded in the [worksheet](../power-plant/calculations/power-cycle/Motor-BFP%20equipment%20sizing%20-%20Hurmet.md)
-and [site guide](../geometry/docs/site-study.md). Full piping, structure,
+and [site guide](../site/service-buildings/geometry/docs/site-study.md). Full piping, structure,
 installation access, egress, rotor handling and crane adequacy remain open.
 
 ## D-030 — Arrange turbine equipment around the steam-entry side
@@ -591,7 +591,7 @@ wall/vertical clearance, external pull-apron coverage and arrangement checks.
 No cycle, equipment capacity or piping size changes. Shorter steam/electrical
 connections are a layout intent, not a calculated pressure-loss or cabling result.
 Internal piping, structural support, full access and crane coverage remain open.
-See the [current plan and model](../geometry/docs/site-study.md).
+See the [current plan and model](../site/service-buildings/geometry/docs/site-study.md).
 
 D-030 follow-up: the owner requested checking space for condensate pumps along
 the west wall, before the LP heaters. Move the three existing pump envelopes
@@ -637,7 +637,7 @@ Check building/air-ring separation, pipe envelopes around the reactor, bend radi
 wall opening, exact internal/site endpoint and tangent continuity, plus existing
 internal route/stage checks. The 4.70 m feedwater clearance issue and pressure-loss,
 thermal-expansion, support and maintenance-review limitations remain open. Earlier
-site/piping outputs are preserved. See the [site guide](../geometry/docs/site-study.md).
+site/piping outputs are preserved. See the [site guide](../site/service-buildings/geometry/docs/site-study.md).
 
 ## D-033 — Gentler interbuilding pipe offsets
 
@@ -653,7 +653,7 @@ pipe sizes and elevations remain unchanged. Move the illustrative support frames
 under the final straight section. The source installation and prior site drafts
 remain preserved. Geometry checks cover bend angles, endpoints/tangents and
 selected clearances; pressure loss, flexibility and support design remain open.
-See the [site guide](../geometry/docs/site-study.md).
+See the [site guide](../site/service-buildings/geometry/docs/site-study.md).
 
 ## D-034 — Shared reactor catwalk and distributed absorber modules
 
@@ -669,7 +669,7 @@ spider-side jumpers and under-deck tubing. Add passages to the absorber insulati
 inserts in the installation copy. Original reactor source and prior site snapshots
 remain preserved. Deck/frame sizing, tube thermal treatment, remote connectors,
 access stairs and maintenance qualification remain open. See the
-[installation guide](../geometry/docs/installation.md).
+[installation guide](../site/reactor-building/geometry/docs/installation.md).
 
 ## D-035 — Connect sector service plugs to maintenance tanks
 
@@ -687,7 +687,7 @@ tank nozzles, wall thickness, unions and routing elevations are provisional.
 This adds visual connectivity, not a fuel-transfer sequence, hydraulic/thermal
 result, tank-internal design or handling qualification. Tube heating/insulation,
 valves, supports and maintenance sweeps remain open. See the
-[installation guide](../geometry/docs/installation.md).
+[installation guide](../site/reactor-building/geometry/docs/installation.md).
 
 ## D-036 — Double the absorber-module tank volumes
 
@@ -699,7 +699,7 @@ connections; raise the unchanged control boxes and panels by 259.9 mm. Existing
 module seats accommodate the wider tanks. These are geometric envelope volumes;
 usable salt capacity and increased equipment/support loads remain to establish.
 Earlier installation snapshots remain preserved. See the
-[installation guide](../geometry/docs/installation.md).
+[installation guide](../site/reactor-building/geometry/docs/installation.md).
 
 
 ## D-037 — Add paired absorber reservoirs and raise the catwalk
@@ -721,7 +721,7 @@ retain D-036 dimensions. New reservoir insulation is a provisional 100 mm with
 is provisionally 50 mm, with a removable common enclosure around close-pitch
 spider tubing. These values reserve space, not thermal performance. Structural
 ratings, access stairs, supports, heater duty, controls and handling sweeps remain
-open. See the [installation guide](../geometry/docs/installation.md).
+open. See the [installation guide](../site/reactor-building/geometry/docs/installation.md).
 
 ## D-038 — Compact heated bundles beneath liftable insulation
 
@@ -744,7 +744,7 @@ Pressure parts are unchanged. Selective tube, envelope and sampled cover-lift
 checks do not qualify the full maintenance/operating sequence. Isolated reactor,
 cover study and site snapshots are not automatically refreshed. D-037 remains
 historical; its boxes and elevations are superseded by this decision.
-See the [installation guide](../geometry/docs/installation.md).
+See the [installation guide](../site/reactor-building/geometry/docs/installation.md).
 
 The accepted D-038 checkpoint is fastSaltModels `8ec6833`, with the saved installation under `baselines/wistr-service-bundles-2026-10-12/`. The owner retained spider penetrations after considering the less accessible vessel-side alternative. Stair access will be developed separately.
 
@@ -762,7 +762,7 @@ and are screened against existing equipment and services with all collections
 evaluated. Side trusses indicate the provisional bridge support arrangement. Complete egress, strength, foundations, handrail
 detail and operational access remain unresolved. The earlier D-038 checkpoint
 is preserved; the site composition is not automatically refreshed.
-See the [installation guide](../geometry/docs/installation.md#catwalk-stairway--12-october-2026).
+See the [installation guide](../site/reactor-building/geometry/docs/installation.md#catwalk-stairway--12-october-2026).
 
 ## D-040 — Internal hot-air header and direct reactor-to-stack exhaust
 
@@ -784,7 +784,7 @@ ring remains. Dimensions are provisional geometry, not calculated heat-removal
 capacity; maximum duties, airflow, losses, buoyancy, insulation and supports
 require assessment. Existing named baselines remain unchanged; site composition
 is not automatically refreshed. See the
-[installation guide](../geometry/docs/installation.md#internal-hot-air-header-and-direct-reactor-exhaust--12-october-2026).
+[installation guide](../site/reactor-building/geometry/docs/installation.md#internal-hot-air-header-and-direct-reactor-exhaust--12-october-2026).
 
 ## D-041 — Larger centred generator exhausts and auxiliary supplies
 
@@ -804,7 +804,7 @@ at radius 28.5 m, 330°, with ambient vaporizer, regulator panel and 50 mm gas
 header with three capped future takeoffs. Final tank capacity, equipment duties,
 thermal performance, pressure boundaries, supports and cryogenic system design
 remain open. These are visual layout choices, not selected equipment ratings.
-See the [installation guide](../geometry/docs/installation.md#generator-exhausts-coolant-transfer-and-nitrogen-supply--12-october-2026).
+See the [installation guide](../site/reactor-building/geometry/docs/installation.md#generator-exhausts-coolant-transfer-and-nitrogen-supply--12-october-2026).
 
 ## D-042 — Catwalk-level laydown and mobile sector removal
 
@@ -822,7 +822,7 @@ leaves 0.17 m beneath the present door; reserve is tight and must be revisited
 with shielding, cooling, load capacity and restraints. The envelope accommodates
 the modeled core with attached tubes, not an established transport package.
 Selected geometry checks and inspection-only cover/cap placement are documented
-in the [installation guide](../geometry/docs/installation.md#maintenance-laydown-and-mobile-sector-canister--12-october-2026).
+in the [installation guide](../site/reactor-building/geometry/docs/installation.md#maintenance-laydown-and-mobile-sector-canister--12-october-2026).
 
 The accepted D-039–D-042 checkpoint is fastSaltModels `06a13ef`. The saved scene,
 selected review views, geometry report and hash manifest are preserved in
@@ -857,7 +857,7 @@ reactor-side tie-ins. It does not select purification chemistry or qualify gas
 treatment performance. Detailed reactor-side collection/distribution, process
 duties, supports, confinement and handling remain to design. The turbine hall
 and its existing cycle/piping definition are retained. See the
-[site guide](../geometry/docs/site-study.md#attached-off-gas-and-salt-preparation-buildings--12-october-2026).
+[site guide](../site/service-buildings/geometry/docs/site-study.md#attached-off-gas-and-salt-preparation-buildings--12-october-2026).
 
 ## D-044 — Horseshoe fuel handling and radioactive fuel return
 
@@ -890,7 +890,7 @@ It deals with interconnected liquid-processing equipment, so EBR-II's solid-fuel
 station arrangement is not its sizing basis. Retain the horseshoe as an
 observation/access preference; mark the 28 m span, 8 m height and seven bays as
 reference-only. No replacement facility dimensions are established by the deck.
-See the [source review](../design/conversion-refining-review.md).
+See the [source review](../fuel-cycle/design/conversion-refining-review.md).
 
 ## D-045 — Rectangular process-building reservations and fuel supply/return
 
@@ -912,7 +912,7 @@ The converter is an empty building envelope at (11.5, 55) m, beyond the refiner
 and its receiving apron. No converter/refiner process connection or equipment
 train is added. The existing coolant preparation placeholders remain in the
 refiner building pending later allocation. The refiner and off-gas retain their
-previous footprints. See the [site guide](../geometry/docs/site-study.md).
+previous footprints. See the [site guide](../site/service-buildings/geometry/docs/site-study.md).
 
 ## D-046 — Low insulated storage distribution
 
@@ -922,7 +922,7 @@ The visual draft places the box north of the vessel, with fuel branch centreline
 
 The 50 mm tube and 50 mm radial insulation (150 mm jacket envelope) are inherited visual allowances, not newly calculated sizes. The insulated 1.6 × 3.0 × 1.14 m valve box reserves space only. Valve internals, transfer sequences, process duty, pressure/shielding requirements and heat-trace design are unspecified. Selected pipe/equipment/support/stair clearance checks and terminal continuity are recorded by the model builder; full access and support qualification remain open.
 
-Affected: composed site model, storage interfaces and [site guide](../geometry/docs/site-study.md#low-insulated-salt-distribution--d-046). The isolated installation and named maintenance baseline are preserved.
+Affected: composed site model, storage interfaces and [site guide](../site/service-buildings/geometry/docs/site-study.md#low-insulated-salt-distribution--d-046). The isolated installation and named maintenance baseline are preserved.
 
 ## D-047 — Fuel pressure servers and nitrogen supply through off-gas building
 
@@ -932,7 +932,7 @@ The draft adopts 25 mm as bare tube OD. New gas tubing has a provisional 25 mm r
 
 Move the nitrogen tank and its vaporizer together beside the off-gas building, at (−10, 30) m in the site frame. Retain the 50 mm gas-outlet allowance but route it into the off-gas building. Remove the old direct reactor feed, unused capped gas header and its wall sleeve from the composed site. The isolated installation and named baselines are preserved.
 
-The model checks all twelve tank tubes, six common-header tee connections, selected route/equipment clearances and the skid's location. See the [model guide and previews](../geometry/docs/site-study.md#fuel-pressure-servers-and-nitrogen-relocation--d-047). These remain visual interfaces rather than a qualified gas-control or radioactive-off-gas system.
+The model checks all twelve tank tubes, six common-header tee connections, selected route/equipment clearances and the skid's location. See the [model guide and previews](../site/service-buildings/geometry/docs/site-study.md#fuel-pressure-servers-and-nitrogen-relocation--d-047). These remain visual interfaces rather than a qualified gas-control or radioactive-off-gas system.
 
 ## D-048 — Common insulation and heat tracing for each fuel pair
 
@@ -940,7 +940,7 @@ The model checks all twelve tank tubes, six common-header tee connections, selec
 
 The visual model now uses seven continuous common clad jackets, each containing two 50 mm OD tubes at 80 mm centre spacing with electrical tracing. The existing provisional 50 mm minimum insulation allowance plus 1 mm cladding gives a 236 mm overall envelope. Fuel floor centrelines are lowered 20 mm to 0.18 m for clearance at existing coolant crossings; coolant remains at 0.40 m. The refiner end is a paired reserved interface beside its supply station; internal process connections remain unspecified.
 
-This supersedes the separate colored outer-envelope representation in D-045/D-046. The fourteen fuel members, seven jackets, duct fit and selected clashes are checked by the site builder. Heater duty, thermal sizing, pressure/support design and full access qualification remain open. Gas services from D-047 are unchanged. Affected: composed site geometry, [site guide](../geometry/docs/site-study.md#common-heated-fuel-bundles--d-048), and fuel-storage interface records.
+This supersedes the separate colored outer-envelope representation in D-045/D-046. The fourteen fuel members, seven jackets, duct fit and selected clashes are checked by the site builder. Heater duty, thermal sizing, pressure/support design and full access qualification remain open. Gas services from D-047 are unchanged. Affected: composed site geometry, [site guide](../site/service-buildings/geometry/docs/site-study.md#common-heated-fuel-bundles--d-048), and fuel-storage interface records.
 
 ## D-049 — Move fresh-air distribution inside the reactor building
 
@@ -948,13 +948,13 @@ This supersedes the separate colored outer-envelope representation in D-045/D-04
 
 The provisional clear section is 2.45 × 2.551 m (6.25 m² nominal, retained from the previous plenum), with 6 mm steel and a 60 mm support allowance. The duct top is 2.623 m above floor. Its normal outer radius is 20.30 m; the entire section shifts inward at existing wall columns. Local effective area, airflow/pressure loss, steel/support sizing and full access remain unresolved. Equipment and fuel/gas routes retain their positions; the coolant-storage supply drop shifts 0.5 m inward to clear a column recess. This is a visual layout revision, not airflow or structural qualification.
 
-Affected: [site model and guide](../geometry/docs/site-study.md#internal-fresh-air-duct--d-049), shared site interface records. The historical source installation remains a retained input, with the revision applied by the site builder.
+Affected: [site model and guide](../site/service-buildings/geometry/docs/site-study.md#internal-fresh-air-duct--d-049), shared site interface records. The historical source installation remains a retained input, with the revision applied by the site builder.
 
 ## D-050 — Complete columns and revise generator fresh-air connections
 
 12 October 2026. The owner requests columns on both sides, three outdoor air intakes near the generators, centered generator-side butterfly-valve boxes, and inlet area equal to 75% of exhaust area. D-050 completes all 18 column positions (20° spacing) while retaining the cutaway wall, and replaces the single south inlet with short inlets at 190°, 70° and 310°. The initial valve centers were 8.5 m above floor. In the subsequent owner-requested revision, lower all three to **1.35 m above floor**, retaining horizontal centering and the bore-area ratio. The boxes have approximately 0.37 m floor clearance; short level branches replace the tall inlet risers.
 
-The area ratio uses clear bores: 1.794 m exhaust bore → 1.55365 m inlet bore (1.55965 m OD with provisional 3 mm wall). Outdoor intakes use the same diameter as a layout allowance. Air paths clear selected piping and stair envelopes; the coolant supply drop shifts to (3.8, 16.5) m. Both headers recess around columns. A local cold-header outer-wall pocket at 340° preserves coolant-tank clearance but reduces local passage below the 6.25 m² nominal section. Airflow, local losses, support/structural design and complete access remain unqualified. See [the current model guide](../geometry/docs/site-study.md#generator-air-inlets-and-complete-column-layout--d-050).
+The area ratio uses clear bores: 1.794 m exhaust bore → 1.55365 m inlet bore (1.55965 m OD with provisional 3 mm wall). Outdoor intakes use the same diameter as a layout allowance. Air paths clear selected piping and stair envelopes; the coolant supply drop shifts to (3.8, 16.5) m. Both headers recess around columns. A local cold-header outer-wall pocket at 340° preserves coolant-tank clearance but reduces local passage below the 6.25 m² nominal section. Airflow, local losses, support/structural design and complete access remain unqualified. See [the current model guide](../site/service-buildings/geometry/docs/site-study.md#generator-air-inlets-and-complete-column-layout--d-050).
 
 ## D-051 — Add illustrative turbine-hall machinery detail
 
@@ -1088,7 +1088,7 @@ See [layout, files and validation scope](../geometry/docs/tank-bay-draft.md). Th
 
 The draft retains 5 m heights for both low buildings, existing process placeholders and the selected insulated tank. It moves the nitrogen skid and separate release stack with the off-gas area, shortens fuel/gas connections, and routes coolant preparation directly to the existing bottom tee. The three-item laydown and main circulation paths are retained. The round silo is provisionally 12.5 m OD × 19.5 m high to contain TK-401 and P-401; this is not a thermal or structural selection.
 
-See [draft geometry, images and checks](../geometry/docs/attached-services-draft.md). D-065 supersedes D-064's square tank bay and separate off-gas/fuel building arrangement for the current layout study. Shielding, ventilation/segregation, process capacity, heat loss, supports and complete operational access remain unqualified. Earlier scenes remain reproducible; no commit or new baseline is implied.
+See [draft geometry, images and checks](../site/service-buildings/geometry/docs/attached-services-draft.md). D-065 supersedes D-064's square tank bay and separate off-gas/fuel building arrangement for the current layout study. Shielding, ventilation/segregation, process capacity, heat loss, supports and complete operational access remain unqualified. Earlier scenes remain reproducible; no commit or new baseline is implied.
 
 ## D-066 — Compact tank enclosure sharing the reactor wall
 
@@ -1096,7 +1096,7 @@ See [draft geometry, images and checks](../geometry/docs/attached-services-draft
 
 The draft moves TK-401 to (18.5, 18.5) m, retaining its selected size/insulation and a nominal 0.712 m jacket-to-reactor-wall gap. The enclosure retains 19.5 m height with a curved outer wall and radial tangent wall; the reactor wall forms its inner boundary. Coolant preparation shares the existing fuel building wall at X=13 m for about 9.53 m and remains 5 m high. P-401 moves to the southeast side with rerouted heated/insulated transfers. Intake 2 moves to 125° with its duct and opening tools. Main circulation, analytical basis and maintenance laydown remain unchanged.
 
-[Geometry and scope](../geometry/docs/compact-services-draft.md). This supersedes D-065's separate cylindrical enclosure and intake position for visual review. No thermal/structural performance, intake/exhaust separation, complete access or new process design is established. The owner accepted this layout for versioning on 14 October 2026. Earlier scenes are preserved; generated outputs are not added as a new binary baseline.
+[Geometry and scope](../site/service-buildings/geometry/docs/compact-services-draft.md). This supersedes D-065's separate cylindrical enclosure and intake position for visual review. No thermal/structural performance, intake/exhaust separation, complete access or new process design is established. The owner accepted this layout for versioning on 14 October 2026. Earlier scenes are preserved; generated outputs are not added as a new binary baseline.
 
 ## D-067 — Coolant P&ID coverage in 3D and lower storage transfer route
 
@@ -1126,7 +1126,7 @@ Reserve a 500 m² footprint (20 × 25 m), 5.5 m wall height and 180 m² operator
 
 Selected geometry checks preserve all turbine maintenance reservations and existing plant piping. The closest reactor-shell gap is 1.627 m; it does not establish a vehicle route or full maintenance access. Detailed habitability, fire/seismic/missile/shielding provisions, HVAC, electrical separation, egress and a separate supplementary shutdown location remain open. No new control logic, P&ID topology or hydraulic basis is adopted.
 
-Affected: new Python annex parameters/builder, composed Blender draft, model guides and status. [Review package](../geometry/docs/control-annex.md).
+Affected: new Python annex parameters/builder, composed Blender draft, model guides and status. [Review package](../site/service-buildings/geometry/docs/control-annex.md).
 
 ## D-070 — Absorber chambers and functional P&ID basis
 
@@ -1365,11 +1365,11 @@ This resolves the layout decision in [INC-006](../systems/inconsistencies.md#inc
 
 1 January 2027. Restore both [D-068](#d-068--exterior-clean-nitrogen-header-and-separate-service-room-branches) room feeds to the installed plant. N-601 runs from H-601 to B-602 in gas treatment and N-602 to B-603 in fuel recycling. N-603 continues to coolant preparation. The three services match [coolant P&ID Sheet 6](../design/pids/coolant-system/coolant-gallery.toml).
 
-The [model checks](../geometry/docs/gas-services.md#verification) cover the room connections and the north wall openings. This closes [INC-007](../systems/inconsistencies.md#inc-007). The station boxes represent connection space only. Branch sizing and internal equipment remain open.
+The [model checks](../site/gas-services/geometry/docs/gas-services.md#verification) cover the room connections and the north wall openings. This closes [INC-007](../systems/inconsistencies.md#inc-007). The station boxes represent connection space only. Branch sizing and internal equipment remain open.
 
 ## D-107 — Circular crane
 
-1 January 2027. Restore the circular crane to the reactor building and installed plant. The [model](../geometry/docs/reactor-building.md#circular-crane) uses a 19.35 m runway radius to clear the concrete wall. The bridge span follows the new radius. The original runway elevation and parked trolley position are unchanged.
+1 January 2027. Restore the circular crane to the reactor building and installed plant. The [model](../site/reactor-building/structure/geometry/docs/reactor-building.md#circular-crane) uses a 19.35 m runway radius to clear the concrete wall. The bridge span follows the new radius. The original runway elevation and parked trolley position are unchanged.
 
 The installation check covers the parked geometry. [INC-012](../systems/inconsistencies.md#inc-012) remains open for support, load and travel verification.
 
@@ -1420,3 +1420,9 @@ Keep shared geometry libraries and the plant runner in `geometry/`. The [insulat
 Keep the [cycle and piping studies](../power-plant/calculations/README.md), turbine equipment, routing, six-view model and checks in [Power Plant](../power-plant/README.md). The Power Plant owns the two mains up to the cross headers. The [gallery](../heat-transport/steam-generator-gallery/README.md) owns the cross headers and generator branches. Both builders use the same [connection checks](../power-plant/geometry/turbine_interface.py).
 
 Retain the earlier site builder for the historical build chain. The shared plant runner, site placement, review snapshots and plant-wide electrical balance remain in their existing locations. This move preserves the D-096 geometry and engineering inputs.
+
+## D-116 — Site and fuel cycle subsystem ownership
+
+Keep the [site builders, interfaces and checks](../site/README.md) alongside their guides. The empty building belongs under the reactor building. Keep the shared layout, plant assembly and build runner in [geometry](../geometry/README.md). Give [conversion and recycling](../fuel-cycle/README.md) separate guides and a single source review. Both use the service buildings view until they have independent models.
+
+All subsystem register paths now start at the repository root. The integrated plant owns the root overview. The [migration checks](../site/verification/README.md) preserve the D-096 baseline.

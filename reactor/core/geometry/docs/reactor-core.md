@@ -22,7 +22,7 @@ The [reactor study parameters](../../../../geometry/models/wistr_reactor.py) def
 
 The [builder](../build_reactor_core.py) uses the same sector, pickup and tubing routines as the reactor study. Each sector contains one tank envelope, four reflector and separator pieces, six service tubes, 16 pickup parts and six tubing support parts. Thirty stationary support parts bring the total to 228 meshes. The [interface](../core_interface.py) names each collection. The [caps and plugs](../../../vessel/sector-caps/geometry/docs/sector-caps.md) and [absorber system](../../../absorber/geometry/docs/absorber-system.md) remain separate. Linkages, locks, removal tools and motion are in the reactor study.
 
-The [site](../../../../geometry/docs/reactor-site.md) takes only the six support collections from the Full core model. They replace the copies previously supplied by the caps model. The historical object names retain the sector plug prefix. The cap review still shows the frames for context. No duplicate enters the plant.
+The [site](../../../../site/reactor-building/geometry/docs/reactor-site.md) takes only the six support collections from the Full core model. They replace the copies previously supplied by the caps model. The historical object names retain the sector plug prefix. The cap review still shows the frames for context. No duplicate enters the plant.
 
 ## Rebuild
 

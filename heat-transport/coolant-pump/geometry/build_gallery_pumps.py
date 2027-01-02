@@ -11,6 +11,7 @@ from mathutils import Vector, Matrix
 here = Path(__file__).resolve().parent
 sys.path[:0] = [str(here), str(here.parents[2] / "geometry/scripts")]
 from coolant_pump_fit import features
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "site/gas-services/geometry"))
 import gas_interface as gas
 from site_collections import CRANE, append_groups
 

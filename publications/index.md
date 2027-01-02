@@ -306,7 +306,7 @@ Related files:
 Indexed for system scope and dimensional evidence. The owner identifies this as
 a current reference; this does not establish that every option in it is selected.
 No building footprint or complete dimensioned equipment arrangement was identified.
-See the [review](../design/conversion-refining-review.md#current-converter-and-refiner-reports).
+See the [review](../fuel-cycle/design/conversion-refining-review.md#current-converter-and-refiner-reports).
 
 ## W16
 
@@ -321,7 +321,7 @@ See the [review](../design/conversion-refining-review.md#current-converter-and-r
 Indexed for system scope and dimensional evidence. The owner identifies this as
 a current reference; this does not establish that every option in it is selected.
 No building footprint or complete dimensioned equipment arrangement was identified.
-See the [review](../design/conversion-refining-review.md#current-converter-and-refiner-reports).
+See the [review](../fuel-cycle/design/conversion-refining-review.md#current-converter-and-refiner-reports).
 
 ## Additional system presentation
 

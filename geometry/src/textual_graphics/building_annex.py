@@ -1,5 +1,10 @@
 """Curved shared-wall service rooms."""
 import math
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "site/reactor-building/structure/geometry"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "site/service-buildings/geometry"))
 import wistr_attached_services_draft as cfg
 from reactor_building_layout import FLOOR_Z as FLOOR
 

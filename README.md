@@ -40,7 +40,7 @@ If the build cannot find Blender, append `--blender "/full/path/to/blender"` to 
 
 ## Start here
 
-[Reactor](reactor/README.md) · [Heat transport](heat-transport/README.md) · [Steam power plant](power-plant/README.md) · [Buildings and services](site/README.md) · [Build the local Blender files](geometry/docs/plant-rebuild.md#first-look)
+[Reactor](reactor/README.md) · [Heat transport](heat-transport/README.md) · [Steam power plant](power-plant/README.md) · [Buildings and services](site/README.md) · [Fuel cycle](fuel-cycle/README.md) · [Build the local Blender files](geometry/docs/plant-rebuild.md#first-look)
 
 Start with [Heat transport](heat-transport/README.md) for the five subsystem guides and the commands that build their Blender overviews. The [coolant circuit](heat-transport/coolant-circuit/README.md) shows how the equipment connects. The [storage guide](heat-transport/coolant-storage/README.md) shows the tank, transfer connections and capacity.
 

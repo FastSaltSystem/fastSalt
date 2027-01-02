@@ -2,7 +2,7 @@
 
 [Compact Blender model](../../../../geometry/outputs/vessel-well/WISTR-vessel-well.blend) · [Full model](../../../../geometry/outputs/vessel-well/WISTR-vessel-well-full.blend) · [Structure counts](../../../../geometry/outputs/vessel-well/checks.json)
 
-The `vessel-well` target builds in one stage from Python and local dimensions. It can start with an empty outputs folder and no fastSalt checkout. For the installed equipment and pipework, open [reactor-site](../../../../geometry/docs/reactor-site.md).
+The `vessel-well` target builds in one stage from Python and local dimensions. It can start with an empty outputs folder and no fastSalt checkout. For the installed equipment and pipework, open [reactor-site](../../../../site/reactor-building/geometry/docs/reactor-site.md).
 
 | Scene | What to look for |
 | --- | --- |
@@ -33,7 +33,7 @@ The cooling builder uses the tank and service footprints. The [crossing data](..
 - The 66 inner records describe 36 transfer and 30 service crossings. Each specifies an angle in degrees, 24 tangent-plane support distances in metres at 15° intervals, and the radial interval of the cutter.
 - The 24 outer slots specify center coordinates, width and height in metres and rotation in radians.
 
-The [site builder](../../../../geometry/scripts/build_reactor_site.py) appends the five structural collections from the Full build. It measures the equipment again and stops if these inputs have changed. The earlier clearance and insulation studies still build their own geometry for equipment and cover checks. Regenerate those studies too if their inputs change.
+The [site builder](../../../../site/reactor-building/geometry/build_reactor_site.py) appends the five structural collections from the Full build. It measures the equipment again and stops if these inputs have changed. The earlier clearance and insulation studies still build their own geometry for equipment and cover checks. Regenerate those studies too if their inputs change.
 
 ## Verification
 

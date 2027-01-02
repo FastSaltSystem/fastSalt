@@ -17,7 +17,7 @@ D-069 reserves a control annex at the turbine hall. The installed site omits it 
 
 Deferred by the owner. When revisiting the control room, confirm whether the earlier reservation still applies after the gallery move. Reconcile the site plan, turbine interface, collection names and installed views with the recorded decision.
 
-[reactor-site.md](../geometry/docs/reactor-site.md#assembly-boundary) · [control-annex.md](../geometry/docs/control-annex.md) · [index.md](../decisions/index.md#d-069--attached-control-annex-at-the-turbine-halls-reactor-facing-end)
+[reactor-site.md](../site/reactor-building/geometry/docs/reactor-site.md#assembly-boundary) · [control-annex.md](../site/service-buildings/geometry/docs/control-annex.md) · [index.md](../decisions/index.md#d-069--attached-control-annex-at-the-turbine-halls-reactor-facing-end)
 
 ## Corrections to make (0)
 
@@ -51,7 +51,7 @@ The original building contains 14 inactive Boolean modifiers with no cutters. Th
 
 Compare the required openings with actual cuts in the installed walls. Identify obsolete labels and document each required penetration or approved exclusion, using the verified N-601 and N-602 openings from INC-007 for those two entries.
 
-[site-buildings.md](../geometry/docs/site-buildings.md#verification) · [reactor-building.md](../geometry/docs/reactor-building.md#assembly-boundary)
+[site-buildings.md](../site/service-buildings/geometry/docs/site-buildings.md#verification) · [reactor-building.md](../site/reactor-building/structure/geometry/docs/reactor-building.md#assembly-boundary)
 
 ### INC-012
 
@@ -61,7 +61,7 @@ D-107 restores the circular crane. Its parked geometry clears the cylindrical wa
 
 Verify runway supports, actual lift loads, pickup positions and travel to the receiving and laydown positions, including rigging and the moving load.
 
-[index.md](../decisions/index.md#d-107--circular-crane) · [reactor-building.md](../geometry/docs/reactor-building.md#circular-crane) · [insulation-fit.md](../reactor/vessel/insulated-covers/geometry/docs/insulation-fit.md#standalone-covers) · [geometry-reconciliation.md](../calculations/geometry-reconciliation.md#removable-vessel-covers)
+[index.md](../decisions/index.md#d-107--circular-crane) · [reactor-building.md](../site/reactor-building/structure/geometry/docs/reactor-building.md#circular-crane) · [insulation-fit.md](../reactor/vessel/insulated-covers/geometry/docs/insulation-fit.md#standalone-covers) · [geometry-reconciliation.md](../calculations/geometry-reconciliation.md#removable-vessel-covers)
 
 ### INC-013
 
@@ -219,11 +219,11 @@ D-105 retires the below-core elevation objective for Maintain Storage. Keep the 
 
 The original D-096 installation included N-603 to coolant preparation. The N-601 and N-602 branches on Sheet 6 appeared only in Gas Services scene 04.
 
-**Closed 2027-01-01** · [Evidence](../geometry/docs/gas-services.md#verification)
+**Closed 2027-01-01** · [Evidence](../site/gas-services/geometry/docs/gas-services.md#verification)
 
 D-106 restores N-601 to B-602 in gas treatment and N-602 to B-603 in fuel recycling. Both routes, room interfaces and north wall openings passed the installed model checks.
 
-[gas-services.md](../geometry/docs/gas-services.md#where-to-look) · [coolant-gallery.toml](../design/pids/coolant-system/coolant-gallery.toml) · [index.md](../decisions/index.md#d-068--exterior-clean-nitrogen-header-and-separate-service-room-branches) · [index.md](../decisions/index.md#d-106--installed-nitrogen-branches)
+[gas-services.md](../site/gas-services/geometry/docs/gas-services.md#where-to-look) · [coolant-gallery.toml](../design/pids/coolant-system/coolant-gallery.toml) · [index.md](../decisions/index.md#d-068--exterior-clean-nitrogen-header-and-separate-service-room-branches) · [index.md](../decisions/index.md#d-106--installed-nitrogen-branches)
 
 ### INC-009
 
@@ -231,11 +231,11 @@ D-106 restores N-601 to B-602 in gas treatment and N-602 to B-603 in fuel recycl
 
 The cutaway showed the equipment entrance while the exterior wall blocked it.
 
-**Closed 2027-01-01** · [Evidence](../geometry/docs/reactor-building.md#equipment-entrance-and-laydown-jambs)
+**Closed 2027-01-01** · [Evidence](../site/reactor-building/structure/geometry/docs/reactor-building.md#equipment-entrance-and-laydown-jambs)
 
 The exterior wall now uses the equipment frame opening at 18°. The 4.50 m by 6.50 m entrance passed the sampled opening and surrounding wall checks in the standalone and installed Compact and Full models.
 
-[build_reactor_building.py](../geometry/scripts/build_reactor_building.py) · [building_interface.py](../geometry/scripts/building_interface.py) · [check_reactor_building.py](../geometry/scripts/check_reactor_building.py)
+[build_reactor_building.py](../site/reactor-building/structure/geometry/build_reactor_building.py) · [building_interface.py](../site/reactor-building/structure/geometry/building_interface.py) · [check_reactor_building.py](../site/reactor-building/structure/geometry/check_reactor_building.py)
 
 ### INC-010
 
@@ -243,11 +243,11 @@ The exterior wall now uses the equipment frame opening at 18°. The 4.50 m by 6.
 
 Each laydown entry jamb had a coincident duplicate in the installed model.
 
-**Closed 2027-01-01** · [Evidence](../geometry/docs/reactor-building.md#equipment-entrance-and-laydown-jambs)
+**Closed 2027-01-01** · [Evidence](../site/reactor-building/structure/geometry/docs/reactor-building.md#equipment-entrance-and-laydown-jambs)
 
 Removed the two extra copies. The original jambs retain their meshes and positions on 1.30 m centers. All 544 building objects and 3,385 site objects match both installations.
 
-[build_reactor_building.py](../geometry/scripts/build_reactor_building.py) · [building_interface.py](../geometry/scripts/building_interface.py) · [check_reactor_building.py](../geometry/scripts/check_reactor_building.py)
+[build_reactor_building.py](../site/reactor-building/structure/geometry/build_reactor_building.py) · [building_interface.py](../site/reactor-building/structure/geometry/building_interface.py) · [check_reactor_building.py](../site/reactor-building/structure/geometry/check_reactor_building.py)
 
 ### INC-021
 

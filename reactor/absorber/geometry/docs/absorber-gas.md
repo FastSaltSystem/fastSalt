@@ -1,6 +1,6 @@
 # Absorber gas connections on the elevated channel
 
-The [Blender model](../../../../geometry/outputs/absorber-gas/WISTR-absorber-gas.blend) builds on the [catwalk gas channel](../../../../geometry/docs/catwalk-gas.md). It preserves the fuel gas routes. Sheet 4 of the shared absorber P&ID supplies the circuit and line tags.
+The [Blender model](../../../../geometry/outputs/absorber-gas/WISTR-absorber-gas.blend) builds on the [catwalk gas channel](../../../../site/gas-services/geometry/docs/catwalk-gas.md). It preserves the fuel gas routes. Sheet 4 of the shared absorber P&ID supplies the circuit and line tags.
 
 | View | What to look for |
 | --- | --- |

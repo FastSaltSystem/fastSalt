@@ -2,7 +2,7 @@
 
 Open `FirstLook.blend` beside each subsystem README after a [local build](docs/plant-rebuild.md#first-look). The [register](../systems/README.md) links to the guides.
 
-[Reactor](../reactor/README.md), [Heat transport](../heat-transport/README.md) and [Power Plant](../power-plant/README.md) own their model builders and checks. Run shared build commands from this directory. The site collection helper, plant assembly and generated models stay here.
+[Reactor](../reactor/README.md), [Heat transport](../heat-transport/README.md), [Power Plant](../power-plant/README.md) and [Buildings and services](../site/README.md) own their model builders and checks. Run shared build commands from this directory. The site collection helper, plant assembly and generated models stay here.
 
 [Six installed steam generators with D-096 manifolds](../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md) · [D-093 insulation and lifting views](../reactor/vessel/insulated-covers/geometry/docs/insulation-fit.md)
 
@@ -53,9 +53,9 @@ Build the [standalone D-096 ten-module steam generator](../heat-transport/steam-
 
 Build the [independent steam generator gallery](docs/plant-rebuild.md#standalone-six-generator-gallery) with `python3 scripts/rebuild_plant.py gallery-d096 --run`. It includes all six preferred generators, frames, air systems, enclosure and gallery piping. Open scene 10 for the interior or scene 16 for the exposed banks.
 
-Build the [empty reactor building](docs/reactor-building.md) with `python3 scripts/rebuild_plant.py reactor-building --run`. It takes one stage and needs no other models. Open scene 03 for the shell and dome or scene 04 for the catwalk and stair.
+Build the [empty reactor building](../site/reactor-building/structure/geometry/docs/reactor-building.md) with `python3 scripts/rebuild_plant.py reactor-building --run`. It takes one stage and needs no other models. Open scene 03 for the shell and dome or scene 04 for the catwalk and stair.
 
-Build the [site and service buildings](docs/site-buildings.md) with `python3 scripts/rebuild_plant.py site-buildings --run`. Open scene 02 for the two rooms and receiving apron or scene 03 for the curved edge shared with the reactor drum.
+Build the [site and service buildings](../site/service-buildings/geometry/docs/site-buildings.md) with `python3 scripts/rebuild_plant.py site-buildings --run`. Open scene 02 for the two rooms and receiving apron or scene 03 for the curved edge shared with the reactor drum.
 
 Build the [reactor vessel and well](../reactor/vessel/geometry/docs/vessel-well.md) with `python3 scripts/rebuild_plant.py vessel-well --run`. This one-stage model omits attached equipment and services. Open scene 02 for the vessel alone or scene 06 for a cutaway.
 
@@ -71,11 +71,11 @@ Build the [absorber system](../reactor/absorber/geometry/docs/absorber-system.md
 
 Build the [fuel maintenance system](../reactor/fuel-maintenance/geometry/docs/fuel-maintenance.md) with `python3 scripts/rebuild_plant.py fuel-maintenance --run`. Scene 02 shows the services and scene 04 cuts away a tank to show its compartments and tubing.
 
-Build the [reactor building and site](docs/reactor-site.md) with `python3 scripts/rebuild_plant.py reactor-site --run`. Open scene 01 for the building interior or scene 04 for the vessel and catwalk.
+Build the [reactor building and site](../site/reactor-building/geometry/docs/reactor-site.md) with `python3 scripts/rebuild_plant.py reactor-site --run`. Open scene 01 for the building interior or scene 04 for the vessel and catwalk.
 
 Build the [three coolant loops and pump row](../heat-transport/coolant-circuit/geometry/docs/coolant-circulation.md) with `python3 scripts/rebuild_plant.py circulation --run`. This builds the pump and the six-view circulation model from source without the reactor building or gallery.
 
-Build [Gas Services](docs/gas-services.md) with `python3 scripts/rebuild_plant.py gas-services --run`. Scene 03 labels the shared nitrogen supply, separate return lines and six pump connections. Scene 04 shows all three installed room feeds from H-601.
+Build [Gas Services](../site/gas-services/geometry/docs/gas-services.md) with `python3 scripts/rebuild_plant.py gas-services --run`. Scene 03 labels the shared nitrogen supply, separate return lines and six pump connections. Scene 04 shows all three installed room feeds from H-601.
 
 Build the [standalone turbine plant](../power-plant/geometry/docs/turbine-equipment.md#standalone-d-096-turbine-plant) with `python3 scripts/rebuild_plant.py turbine-d096 --run`. This one-stage build uses the shared equipment sizing data and needs no existing Blender files.
 
@@ -87,10 +87,10 @@ The current plant starts from source. Historical workflows may require earlier o
 | --- | --- | --- |
 | WISTR reactor, sectors, handling and services | [Reactor study](../reactor/core/geometry/docs/reactor-study.md) | [Parameters](models/wistr_reactor.py) / [builder](../reactor/core/geometry/build_reactor.py) |
 | Current five-level insulation cassette | [T-grid insulation](../reactor/vessel/insulated-covers/geometry/docs/tgrid-insulation-cover.md) | [Parameters](models/wistr_tgrid_cover.py) / [builder](../reactor/vessel/insulated-covers/geometry/build_tgrid_cover.py) |
-| Reactor-building installation | [Installation](docs/installation.md) | [Parameters](models/wistr_installation.py) / [builder](scripts/build_wistr.py) |
-| Site and turbine equipment | [Site study](docs/site-study.md), [turbine detail](../power-plant/geometry/docs/turbine-equipment.md) | [Site definition](models/wistr_site.py) / [builder](../power-plant/geometry/build_site.py) |
+| Reactor-building installation | [Installation](../site/reactor-building/geometry/docs/installation.md) | [Parameters](models/wistr_installation.py) / [builder](../site/reactor-building/geometry/build_wistr.py) |
+| Site and turbine equipment | [Site study](../site/service-buildings/geometry/docs/site-study.md), [turbine detail](../power-plant/geometry/docs/turbine-equipment.md) | [Site definition](models/wistr_site.py) / [builder](../power-plant/geometry/build_site.py) |
 | Coolant P&ID tags and nitrogen routing | [Coolant coverage](docs/coolant-pid-3d.md) | [Parameters](models/wistr_coolant_pid_draft.py) / [builder](../heat-transport/coolant-circuit/geometry/build_coolant_pid_draft.py) |
-| Attached control annex | [Annex guide](docs/control-annex.md) | [Parameters](models/wistr_control_annex.py) / [builder](scripts/build_control_annex.py) |
+| Attached control annex | [Annex guide](../site/service-buildings/geometry/docs/control-annex.md) | [Parameters](../site/service-buildings/geometry/wistr_control_annex.py) / [builder](../site/service-buildings/geometry/build_control_annex.py) |
 | Python assemblies and TOML exchange | [Assembly models](docs/assembly-models.md) | [Coolant authoring](models/coolant_assembly.py) / [resolver](scripts/resolve_coolant.py) |
 | PMS examples and motion | [PMS adapter](docs/pms-adapter.md) | [Python package](src/textual_graphics/) |
 

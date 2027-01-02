@@ -18,6 +18,7 @@ from textual_graphics.blender_detail import build_input
 from textual_graphics.installation_utilities import build_coolant_tank,build_transfer,service_line,cut,polar
 from textual_graphics.installation_maintenance import build_maintenance,check_maintenance,item_bounds
 from textual_graphics.installation_clearance import bounds,gapbox,segdist,segment_box
+sys.path.insert(0, str(ROOT.parent / "site/reactor-building/geometry"))
 from build_wistr import camera
 
 

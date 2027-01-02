@@ -8,6 +8,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path[:0] = [str(ROOT.parent / folder) for folder in (
+    "site/service-buildings/geometry",
     "reactor/absorber/geometry",
     "reactor/core/geometry",
     "reactor/fuel-maintenance/geometry",
@@ -283,7 +284,7 @@ class PlantBuildTests(unittest.TestCase):
                                  "absorber-system", "fuel-maintenance", "sector-caps", "reactor-core", "reactor-site"])
         self.assertNotIn("fins", build.plan("plant"))
         self.assertIn("fins", build.plan("covers"))
-        for script in (build.STEPS["reactor-site"].script, "geometry/scripts/site_services.py"):
+        for script in (build.STEPS["reactor-site"].script, "site/reactor-building/geometry/site_services.py"):
             source = (ROOT.parent / script).read_text()
             self.assertNotIn("double-fins", source)
         self.assertEqual(build.plan("plant", "reactor-site"),

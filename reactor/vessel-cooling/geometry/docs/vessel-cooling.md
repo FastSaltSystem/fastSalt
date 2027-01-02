@@ -15,7 +15,7 @@ Start with **scene 06** for a section through the vessel and well. The air path 
 
 ## Ownership
 
-The [cooling builder](../build_vessel_cooling.py) creates 49 parts in ten collections. Both fin banks belong to cooling even though they attach to the vessel. The [vessel and well](../../../vessel/geometry/docs/vessel-well.md) supply 61 structural parts for attachment and context. The [site](../../../../geometry/docs/reactor-site.md) imports those structural collections directly and adds only the cooling collections from this file. Section views use camera clipping, so they add no geometry.
+The [cooling builder](../build_vessel_cooling.py) creates 49 parts in ten collections. Both fin banks belong to cooling even though they attach to the vessel. The [vessel and well](../../../vessel/geometry/docs/vessel-well.md) supply 61 structural parts for attachment and context. The [site](../../../../site/reactor-building/geometry/docs/reactor-site.md) imports those structural collections directly and adds only the cooling collections from this file. Section views use camera clipping, so they add no geometry.
 
 The building supplies the stack and wall openings. Fuel maintenance supplies the tanks and their internal air tubes. The [cover assembly](../../../vessel/insulated-covers/geometry/docs/insulation-fit.md#standalone-covers) supplies the fixed insulation over the outlet. Use the assembled site to inspect those interfaces together. Steam generator air cooling is separate.
 

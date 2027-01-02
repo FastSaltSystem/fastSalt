@@ -38,10 +38,10 @@ The present graphics code generates Blender geometry. It does not yet provide a 
 4. Relate the current mechanical geometry to the analyzed design revisions.
 5. Refine the existing provisional installation layout and preserve the version used for the workshop.
 
-See the [conversion/refining presentation review](conversion-refining-review.md) for the corrected building scope and limits of the available dimensional evidence.
+See the [conversion/refining presentation review](../fuel-cycle/design/conversion-refining-review.md) for the corrected building scope and limits of the available dimensional evidence.
 
 The owner-supplied current converter and liquid-metal refiner concept reports
 are now indexed as [W15](../publications/index.md#w15) and
 [W16](../publications/index.md#w16). Their text supports the separate conversion
 and refining functions; it does not establish building dimensions. See the
-[current report review](conversion-refining-review.md#current-converter-and-refiner-reports).
+[current report review](../fuel-cycle/design/conversion-refining-review.md#current-converter-and-refiner-reports).

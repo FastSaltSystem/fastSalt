@@ -5,8 +5,13 @@ Keep stated dimensions distinct from illustrative choices when revising this fil
 Z is up; plan +Y points toward the top of the source drawing.
 """
 
+from pathlib import Path
+import sys
+
 from textual_graphics.shared_coolant import ENGINEERING, coolant as shared_coolant
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "site/reactor-building/structure/geometry"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "site/service-buildings/geometry"))
 from wistr_attached_services_draft import NITROGEN_TANK_DIAMETER, NITROGEN_LIQUID_DIAMETER
 from absorber_layout import ABSORBER_MODULES, ABSORBER_RESERVOIRS, ABSORBER_TANK_SCALE, ORIGIN_Z, ROTATION
 from reactor_building_layout import FLOOR_Z, BUILDING, ACCESS, MAINTENANCE, STACKS, CRANE, CATWALK, CATWALK_STAIRS

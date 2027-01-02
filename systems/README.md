@@ -194,8 +194,8 @@ The gas-services target builds the nitrogen tank, vaporizer, distribution to gas
 | Record | Where to look |
 | --- | --- |
 | FirstLook guides | [gas-services](../site/gas-services/README.md) |
-| Engineering | [Installed branches](../heat-transport/coolant-pump/geometry/docs/gallery-pumps.md) · [Interfaces](../design/interfaces.md) · [Coolant](../design/pids/coolant-system/README.md) · [Absorber](../reactor/absorber/design/pid/README.md) · [Fuel](../reactor/fuel-maintenance/design/pid/README.md) · [Absorber services](../reactor/absorber/geometry/docs/absorber-gas.md) |
-| Geometry | [Gas Services](../geometry/docs/gas-services.md) · [Builder](../geometry/scripts/build_gas_services.py) · [Interfaces](../geometry/scripts/gas_interface.py) · [Comparison](../geometry/scripts/check_gas_services.py) · [Earlier channel](../geometry/docs/catwalk-gas.md) · [Earlier coolant return](../geometry/scripts/build_coolant_gas_return.py) |
+| Engineering | [Overview](../site/gas-services/README.md) · [Design](../site/gas-services/design/README.md) · [Calculations](../site/gas-services/calculations/README.md) · [Verification](../site/gas-services/verification/README.md) · [Installed branches](../heat-transport/coolant-pump/geometry/docs/gallery-pumps.md) · [Interfaces](../design/interfaces.md) · [Coolant](../design/pids/coolant-system/README.md) · [Absorber](../reactor/absorber/design/pid/README.md) · [Fuel](../reactor/fuel-maintenance/design/pid/README.md) · [Absorber services](../reactor/absorber/geometry/docs/absorber-gas.md) |
+| Geometry | [Gas Services](../site/gas-services/geometry/docs/gas-services.md) · [Builder](../site/gas-services/geometry/build_gas_services.py) · [Interfaces](../site/gas-services/geometry/gas_interface.py) · [Comparison](../site/gas-services/geometry/check_gas_services.py) · [Earlier channel](../site/gas-services/geometry/docs/catwalk-gas.md) · [Earlier coolant return](../site/gas-services/geometry/build_coolant_gas_return.py) |
 | Build stages | `gas-services`, `coolant-gas`, `catwalk` |
 | Review after a change | [Absorber system](#absorber), [Fuel maintenance](#fuel-maintenance), [Coolant circuit](#coolant), [Coolant preparation and storage](#coolant-storage), [Coolant pumps](#coolant-pump), [Reactor building](#reactor-building), [Site and service buildings](#site) |
 | Open findings | [INC-011](inconsistencies.md#inc-011) |
@@ -209,8 +209,8 @@ Separate converter building and handoff to refining. The site model reserves spa
 | Record | Where to look |
 | --- | --- |
 | Shared site view | [site-buildings](../site/service-buildings/README.md) |
-| Engineering | [Source review](../design/conversion-refining-review.md) · [Publications](../publications/index.md) |
-| Geometry | [Site study](../geometry/docs/site-study.md) · [Building envelopes](../geometry/src/textual_graphics/site_process_buildings.py) |
+| Engineering | [Overview](../fuel-cycle/conversion/README.md) · [Source review](../fuel-cycle/design/conversion-refining-review.md) · [Publications](../publications/index.md) |
+| Geometry | [Site study](../site/service-buildings/geometry/docs/site-study.md) · [Building envelopes](../geometry/src/textual_graphics/site_process_buildings.py) |
 | Build stages | Shared site geometry only |
 | Review after a change | [Fuel refining and recycling](#fuel-recycling), [Site and service buildings](#site) |
 
@@ -223,7 +223,7 @@ Refining and return interfaces. Site buildings supply the shared room. The site 
 | Record | Where to look |
 | --- | --- |
 | Shared site view | [site-buildings](../site/service-buildings/README.md) |
-| Engineering | [Source review](../design/conversion-refining-review.md) · [Interfaces](../design/interfaces.md) · [Publications](../publications/index.md) |
+| Engineering | [Overview](../fuel-cycle/recycling/README.md) · [Source review](../fuel-cycle/design/conversion-refining-review.md) · [Interfaces](../design/interfaces.md) · [Publications](../publications/index.md) |
 | Geometry | [Buildings](../geometry/src/textual_graphics/site_process_buildings.py) · [Distribution](../geometry/src/textual_graphics/site_salt_distribution.py) |
 | Build stages | Shared site geometry only |
 | Review after a change | [Fuel conversion](#fuel-conversion), [Fuel maintenance](#fuel-maintenance), [Gas services](#gas-services), [Site and service buildings](#site) |
@@ -237,8 +237,8 @@ The reactor-building target builds the shell, circular crane, floor, stair, catw
 | Record | Where to look |
 | --- | --- |
 | FirstLook guides | [reactor-site](../site/reactor-building/README.md) · [reactor-building](../site/reactor-building/structure/README.md) |
-| Engineering | [Interfaces](../design/interfaces.md) · [Maintenance envelope](../calculations/geometry-reconciliation.md#removable-vessel-covers) |
-| Geometry | [Structure guide](../geometry/docs/reactor-building.md) · [Building layout](../geometry/models/reactor_building_layout.py) · [Structure](../geometry/scripts/build_reactor_building.py) · [Building interfaces](../geometry/scripts/building_interface.py) · [Structure comparison](../geometry/scripts/check_reactor_building.py) · [Site guide](../geometry/docs/reactor-site.md) · [Site assembly](../geometry/scripts/build_reactor_site.py) · [Shared services](../geometry/scripts/site_services.py) · [Site comparison](../geometry/scripts/check_reactor_site.py) · [Installation](../geometry/docs/installation.md) · [Layout](../geometry/models/wistr_installation.py) · [Clearances](../geometry/scripts/build_support_clearances.py) |
+| Engineering | [Overview](../site/reactor-building/README.md) · [Design](../site/reactor-building/design/README.md) · [Calculations](../site/reactor-building/calculations/README.md) · [Verification](../site/reactor-building/verification/README.md) · [Interfaces](../design/interfaces.md) · [Maintenance envelope](../calculations/geometry-reconciliation.md#removable-vessel-covers) |
+| Geometry | [Structure guide](../site/reactor-building/structure/geometry/docs/reactor-building.md) · [Building layout](../site/reactor-building/structure/geometry/reactor_building_layout.py) · [Structure](../site/reactor-building/structure/geometry/build_reactor_building.py) · [Building interfaces](../site/reactor-building/structure/geometry/building_interface.py) · [Structure comparison](../site/reactor-building/structure/geometry/check_reactor_building.py) · [Site guide](../site/reactor-building/geometry/docs/reactor-site.md) · [Site assembly](../site/reactor-building/geometry/build_reactor_site.py) · [Shared services](../site/reactor-building/geometry/site_services.py) · [Site comparison](../site/reactor-building/geometry/check_reactor_site.py) · [Installation](../site/reactor-building/geometry/docs/installation.md) · [Layout](../geometry/models/wistr_installation.py) · [Clearances](../site/reactor-building/structure/geometry/build_support_clearances.py) |
 | Build stages | `installation`, `clearances`, `reactor-building`, `reactor-site` |
 | Review after a change | [Reactor vessel](#reactor-vessel), [Vessel cooling](#vessel-cooling), [Gas services](#gas-services), [Coolant preparation and storage](#coolant-storage), [Steam generator gallery](#steam-generator-gallery), [Site and service buildings](#site) |
 | Open findings | [INC-008](inconsistencies.md#inc-008) · [INC-011](inconsistencies.md#inc-011) · [INC-012](inconsistencies.md#inc-012) |
@@ -267,8 +267,8 @@ The site-buildings target builds the shared gas treatment and fuel recycling roo
 | Record | Where to look |
 | --- | --- |
 | FirstLook guides | [site-buildings](../site/service-buildings/README.md) |
-| Engineering | [Overview](../design/system-overview.md) · [Building interfaces](../design/interfaces.md) |
-| Geometry | [Building guide](../geometry/docs/site-buildings.md) · [Builder](../geometry/scripts/build_site_buildings.py) · [Collections](../geometry/scripts/site_buildings_interface.py) · [Comparison](../geometry/scripts/check_site_buildings.py) · [Layout](../geometry/models/wistr_site.py) · [Earlier services](../geometry/docs/compact-services-draft.md) · [Control annex](../geometry/docs/control-annex.md) |
+| Engineering | [Overview](../site/service-buildings/README.md) · [Design](../site/service-buildings/design/README.md) · [Calculations](../site/service-buildings/calculations/README.md) · [Verification](../site/service-buildings/verification/README.md) · [System overview](../design/system-overview.md) · [Building interfaces](../design/interfaces.md) |
+| Geometry | [Building guide](../site/service-buildings/geometry/docs/site-buildings.md) · [Builder](../site/service-buildings/geometry/build_site_buildings.py) · [Collections](../site/service-buildings/geometry/site_buildings_interface.py) · [Comparison](../site/service-buildings/geometry/check_site_buildings.py) · [Layout](../geometry/models/wistr_site.py) · [Earlier services](../site/service-buildings/geometry/docs/compact-services-draft.md) · [Control annex](../site/service-buildings/geometry/docs/control-annex.md) |
 | Build stages | `site-buildings`, `services`, `compact-services`, `site` |
 | Review after a change | [Reactor building](#reactor-building), [Vessel cooling](#vessel-cooling), [Steam generator gallery](#steam-generator-gallery), [Steam power plant](#power-plant), [Gas services](#gas-services), [Coolant preparation and storage](#coolant-storage), [Fuel conversion](#fuel-conversion), [Fuel refining and recycling](#fuel-recycling) |
 | Open findings | [INC-008](inconsistencies.md#inc-008) · [INC-011](inconsistencies.md#inc-011) · [INC-012](inconsistencies.md#inc-012) |

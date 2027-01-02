@@ -10,6 +10,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parents[4] / folder) for folder in 
     "geometry/scripts",
 )]
 from sector_interface import category, GROUPS, support_sector, SUPPORTS
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "site/reactor-building/geometry"))
 from check_reactor_site import record, compare
 from site_collections import SITE
 
