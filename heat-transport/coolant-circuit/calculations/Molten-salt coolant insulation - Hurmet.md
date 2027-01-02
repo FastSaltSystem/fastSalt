@@ -258,7 +258,7 @@ room/radiant conditions and conductivity must be confirmed. See
 
 [3]: https://www.jm.com/content/dam/jm/global/en/industrial-insulation/calcium-silicate/thermo-1200/JM\\\\\\\\\\\\\\\_IND\\\\\\\\\\\\\\\_Thermo-1200\\\\\\\\\\\\\\\_DS.pdf
 
-[4]: ../../../calculations/steam-generator/Steam%20and%20feedwater%20insulation%20-%20Hurmet.md
+[4]: ../../../power-plant/calculations/steam-water-piping/Steam%20and%20feedwater%20insulation%20-%20Hurmet.md
 
 [5]: molten-salt-insulation-check.md
 

@@ -70,7 +70,7 @@ Run `python3 scripts/rebuild_plant.py circulation --run` to build the pump and [
 
 ## Standalone turbine plant
 
-Build the [six-view turbine model](turbine-equipment.md#standalone-d-096-turbine-plant) with `python3 scripts/rebuild_plant.py turbine-d096 --run`. Its equipment input is `../calculations/power-cycle/motor-equipment-sizing.json`. Local inputs include [layout](../models/turbine-layout.json), [pipe routes](../models/turbine_piping.py), [building dimensions](../models/wistr_site.py) and the [shared header coordinates and checks](../scripts/turbine_interface.py). The earlier `turbine` target still produces the original site for upstream studies.
+Build the [six-view turbine model](../../power-plant/geometry/docs/turbine-equipment.md#standalone-d-096-turbine-plant) with `python3 scripts/rebuild_plant.py turbine-d096 --run`. Its equipment input is `../power-plant/calculations/power-cycle/motor-equipment-sizing.json`. Local inputs include [layout](../../power-plant/geometry/turbine-layout.json), [pipe routes](../../power-plant/geometry/turbine_piping.py), [building dimensions](../models/wistr_site.py) and the [shared header coordinates and checks](../../power-plant/geometry/turbine_interface.py). The earlier `turbine` target still produces the original site for upstream studies.
 
 For an edit confined to the turbine model, `python3 scripts/rebuild_plant.py plant --from turbine-d096 --run` rebuilds five stages. It reuses the current gallery and site inputs. If the shared header coordinates change, also rebuild `gallery-d096` before installing. Rebuild the entire plant for changes to the common site layout.
 
@@ -188,7 +188,7 @@ A source-only build reproduced all 99 circulation objects and 725 shared pump pa
 
 ### Independent turbine verification
 
-The turbine built from empty outputs. All 863 objects matched D-096, including the 59 internal pipe curves and two gallery mains. The comparison checks the appearance of materials and reports automatic material name differences separately. See [turbine verification](turbine-equipment.md#standalone-d-096-turbine-plant) for how to repeat it.
+The turbine built from empty outputs. All 863 objects matched D-096, including the 59 internal pipe curves and two gallery mains. The comparison checks the appearance of materials and reports automatic material name differences separately. See [turbine verification](../../power-plant/geometry/docs/turbine-equipment.md#standalone-d-096-turbine-plant) for how to repeat it.
 
 After rebuilding the gallery from existing bundle and bank inputs, the five stages from `turbine-d096` reproduced both `clean-build-compact` and `clean-build-full` exactly. The pump, gallery and frame checks were byte-identical to the previous rebuild. The original 37 scenes, 9,238 objects and 7,469 meshes remain. This was an incremental installation check.
 

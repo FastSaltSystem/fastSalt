@@ -45,7 +45,7 @@ The [December register](2026-12-30/worksheets.md) links to the editable Hurmet M
 - [Core coolant pressure loss](../reactor/core/calculations/Core%20coolant%20pressure%20loss%20-%20Hurmet.md)
 - [Itemized coolant pump estimate](../heat-transport/coolant-pump/calculations/Itemized%20coolant%20pump%20estimate%20-%20Hurmet.md)
 - [Normal coolant pressure profile](../heat-transport/coolant-circuit/calculations/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md)
-- [Boiler-feed-pump drive comparison](../calculations/power-cycle/BFP%20drive%20comparison%20-%20Hurmet.md)
+- [Boiler-feed-pump drive comparison](../power-plant/calculations/power-cycle/BFP%20drive%20comparison%20-%20Hurmet.md)
 
 The December ZIP includes 67 worksheet previews and four archived revisions. The register identifies older assumptions. The university publication index also contains local reference paths; those documents have not been republished in this results collection.
 

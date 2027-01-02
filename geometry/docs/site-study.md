@@ -30,7 +30,7 @@ The builder checks branch counts, centered ports, the bore-area ratio, columns, 
 
 - [Current Blender site](../outputs/site-45-bends/fast-salt-site.blend).
 - [Fresh-air plan](../outputs/site-45-bends/site-fresh-air-draft.png) and [generator inlet detail](../outputs/site-45-bends/site-generator-air-detail.png).
-- Rebuild with `scripts/build_site.py`; refresh the isolated views with `scripts/render_fresh_air.py` and `scripts/render_generator_air.py` in Blender.
+- Rebuild with `../power-plant/geometry/build_site.py`; refresh the isolated views with `scripts/render_fresh_air.py` and `scripts/render_generator_air.py` in Blender.
 
 ## Internal fresh-air duct — D-049
 
@@ -92,7 +92,7 @@ The builder checks 15 new routes: two valve-box mains, twelve tank branches and 
 - [Floor-routing preview](../outputs/site-45-bends/site-salt-distribution-draft.png) shows equipment footprints and hides overhead equipment so all routes can be followed.
 - [Current Blender site](../outputs/site-45-bends/fast-salt-site.blend) contains the complete equipment and new lines in **Salt storage distribution**.
 - Source: [routing and checks](../src/textual_graphics/site_salt_distribution.py), [parameters](../models/wistr_site.py).
-- Rebuild with `scripts/build_site.py -- --output outputs/site-45-bends --with-piping --build-only`; refresh normal views with `scripts/render_process_site.py`, then the routing inspection with `scripts/render_salt_distribution.py` (all run using Blender from `geometry/`).
+- Rebuild with `../power-plant/geometry/build_site.py -- --output outputs/site-45-bends --with-piping --build-only`; refresh normal views with `scripts/render_process_site.py`, then the routing inspection with `scripts/render_salt_distribution.py` (all run using Blender from `geometry/`).
 
 ## Current rectangular reservations and fuel in/out — D-045
 
@@ -187,7 +187,7 @@ utility routes and selected equipment boxes. No screened clashes remain. Full
 vehicle/crane access, pipe supports, building structure, process hazards and
 performance are outside this geometry screen.
 
-Build with `scripts/build_site.py -- --output outputs/site-45-bends --with-piping`.
+Build with `../power-plant/geometry/build_site.py -- --output outputs/site-45-bends --with-piping`.
 To refresh the focused images from the saved scene, run
 `scripts/render_process_site.py` through Blender in background mode.
 Parameters are in `models/wistr_site.py`; process geometry and selected checks
@@ -195,7 +195,7 @@ are in `src/textual_graphics/site_process_buildings.py`.
 
 ## Current motor-BFP equipment draft — revised arrangement
 
-The [main internal piping draft](turbine-piping.md) now adds 59 route sections
+The [main internal piping draft](../../power-plant/geometry/docs/turbine-piping.md) now adds 59 route sections
 and a color-coded plan to this layout. It retains the 60 m hall and flags the
 east feedwater aisle height, crossover lengths and overhead maintenance access.
 
@@ -209,8 +209,8 @@ This is a first arrangement, not a minimum-building or complete-plant-fit claim.
 - [Editable SVG plan](../outputs/site-45-bends/turbine-equipment-plan.svg)
 - [Draft Blender scene](../outputs/site-45-bends/fast-salt-site.blend)
 - [Aligned site view](../outputs/site-45-bends/site-alignment-draft.png)
-- [Layout definition](../models/turbine_layout.py) and [checked handoff JSON](../models/turbine-layout.json)
-- [Equipment worksheet](../../calculations/power-cycle/Motor-BFP%20equipment%20sizing%20-%20Hurmet.md)
+- [Layout definition](../../power-plant/geometry/turbine_layout.py) and [checked handoff JSON](../../power-plant/geometry/turbine-layout.json)
+- [Equipment worksheet](../../power-plant/calculations/power-cycle/Motor-BFP%20equipment%20sizing%20-%20Hurmet.md)
 
 D-032 aligns the reactor and turbine-building centres on world Y=0 by translating
 the turbine hall, annex, machinery and aprons 10 m north. The reactor installation
@@ -272,8 +272,8 @@ with a minimum water-level allowance +14 m. No load-carrying structure is implie
 by the floating boxes. The upper equipment can be hidden using `turbine_upper`
 object properties; the site plan view does so automatically.
 
-`models/turbine_layout.py` checks selected 3D box/service overlaps and writes
-JSON plus SVG. `scripts/turbine_equipment.py` adds these same boxes to the site
+`../power-plant/geometry/turbine_layout.py` checks selected 3D box/service overlaps and writes
+JSON plus SVG. `../power-plant/geometry/turbine_equipment.py` adds these same boxes to the site
 scene. Inputs are from the motor-cycle equipment revision. Reheaters are now
 16 × 3.25 × 3.25 m; condensers remain 16 × 7 × 9 m. BFP/motor boxes are 10 × 4 ×
 4 m analyst allowances. Heater/turbine/generator outlines are provisional.
@@ -291,14 +291,14 @@ The electrical annex reserves space, not a qualified transformer-room design.
 Reproduce (from the models repository):
 
 ```sh
-python models/turbine_layout.py outputs/site-45-bends
+python ../power-plant/geometry/turbine_layout.py outputs/site-45-bends
 # This regenerates the SVG and layout JSON; PNG is a raster view of that SVG.
 /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup \
-  --python-exit-code 1 --python scripts/build_site.py -- \
+  --python-exit-code 1 --python ../power-plant/geometry/build_site.py -- \
   --output outputs/site-45-bends --view alignment --with-piping
 ```
 
-Copy a reviewed generated JSON into `models/turbine-layout.json` before the Blender
+Copy a reviewed generated JSON into `../power-plant/geometry/turbine-layout.json` before the Blender
 build. The Blender scene imports that versioned handoff, retaining its hash.
 Earlier `outputs/site-study` files are preserved as the empty-envelope draft;
 `outputs/site-study-motor` preserves the first equipment arrangement and
@@ -339,14 +339,14 @@ no fuel-processing equipment or material-transfer system is inferred.
 
 ## Build and view
 
-Parameters: `models/wistr_site.py`. Builder: `scripts/build_site.py`.
+Parameters: `models/wistr_site.py`. Builder: `../power-plant/geometry/build_site.py`.
 First build the current insulated installation using `scripts/build_wistr.py` with
 `--output outputs/installation-insulated`. Then, from `geometry/`:
 
 ```sh
 /Applications/Blender.app/Contents/MacOS/Blender \
   --background --factory-startup --python-exit-code 1 \
-  --python scripts/build_site.py
+  --python ../power-plant/geometry/build_site.py
 ```
 
 The builder opens a copy of the source installation and replaces its presentation
@@ -375,4 +375,4 @@ performance. Review the building footprints before developing their internals.
 
 ## Turbine machinery detail — D-051
 
-12 October 2026. [The detailed machinery draft](turbine-equipment.md) replaces turbine-hall equipment boxes with illustrative casings, bearings, generator housings, pump/motor sets, condenser shells and horizontal heat exchangers. Equipment reservations and pipe terminals are retained. Five guarded shaft couplings connect the two trains at a provisional 15.2 m shaft elevation. New overview and isolated equipment views show the detail. These are visual exteriors; vendor outlines, upper structures and remaining circuits are still required.
+12 October 2026. [The detailed machinery draft](../../power-plant/geometry/docs/turbine-equipment.md) replaces turbine-hall equipment boxes with illustrative casings, bearings, generator housings, pump/motor sets, condenser shells and horizontal heat exchangers. Equipment reservations and pipe terminals are retained. Five guarded shaft couplings connect the two trains at a provisional 15.2 m shaft elevation. New overview and isolated equipment views show the detail. These are visual exteriors; vendor outlines, upper structures and remaining circuits are still required.

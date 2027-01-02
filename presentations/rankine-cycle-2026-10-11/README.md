@@ -9,7 +9,7 @@ replacing the auxiliary steam turbine with an electric motor. Main-IP extraction
 supply HP2, HP1 and the deaerator. The earlier steam-drive snapshots remain below.
 
 Values come from `proposed_pressure_comparison.electric` in the
-[BFP comparison](../../calculations/power-cycle/bfp-drive-comparison.json):
+[BFP comparison](../../power-plant/calculations/power-cycle/bfp-drive-comparison.json):
 697.1 MW gross, 25.0 MW BFP electrical consumption, 23.7 MW BFP shaft duty,
 671.6 MW after BFP and condensate-pump loads, 282 MW reheat and 809 MW condenser
 duty. Other station loads are excluded; 671.6 MW is not final net export.
@@ -21,7 +21,7 @@ within a candidate three-pump 50% arrangement. The cooling-water temperatures
 19.7 → 27.9°C match exactly 5 kPa and the retained condenser envelope; do not mix
 them with the separate coupled 20°C inlet case. Full source and modeling details
 are in the speaker notes, [source/hash record](sources-motor-bfp.json), and
-[Hurmet comparison](../../calculations/power-cycle/BFP%20drive%20comparison%20-%20Hurmet.md).
+[Hurmet comparison](../../power-plant/calculations/power-cycle/BFP%20drive%20comparison%20-%20Hurmet.md).
 The [authoring source](build-diagram-motor.mjs) accepts the same two arguments as
 below and reads its motor-drive values directly from the calculation files.
 Publishing this alternative does not adopt a supplier design or change Blender.
@@ -36,7 +36,7 @@ A single 16:9 diagram following Thomas J. Wielenga’s supplied steam-cycle sche
 - [Sources and exact artifact hashes](sources.json).
 - [Authoring source](build-diagram.mjs).
 
-The slide shows 1,500 MWt, 679 MW gross electrical output, 45.2% gross efficiency, 253 MW reheat and 804 MW condenser duty. Values are rounded from `selected_at_5kPa` in [reheat-selection.json](../../calculations/power-cycle/reheat-selection.json); do not mix these with the coupled 20°C cooling case. Official calculation commentary remains in the [Hurmet worksheet](../../calculations/power-cycle/Selected%20reheat%20and%20wetness%20-%20Hurmet.md).
+The slide shows 1,500 MWt, 679 MW gross electrical output, 45.2% gross efficiency, 253 MW reheat and 804 MW condenser duty. Values are rounded from `selected_at_5kPa` in [reheat-selection.json](../../power-plant/calculations/power-cycle/reheat-selection.json); do not mix these with the coupled 20°C cooling case. Official calculation commentary remains in the [Hurmet worksheet](../../power-plant/calculations/power-cycle/Selected%20reheat%20and%20wetness%20-%20Hurmet.md).
 
 Four HP heaters, three LP heaters, the deaerator and the steam-driven feed pump are retained. Revision 2 draws the complete extraction paths from the HP turbine, feed-pump turbine and LP turbine to all seven heaters, plus the reheater heating return to HP4 and the feed-pump-turbine supply and exhaust. Dots indicate junctions; bridges distinguish crossings. Drain cascades remain described in the footnote. Numerical values are unchanged. The first revision is preserved alongside this version. The reheater heating return is at 24 MPa / 380°C before throttling into HP4. HP exhaust is labeled before the modeled pressure loss into the reheater (2.8 MPa / 253°C becomes 2.66 MPa / 251°C). Gross electrical output includes the modeled extraction effects; net auxiliary loads remain to be resolved. Shaft symbols preserve the original conceptual grouping and do not select a turbine arrangement.
 

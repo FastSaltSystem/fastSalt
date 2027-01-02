@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "geometry/scripts")
 sys.path[:0] = [str(Path(__file__).resolve().parents[2] / folder / "geometry")
                 for folder in ("coolant-circuit", "coolant-storage")]
 from coolant_interface import check_circulation
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "power-plant/geometry"))
 from turbine_interface import check_connections
 from site_collections import append_groups
 from storage_installation import site_with_storage

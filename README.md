@@ -49,7 +49,7 @@ Start with [Heat transport](heat-transport/README.md) for the five subsystem gui
 | Find a subsystem and what a change affects | [Subsystem register](systems/README.md) · [Change tracker](systems/tracking.md) · [Steam generator example](systems/steam-generator-impact.md) · [Pump and circulation parameters](systems/coolant-parameters.md) |
 | Understand the system | [System overview](design/system-overview.md) and [design basis](design/design-basis.md) |
 | Read the coolant, absorber or fuel-maintenance P&IDs | [December PDFs and revision notes](results/2026-12-30/README.md#drawings-in-this-review) |
-| See the power cycle | [Motor-driven feed-pump cycle diagram](results/README.md#steam-power-cycle--11-october-2026) |
+| See the power cycle | [Power Plant studies and six Blender views](power-plant/README.md) · [Motor-driven feed-pump cycle diagram](results/README.md#steam-power-cycle--11-october-2026) |
 | See or rotate the mechanical models | [Model gallery](geometry/results/README.md) · [Build the plant](geometry/docs/plant-rebuild.md) · [Earlier checkpoints](geometry/README.md#open-a-model) |
 | Inspect calculation assumptions | [Calculation conventions](calculations/README.md) and [worksheet register](results/2026-12-30/worksheets.md) |
 | Find research and project history | [Research studies](research/studies.md), [publication index](publications/index.md), [decision record](decisions/index.md) |

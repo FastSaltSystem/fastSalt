@@ -228,7 +228,7 @@ reproduction.
 
 [2]: ../../steam-generator/calculations/Generator%20sizing%20-%20Hurmet.md
 
-[3]: ../../../calculations/steam-generator/Steam%20and%20feedwater%20pipe%20sizing%20-%20Hurmet.md
+[3]: ../../../power-plant/calculations/steam-water-piping/Steam%20and%20feedwater%20pipe%20sizing%20-%20Hurmet.md
 
 [4]: https://engstandards.lanl.gov/esm/pressure\\\\\\\\\\\\\\\_safety/Chapter17-entire.pdf
 

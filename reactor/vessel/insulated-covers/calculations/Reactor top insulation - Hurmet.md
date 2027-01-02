@@ -242,7 +242,7 @@ local hot spots even if the average surface meets the target.
 
 [1]: ../../../../heat-transport/steam-generator/calculations/Generator%20sizing%20-%20Hurmet.md
 
-[2]: ../../../../calculations/steam-generator/Steam%20and%20feedwater%20insulation%20-%20Hurmet.md
+[2]: ../../../../power-plant/calculations/steam-water-piping/Steam%20and%20feedwater%20insulation%20-%20Hurmet.md
 
 [3]: https://www.jm.com/content/dam/jm/global/en/industrial-insulation/calcium-silicate/thermo-1200/JM\\\\\\\\\\\\\\\_IND\\\\\\\\\\\\\\\_Thermo-1200\\\\\\\\\\\\\\\_DS.pdf
 

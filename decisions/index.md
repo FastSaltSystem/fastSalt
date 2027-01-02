@@ -448,7 +448,7 @@ rejected for temperature crossover under the same return assumption.
 Publish results in Hurmet with imported water properties and coupled flows clearly
 identified. The Python/CoolProp solver remains authoritative for state properties
 and coupled balances. LP moisture, equipment adequacy, net export and building fit
-remain open. See [cycle basis](../calculations/power-cycle/README.md).
+remain open. See [cycle basis](../power-plant/calculations/power-cycle/README.md).
 
 ## D-025 — Provisional cooling-water design cases
 
@@ -467,7 +467,7 @@ The first follow-up holds the existing approximately 38,500 m² condenser area,
 U = 2,500 W/(m² K) and 23.76 m³/s cooling flow fixed. It is a screening comparison,
 not acceptance of that equipment size or permission to operate at the calculated
 pressures. The permissible hot-day pressure/output and final heat sink remain to
-choose. See [cooling cases](../calculations/power-cycle/Cooling-water%20cases%20-%20Hurmet.md).
+choose. See [cooling cases](../power-plant/calculations/power-cycle/Cooling-water%20cases%20-%20Hurmet.md).
 
 ## D-026 — Select a preliminary reheat/wetness solution
 
@@ -492,7 +492,7 @@ flow margins over highest calculated output. Old trial results are preserved.
 This resolves feasibility within the stated steady-state model. Actual turbine
 wetness/exhaust limits, pressure losses, thermal equipment design, cold-weather
 controls, startup/transient operation and net station loads remain to establish.
-See [selected worksheet](../calculations/power-cycle/Selected%20reheat%20and%20wetness%20-%20Hurmet.md).
+See [selected worksheet](../power-plant/calculations/power-cycle/Selected%20reheat%20and%20wetness%20-%20Hurmet.md).
 
 ## D-027 — Develop preliminary power-plant equipment sizes
 
@@ -507,7 +507,7 @@ heater area proxies use U=2,000 with the same allowance. Record sensitivities.
 Screen six LP exhaust flows, generator capacities at 0.90 power factor with 10%
 margin, ten minutes usable deaerator storage, and three 50% pumps per water service.
 Pipe velocities, packing, pump heads, NPSH and service clearances are explicit
-assumptions in the [worksheet](../calculations/power-cycle/Power%20plant%20equipment%20sizing%20-%20Hurmet.md).
+assumptions in the [worksheet](../power-plant/calculations/power-cycle/Power%20plant%20equipment%20sizing%20-%20Hurmet.md).
 
 Propose 26.5 MPa BFP discharge and 1.0 MPa condensate discharge to cover loss and
 elevation budgets. Do not promote those values to the coupled operating basis yet:
@@ -538,7 +538,7 @@ bleeds, pipe sizing, electrical supply and startup steam must be reconciled befo
 adoption. Full station loads and lifecycle economics are not yet evaluated.
 
 Preserve D-026/D-027 result files, equipment schedule and diagram. The alternative
-is isolated in its [Hurmet worksheet](../calculations/power-cycle/BFP%20drive%20comparison%20-%20Hurmet.md)
+is isolated in its [Hurmet worksheet](../power-plant/calculations/power-cycle/BFP%20drive%20comparison%20-%20Hurmet.md)
 and reproducible coupled calculation. Hurmet imports property/cycle results and
 independently checks power, efficiency and capacity arithmetic.
 
@@ -568,7 +568,7 @@ the drive change. Fuel-preparation scope remains unchanged.
 Verification: all bores pass the retained velocity screens in four cases; Hurmet
 save/reopen passes 50 comparisons and two sensitivities; 29 equipment boxes and
 16 service reservations pass selected 3D overlap/containment checks. Source,
-model and scope are recorded in the [worksheet](../calculations/power-cycle/Motor-BFP%20equipment%20sizing%20-%20Hurmet.md)
+model and scope are recorded in the [worksheet](../power-plant/calculations/power-cycle/Motor-BFP%20equipment%20sizing%20-%20Hurmet.md)
 and [site guide](../geometry/docs/site-study.md). Full piping, structure,
 installation access, egress, rotor handling and crane adequacy remain open.
 
@@ -960,7 +960,7 @@ The area ratio uses clear bores: 1.794 m exhaust bore → 1.55365 m inlet bore (
 
 12 October 2026. The owner requests more equipment detail in the steam power plant. Replace opaque reservation boxes with recognizable turbine and generator housings, pump/motor sets, condenser shells, reheaters, feedwater heaters and deaerator/storage drums. Retain the existing hall, equipment envelopes, cycle sizing and main pipe terminals. Add local casing connectors, shaft alignment at a provisional 15.2 m above floor, and guarded couplings in the five existing train gaps.
 
-The owner accepted this visual checkpoint and requested commits; fastSaltModels `094d4a3` preserves [the named snapshot](https://github.com/FastSaltSystem/fastSaltModels/tree/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/turbine-equipment-2026-10-12/). Generic casing profiles, bolt patterns, saddles and coupling dimensions do not qualify supplier equipment or structural/pressure design. The model guide records containment and connection checks, preserved routing limitations and omitted upper structures/auxiliary circuits. Source and affected model: [turbine equipment detail](../geometry/docs/turbine-equipment.md). The previously accepted site baseline remains preserved separately.
+The owner accepted this visual checkpoint and requested commits; fastSaltModels `094d4a3` preserves [the named snapshot](https://github.com/FastSaltSystem/fastSaltModels/tree/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/turbine-equipment-2026-10-12/). Generic casing profiles, bolt patterns, saddles and coupling dimensions do not qualify supplier equipment or structural/pressure design. The model guide records containment and connection checks, preserved routing limitations and omitted upper structures/auxiliary circuits. Source and affected model: [turbine equipment detail](../power-plant/geometry/docs/turbine-equipment.md). The previously accepted site baseline remains preserved separately.
 
 ## D-052 — Python-authored assemblies with resolved TOML exchange
 
@@ -1414,3 +1414,9 @@ Keep one [coolant P&ID](../design/pids/coolant-system/README.md) across these sy
 Keep the [five Reactor subsystems](../reactor/README.md) together with their calculations, design records, geometry and verification. The vessel owns the sector caps and insulated covers. The sector tubing support frames belong to the core. The absorber and fuel maintenance drawings live in each owner's `design/pid/` folder.
 
 Keep shared geometry libraries and the plant runner in `geometry/`. The [insulation record](../design/engineering/insulation.toml) serves both the vessel covers and the steam generator gallery. The [coolant P&ID](../design/pids/coolant-system/README.md) remains shared. D-096 geometry and the calculation assumptions are unchanged.
+
+## D-115 — Power Plant subsystem ownership
+
+Keep the [cycle and piping studies](../power-plant/calculations/README.md), turbine equipment, routing, six-view model and checks in [Power Plant](../power-plant/README.md). The Power Plant owns the two mains up to the cross headers. The [gallery](../heat-transport/steam-generator-gallery/README.md) owns the cross headers and generator branches. Both builders use the same [connection checks](../power-plant/geometry/turbine_interface.py).
+
+Retain the earlier site builder for the historical build chain. The shared plant runner, site placement, review snapshots and plant-wide electrical balance remain in their existing locations. This move preserves the D-096 geometry and engineering inputs.

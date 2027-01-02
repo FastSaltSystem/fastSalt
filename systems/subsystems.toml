@@ -140,11 +140,12 @@ stages = ["installation", "clearances", "reactor-building", "reactor-site"]
 review = ["reactor-vessel", "vessel-cooling", "gas-services", "coolant-storage", "steam-generator-gallery", "site"]
 
 [power-plant]
+folder = "power-plant"
 first_look = { turbine-d096 = "power-plant" }
 name = "Steam power plant"
 scope = "Use turbine-d096 for the current hall, machinery, 59 pipe routes and two mains to the gallery cross headers. The turbine target builds an earlier site. Check the cycle revision before reusing equipment estimates."
-hub = {"Equipment sizing"="calculations/power-cycle/motor-equipment-sizing.json", "Cycle"="calculations/power-cycle/README.md", "Power balance"="calculations/geometry-reconciliation.md#power-and-external-evidence", "Steam piping"="calculations/steam-generator/steam-water-pipe-check.md", "Brayton study"="research/auxiliary-brayton-cooling/README.md"}
-models = {"Equipment"="docs/turbine-equipment.md", "Piping"="docs/turbine-piping.md", "Builder"="scripts/build_turbine_plant.py", "Gallery connections"="scripts/turbine_interface.py", "Comparison"="scripts/check_turbine_plant.py"}
+hub = {"Overview"="power-plant/README.md", "Design"="power-plant/design/README.md", "Calculations"="power-plant/calculations/README.md", "Verification"="power-plant/verification/README.md", "Insulation"="power-plant/calculations/steam-water-piping/steam-water-insulation-check.md", "Equipment sizing"="power-plant/calculations/power-cycle/motor-equipment-sizing.json", "Cycle"="power-plant/calculations/power-cycle/README.md", "Power balance"="calculations/geometry-reconciliation.md#power-and-external-evidence", "Steam piping"="power-plant/calculations/steam-water-piping/steam-water-pipe-check.md", "Brayton study"="research/auxiliary-brayton-cooling/README.md"}
+models = {"Geometry"="power-plant/geometry/README.md", "Layout"="power-plant/geometry/turbine-layout.json", "Routing"="power-plant/geometry/turbine_piping.py", "Equipment"="power-plant/geometry/docs/turbine-equipment.md", "Piping"="power-plant/geometry/docs/turbine-piping.md", "Builder"="power-plant/geometry/build_turbine_plant.py", "Gallery connections"="power-plant/geometry/turbine_interface.py", "Comparison"="power-plant/geometry/check_turbine_plant.py"}
 stages = ["turbine", "turbine-d096"]
 review = ["steam-generator", "steam-generator-gallery", "coolant-pump", "site"]
 

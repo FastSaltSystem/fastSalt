@@ -5,6 +5,7 @@ import bpy
 from mathutils import Vector,Matrix
 from mathutils.bvhtree import BVHTree
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT.parent / "power-plant/geometry"))
 sys.path[:0]=[str(ROOT/p) for p in ('src','models','scripts')]
 import wistr_attached_services_draft as cfg
 import wistr_installation as layout

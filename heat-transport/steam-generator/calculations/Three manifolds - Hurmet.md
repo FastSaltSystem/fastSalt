@@ -315,7 +315,7 @@ behavior. Establish the governing construction rules before choosing a nominal
 thickness. [ASME PTB-7][4] describes conventional tubesheet criteria. This
 calculation makes no claim of code compliance.
 
-[1]: ../../../calculations/steam-generator/steam-water-pipe-check.md
+[1]: ../../../power-plant/calculations/steam-water-piping/steam-water-pipe-check.md
 
 [2]: ../geometry/docs/sg-detail.md
 

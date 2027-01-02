@@ -59,8 +59,8 @@ def check_sources(names, root):
     sg = "heat-transport/steam-generator/geometry/"
     for stages, helpers in (
         ({"services", "compact-services", "coolant-layout", "site"}, {storage + "build_tank_bay_draft.py"}),
-        ({"turbine", "turbine-d096"}, {"site_envelope.py", "turbine_equipment.py", "turbine_pipe_geometry.py"}),
-        ({"turbine-d096", "gallery-d096", "install-gallery"}, {"turbine_interface.py", "plant_geometry.py"}),
+        ({"turbine", "turbine-d096"}, {"site_envelope.py", "power-plant/geometry/turbine_equipment.py", "power-plant/geometry/turbine_pipe_geometry.py"}),
+        ({"turbine-d096", "gallery-d096", "install-gallery"}, {"power-plant/geometry/turbine_interface.py", "plant_geometry.py"}),
         ({"gallery-d096", "circulation", "install-gallery"}, {circuit + "coolant_headers.py", "plant_geometry.py"}),
         ({"circulation", "pumps", "install-gallery"}, {pump + "coolant_pump_fit.py", "plant_geometry.py"}),
         ({"circulation", "install-gallery"}, {circuit + "coolant_interface.py", circuit + "coolant_routes.py"}),
@@ -188,14 +188,17 @@ def check_sources(names, root):
             raise FileNotFoundError(script)
         compile(script.read_bytes(), str(script), "exec")
     if {"turbine", "turbine-d096"}.intersection(names):
-        files.extend(root / "models" / f for f in ("turbine-layout.json", "wistr_site.py", "turbine_piping.py"))
-        files.append(hub / "calculations/power-cycle/motor-equipment-sizing.json")
+        files.append(root / "models/wistr_site.py")
+        files.extend(hub / "power-plant/geometry" / f for f in ("turbine-layout.json", "turbine_piping.py"))
+        files.append(hub / "power-plant/calculations/power-cycle/motor-equipment-sizing.json")
+    if "site" in names:
+        files.append(hub / "power-plant/geometry/turbine_layout.py")
     if "reactor" in names:
         files.extend(root / "references" / f for f in (
             "wistr-reactor-1.svg", "fourbar-retract.svg", "sectors-with-regions.jpg"))
     if {"installation", "turbine", "tank-bay", "services", "compact-services",
         "coolant-layout", "site"}.intersection(names):
-        files.extend([root / "references/reactor-building-v1.svg", root / "models/turbine-layout.json"])
+        files.extend([root / "references/reactor-building-v1.svg", hub / "power-plant/geometry/turbine-layout.json"])
     if {"pump", "pumps", "gallery-d096", "install-gallery", "circulation"}.intersection(names):
         files.append(hub/"heat-transport/coolant-circuit/parameters.toml")
         files.append(hub/"design/engineering/fast_salt_engineering/circulation.py")

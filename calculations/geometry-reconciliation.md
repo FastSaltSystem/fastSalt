@@ -99,7 +99,7 @@ The six moving envelopes now occupy 49.059 m³, up from 33.307 m³. The fixed pi
 
 ## Power and external evidence
 
-The current salt property fit at 18,500 kg/s and 810–890 K gives 1,499.1 MWth against 1,500 MWth nominal. The [motor-driven cycle](power-cycle/BFP%20drive%20comparison%20-%20Hurmet.md) gives 697.09 MWe gross and 671.59 MWe after feedwater and condensate pumps. Deducting the three coolant drives gives **668.47 MWe before remaining station loads**. A net export estimate still needs a common heat balance, cooling-water load and station service schedule. Keep 600 MWe as the project target.
+The current salt property fit at 18,500 kg/s and 810–890 K gives 1,499.1 MWth against 1,500 MWth nominal. The [motor-driven cycle](../power-plant/calculations/power-cycle/BFP%20drive%20comparison%20-%20Hurmet.md) gives 697.09 MWe gross and 671.59 MWe after feedwater and condensate pumps. Deducting the three coolant drives gives **668.47 MWe before remaining station loads**. A net export estimate still needs a common heat balance, cooling-water load and station service schedule. Keep 600 MWe as the project target.
 
 The [university register](../research/studies.md) and [MSU project brief](../heat-transport/steam-generator/design/msu-project.md) identify external work. Obtain the actual analysis revisions and applicable model inputs before comparing Michigan peak-wall transients or adopting MSU thermal results. The 10 m thermal design still depends on the modeled contact conductance.
 

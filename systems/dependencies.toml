@@ -84,7 +84,7 @@ lower = ["hub:heat-transport/steam-generator/geometry/sg_headers.py", "hub:heat-
 bank = ["hub:heat-transport/steam-generator/geometry/sg_row.py"]
 pump = ["hub:heat-transport/coolant-pump/geometry/pump_row.py", "hub:heat-transport/coolant-circuit/parameters.toml", "hub:design/engineering/fast_salt_engineering/circulation.py"]
 plant = ["hub:heat-transport/steam-generator-gallery/geometry/sg_gallery_checks.py"]
-gallery-d096 = ["models:scripts/turbine_interface.py", "hub:design/engineering/insulation.toml",
+gallery-d096 = ["hub:power-plant/geometry/turbine_interface.py", "hub:design/engineering/insulation.toml",
  "hub:heat-transport/coolant-pump/geometry/pump_row.py", "hub:heat-transport/coolant-circuit/parameters.toml", "hub:design/engineering/fast_salt_engineering/circulation.py",
  "hub:heat-transport/steam-generator-gallery/geometry/sg_gallery_frame.py", "hub:heat-transport/steam-generator-gallery/geometry/sg_gallery_air.py",
  "hub:heat-transport/steam-generator-gallery/geometry/sg_gallery_services.py", "hub:heat-transport/steam-generator-gallery/geometry/sg_gallery_views.py",
@@ -93,7 +93,10 @@ circulation = ["hub:heat-transport/steam-generator/parameters.toml", "hub:design
  "hub:heat-transport/coolant-circuit/geometry/coolant_interface.py", "hub:heat-transport/coolant-pump/geometry/coolant_pump_fit.py", "hub:heat-transport/coolant-pump/geometry/pump_row.py",
  "models:models/wistr_site.py", "models:src/textual_graphics/shared_coolant.py",
  "hub:design/engineering/fast_salt_engineering/coolant.py", "hub:heat-transport/coolant-circuit/parameters.toml", "hub:design/engineering/fast_salt_engineering/circulation.py"]
-turbine-d096 = ["models:models/wistr_site.py", "models:scripts/turbine_interface.py"]
+turbine-d096 = ["models:models/wistr_site.py", "hub:power-plant/geometry/turbine_interface.py",
+ "hub:power-plant/geometry/turbine-layout.json", "hub:power-plant/geometry/turbine_piping.py",
+ "hub:power-plant/geometry/turbine_equipment.py", "hub:power-plant/geometry/turbine_pipe_geometry.py",
+ "hub:power-plant/calculations/power-cycle/motor-equipment-sizing.json"]
 site-buildings = ["models:models/wistr_site.py"]
 fuel-maintenance = ["models:models/wistr_reactor.py", "models:models/wistr_site.py",
  "hub:reactor/fuel-maintenance/design/pid/pid.toml",
@@ -385,7 +388,21 @@ why = "Check whether the crossover taps or shared gas connections moved."
 owner = "power-plant"
 action = "Review"
 title = "Turbine and feedwater interfaces"
-record = "calculations/steam-generator/steam-water-pipe-check.md"
+stages = ["turbine-d096"]
+record = "power-plant/calculations/steam-water-piping/steam-water-pipe-check.md"
+inputs = ["hub:power-plant/calculations/steam-water-piping/Steam and feedwater pipe sizing - Hurmet.md",
+ "hub:power-plant/calculations/steam-water-piping/Steam and feedwater insulation - Hurmet.md",
+ "hub:power-plant/calculations/power-cycle/rankine_cycle.py",
+ "hub:power-plant/calculations/power-cycle/cooling_cases.py",
+ "hub:power-plant/calculations/power-cycle/reheat_model.py",
+ "hub:power-plant/calculations/power-cycle/resolve_reheat.py",
+ "hub:power-plant/calculations/power-cycle/reheat-selection.json",
+ "hub:power-plant/calculations/power-cycle/compare_bfp_drives.py",
+ "hub:power-plant/calculations/power-cycle/size_equipment.py",
+ "hub:power-plant/calculations/power-cycle/equipment-sizing.json",
+ "hub:power-plant/calculations/power-cycle/size_motor_equipment.py",
+ "hub:power-plant/calculations/power-cycle/bfp-drive-comparison.json",
+ "hub:power-plant/geometry/turbine_layout.py"]
 after = ["sizing", "takeoff"]
 why = "Check the boundary conditions and header connections before deciding whether the turbine model needs changes."
 
