@@ -255,7 +255,7 @@ def compare_files(hub, models, local):
     tank = storage["equipment"]["TK-401"]
     cap = storage["capacity_screen"]
     saved = inventory["hurmet_checks"]
-    group("TK-401 storage", f'Working volume {saved["TankWorking"]:,.1f} m³, '
+    group("TK-401 storage", f'D-092 tee reference. Working volume {saved["TankWorking"]:,.1f} m³, '
           f'required {saved["RequiredWorking"]:,.1f} m³, surplus {saved["WorkingSurplus"]:,.1f} m³.')
     symbol = drawing["equipment"]["TK-401"]
     if symbol.get("shared_insulation") is not True or "radial_insulation_mm" in symbol:
@@ -282,7 +282,7 @@ def compare_files(hub, models, local):
 
     layout = models / "outputs/coolant-storage-standalone/layout.json"
     if local and layout.is_file():
-        group("Local TK-401 export", "Standalone Blender dimensions and volumes against the saved inventory.")
+        group("Local TK-401 export", "Standalone Blender dimensions and volumes against the saved D-092 inventory.")
         data = json.loads(layout.read_text())
         for key, expected in (("bare_diameter_m", tank["bare_diameter_m"]),
                               ("bare_height_m", tank["bare_height_m"]),

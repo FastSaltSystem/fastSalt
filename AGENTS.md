@@ -4,6 +4,7 @@ This repository owns documentation, calculation results, publications, interface
 
 Start with [README.md](README.md) and [STATUS.md](STATUS.md). Consult the relevant design, interface, calculation, and decision records before changing shared assumptions.
 
+- Follow [D-101](decisions/index.md#d-101--resolving-design-inconsistencies). Correct clear discrepancies at the source as found and verify downstream changes. Discuss changes to the adopted design with the project owner first. Preserve and label superseded studies. Update [open findings](systems/inconsistencies.toml) with sources, affected subsystems and closure evidence. Run `python3 systems/register.py --write` and `--check` after edits.
 - Maintain prose in Markdown. Follow `calculations/README.md` for new engineering studies. Use Julia with Unitful for calculations, Quarto for self-contained HTML reports and Pluto when interaction helps. Share one tested calculation between views. Preserve prior worksheets and avoid duplicate implementations.
 - Preserve source provenance, historical design revisions, author credits, and original publication files.
 - Record cross-component decisions in `decisions/index.md`; update `STATUS.md` when work changes status.

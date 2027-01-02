@@ -209,7 +209,7 @@ comparisons, two sensitivities and four-case pipe-velocity checks passed.
 
 [Simple CO₂ Brayton cooler — Hurmet](power-cycle/Simple%20CO2%20Brayton%20cooler%20-%20Hurmet.md) screens a compact, unrecuperated high-pressure working loop and its separate dry cooler. It includes same-pressure nitrogen and compressor-temperature comparisons. Twelve Hurmet checks pass. Student emergency-air-passage calculations are excluded.
 
-[Coolant inventory and storage capacity — Hurmet](reactor/Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md) covers 1,044.8 m³ in the six-generator gallery. The 11.5 m × 16 m TK-401 provides 1,227.9 m³ working capacity. [Volume breakdown and checks](reactor/coolant-inventory-check.md).
+[Coolant inventory and storage capacity — Hurmet](reactor/Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md) records the earlier D-092 tee case of 1,044.8 m³. For the installed covers use the [D-096 inventory and hydraulics](steam-generator/installed-hydraulics/README.md). The 11.5 m × 16 m TK-401 provides 1,227.9 m³ working capacity. [Volume breakdown and checks](reactor/coolant-inventory-check.md).
 
 
 [Normal coolant pressure profile — Hurmet](reactor/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md) follows the three modular gallery circuits from the 1 bar(g) crossover reference. Estimated mean pressures are 2.23 bar(g) suction, 4.23 bar(g) discharge and 4.91 bar(g) at the bottom-plenum midpoint. [Results, assumptions and 47 Hurmet checks](reactor/coolant-pressure-check.md).

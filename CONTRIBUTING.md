@@ -15,6 +15,12 @@ Start from updated `main`, create a descriptive branch, make a focused change, r
 
 Include related calculations, geometry, tests and documentation in one pull request. Run `python3 systems/register.py impact changes --base origin/main` to plan verification. Keep unrelated local work out of the commits.
 
+## Resolving discrepancies
+
+Follow [D-101](decisions/index.md#d-101--resolving-design-inconsistencies). Correct clear errors where they originate and check affected drawings, models, calculations and summaries together. Discuss a change to the adopted design with the project owner before implementing it. Keep superseded studies labeled and link their replacements.
+
+Use the [inconsistency register](systems/inconsistencies.md) to track unresolved differences and missing evidence. Refer to the same ID in related reviews and pull requests. Record the source, next action, affected systems and evidence for closure. See [maintenance instructions](systems/inconsistencies.md#maintenance).
+
 ## Research and publication records
 
 Preserve author names, document dates, design revisions, and original publication terms. Link to authoritative documents. Do not infer publication or acceptance from a filename such as “final” or “R2.” Keep editorial correspondence separate from public reading lists.

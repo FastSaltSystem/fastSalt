@@ -21,6 +21,7 @@ For an offline copy, download **WISTR-review-v0.1.zip** from the [v0.1 release](
 | See or rotate the mechanical models | [Model gallery](geometry/results/README.md) · [Build the plant](geometry/docs/plant-rebuild.md) · [Earlier checkpoints](geometry/README.md#open-a-model) |
 | Inspect calculation assumptions | [Calculation conventions](calculations/README.md) and [worksheet register](results/2026-12-30/worksheets.md) |
 | Find research and project history | [Research studies](research/studies.md), [publication index](publications/index.md), [decision record](decisions/index.md) |
+| See discrepancies, decisions needed and closure evidence | [Inconsistency register](systems/inconsistencies.md) · [Correction policy](decisions/index.md#d-101--resolving-design-inconsistencies) |
 | Follow review comments and resolutions | [WISTR v0.1 review log](collaboration/review-log-v0.1.md) |
 | Join the work | [Contributing](CONTRIBUTING.md), [responsibilities](collaboration/contributors.md), [MSU steam-generator project](collaboration/steam-generator-project.md) |
 

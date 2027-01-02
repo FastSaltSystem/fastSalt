@@ -32,7 +32,7 @@ Edit the three D-096 circulation pumps P-101 through P-103 and their common pipe
 | Wall, ends, heel, freeboard and uncertainty | Storage record, `capacity_screen` | Compare the working volume with the hot drain including its allowance. Blender divides the total end allowance equally between the ends. |
 | Fill and storage temperature | Storage record, `temperatures.fill_and_storage_K` | Both use the same assumption. The earlier flooded-weight check retains its own reference temperature. |
 
-For a [tank change](storage-impact.md), run `python3 calculations/reactor/coolant_inventory.py --output calculations/reactor/outputs/inventory-review`. Compare the trial JSON with the [saved inventory](../calculations/reactor/coolant-inventory-results.json) before adopting results. A capacity allowance alone leaves the physical envelope unchanged. After adopting new results, rebuild the standalone storage model to refresh its section and volume labels. Run the tracker again for the downstream users of the published inventory.
+For a [tank change](storage-impact.md), review the [D-096 installed case](../calculations/steam-generator/installed-hydraulics/README.md) and [INC-001](inconsistencies.md#inc-001). To reproduce the D-092 tee reference, run `python3 calculations/reactor/coolant_inventory.py --output calculations/reactor/outputs/inventory-review`. Compare the trial JSON with the [saved inventory](../calculations/reactor/coolant-inventory-results.json) before adopting results. A capacity allowance alone leaves the physical envelope unchanged. After adopting new results, rebuild the standalone storage model to refresh its section and volume labels. Run the tracker again for the downstream users of the published inventory.
 
 ## Review a change
 

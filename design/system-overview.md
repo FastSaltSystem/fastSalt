@@ -18,7 +18,7 @@ These are system functions. Their description here does not establish that the f
 | Coolant salt preparation | Prepare coolant for the reactor coolant system | Separate function; D-043 combined preparation envelope is an earlier visual draft |
 | WISTR | Produce heat using salt fuel held in modular tanks and a separate coolant | UM analyses and current mechanical graphics |
 | Coolant heat transport | Connect the reactor to steam generation | Three coolant legs in the current visual concept |
-| Steam generation | Transfer heat to the steam power system | Preliminary Calca estimate converted to Hurmet; MSU student design work underway |
+| Steam generation | Transfer heat to the steam power system | Six modular generators in the [D-096 gallery](../geometry/docs/sg-gallery-d096.md) |
 | Steam power plant | Convert heat into electrical output | [Motor-driven feed-pump cycle and model previews](../results/README.md); preliminary equipment and piping layout |
 | Air cooling and maintenance equipment | Support the cooling and remote maintenance concepts | Current reactor graphics and work to be connected to relevant analysis |
 

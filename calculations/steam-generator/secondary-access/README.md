@@ -6,7 +6,7 @@
 
 ![Eight gold plugs supplement the turquoise tee plugs. Blue identifies feedwater and orange identifies steam.](ports.png)
 
-The [geometry checks](access-checks.json) put the farthest tube center 484.1 mm horizontally from its nearest entry, down from 1,309.9 mm. Each new plug has a modeled 180 mm withdrawal. A 160 mm approach envelope cleared the bracing at 80 positions by at least 35 mm in the region checked. The check excluded the bottom 300 mm where the floor shoes intrude. The tool must approach from the side above the shoes. Verify tool insertion, turning inside the manifold, plugging reach and reaction support, especially through the 63 mm feedwater bore. The steam bore is 73 mm. Closure sealing and pressure reinforcement remain open.
+The [geometry checks](access-checks.json) put the farthest tube center 484.1 mm horizontally from its nearest entry, down from 1,309.9 mm. Each new plug has a modeled 180 mm withdrawal. With the earlier frame, a 160 mm approach envelope cleared all 80 positions by at least 35 mm in the region checked. The [installed D-096 frame](../../../geometry/docs/sg-gallery-d096.md#scope-of-checks) obstructs eight approaches per bank. See [INC-004](../../../systems/inconsistencies.md#inc-004). The check excluded the bottom 300 mm where the floor shoes intrude. The tool must approach from the side above the shoes. Verify tool insertion, turning inside the manifold, plugging reach and reaction support, especially through the 63 mm feedwater bore. The steam bore is 73 mm. Closure sealing and pressure reinforcement remain open.
 
 ## Dry mass comparison
 

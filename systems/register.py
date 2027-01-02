@@ -9,9 +9,9 @@ import tomllib
 from urllib.parse import quote
 
 if __package__:
-    from . import coolant_audit, impact
+    from . import coolant_audit, impact, inconsistencies
 else:
-    import coolant_audit, impact
+    import coolant_audit, impact, inconsistencies
 
 HERE = Path(__file__).resolve().parent
 HUB = HERE.parent
@@ -80,7 +80,7 @@ def check(data, models):
     return current, earlier, dependencies, builders, rules
 
 
-def render(data, count, earlier):
+def render(data, count, earlier, records):
     def related(key):
         return f'[{data[key]["name"]}](#{key})'
 
@@ -97,7 +97,7 @@ def render(data, count, earlier):
         "the first places to check. The author of a change decides which studies need to be rerun.",
         "",
         "Working design **D-096** · [Geometry source](../geometry/models/plant_build.py) "
-        "· [Engineering decisions](../decisions/index.md) · [Maintenance instructions](#maintaining-the-register)",
+        "· [Inconsistency register](inconsistencies.md) · [Engineering decisions](../decisions/index.md) · [Maintenance instructions](#maintaining-the-register)",
         "",
         "The [v0.1 review](../results/2026-12-30/README.md) preserves D-093. "
         "Check the revision of each linked study before using it for the current installation.",
@@ -149,12 +149,15 @@ def render(data, count, earlier):
     for key, item in data.items():
         labels = ", ".join(f"`{s}`" for s in item["stages"]) or "Shared site geometry only"
         recipients = ", ".join(map(related, item["review"])) or "Check the integrated views and review package"
+        pending = " · ".join(f"[{i}](inconsistencies.md#{i.lower()})"
+                             for i in inconsistencies.related(records, key))
         lines.extend([
             f'<a id="{key}"></a>', "", f'### {item["name"]}', "", item["scope"], "",
             "| Record | Where to look |", "| --- | --- |",
             "| Engineering | " + links(item["hub"], "../") + " |",
             "| Geometry | " + links(item["models"], GEOMETRY_LINK + "/") + " |",
-            f"| Build stages | {labels} |", f"| Review after a change | {recipients} |", "",
+            f"| Build stages | {labels} |", f"| Review after a change | {recipients} |",
+            *([f"| Open findings | {pending} |"] if pending else []), "",
         ])
     lines.extend([
         "## Maintaining the register", "",
@@ -180,7 +183,7 @@ def render(data, count, earlier):
     return "\n".join(lines)
 
 
-def local_view(data, models):
+def local_view(data, models, records):
     """Write a portable browser index for this checkout."""
     from html import escape
     from os.path import relpath
@@ -301,11 +304,14 @@ def local_view(data, models):
             present = {label: path for label, path in candidates.items() if (models / path).is_file()}
             if present:
                 working = f"<dt>Local files</dt><dd>{links(models, present)}</dd>"
+        links_open = " · ".join(f'<a href="inconsistencies.html#{i}">{i}</a>'
+                                for i in inconsistencies.related(records, key))
+        findings = f"<dt>Open findings</dt><dd>{links_open}</dd>" if links_open else ""
         rows.append(f"""<section id="{key}"><h2>{escape(item["name"])}</h2>
 <p>{escape(item["scope"])}</p>
 <dl><dt>Engineering</dt><dd>{links(HUB, item["hub"])}</dd>
 <dt>Geometry</dt><dd>{links(models, item["models"])}</dd>
-{working}<dt>Build stages</dt><dd>{stages}</dd>
+{working}{findings}<dt>Build stages</dt><dd>{stages}</dd>
 <dt>Related systems</dt><dd>{review}</dd></dl></section>""")
     text = """<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -325,6 +331,7 @@ aside{padding:12px 16px;background:#fff1d6;color:#674413;margin-bottom:4px}
 <p>Follow the source files in this checkout. Review links identify related systems that may need attention.</p>
 <small>Geometry in this checkout · Links open local working files</small></header>
 <main><nav aria-label="Subsystems">@NAV@</nav><div>
+<p><strong><a href="inconsistencies.html">Inconsistency register · Decisions, corrections and evidence gaps →</a></strong></p>
 <p><strong><a href="impact.html">Change report · Working files, pump and generator examples, parameter checks →</a></strong></p>
 <aside><strong>Open gallery issue</strong> · Eight of 80 straight tool approaches intersect the end bracing.
 The plugs clear their travel checks. See the <a href="#steam-generator-gallery">gallery</a> and
@@ -351,12 +358,16 @@ def main():
         parser.error("Use affected or impact on its own")
     if args.action != "impact" and (args.file or args.json):
         parser.error("--file and --json require impact")
+    records = inconsistencies.load(HUB, data)
     if args.action == "affected":
         if args.key not in data:
             parser.error("Choose a subsystem from " + ", ".join(data))
         print(f'Direct review after changes to {data[args.key]["name"]}')
         for key in data[args.key]["review"]:
             print(f'  {key:26s} {data[key]["name"]}')
+        pending = inconsistencies.related(records, args.key)
+        if pending:
+            print("Open findings in systems/inconsistencies.md · " + ", ".join(pending))
         print("Check the integrated plant for changes to shared interfaces or installed geometry.")
         return
     current, earlier, deps, builders, rules = check(data, MODELS)
@@ -391,9 +402,13 @@ def main():
         return
     print(f"Checked {len(data)-1} subsystems, plant integration, {len(current)} current and "
           f"{len(earlier)} historical stages and {len(rules['work'])} engineering actions.")
+    print(f"Checked {len(records)} findings in the inconsistency register.")
     audit = coolant_audit.compare(HUB, MODELS, local=args.local)
     if args.local:
-        local_view(data, MODELS)
+        local_view(data, MODELS, records)
+        destination = HERE / "outputs" / "inconsistencies.html"
+        destination.write_text(inconsistencies.browser(records, data))
+        print(destination)
         plans = {**examples, "changes": ("Working changes", evaluate(changed_files()))}
         impact.browser(HERE / "outputs" / "impact.html", plans, data, MODELS,
                        HUB, args.base, audit)
@@ -404,16 +419,17 @@ def main():
     print(f"Checked {len(audit)} groups of coolant inputs and saved results.")
     # Impact planning can fall back to file rules while a record is being
     # edited. Publishing the register requires all declared fields to exist.
-    records = {}
+    parameters = {}
     for token in impact.parameter_index(rules):
         file, key = token.split("#")
-        if file not in records:
+        if file not in parameters:
             doc = tomllib.loads((HUB / file.removeprefix("hub:")).read_text())
-            records[file] = dict(impact.leaves(doc))
-        if type(records[file].get(tuple(key.split(".")))) not in (float, int):
+            parameters[file] = dict(impact.leaves(doc))
+        if type(parameters[file].get(tuple(key.split(".")))) not in (float, int):
             parser.error(f"Missing or nonnumeric parameter {token}")
     print(f"Checked {len(impact.parameter_index(rules))} tracked numeric parameters.")
-    pages = {INDEX: render(data, len(current), earlier)}
+    pages = {INDEX: render(data, len(current), earlier, records),
+             HERE / "inconsistencies.md": inconsistencies.markdown(records, data)}
     for key in ("steam-generator", "pump", "circulation", "storage", "shaft", "bore"):
         title, example = examples[key]
         pages[HERE / f"{key}-impact.md"] = ("<!-- Generated by register.py from dependencies.toml -->\n"

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design inconsistencies · Fast Salt System</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:970px;background:#fafbf9;color:#183348;font:16px/1.5 system-ui}
+header{background:#122f46;color:white;padding:1.4rem 4%;border-bottom:4px solid #3eb7ab}
+h1,h2{line-height:1.2;margin:.4rem 0}h1{font-size:clamp(25px,4vw,36px)}h2{font-size:1.3rem}
+a{color:#00665d;text-underline-offset:3px}header a{color:#c4eee9}
+main{padding:1.2rem 4%}form{display:flex;gap:.75rem;flex-wrap:wrap;align-items:end}
+label{flex:1 1 12rem}select,input,button{padding:.55rem;font:inherit;color:inherit;background:white;border:1px solid #83969e;border-radius:4px}
+select,input{display:block;width:100%}button{cursor:pointer}small,label,output{font-weight:650}
+output{display:block;margin:1rem 0}article{padding:1.15rem 0;border-top:1px solid #bdd1d3;scroll-margin:12px}
+article:target{background:#fff4d9}article div{font-size:.91rem}
+[data-state=Decision] small{color:#914107}
+@media print{form,header a{display:none}article{break-inside:avoid}}
+</style>
+<header>FAST SALT SYSTEM &nbsp; / &nbsp; D-096
+<h1>Design inconsistencies and evidence gaps</h1>
+<a href="index.html">Subsystems</a> · <a href="impact.html">Change report</a> · <a href="../../decisions/index.md">Decision record · D-101</a></header>
+<main>
+<form><label>Status<select id="state"><option value="open">All open items</option>@STATES@<option value="all">All records</option></select></label>
+<label>Subsystem<select id="system"><option value="">All subsystems</option>@OPTIONS@</select></label>
+<label>Search<input id="query" type="search" placeholder="ID, equipment or text"></label>
+<button type="reset">Reset</button></form>
+<output aria-live="polite"></output>
+@ROWS@
+</main>
+<script>
+const form=document.querySelector("form"), state=document.querySelector("#state"),
+system=document.querySelector("#system"), query=document.querySelector("#query"),
+items=[...document.querySelectorAll("article")];
+function filter(){
+  let count=0;
+  for(const item of items){
+    const status=item.dataset.state;
+    const match=state.value==="all" || (state.value==="open" ? status!=="Closed" : status===state.value);
+    item.hidden=!match || (system.value && !item.dataset.systems.split(" ").includes(system.value))
+      || !item.textContent.toLowerCase().includes(query.value.trim().toLowerCase());
+    if(!item.hidden) count++;
+  }
+  document.querySelector("output").textContent=count+" of "+items.length+" records shown";
+}
+function jump(){
+  const target=items.find(item=>item.id===location.hash.slice(1));
+  if(target && target.hidden){state.value="all"; system.value=query.value="";filter();}
+  if(target)target.scrollIntoView();
+}
+form.oninput=filter;
+form.onreset=()=>setTimeout(filter,0);
+form.onsubmit=e=>e.preventDefault();
+window.onhashchange=jump;
+filter();jump();
+</script>
+</html>

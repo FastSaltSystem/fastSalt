@@ -2,7 +2,9 @@
 
 ## Standalone TK-401 model
 
-The [inventory calculation](../../calculations/reactor/coolant-inventory-check.md) gives a working requirement of 1,216.3 m³. The bare 11.5 m × 16 m TK-401 provides 1,227.9 m³, leaving 11.6 m³ after the 10% allowance. Its 12.202 m insulated envelope sits at (20.35, 20.70) m with the same bottom and roof elevations. The curved enclosure grows to 7.55 m inside radius, retaining the shared west wall and the north receiving opening. J-401 remains 0.20 m above the slab.
+The [D-096 installed inventory](../../calculations/steam-generator/installed-hydraulics/README.md) gives a working target of 1,234.72 m³ with the 10% allowance. The 11.5 m × 16 m TK-401 provides 1,227.89 m³. The hot charge fits, with a 6.83 m³ shortfall against the target. See [INC-001](../../systems/inconsistencies.md#inc-001).
+
+The section drawing uses the [D-092 tee reference](../../calculations/reactor/coolant-inventory-check.md), which required 1,216.3 m³ and left 11.6 m³ after the allowance. The tank’s 12.202 m insulated envelope sits at (20.35, 20.70) m with the same bottom and roof elevations. The curved enclosure grows to 7.55 m inside radius, retaining the shared west wall and the north receiving opening. J-401 remains 0.20 m above the slab.
 
 Run from `geometry/` with Blender 5.2.
 
@@ -16,7 +18,7 @@ Open [the Compact model](../outputs/coolant-storage-standalone/WISTR-coolant-sto
 | Scene | Contents |
 | --- | --- |
 | 01 and 02 | Open silo and plan of the attached preparation room |
-| 03 | Inventory section with heel, 890 K charge, allowance, surplus and gas space |
+| 03 | D-092 reference section with heel, 890 K charge, allowance, surplus and gas space |
 | 04 | Transfer pump, low point, pipe routes and preparation tie |
 | 05 and 06 | Preparation room and receiving opening, then the enclosed unit with roofs |
 | 07 | Bare tank with supports and local services |
