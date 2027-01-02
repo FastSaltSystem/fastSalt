@@ -1,0 +1,152 @@
+# D-096 installed modular counterflow generator. One bank = one steam generator.
+# Geometry is nominal, in mm unless the key names another unit. See heat-transport/steam-generator/design/parameter-audit.md.
+# coolant-system.toml owns the circuit pairs, duty, flow, density, temperatures and branch bore.
+# insulation.toml owns the jacket. Keep calculated results out of this file.
+schema_version = 1
+revision = "D-096"
+
+# heat-transport/steam-generator/geometry/build_sg_five.py, sg_row.py and sg_components.py
+[bundle]
+modules = 10
+sections_per_module = 5
+module_pitch_mm = 2360
+active_leg_m = 10
+active_start_mm = 2372
+salt_rows_per_side = 8
+salt_per_row = 9
+air_per_row = 4
+water_per_row = 14
+bands = 7
+first_band_mm = 2872
+band_pitch_mm = 1500
+
+# build_sg_detail.py and counterflow-sizing/thermal.py. The formed air and salt sections match.
+[tube]
+pitch_mm = 24.6
+sheet_pitch_mm = 42
+hole_mm = 24.7
+od_mm = 24
+id_mm = 20
+oval_outer_mm = [31, 15]
+oval_inner_mm = [27, 11]
+saddle_radius_mm = 12.23
+half_width_mm = 12.03
+saddle_height_mm = 15.2
+top_blend_mm = 2.9
+edge_blend_mm = 1.55
+inner_scale = 0.835
+
+# D-094 and D-095. Positions refer to the module before placement in the gallery.
+[salt]
+sheet_mm = 30
+shell_od_mm = 378
+upper_wall_mm = 8
+lower_wall_mm = 10
+upper_axis_mm = 269.9
+upper_sheet_z_mm = 13580
+lower_sheet_x_mm = 1130
+lower_axis_z_mm = 247
+
+[crossover]
+per_module = 3
+bore_mm = 200
+od_mm = 214
+bend_radius_mm = 165
+straight_mm = 72
+tap_od_mm = 25
+tap_id_mm = 19
+gas_od_mm = 50
+gas_id_mm = 42
+gas_offset_mm = 665
+gas_clearance_mm = 260
+
+# One drop per module on each header. The first bore is the shared branch bore.
+[header]
+reduced_bores_mm = [900, 800, 650, 450]
+drops_per_size = 2
+reducer_mm = 400
+length_mm = 23300
+axis_x_mm = 1650
+axis_z_mm = 2110
+drop_id_mm = 325
+drop_od_mm = 355
+elbow_radius_mm = 205
+flange_od_mm = 490
+flange_thickness_mm = 42
+flange_bolts = 16
+flange_pitch_diameter_mm = 434
+
+# Removable salt covers. Retained studs above, removable bolts below.
+[cover]
+width_mm = 478
+length_mm = 2334
+thickness_mm = 60
+neck_mm = 5
+rim_mm = 55
+seal_free_mm = 4.7625
+groove_width_mm = 6.35
+groove_depth_mm = 3.91
+thread_mm = 18
+engagement_mm = 36
+blind_depth_mm = 43
+edge_distance_mm = 25.5
+per_long_edge = 28
+extra_per_end = 4
+
+# D-096 welded secondary manifolds. Sheet and wall selections from the twin manifold study.
+[secondary]
+bore_mm = 305
+inner_axis_mm = 335
+outer_axis_mm = 815
+spread_mm = 80
+inspection_offset_mm = 615
+
+[secondary.water]
+sheet_mm = 214.4
+wall_mm = 44.4
+service_id_mm = 65
+service_od_mm = 90
+inspection_id_mm = 63
+
+[secondary.steam]
+sheet_mm = 284.6
+wall_mm = 73.7
+service_id_mm = 75
+service_od_mm = 116
+inspection_id_mm = 73
+
+# Installed plenum support. The exported original gravity case retains its own web.
+[frame]
+depth_mm = 500
+flange_mm = 26
+center_web_mm = 20
+side_web_mm = 16
+post_width_mm = 210
+post_wall_mm = 16
+outer_post_m = 11.4
+
+[gallery]
+bank_x_m = -38.8692
+bank_z_m = -6.21
+grade_z_m = -9.10
+pitch_m = 6.4
+
+# Counterflow sizing assumptions, separate from the normal coolant targets.
+[thermal]
+water_in_K = 560
+steam_out_K = 830
+contact_W_m2K = 3700
+cp_intercept_J_kgK = 1437.88
+cp_slope_J_kgK2 = 0.5
+viscosity_factor_Pa_s = 0.00070645
+viscosity_exponent_K = 1204.1
+
+# Earlier input mesh and hydraulic comparison only. These are NOT the installed fittings.
+# The D-091 pressure and D-092 inventory screens remain reproducible pending reconciliation.
+[reference]
+profile_leg_m = 7
+tee_axis_z_m = 14.006
+blind_reach_m = 0.104
+inventory_drop_allowance_m = 0.50
+crossover_k = 3
+drop_k = 2

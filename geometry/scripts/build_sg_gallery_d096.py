@@ -8,6 +8,7 @@ from mathutils import Matrix, Vector
 
 root = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(root/'scripts'), str(root/'src')]
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "heat-transport/steam-generator/geometry"))
 from sg_bank_geometry import standalone_geometry
 from textual_graphics.blender_detail import add_detail_argument, model_path, save_model
 
@@ -146,7 +147,7 @@ def view(title, key, groups, target, direction, width, horizontal=None):
 
 
 y_axis = (0,1,0)
-lead = view('30 | Six generators • open gallery', 'gallery', [overview],
+view('30 | Six generators • open gallery', 'gallery', [overview],
             (-37.5,0,-.65), (.96,-.64,.86), 64)
 exposed = C.new('D096 | Secondary manifold detail')
 for g in (unit, lower):
@@ -181,6 +182,7 @@ view('36 | Insulation and exhaust ducts', 'enclosed', [installed],
 view('37 | Lower assembly in the plenum', 'plenum', bottom+['Frame | all six banks'],
      (0,0,-1.6), (.42,-.38,-1), 9.1, y_axis)
 if not quick:
+    lead = D.scenes['11 | Full installation']
     win.scene = lead
     for area in bpy.context.screen.areas:
         if area.type == 'VIEW_3D':
@@ -193,8 +195,8 @@ if not quick:
             sp.shading.color_type = 'MATERIAL'
             sp.shading.studio_light = 'paint.sl'
             sp.shading.show_specular_highlight = False
-            sp.region_3d.view_location = (-37.5,0,-.65)
-            sp.region_3d.view_distance = 42
+            sp.region_3d.view_location = (-44,1,2)
+            sp.region_3d.view_distance = lead.camera.data.ortho_scale
             sp.region_3d.view_rotation = lead.camera.rotation_euler.to_quaternion()
             sp.region_3d.view_camera_zoom = 2
             sp.region_3d.view_perspective = 'CAMERA'

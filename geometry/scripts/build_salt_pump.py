@@ -594,7 +594,7 @@ for sc,key,title in shots:
     if '--build-only' not in sys.argv:
         bpy.ops.render.render(write_still=True)
     sc.render.filepath='//'+key+'.png'
-win.scene=shots[9][0]
+win.scene=shots[1][0]
 for area in bpy.context.screen.areas:
     if area.type=='VIEW_3D':
         sp=area.spaces.active
@@ -604,8 +604,8 @@ for area in bpy.context.screen.areas:
         sp.shading.color_type='MATERIAL'
         sp.shading.studio_light='paint.sl'
         sp.shading.show_cavity=True
-        sp.region_3d.view_location=(0,0,1.41)
-        sp.region_3d.view_distance=2.1
+        sp.region_3d.view_location=(0,0,2.21)
+        sp.region_3d.view_distance=win.scene.camera.data.ortho_scale
         sp.region_3d.view_rotation=win.scene.camera.rotation_euler.to_quaternion()
         sp.region_3d.view_camera_zoom=0
         sp.region_3d.view_perspective='CAMERA'

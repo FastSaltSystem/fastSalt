@@ -5,4 +5,7 @@ __pycache__/
 *.py[cod]
 .venv/
 outputs/
+# Local Blender overviews beside subsystem guides
+FirstLook.blend
+FirstLook.blend[0-9]*
 local/

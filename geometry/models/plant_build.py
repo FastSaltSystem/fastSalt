@@ -7,7 +7,7 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class Step:
     subsystem: str
-    script: str
+    script: str  # Relative to the repository root.
     needs: tuple[str, ...]
     products: tuple[str, ...]
     args: tuple[str, ...]
@@ -21,6 +21,9 @@ def step(name, script, model, needs="", args="", reports=""):
         raise ValueError(f"Duplicate build step {name}")
     directory = model.rsplit("/", 1)[0]
     products = (model, *(directory + "/" + f for f in reports.split()))
+    # Unqualified script names belong to the shared geometry tree.
+    if "/" not in script:
+        script = "geometry/scripts/" + script
     STEPS[name] = Step(group, script + ".py", tuple(needs.split()), products, tuple(args.split()))
 
 
@@ -85,10 +88,10 @@ step("insulated-covers", "build_removable_covers", "insulated-covers/WISTR-remov
      args="--insulated --build-only", reports="fit.json")
 
 group = "Steam generator tube bundles"
-step("tube-layout", "build_sg_detail", "sg-detail/sg-detail.blend", args="--build-only", reports="checks.json")
-step("tube-bends", "build_sg_cs", "sg-cs/sg-cs.blend", "tube-layout", "--build-only")
-step("top-headers", "build_sg_top", "sg-top/sg-top.blend", "tube-bends", "--build-only", "checks.json")
-step("bundles", "build_sg_repeat", "sg-repeat/sg-repeat.blend", "top-headers", "--build-only")
+step("tube-layout", "heat-transport/steam-generator/geometry/build_sg_detail", "sg-detail/sg-detail.blend", args="--build-only", reports="checks.json")
+step("tube-bends", "heat-transport/steam-generator/geometry/build_sg_cs", "sg-cs/sg-cs.blend", "tube-layout", "--build-only")
+step("top-headers", "heat-transport/steam-generator/geometry/build_sg_top", "sg-top/sg-top.blend", "tube-bends", "--build-only", "checks.json")
+step("bundles", "heat-transport/steam-generator/geometry/build_sg_repeat", "sg-repeat/sg-repeat.blend", "top-headers", "--build-only")
 
 group = "Reactor building and site"
 step("reactor-building", "build_reactor_building", "reactor-building/WISTR-reactor-building-full.blend",
@@ -119,27 +122,27 @@ step("air", "build_gallery_air", "sg-gallery-annex/WISTR-gallery-annex.blend",
 step("fans", "build_gallery_fans", "sg-gallery-fans/WISTR-gallery-fans.blend", "air", reports="index.html")
 step("branches", "build_gallery_branches", "sg-gallery-branches/WISTR-gallery-branches.blend",
      "fans routes", reports="routes.json")
-step("counterflow", "build_gallery_counterflow", "sg-gallery-counterflow/WISTR-gallery-counterflow.blend",
+step("counterflow", "heat-transport/steam-generator/geometry/build_gallery_counterflow", "sg-gallery-counterflow/WISTR-gallery-counterflow.blend",
      "branches bundles tube-layout", reports="checks.json")
-step("casing", "build_counterflow_casing", "sg-counterflow-casing/WISTR-counterflow-casing.blend",
+step("casing", "heat-transport/steam-generator/geometry/build_counterflow_casing", "sg-counterflow-casing/WISTR-counterflow-casing.blend",
      "counterflow", reports="checks.json")
-step("inlet", "build_counterflow_bottom", "sg-counterflow-bottom/WISTR-counterflow-bottom.blend", "casing")
+step("inlet", "heat-transport/steam-generator/geometry/build_counterflow_bottom", "sg-counterflow-bottom/WISTR-counterflow-bottom.blend", "casing")
 step("exhaust", "build_square_exhaust", "sg-square-exhaust/WISTR-square-exhaust.blend", "inlet counterflow")
-step("base", "build_sg_bracing", "sg-braced-base/WISTR-braced-base.blend", "exhaust")
-step("seats", "build_sg_salt_seats", "sg-salt-seats/WISTR-salt-seats.blend", "base")
-step("panels", "build_sg_wool_panels", "sg-wool-panels/WISTR-wool-panels.blend", "seats")
+step("base", "heat-transport/steam-generator/geometry/build_sg_bracing", "sg-braced-base/WISTR-braced-base.blend", "exhaust")
+step("seats", "heat-transport/steam-generator/geometry/build_sg_salt_seats", "sg-salt-seats/WISTR-salt-seats.blend", "base")
+step("panels", "heat-transport/steam-generator/geometry/build_sg_wool_panels", "sg-wool-panels/WISTR-wool-panels.blend", "seats")
 
 group = "Steam generator modules"
-step("five", "build_sg_five", "sg-five/WISTR-five-section.blend", "bundles", "--build-only", "checks.json")
-step("ten", "build_sg_ten", "sg-ten/WISTR-ten-module.blend", "five", reports="checks.json")
-step("tees", "build_sg_salt_tees", "sg-salt-tees/WISTR-salt-tees.blend", "ten")
-step("upper-tees", "build_sg_upper_tees", "sg-upper-tees/WISTR-upper-tees.blend", "tees")
-step("upper", "build_sg_removable", "sg-tapped/WISTR-tapped.blend", "five", "--build-only")
-step("lower", "build_sg_lower_covers", "sg-lower-assembly/WISTR-lower-assembly.blend", "upper", "--build-only")
-step("module", "build_sg_secondary_access", "sg-secondary-access/WISTR-secondary-access.blend",
+step("five", "heat-transport/steam-generator/geometry/build_sg_five", "sg-five/WISTR-five-section.blend", "bundles", "--build-only", "checks.json")
+step("ten", "heat-transport/steam-generator/geometry/build_sg_ten", "sg-ten/WISTR-ten-module.blend", "five", reports="checks.json")
+step("tees", "heat-transport/steam-generator/geometry/build_sg_salt_tees", "sg-salt-tees/WISTR-salt-tees.blend", "ten")
+step("upper-tees", "heat-transport/steam-generator/geometry/build_sg_upper_tees", "sg-upper-tees/WISTR-upper-tees.blend", "tees")
+step("upper", "heat-transport/steam-generator/geometry/build_sg_removable", "sg-tapped/WISTR-tapped.blend", "five", "--build-only")
+step("lower", "heat-transport/steam-generator/geometry/build_sg_lower_covers", "sg-lower-assembly/WISTR-lower-assembly.blend", "upper", "--build-only")
+step("module", "heat-transport/steam-generator/geometry/build_sg_secondary_access", "sg-secondary-access/WISTR-secondary-access.blend",
      "lower", "--build-only", "checks.json")
 
-step("bank", "build_sg_bank", "sg-bank-d096/WISTR-bank-D096-full.blend",
+step("bank", "heat-transport/steam-generator/geometry/build_sg_bank", "sg-bank-d096/WISTR-bank-D096-full.blend",
      "module", "--build-only", "checks.json")
 
 group = "Independent gallery"

@@ -1,6 +1,7 @@
 """Run with python3 -m unittest discover -s tests -p test_plant_build.py."""
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -27,8 +28,8 @@ class PlantBuildTests(unittest.TestCase):
         for i, name in enumerate(names):
             step = build.STEPS[name]
             self.assertTrue(set(step.needs).issubset(names[:i]))
-            self.assertTrue((ROOT / "scripts" / step.script).is_file())
-            self.assertNotIn("baselines/", (ROOT / "scripts" / step.script).read_text())
+            self.assertTrue((ROOT.parent / step.script).is_file())
+            self.assertNotIn("baselines/", (ROOT.parent / step.script).read_text())
             for product in step.products:
                 self.assertNotIn(product, outputs)
                 self.assertFalse(Path(product).is_absolute())
@@ -48,7 +49,7 @@ class PlantBuildTests(unittest.TestCase):
         build.check_sources(names, ROOT)
         for name in names:
             self.assertIn("--build-only", build.STEPS[name].args)
-            source = (ROOT / "scripts" / build.STEPS[name].script).read_text()
+            source = (ROOT.parent / build.STEPS[name].script).read_text()
             for path in ("sg-wool-panels/", "sg-salt-tees/", "sg-cross-braced-plenum/"):
                 self.assertNotIn(path, source)
 
@@ -59,7 +60,7 @@ class PlantBuildTests(unittest.TestCase):
         build.check_sources(names, ROOT)
         self.assertEqual(build.plan("plant", "bank"), ["bank", "gallery-d096", "install-gallery", "pumps", "insulation", "plant"])
         self.assertEqual(build.plan("bank", "module"), ["module", "bank"])
-        script = (ROOT / "scripts" / build.STEPS["bank"].script).read_text()
+        script = (ROOT.parent / build.STEPS["bank"].script).read_text()
         self.assertIn("sg-secondary-access/WISTR-secondary-access.blend", script)
         self.assertIn("--build-only", build.STEPS["bank"].args)
         for path in ("sg-five/", "sg-ten/", "sg-salt-tees/", "insulation-fit/",
@@ -71,6 +72,8 @@ class PlantBuildTests(unittest.TestCase):
         self.assertEqual(full, ["WISTR-bank-D096-full.blend", "checks.json"])
         self.assertEqual([p.name for p in build.products("bank", "compact")],
                          ["WISTR-bank-D096.blend", *full])
+        self.assertEqual(build.first_looks()["bank"],
+                         ROOT.parent / "heat-transport/steam-generator/FirstLook.blend")
         self.assertEqual(build.arguments("bank", "full")[-2:], ["--detail", "full"])
         required = build.external_inputs(["plant"])
         self.assertIn("sg-bank-d096/WISTR-bank-D096-full.blend", required)
@@ -274,8 +277,8 @@ class PlantBuildTests(unittest.TestCase):
                                  "absorber-system", "fuel-maintenance", "sector-caps", "reactor-core", "reactor-site"])
         self.assertNotIn("fins", build.plan("plant"))
         self.assertIn("fins", build.plan("covers"))
-        for script in (build.STEPS["reactor-site"].script, "site_services.py"):
-            source = (ROOT / "scripts" / script).read_text()
+        for script in (build.STEPS["reactor-site"].script, "geometry/scripts/site_services.py"):
+            source = (ROOT.parent / script).read_text()
             self.assertNotIn("double-fins", source)
         self.assertEqual(build.plan("plant", "reactor-site"),
                          ["reactor-site", "install-gallery", "pumps", "insulation", "plant"])
@@ -301,7 +304,7 @@ class PlantBuildTests(unittest.TestCase):
         self.assertEqual(build.STEPS["pumps"].needs, ("install-gallery", "gas-services"))
         self.assertIn("gas-services/WISTR-gas-services-full.blend", build.external_inputs(["pumps"]))
         for name in ("gas-services", "pumps"):
-            source = (ROOT / "scripts" / build.STEPS[name].script).read_text()
+            source = (ROOT.parent / build.STEPS[name].script).read_text()
             self.assertNotIn("site-coolant-pid/", source)
             self.assertNotIn("WISTR-coolant-gas-return.blend", source)
         self.assertNotIn("coolant-gas", build.plan("plant"))
@@ -368,6 +371,33 @@ class PlantBuildTests(unittest.TestCase):
         self.assertEqual(build.arguments("plant", "full")[-2:], ["--detail", "full"])
         for name in ("installation", "turbine"):
             self.assertTrue(next(build.products(name, "compact")).name.endswith("-full.blend"))
+
+    def test_first_looks(self):
+        paths = build.first_looks()
+        self.assertEqual(set(paths), build.VIEWING_MODELS | {"pump", "plant"})
+        self.assertEqual(paths["plant"], ROOT.parent / "FirstLook.blend")
+        self.assertEqual(len(paths), len(set(paths.values())))
+        for stage, path in paths.items():
+            self.assertTrue((path.parent / "README.md").is_file())
+            self.assertEqual(path.name, "FirstLook.blend")
+            source = next(build.products(stage, "compact"))
+            self.assertEqual(source.suffix, ".blend")
+            self.assertFalse(source.name.endswith("-full.blend"))
+            self.assertNotIn(path, build.products(stage, "full"))
+
+    def test_overview_is_a_local_copy(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "assembly.blend"
+            overview = source.with_name("FirstLook.blend")
+            source.write_bytes(b"model")
+            build.publish_first_look(source, overview)
+            overview.write_bytes(b"edited locally")
+            self.assertEqual(source.read_bytes(), b"model")
+            with self.assertRaises(FileNotFoundError):
+                build.publish_first_look(source.with_name("missing.blend"), overview)
+            self.assertEqual(overview.read_bytes(), b"edited locally")
+            build.publish_first_look(source, overview)
+            self.assertEqual(overview.read_bytes(), b"model")
 
     def test_reject_cycle(self):
         step = build.STEPS["plant"]

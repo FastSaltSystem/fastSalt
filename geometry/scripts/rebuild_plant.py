@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import tomllib
 
@@ -51,6 +52,7 @@ def check_sources(names, root):
     hub = Path(os.environ.get("FAST_SALT_HUB", root.parent)).resolve()
     files = []
     scripts = {STEPS[name].script for name in names}
+    sg = "heat-transport/steam-generator/geometry/"
     for stages, helpers in (
         ({"turbine", "turbine-d096"}, {"site_envelope.py", "turbine_equipment.py", "turbine_pipe_geometry.py"}),
         ({"turbine-d096", "gallery-d096", "install-gallery"}, {"turbine_interface.py", "plant_geometry.py"}),
@@ -87,23 +89,24 @@ def check_sources(names, root):
         ({"fuel-maintenance", "tanks"}, {"fuel_tank_air.py", "compact_tanks.py", "tall_tanks.py"}),
         ({"baffle"}, {"contoured_baffle.py"}),
         ({"reactor-building", "clearances"}, {"support_geometry.py"}),
-        ({"plant", "gallery-d096"}, {"sg_bank_geometry.py", "sg_gallery_checks.py"}),
+        ({"plant", "gallery-d096"}, {sg + "sg_bank_geometry.py", "sg_gallery_checks.py"}),
         ({"gallery-d096"}, {"sg_gallery_frame.py", "sg_gallery_air.py", "sg_gallery_services.py",
-                            "sg_gallery_views.py", "sg_row.py", "sg_components.py", "sg_dimensions.py"}),
-        ({"routes", "air"}, {"gallery_annex.py", "sg_dimensions.py"}),
-        ({"tube-layout"}, {"sg_detail_review.py", "sg_dimensions.py"}),
+                            "sg_gallery_views.py", sg + "sg_row.py", sg + "sg_components.py", sg + "sg_dimensions.py"}),
+        ({"routes", "air"}, {"gallery_annex.py", sg + "sg_dimensions.py"}),
+        ({"tube-layout"}, {sg + "sg_detail_review.py", sg + "sg_dimensions.py"}),
         ({"five", "counterflow", "base", "seats", "lower", "tees"},
-         {"sg_components.py", "sg_dimensions.py"}),
-        ({"lower", "tees", "bank"}, {"sg_headers.py"}),
-        ({"ten", "bank", "banks"}, {"sg_row.py", "sg_components.py", "sg_dimensions.py"}),
+         {sg + "sg_components.py", sg + "sg_dimensions.py"}),
+        ({"lower", "tees", "bank"}, {sg + "sg_headers.py"}),
+        ({"ten", "bank", "banks"}, {sg + "sg_row.py", sg + "sg_components.py", sg + "sg_dimensions.py"}),
     ):
         if stages.intersection(names):
             scripts.update(helpers)
     if {"tube-layout", "tube-bends", "top-headers", "bundles", "five", "upper", "lower",
-        "module", "bank", "gallery-d096", "install-gallery", "circulation"}.intersection(names) or "sg_dimensions.py" in scripts:
-        scripts.add("sg_dimensions.py")
+        "module", "bank", "gallery-d096", "install-gallery", "circulation"}.intersection(names) or sg + "sg_dimensions.py" in scripts:
+        scripts.add(sg + "sg_dimensions.py")
+        files.append(hub/"heat-transport/steam-generator/parameters.toml")
         files.extend(hub/"design/engineering"/file for file in (
-            "steam-generator.toml", "coolant-system.toml", "insulation.toml",
+            "coolant-system.toml", "insulation.toml",
             "fast_salt_engineering/steam_generator.py"))
     if {"installation", "services", "reactor-building", "site-buildings"}.intersection(names):
         files.extend(root / "models" / f for f in ("reactor_building_layout.py", "wistr_air_insulation.py"))
@@ -171,10 +174,10 @@ def check_sources(names, root):
             "reactor_checks.py", "reactor_handling.py", "blender_adapter.py", "blender_detail.py",
             "perforated.py", "installation_reactor.py", "installation_utilities.py",
             "installation_clearance.py", "installation_piping.py"))
-    if "sg_components.py" in scripts:
+    if sg + "sg_components.py" in scripts:
         scripts.add("plant_geometry.py")
     for filename in sorted(scripts):
-        script = root / "scripts" / filename
+        script = root.parent / filename if "/" in filename else root / "scripts" / filename
         if not script.is_file():
             raise FileNotFoundError(script)
         compile(script.read_bytes(), str(script), "exec")
@@ -209,7 +212,7 @@ def check_sources(names, root):
         ({"insulation", "insulated-covers"}, ["design/engineering/insulation.toml"]),
         ({"coolant-storage"}, ["design/engineering/coolant-storage.toml",
                                "calculations/reactor/coolant-inventory-results.json",
-                               "calculations/steam-generator/installed-hydraulics/results.json"]),
+                               "heat-transport/steam-generator/calculations/installed-hydraulics/results.json"]),
     ):
         if stages.intersection(names):
             files.extend(hub / path for path in sources)
@@ -221,6 +224,31 @@ def check_sources(names, root):
 
 VIEWING_MODELS = {"gas-services", "bank", "gallery-d096", "coolant-storage", "turbine-d096", "circulation",
                   "reactor-site", "reactor-building", "site-buildings", "vessel-well", "vessel-cooling", "insulated-covers", "absorber-system", "fuel-maintenance", "sector-caps", "reactor-core"}
+
+
+def first_looks():
+    """Read review locations independently of the build dependency graph."""
+    data = tomllib.loads((ROOT.parent / "systems/subsystems.toml").read_text())
+    paths = {}
+    for row in data.values():
+        for stage, folder in row.get("first_look", {}).items():
+            path = (ROOT.parent / folder).resolve() / "FirstLook.blend"
+            if (stage not in row["stages"] or stage in paths or path in paths.values()
+                    or not path.parent.is_relative_to(ROOT.parent)
+                    or not (path.parent / "README.md").is_file()):
+                raise ValueError(f"Invalid FirstLook entry for {stage} in {folder}")
+            paths[stage] = path
+    if paths.keys() != VIEWING_MODELS | {"pump", "plant"}:
+        raise ValueError("Check FirstLook coverage against the standalone viewing stages")
+    return paths
+
+
+def publish_first_look(source, destination):
+    """Copy only a successful build, replacing the local file atomically."""
+    with tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
+        copy = Path(tmp) / destination.name
+        shutil.copyfile(source, copy)
+        copy.replace(destination)
 
 
 def products(name, detail):
@@ -241,6 +269,7 @@ def arguments(name, detail):
 
 def run(names, blender, detail):
     (ROOT / "outputs").mkdir(exist_ok=True)
+    destinations = first_looks() if detail == "compact" else {}
     for i, name in enumerate(names, 1):
         step = STEPS[name]
         started = time.perf_counter()
@@ -249,12 +278,15 @@ def run(names, blender, detail):
         files = list(products(name, detail))
         before = {p: p.stat().st_mtime_ns if p.exists() else None for p in files}
         subprocess.run([blender, "--background", "--factory-startup", "--disable-autoexec",
-                        "--python-exit-code", "1", "-P", str(ROOT / "scripts" / step.script),
+                        "--python-exit-code", "1", "-P", str(ROOT.parent / step.script),
                         "--", *args], cwd=ROOT, check=True,
                        env={**os.environ, "FAST_SALT_HUB": str(ROOT.parent)})
         for p in files:
             if not p.is_file() or not p.stat().st_size or p.stat().st_mtime_ns == before[p]:
                 raise ValueError(f"Stage {name} did not regenerate {p}")
+        if name in destinations:
+            publish_first_look(files[0], destinations[name])
+            print("Updated", destinations[name], flush=True)
         print(f"Completed {name} in {time.perf_counter() - started:.1f} s", flush=True)
     print("Built", next(products(names[-1], detail)))
 
@@ -283,9 +315,12 @@ def main():
     try:
         names = plan(args.target, args.start)
         if not args.run:
+            destinations = first_looks() if args.detail == "compact" else {}
             for i, name in enumerate(names, 1):
                 step = STEPS[name]
                 print(f"{i:2}  {name:20} {step.script} {' '.join(arguments(name, args.detail))}")
+                if name in destinations:
+                    print("    Overview", destinations[name])
             for path in external_inputs(names):
                 print("Reuse", path)
             print(f"{len(names)} stages. Target", next(products(args.target, args.detail)))

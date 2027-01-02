@@ -1,12 +1,30 @@
 # Rebuilding the D-096 plant
 
-The gallery reads [steam-generator.toml](../../design/engineering/steam-generator.toml) through [sg_dimensions.py](../scripts/sg_dimensions.py). Keep the three [engineering records](../../design/engineering/README.md) together. The loader reads them without opening calculated results. Use the [change tracker](../../systems/tracking.md#steam-generator-inputs) to find the first affected build stage. A complete check starts at `tube-layout` and ends at `gallery-d096`.
+The gallery reads [parameters.toml](../../heat-transport/steam-generator/parameters.toml) through [sg_dimensions.py](../../heat-transport/steam-generator/geometry/sg_dimensions.py). Keep the three [engineering records](../../design/engineering/README.md) together. The loader reads them without opening calculated results. Use the [change tracker](../../systems/tracking.md#steam-generator-inputs) to find the first affected build stage. A complete check starts at `tube-layout` and ends at `gallery-d096`.
 
 The pump, circulation and gallery stages use schema 3 of `fastSalt/design/engineering/coolant-system.toml` and its `fast_salt_engineering/circulation.py` reader. Run the commands below from `geometry/`. See the [clean-build verification](consolidation.md). These stages read shared dimensions through [pump_row.py](../scripts/pump_row.py). The circulation view also verifies adopted result hashes. See [circulation checks](coolant-circulation.md).
 
 The current plant is scene **11 | Full installation** in the [D-096 gallery](sg-gallery-d096.md). The `site` and `reactor` targets produce earlier construction stages. Use `plant` to see all later revisions together.
 
 The [checkpoint policy](../CONTRIBUTING.md#blender-checkpoint-policy) keeps routine working scenes local. Python, engineering inputs and reference drawings belong in source control. Local Blender files carry geometry between processes. A clean build must be able to replace every one of them.
+
+## First look
+
+The default Compact build places a self-contained `FirstLook.blend` beside each [subsystem guide](../../systems/README.md). Open the file in Blender with **Load UI** enabled. Use the **Scene** selector to switch views. Choose **View → Cameras → Active Camera** to return after orbiting. Use **Save As** to keep personal edits.
+
+Run the following from `geometry/`. The first command lists the destination paths. The second builds the entire plant. The last checks the saved files and cameras.
+
+```sh
+python3 scripts/rebuild_plant.py plant --check
+python3 scripts/rebuild_plant.py plant --run
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_first_looks.py
+```
+
+To refresh just the steam generator and its prerequisites, use `python3 scripts/rebuild_plant.py bank --run`. The [register](../../systems/README.md) lists the stage names for other models. After building, `python3 ../systems/register.py --local` updates the local links.
+
+The runner copies a model only after its stage has produced all expected outputs. Full-only builds and direct Blender script runs leave the overview files alone. The pump uses its single native viewing model. Assembly stages read the original outputs in `geometry/outputs/`. No stage depends on a `FirstLook.blend` file.
+
+For a new standalone model, add its viewing stage and folder under `first_look` in [subsystems.toml](../../systems/subsystems.toml), include a guide beside the model and add the stage to `VIEWING_MODELS` in the runner. Put the main view first in the register. A subsystem with only shared geometry can use `shared_view` to identify the owner.
 
 ## What is already separate?
 
@@ -33,7 +51,7 @@ The [Python build map](../models/plant_build.py) groups the current construction
 | [Reactor building and site](reactor-site.md) | `reactor-site` | Combines the building, vessel, fixed services, covers and air ducts using [Python site services](../scripts/site_services.py), the coolant P&ID, `reactor-building`, `site-buildings`, `vessel-well`, `vessel-cooling`, `reactor-core`, `sector-caps`, `absorber-system`, `fuel-maintenance` and `insulated-covers`. |
 | Steam generator modules | `five`, `upper`, `lower`, `module`, `bank` | Independent D-096 module and ten-module bank. The earlier `ten` is retained for comparison. |
 | Independent gallery | `gallery-d096` | Six preferred banks, gallery equipment and building. No site input. |
-| Coolant preparation and storage | `coolant-storage` | Builds TK-401, local services, silo and preparation room from the [storage record](../../design/engineering/coolant-storage.toml) and [tank deductions](../../calculations/reactor/coolant-inventory-results.json). The [installed inventory](../../calculations/steam-generator/installed-hydraulics/results.json) drives the charge, target and surplus. Refresh both balances before rebuilding. |
+| Coolant preparation and storage | `coolant-storage` | Builds TK-401, local services, silo and preparation room from the [storage record](../../design/engineering/coolant-storage.toml) and [tank deductions](../../calculations/reactor/coolant-inventory-results.json). The [installed inventory](../../heat-transport/steam-generator/calculations/installed-hydraulics/results.json) drives the charge, target and surplus. Refresh both balances before rebuilding. |
 | Independent turbine plant | `turbine-d096` | Hall, equipment, piping and two runs to the gallery cross headers. No Blender inputs. |
 | Gallery installation | `install-gallery` | Joins the gallery, storage, turbine, circulation and reactor site models. |
 | Earlier studies | `gallery`, `routes`, `air`, `fans`, `branches`, `counterflow`, `casing`, `inlet`, `exhaust`, `base`, `seats`, `panels`, `ten`, `tees`, `upper-tees`, `banks`, `plenum`, `bracing`, `cross-bracing`, `frame` | Retained for historical comparisons outside the current plant build. |
@@ -76,11 +94,11 @@ python3 scripts/rebuild_plant.py module --run
 
 Open [the D-096 working model](../outputs/sg-secondary-access/WISTR-secondary-access.blend). The first four builders generate the tube layout, bends, top headers and repeating bundle. The next four build the five-section base, upper covers, lower covers and inspection ports. Use `module --from five --run` to reuse a current bundle. The `five` target alone stops before the preferred covers and ports.
 
-[Dimensions](../scripts/sg_dimensions.py), [tube and support geometry](../scripts/sg_components.py) and [header geometry](../scripts/sg_headers.py) are shared Python inputs. The module cuts the original crown stock locally and generates short header samples at one station. The gallery owns the installed support frame and the [tool approach check](sg-gallery-d096.md#scope-of-checks). Working files remain local in `outputs/`.
+[Dimensions](../../heat-transport/steam-generator/geometry/sg_dimensions.py), [tube and support geometry](../../heat-transport/steam-generator/geometry/sg_components.py) and [header geometry](../../heat-transport/steam-generator/geometry/sg_headers.py) are shared Python inputs. The module cuts the original crown stock locally and generates short header samples at one station. The gallery owns the installed support frame and the [tool approach check](sg-gallery-d096.md#scope-of-checks). Working files remain local in `outputs/`.
 
 ## Standalone ten-module generator
 
-Run `python3 scripts/rebuild_plant.py bank --run` for the preferred [complete bank](sg-bank-d096.md). Its ninth stage reads only the preferred module and local Python helpers. The bank produces a full-detail installation input and a Compact viewing file. The current gallery reads the full bank.
+Run `python3 scripts/rebuild_plant.py bank --run` for the preferred [complete bank](../../heat-transport/steam-generator/geometry/docs/sg-bank-d096.md). Its ninth stage reads only the preferred module and local Python helpers. The bank produces a full-detail installation input and a Compact viewing file. The current gallery reads the full bank.
 
 ## Standalone six-generator gallery
 

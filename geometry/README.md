@@ -1,5 +1,9 @@
 # Fast Salt System models
 
+Open `FirstLook.blend` beside each subsystem README after a [local build](docs/plant-rebuild.md#first-look). The [register](../systems/README.md) links to the guides.
+
+The [steam generator](../heat-transport/steam-generator/README.md) owns its module and bank builders. Continue to run the shared build commands from this directory. Gallery integration and local Blender outputs remain here.
+
 [Six installed steam generators with D-096 manifolds](docs/sg-gallery-d096.md) · [D-093 insulation and lifting views](docs/insulation-fit.md)
 
 Build and review the plant from the [fastSalt project](../README.md). Start with the [clean build and D-096 comparison](docs/consolidation.md) or use the [subsystem register](../systems/README.md) to select a smaller build. Run the commands on this page from `geometry/`.
@@ -27,9 +31,9 @@ The gallery can be read without installing software. To rotate or inspect the ge
 | Saved checkpoint | What it contains |
 | --- | --- |
 | [Six installed steam generators — 31 December](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-gallery-d096-2026-12-31/README.md) | [D-096 gallery](docs/sg-gallery-d096.md) with all 60 modules, removable salt covers and inspection ports. Scene 11 includes the full plant. |
-| [Preferred five-section steam generator — 31 December](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-secondary-access-2026-12-31/README.md) | D-096 retains welded water and steam manifolds and adds [two inspection ports per manifold](docs/sg-secondary-access.md). Both sets of removable salt covers remain. |
-| [Lower cover checkpoint — 31 December](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-lower-covers-2026-12-31/README.md) | D-095 combines the [lower covers with integral elbows and removable bolts](docs/sg-lower-covers.md) with the D-094 upper covers. [Assembly movie](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-lower-covers-2026-12-31/assembly.mp4). |
-| [Upper cover checkpoint — 31 December](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-tapped-2026-12-31/WISTR-tapped.blend) | D-094 introduced [removable upper covers and retained studs](docs/sg-removable.md). This earlier file retains the lower inspection tees. |
+| [Preferred five-section steam generator — 31 December](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-secondary-access-2026-12-31/README.md) | D-096 retains welded water and steam manifolds and adds [two inspection ports per manifold](../heat-transport/steam-generator/geometry/docs/sg-secondary-access.md). Both sets of removable salt covers remain. |
+| [Lower cover checkpoint — 31 December](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-lower-covers-2026-12-31/README.md) | D-095 combines the [lower covers with integral elbows and removable bolts](../heat-transport/steam-generator/geometry/docs/sg-lower-covers.md) with the D-094 upper covers. [Assembly movie](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-lower-covers-2026-12-31/assembly.mp4). |
+| [Upper cover checkpoint — 31 December](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-tapped-2026-12-31/WISTR-tapped.blend) | D-094 introduced [removable upper covers and retained studs](../heat-transport/steam-generator/geometry/docs/sg-removable.md). This earlier file retains the lower inspection tees. |
 | [Complete site with turbine equipment — 12 October](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/turbine-equipment-2026-10-12/fast-salt-site.blend) | Reactor installation, turbine machinery and piping; approximately 65 MB. Predates the later tank bay and control annex. |
 | [Reactor and insulation — 11 October](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/wistr-insulated-installation-2026-10-11/reactor/wistr-reactor-study.blend) | Isolated reactor with fitted insulation and side air connections. |
 | [Maintenance installation — 12 October](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/wistr-maintenance-2026-10-12/wistr-installation.blend) | Maintenance and utility layout at that checkpoint. |
@@ -43,9 +47,9 @@ The more recent control-annex **images** are published in the gallery. Its compl
 
 Start with the [subsystem map and rebuild guide](docs/plant-rebuild.md). Run `python3 scripts/rebuild_plant.py --list` for the subsystem targets or `python3 scripts/rebuild_plant.py --check` to check the declared source inputs. The [checkpoint policy](CONTRIBUTING.md#blender-checkpoint-policy) reserves saved scenes for formal reviews, releases and explicit requests.
 
-Build the [standalone five-section steam generator module](docs/sg-secondary-access.md#rebuild) with `python3 scripts/rebuild_plant.py module --run`. The eight stages use only this repository, Python and Blender. Open `outputs/sg-secondary-access/WISTR-secondary-access.blend`.
+Build the [standalone five-section steam generator module](../heat-transport/steam-generator/geometry/docs/sg-secondary-access.md#rebuild) with `python3 scripts/rebuild_plant.py module --run`. The eight stages use only this repository, Python and Blender. Open `outputs/sg-secondary-access/WISTR-secondary-access.blend`.
 
-Build the [standalone D-096 ten-module steam generator](docs/sg-bank-d096.md) with `python3 scripts/rebuild_plant.py bank --run`. This adds one stage to the preferred module and produces a four-scene model without the gallery.
+Build the [standalone D-096 ten-module steam generator](../heat-transport/steam-generator/geometry/docs/sg-bank-d096.md) with `python3 scripts/rebuild_plant.py bank --run`. This adds one stage to the preferred module and produces a four-scene model without the gallery.
 
 Build the [independent steam generator gallery](docs/plant-rebuild.md#standalone-six-generator-gallery) with `python3 scripts/rebuild_plant.py gallery-d096 --run`. It includes all six preferred generators, frames, air systems, enclosure and gallery piping. Open scene 10 for the interior or scene 16 for the exposed banks.
 

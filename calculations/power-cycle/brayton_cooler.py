@@ -98,7 +98,7 @@ def main():
     high_double=solve(ratio=8,p_low=5e3,duty=2e7)
     assert abs(high_double['available_shaft_W']-2*high_ratio['available_shaft_W'])<1e-5
     sources={str(p.relative_to(ROOT.parent.parent)):hashlib.sha256(p.read_bytes()).hexdigest()
-             for p in (ROOT/'brayton_cooler.py',ROOT.parent/'steam-generator/Generator sizing - Hurmet.md')}
+             for p in (ROOT/'brayton_cooler.py',ROOT.parents[1]/'heat-transport/steam-generator/calculations/Generator sizing - Hurmet.md')}
     result=dict(title='Steam Brayton auxiliary cooler feasibility screen',date='2026-10-12',
       property_model='CoolProp '+CoolProp.__version__+' HEOS::Water (IAPWS-95)',source_hashes=sources,
       base=base,high_ratio=high_ratio,high_ratio_pressure_trials=high_ratio_trials,normal_steam_throttle=dict(inlet=state(24e6,t=830),outlets=throttle_trials),efficiency_ratio_trials=trials,pressure_loss_trials=losses,absolute_pressure_trials=pressures,

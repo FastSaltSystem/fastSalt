@@ -12,7 +12,7 @@ class ModelWorkflowTests(unittest.TestCase):
     def test_storage_inputs(self):
         tank=self.model["equipment"]["TK-401"]
         self.assertEqual((tank["bare_diameter_m"],tank["bare_height_m"]),(12,16))
-        study=build.ROOT.parents[2]/"calculations/steam-generator/installed-hydraulics/results.json"
+        study=build.ROOT.parents[2]/"heat-transport/steam-generator/calculations/installed-hydraulics/results.json"
         self.assertAlmostEqual(tank["working_m3"],json.loads(study.read_text())["inventory"]["working_m3"])
         self.assertEqual(self.model["equipment"]["TK-401"]["radial_insulation_mm"], 350)
         self.assertIn("storage_sha256", self.model["shared_provenance"])

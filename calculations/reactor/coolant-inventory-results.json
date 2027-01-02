@@ -703,15 +703,15 @@
   ],
   "sources": [
     {
-      "path": "design/engineering/steam-generator.toml",
-      "sha256": "5e60af6587f1df475c5497a038a960b682f5a3f0e3434d0cb58716201dbc64c8"
+      "path": "heat-transport/steam-generator/parameters.toml",
+      "sha256": "723d4456b42918944561999a3b1a13494574ca889e88812c8dc01272574e6af0"
     },
     {
       "path": "design/engineering/fast_salt_engineering/steam_generator.py",
-      "sha256": "428a0496d4995792cfc2896a5b6f24e5b8a9521f0d2a1e298f4bdc897054228e"
+      "sha256": "f34bf8513054cadec6fd2762a44a1f0148cbb6323c9209647db3aa23b8df6e0d"
     },
     {
-      "path": "calculations/steam-generator/counterflow/straight-support-stability/inputs.json",
+      "path": "heat-transport/steam-generator/calculations/counterflow/straight-support-stability/inputs.json",
       "sha256": "b334c38d0def66a5c61faf2fccd40cf27802ebb9c5f92ef7a1039b504dbe9b8d"
     },
     {
@@ -719,7 +719,7 @@
       "sha256": "b0d020d33f166af4f70e6334d21e60613c1139c51908078bdf57596864d52a13"
     },
     {
-      "path": "calculations/steam-generator/modular-generator/sg-open-plenum/expected.json",
+      "path": "heat-transport/steam-generator/calculations/modular-generator/sg-open-plenum/expected.json",
       "sha256": "a6ea023dce25476fde082bce9671fff310979d1e72c0ff042b0b8aaf013c79fd"
     },
     {
@@ -739,31 +739,31 @@
       "sha256": "29735dd6c39ec47f17e66c44d2e444c163cf817246803f95e95b766592eff564"
     },
     {
-      "path": "geometry/scripts/build_sg_five.py",
-      "sha256": "42a8db9ed60577a408bffe500ac54ddbbc241e9b6df1482077a86af9fb2b697a"
+      "path": "heat-transport/steam-generator/geometry/build_sg_five.py",
+      "sha256": "3b6f80a77410a2d0b2beac3a4cc3ad98d06c582374965d37e1a56339a713cc89"
     },
     {
-      "path": "geometry/scripts/build_sg_ten.py",
-      "sha256": "b2e132995f0bfccf55a1223973b63ef7c0c81a37efabe278af247064d279a3b4"
+      "path": "heat-transport/steam-generator/geometry/build_sg_ten.py",
+      "sha256": "619c1aefb419a6930886b8dbc5c926cc236f2ef6bbab0e3c4f72e434587b8c56"
     },
     {
-      "path": "geometry/scripts/build_sg_upper_tees.py",
-      "sha256": "40061119ac0ebf3b1e18190fbc6a15585cd8b08e7ea1907732601ef9f4d04f00"
+      "path": "heat-transport/steam-generator/geometry/build_sg_upper_tees.py",
+      "sha256": "8ba51111a15c79dadc5fc65d7dbeb739893f54085185abd1ca4dc1f2340708b4"
     },
     {
-      "path": "geometry/scripts/build_sg_salt_tees.py",
-      "sha256": "da36448b8a384a1be914727561000ebcb76e3aee2d87231ec7f6dbc0398902a6"
+      "path": "heat-transport/steam-generator/geometry/build_sg_salt_tees.py",
+      "sha256": "5bbcd216bf9fc6ef2cdceb9283a015c19af42dbbdf153dfd75d955862212f91f"
     },
     {
       "path": "geometry/scripts/build_sg_modular_gallery.py",
-      "sha256": "08ca48f2714689190a5a80e223c4f2b6be5f5c0f3ff21e43c06f90528f7b480a"
+      "sha256": "782d6c6773c14e229350a583b5cfe9953e64b734e26d11103ab81643f3a51e63"
     },
     {
       "path": "geometry/scripts/build_salt_pump.py",
       "sha256": "9a130b7fa3a74a27fac7ad43ff066dfc771ee2e8ae9aa457c88ff9cbe066cfa8"
     },
     {
-      "path": "calculations/steam-generator/counterflow/counterflow-sizing/study.py",
+      "path": "heat-transport/steam-generator/calculations/counterflow/counterflow-sizing/study.py",
       "sha256": "a9f39aac3f7bedd23866432041c4003403595f213d1a89527acf7145d4847ea4"
     }
   ]

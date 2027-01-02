@@ -8,7 +8,7 @@ Scenes 01 and 02 show the open and insulated banks from opposite sides. Scene 03
 
 ## Layout
 
-The [ten-module assembly](sg-ten.md) with [lower salt tees](sg-salt-tees.md) and [upper inspection plugs](sg-upper-tees.md) replaces each earlier continuous generator. Each A, B or C loop serves two banks. The six banks contain 60 five-section modules. Three cross-frames span each of the five gaps between banks.
+The [ten-module assembly](../../heat-transport/steam-generator/geometry/docs/sg-ten.md) with [lower salt tees](../../heat-transport/steam-generator/geometry/docs/sg-salt-tees.md) and [upper inspection plugs](../../heat-transport/steam-generator/geometry/docs/sg-upper-tees.md) replaces each earlier continuous generator. Each A, B or C loop serves two banks. The six banks contain 60 five-section modules. Three cross-frames span each of the five gaps between banks.
 
 | Item | Nominal geometry |
 |---|---|

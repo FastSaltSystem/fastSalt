@@ -113,7 +113,7 @@ results are also checked independently using SI arithmetic. Graphics parameters
 are checked against these inputs when this revision is published; the
 installation build checks pump power and rating consistency.
 
-[1]: Generator%20sizing%20-%20Hurmet.md
+[1]: ../../heat-transport/steam-generator/calculations/Generator%20sizing%20-%20Hurmet.md
 
 [2]: https://library.e.abb.com/public/2696e1c5940844b892eb2ada7b2d1313/High%20voltage%20engineered%20induction%20motors%20Technical%20catalog%209AKK103508%5FRevM%5FEN%5Flowres.pdf
 

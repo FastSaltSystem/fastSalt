@@ -4,11 +4,11 @@
 
 ## Normal pump duty
 
-Sheet 1 uses the full chamber area and curved elbows from the [installed study](../../../calculations/steam-generator/installed-hydraulics/README.md). [INC-002](../../../systems/inconsistencies.md#inc-002) tracks confirmation of local losses, effective area and liquid level.
+Sheet 1 uses the full chamber area and curved elbows from the [installed study](../../../heat-transport/steam-generator/calculations/installed-hydraulics/README.md). [INC-002](../../../systems/inconsistencies.md#inc-002) tracks confirmation of local losses, effective area and liquid level.
 
 **Revision I-working, 1 January 2027.** [Sheet 1](outputs/current/FS-CS-001.svg) · [Seven-sheet PDF](outputs/current/WISTR-coolant-PID.pdf) · [Equipment register](outputs/current/equipment.csv) · [D-103](../../../decisions/index.md#d-103--nominal-coolant-pump-power)
 
-The [installed study](../../../calculations/steam-generator/installed-hydraulics/README.md) gives a mean 209.5 kPa rise, 12.90 m head and **3.05 MW nominal electrical input** across the three drives. Sheet 1 gives each circuit's head, differential and electrical input. Values beside the pressure transmitters are normal gauge estimates from the [pressure balance](../../../calculations/reactor/coolant-pressure-check.md). The 0.90 m lift consumes 14.62 kPa of the rise. The bottom-plenum label is the mean of the three paths. The model assumes equal flows and 1 bar(g) at the crossover axis 17.016 m above the building floor. Operating states, protection settings and the 2 MW motor space allowance remain unchanged.
+The [installed study](../../../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) gives a mean 209.5 kPa rise, 12.90 m head and **3.05 MW nominal electrical input** across the three drives. Sheet 1 gives each circuit's head, differential and electrical input. Values beside the pressure transmitters are normal gauge estimates from the [pressure balance](../../../calculations/reactor/coolant-pressure-check.md). The 0.90 m lift consumes 14.62 kPa of the rise. The bottom-plenum label is the mean of the three paths. The model assumes equal flows and 1 bar(g) at the crossover axis 17.016 m above the building floor. Operating states, protection settings and the 2 MW motor space allowance remain unchanged.
 
 ## Coolant pump seal gas
 
@@ -38,7 +38,7 @@ The seven operating states are unchanged. The regulators control makeup only. No
 
 Each pair shares a 1,425 mm hot header and a 1,425 mm cold header. The twelve 1,000 mm branches carry suffixes A and B. Both cold branches join before the pump suction. The 250 MWth per generator is an equal allocation of the 500 MWth circuit target. Pump loads use the normal steam case. H-working adds the normal gauge estimates.
 
-**D-102 · Gallery storage.** TK-401 has a bare diameter of 12 m, a height of 16 m and a working capacity of 1,337.47 m³. The [installed inventory](../../../calculations/steam-generator/installed-hydraulics/README.md) and [storage record](../../../design/engineering/coolant-storage.toml) supersede the D-088 tank dimensions. Sheet 2 reads the bare dimensions, insulation and working volume inputs from the storage record. The build manifest records its hash.
+**D-102 · Gallery storage.** TK-401 has a bare diameter of 12 m, a height of 16 m and a working capacity of 1,337.47 m³. The [installed inventory](../../../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) and [storage record](../../../design/engineering/coolant-storage.toml) supersede the D-088 tank dimensions. Sheet 2 reads the bare dimensions, insulation and working volume inputs from the storage record. The build manifest records its hash.
 
 Each generator retains its own top gas vessel, isolation valve, level and pressure indication on Sheet 3 and dedicated relief path on Sheet 5. The six gas valves follow the same position in each existing mode on Sheet 4. Sheet 7 lists both vessels per pump. FT-101 through FT-103 measure total flow per pair. The six cold salt outlet transmitters (TT-101AC, TT-101BC and their counterparts for circuits 102 and 103) measure temperature upstream of the return headers. TT-101C through TT-103C still measure mixed return temperatures at pump discharge. Sheet 7 groups the two outlet measurements by pump. A temperature difference alone does not quantify flow sharing. Individual branch balancing, isolation and relief destinations remain open. Steam and feedwater arrows mark the boundary with the power cycle.
 

@@ -1,6 +1,9 @@
 """Geometry for the 364-row generator annex. All dimensions in metres."""
 import bpy
 
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "heat-transport/steam-generator/geometry"))
 from sg_dimensions import ROWS, LENGTH, LEG, SHORTEN, HEIGHT
 EXTEND = LENGTH-13.4808
 WEST = -36-EXTEND

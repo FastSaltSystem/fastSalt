@@ -87,6 +87,7 @@ def adjust(o,fn):
     o.data.update()
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "heat-transport/steam-generator/geometry"))
 from sg_row import pipe
 
 def ease(t):

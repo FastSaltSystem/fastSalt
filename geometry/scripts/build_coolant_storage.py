@@ -23,7 +23,7 @@ report=json.loads((hub/'calculations/reactor/coolant-inventory-results.json').re
 # The tee worksheet supplies the tank dimensions and deductions. The installed
 # study supplies the full hot charge for the gallery with removable covers.
 v=report['hurmet_checks']
-installed=json.loads((hub/'calculations/steam-generator/installed-hydraulics/results.json').read_text())['inventory']
+installed=json.loads((hub/'heat-transport/steam-generator/calculations/installed-hydraulics/results.json').read_text())['inventory']
 charge=installed['nominal']
 inputs=report['inputs']
 cap=spec['capacity_screen']

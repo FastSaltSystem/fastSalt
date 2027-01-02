@@ -1,6 +1,6 @@
 # Normal coolant pressure profile for the modular gallery
 
-**D-103 adopts 3.05 MW nominal electrical input across the three coolant pumps.** The [installed generator calculation](../steam-generator/installed-hydraulics/README.md) uses the full chamber area, removable covers and curved elbows. The [earlier tee balance](coolant-pressure-tee-reference.json) remains available for comparison.
+**D-103 adopts 3.05 MW nominal electrical input across the three coolant pumps.** The [installed generator calculation](../../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) uses the full chamber area, removable covers and curved elbows. The [earlier tee balance](coolant-pressure-tee-reference.json) remains available for comparison.
 
 ## Normal duty
 
@@ -32,8 +32,8 @@ At 18,500 kg/s and 810–890 K, the three drives draw 3.046614 MW electrical bef
 
 The [geometry review](../geometry-reconciliation.md) updates the D-091 calculation with 5.448 m of vessel nozzles per circuit. The operating case is unchanged.
 
-- Use the [27 archived paths](../steam-generator/modular-pump/routes.json) and [installed dimensions](../../design/engineering/steam-generator.toml). The bank datum is −6.21 m and the crossover axis is 14.126 m above it. Relative to the building floor at −9.10 m, the reference is 17.016 m. The actual gas and liquid interface remains to be confirmed. Changing the 1 bar(g) bias shifts all gauge pressures equally at fixed flow.
-- The [installed losses](../steam-generator/installed-hydraulics/results.json) total 109.654 kPa per generator path, with 54.631 kPa downstream of mid-crossover and 55.023 kPa upstream. Each leg includes half the crossover loss. Both lower connections are at 5 m. The 810–890 K thermal profile weights the hydrostatic terms. The loop includes the 3.011 kPa buoyancy credit once.
+- Use the [27 archived paths](../steam-generator/modular-pump/routes.json) and [installed dimensions](../../heat-transport/steam-generator/parameters.toml). The bank datum is −6.21 m and the crossover axis is 14.126 m above it. Relative to the building floor at −9.10 m, the reference is 17.016 m. The actual gas and liquid interface remains to be confirmed. Changing the 1 bar(g) bias shifts all gauge pressures equally at fixed flow.
+- The [installed losses](../../heat-transport/steam-generator/calculations/installed-hydraulics/results.json) total 109.654 kPa per generator path, with 54.631 kPa downstream of mid-crossover and 55.023 kPa upstream. Each leg includes half the crossover loss. Both lower connections are at 5 m. The 810–890 K thermal profile weights the hydrostatic terms. The loop includes the 3.011 kPa buoyancy credit once.
 - Allocate straight runs and branch losses by service and route. Assign the combined main fitting allowance 50% to hot supply, 25% to suction and 25% to discharge. Split the combined nozzle loss equally. These provisional splits affect individual pressures. The sum remains fixed. The pump study includes no extra downcomer term. The core loss is 62.817 kPa and the effective heating elevation is 3.53 m.
 - Fixed equal flows give a 0.45 kPa spread in calculated bottom pressure at the shared plenum. Sheet 1 reports the mean of 4.90 bar(g). A network solution would determine actual flow sharing. Local velocity-head changes at area transitions, gas levels, pump curves, suction margin and transient pressures remain open. Neither seal regulator setpoints nor relief settings follow from these operating pressures. The 2 MW motor reservation per pump remains a layout allowance.
 
@@ -49,7 +49,7 @@ Only the crossover and lower elbow coefficients change at fixed flow. Using the 
 
 ## Reproduce
 
-From the repository root, use the [pump study environment](../steam-generator/modular-pump/README.md#reproduction-and-checks) with HURMET_RUNTIME set. The [installed study](../steam-generator/installed-hydraulics/README.md#reproduce) supplies the reviewed losses. If the historical inputs change, run the Python command with `--reference` first, review the staged tee baseline, update its snapshot and hash, then refresh the installed study. The normal command compares all station pressures with that study. After the worksheet checks, review the adopted gallery quantities and source hashes in [shared TOML](../../design/engineering/coolant-system.toml) before rebuilding the P&ID.
+From the repository root, use the [pump study environment](../steam-generator/modular-pump/README.md#reproduction-and-checks) with HURMET_RUNTIME set. The [installed study](../../heat-transport/steam-generator/calculations/installed-hydraulics/README.md#reproduce) supplies the reviewed losses. If the historical inputs change, run the Python command with `--reference` first, review the staged tee baseline, update its snapshot and hash, then refresh the installed study. The normal command compares all station pressures with that study. After the worksheet checks, review the adopted gallery quantities and source hashes in [shared TOML](../../design/engineering/coolant-system.toml) before rebuilding the P&ID.
 
 ```sh
 python3 -B calculations/reactor/coolant_pressure_profile.py

@@ -516,7 +516,7 @@ model does not revise the worksheet's internal generator calculations.
 
 Equations are recalculated using Hurmet and independently checked in SI units.
 
-[1]: Generator%20sizing%20-%20Hurmet.md
+[1]: ../../heat-transport/steam-generator/calculations/Generator%20sizing%20-%20Hurmet.md
 
 [2]: https://www.asme.org/codes-standards/find-codes-standards/b31-1-power-piping
 

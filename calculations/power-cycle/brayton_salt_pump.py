@@ -78,7 +78,7 @@ saveDate: 2026-10-12
 
 # Brayton-driven salt pony pump — preliminary estimate
 
-12 October 2026. Use the [steam-generator hydraulic worksheet](../steam-generator/Generator%20sizing%20-%20Hurmet.md), with the owner's **50% additional pressure-drop allowance for the entire salt loop**, to estimate circulation powered by the [Brayton trial](Steam%20Brayton%20cooler%20-%20Hurmet.md). This is a power-balance estimate; it does not select a pump or demonstrate a reactor cooling system.
+12 October 2026. Use the [steam-generator hydraulic worksheet](../../heat-transport/steam-generator/calculations/Generator%20sizing%20-%20Hurmet.md), with the owner's **50% additional pressure-drop allowance for the entire salt loop**, to estimate circulation powered by the [Brayton trial](Steam%20Brayton%20cooler%20-%20Hurmet.md). This is a power-balance estimate; it does not select a pump or demonstrate a reactor cooling system.
 
 The principal comparison is **one salt leg through one generator, with 10 MW transferred from salt into its auxiliary Brayton loop**. The heat input is a normalization, not a specified decay-heat requirement. Three such independent sets would transfer 30 MW gross in total. A separate shared-power case below instead keeps the entire installation at 10 MW.
 
@@ -149,7 +149,7 @@ def widths(match):
     return block+'\n{.grid colWidths="'+' '.join(['250']+['135']*(n-1))+'"}'
 text=re.sub(r'(?m)^\|.*(?:\n\|.*)*',widths,text)
 write_worksheet(D/'Brayton-driven salt pump - Hurmet.md', text)
-sources=[D/'brayton_salt_pump.py',D/'brayton-cooler-results.json',ROOT/'calculations/steam-generator/Generator sizing - Hurmet.md']
+sources=[D/'brayton_salt_pump.py',D/'brayton-cooler-results.json',ROOT/'heat-transport/steam-generator/calculations/Generator sizing - Hurmet.md']
 output=dict(date='2026-10-12',basis='Per leg; 10 MW gross salt-to-Brayton duty; frozen 842.5 K properties',
             source_hashes={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},
             reference=reference,cases=results,shared_10MW_three_legs=shared,sensitivity=sensitivity,hurmet_checks=checks)

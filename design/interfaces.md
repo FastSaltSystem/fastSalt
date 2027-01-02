@@ -2,7 +2,7 @@
 
 Use the [subsystem register](../systems/README.md) to find the relevant engineering and model sources before changing an interface.
 
-**D-102 · Gallery storage.** TK-401 has a bare diameter of 12 m, a height of 16 m and a working capacity of 1,337.47 m³. The [installed inventory](../calculations/steam-generator/installed-hydraulics/README.md) and [storage record](../design/engineering/coolant-storage.toml) supersede the D-088 tank dimensions.
+**D-102 · Gallery storage.** TK-401 has a bare diameter of 12 m, a height of 16 m and a working capacity of 1,337.47 m³. The [installed inventory](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) and [storage record](../design/engineering/coolant-storage.toml) supersede the D-088 tank dimensions.
 
 Interface definitions are initial coordination records. No cross-solver exporter or coupled simulation is implemented here.
 

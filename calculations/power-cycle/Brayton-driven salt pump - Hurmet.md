@@ -280,7 +280,7 @@ break the imported-root power balance as expected. This prevents silently
 treating the imported flow as a live Hurmet root solve. Source hashes, detailed
 results and expected checks are stored in `brayton-salt-pump-results.json`.
 
-[1]: ../steam-generator/Generator%20sizing%20-%20Hurmet.md
+[1]: ../../heat-transport/steam-generator/calculations/Generator%20sizing%20-%20Hurmet.md
 
 [2]: Steam%20Brayton%20cooler%20-%20Hurmet.md
 

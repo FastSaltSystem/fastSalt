@@ -17,7 +17,7 @@ function near(a,b,name){if(!Number.isFinite(a)||Math.abs(a-b)>3e-6*Math.max(Math
  const trial=d+0.5;
  const bigger=await calc(saved.replace(/TankOD = [0-9.]+ m/,'TankOD = '+trial+' m'));
  near(val(bigger,'TankWorking')/val(saved,'TankWorking'),Math.pow((trial-2*wall)/(d-2*wall),2),'Tank diameter sensitivity');
- const reference=require('../steam-generator/modular-generator/sg-open-plenum/expected.json');
+ const reference=require('../../heat-transport/steam-generator/calculations/modular-generator/sg-open-plenum/expected.json');
  near(val(saved,'SGVolumeEach')*(2112.68-.5635*723.15),reference.Salt,'Support study flooded salt mass');
  near(val(saved,'CrossCount'),30,'Upper bridges per bank');
  near(val(saved,'SaltLegs'),7200,'Salt legs per bank');
@@ -46,7 +46,7 @@ function near(a,b,name){if(!Number.isFinite(a)||Math.abs(a-b)>3e-6*Math.max(Math
  rows.splice(4,0,['Small services','ServiceVolume']);
  fs.writeFileSync(path.join(preview,'coolant-inventory.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><title>TK-401 · Coolant inventory</title>
  <style>body{max-width:850px;margin:40px auto;padding:0 5%;color:#19354b;font:17px/1.5 system-ui,sans-serif}h2{border-top:2px solid #10766b;padding-top:1em;margin-top:1.6em}.hurmet-calc{display:block;overflow-x:auto}p:has(.hurmet-calc){margin:.42em 0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td{border-bottom:1px solid #ced9de;padding:6px}td+td{text-align:right}tr:nth-child(6),tr:last-child{font-weight:bold;background:#def2eb}</style>
- <body><h1>TK-401 · ${d} m diameter × ${results.inputs.TankHeight.value} m high</h1><p>D-092 tee reference · <a href="../../../steam-generator/installed-hydraulics/outputs/index.html">Installed D-096 balance</a></p><table>${rows.map(([n,k])=>'<tr><td>'+n+'</td><td>'+(v[k]??results.inputs[k].value).toFixed(1)+' m³</td></tr>').join('')}</table>${page}</body></html>`);
+ <body><h1>TK-401 · ${d} m diameter × ${results.inputs.TankHeight.value} m high</h1><p>D-092 tee reference · <a href="../../../../heat-transport/steam-generator/calculations/installed-hydraulics/outputs/index.html">Installed D-096 balance</a></p><table>${rows.map(([n,k])=>'<tr><td>'+n+'</td><td>'+(v[k]??results.inputs[k].value).toFixed(1)+' m³</td></tr>').join('')}</table>${page}</body></html>`);
 
  const report={passed:true,numerical_comparisons:Object.keys(results.hurmet_checks).length,checks:['Hurmet save/reopen','support mass closure','27 modular routes','crossover sensitivity','tank diameter sensitivity','fill temperature mass balance','storage temperature sensitivity'],engine_sha256:crypto.createHash('sha256').update(fs.readFileSync(bundle)).digest('hex')};
  fs.writeFileSync(path.join(root,'coolant-inventory-hurmet-checks.json'),JSON.stringify(report,null,2)+'\n');console.log(report);

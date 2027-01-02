@@ -167,7 +167,7 @@ Run `python calculations/reactor/core_coolant_loss.py`, followed by `node calcul
     for rough in [0,1e-6,1e-5,4.5e-5]:
         f=darcy(v['Reynolds'],rough/v['TubeBore'])
         scenarios.append({'roughness_m':rough,'darcy_factor':f,'passage_and_ends_kPa':(f*v['PassageLength']/v['TubeBore']+1.5)*v['DynamicPressure']/1000})
-    sources=[REPORT,models/'models/wistr_reactor.py',hub/'calculations/steam-generator/Generator sizing - Hurmet.md']
+    sources=[REPORT,models/'models/wistr_reactor.py',hub/'heat-transport/steam-generator/calculations/Generator sizing - Hurmet.md']
     result={'date':'2026-10-14','status':'Preliminary; owner-selected UM total flow, corrected 3.4 m height','inputs':{k:{'value':x,'unit':u} for k,(x,u) in inputs.items()},'hurmet_checks':checks,'roughness_sensitivity':scenarios,'axial_integration_external':{'temperature_profile':'Linear active-core heating; reflectors at respective endpoint temperatures','active_friction_kPa':fine/1000,'passage_friction_kPa':(fine+friction_segment(v['BottomReflector'],v['InletTemperature'])+friction_segment(v['TopReflector'],v['OutletTemperature']))/1000,'mean_temperature_relative_difference':fine/v['CoreFriction']-1,'convergence_400_to_800_Pa':fine-integrated},'sources':[{'path':str(p.relative_to(hub)) if p.is_relative_to(hub) else str(p),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sources]}
     out.mkdir(parents=True,exist_ok=True)
     write_worksheet(out/'Core coolant pressure loss - Hurmet.md', '\n\n'.join(md)+'\n')

@@ -48,7 +48,7 @@ The most useful follow-up is to establish the formed passage area, measure press
 
 ## Calculation and checks
 
-The [natural circulation study](gallery-annex-flow.md) supplies the geometry, salt properties, thermal paths and resistance assumptions. The [MSU workbook](WISTR%20Steam%20Generator%20%20Full%20Hurmet%20Workbook.md) supplies the freezing estimate. The reference bore is 493 mm². This steady calculation omits inlet development, fan heating, bypass leakage, wind, phase change, local maldistribution and transient behavior. No vessel cooling is included.
+The [natural circulation study](gallery-annex-flow.md) supplies the geometry, salt properties, thermal paths and resistance assumptions. The [MSU workbook](../../heat-transport/steam-generator/calculations/WISTR%20Steam%20Generator%20%20Full%20Hurmet%20Workbook.md) supplies the freezing estimate. The reference bore is 493 mm². This steady calculation omits inlet development, fan heating, bypass leakage, wind, phase change, local maldistribution and transient behavior. No vessel cooling is included.
 
 The [fan calculation](gallery_fans.py) applies a common added pressure to the [three-loop solution](gallery_annex_flow.py). Each air bank balances its stack draft plus that pressure against losses. At the example point the middle pair has about 305 Pa of stack draft. Of the 564 Pa supplied by a fan, 164 Pa is allowed for the additional inlet path, leaving 400 Pa. This allowance is twice the outlet velocity pressure, including discharge to the plenum. Electrical demand equals summed inlet volume flow times fan total pressure divided by the fan and drive efficiencies.
 

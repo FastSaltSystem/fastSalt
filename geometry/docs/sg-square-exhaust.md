@@ -2,7 +2,7 @@
 
 [Review nine views](../outputs/sg-square-exhaust/index.html) · [Open the Blender draft](../outputs/sg-square-exhaust/WISTR-square-exhaust.blend) · [Geometry checks](../outputs/sg-square-exhaust/checks.json)
 
-The [bottom-entry arrangement](sg-counterflow-bottom.md) supplies all six generators. The [gallery study](sg-gallery-counterflow.md) supplies the wall and roof geometry, stack enclosure and three existing flues. This separate option keeps both source files.
+The [bottom-entry arrangement](../../heat-transport/steam-generator/geometry/docs/sg-counterflow-bottom.md) supplies all six generators. The [gallery study](../../heat-transport/steam-generator/geometry/docs/sg-gallery-counterflow.md) supplies the wall and roof geometry, stack enclosure and three existing flues. This separate option keeps both source files.
 
 The A, B and C exhaust ducts each have a 2.13 m square clear passage with 100 mm per face allowed for the wall, insulation and jacket. Overall width and height are 2.33 m. Each receives two hoods at the original centers and elevation. Their rectangular necks open through the bottom of the duct. The duct soffit stays at its original height. A 2.08 m tapered adapter outside the gallery reduces each opening to match the existing 2.03 m square flue. The riser lip stays 45 m above grade. The gallery openings are 2.57 m square and the stack face openings are 2.53 m square.
 

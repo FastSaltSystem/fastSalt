@@ -1,6 +1,6 @@
 # Coolant inventory and TK-401 storage
 
-**[D-096 with removable covers](../steam-generator/installed-hydraulics/README.md)** gives 1,060.58 m³ at fill and 1,122.47 m³ at 890 K. With the 10% allowance the target is 1,234.72 m³. The [D-102 tank](../../decisions/index.md#d-102--tk-401-storage-diameter) provides 1,337.47 m³, leaving **102.75 m³**.
+**[D-096 with removable covers](../../heat-transport/steam-generator/calculations/installed-hydraulics/README.md)** gives 1,060.58 m³ at fill and 1,122.47 m³ at 890 K. With the 10% allowance the target is 1,234.72 m³. The [D-102 tank](../../decisions/index.md#d-102--tk-401-storage-diameter) provides 1,337.47 m³, leaving **102.75 m³**.
 
 ## D-092 reference with inspection tees
 
@@ -29,7 +29,7 @@ The increase from 1,021.5 m³ comprises 19.78 m³ in the generators, 0.18 m³ in
 | Upper connections | 1.5078 | 30 × 200 mm bore, including both inspection pockets |
 | Two stepped headers | 22.5066 | 23.30 m each, five bore sizes with four 400 mm reducers per header |
 | Lower connections | 3.2901 | 20 × 325 mm bore, risers to the header wall with a 0.50 m allowance |
-| **Total** | **75.4070** | Agrees with the [gravity takeoff](../steam-generator/modular-generator/sg-open-plenum/study.py) |
+| **Total** | **75.4070** | Agrees with the [gravity takeoff](../../heat-transport/steam-generator/calculations/modular-generator/sg-open-plenum/study.py) |
 
 For inventory, each upper tee pair contributes 1.5998 m of filled bore including dead ends. The [pump study](../steam-generator/modular-pump/README.md) uses the 1.0298 m flowing path and 2.204 m lower centerline path. The estimates share dimensions and allowances. Agreement checks bookkeeping.
 

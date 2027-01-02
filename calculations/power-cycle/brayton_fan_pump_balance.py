@@ -116,7 +116,7 @@ def widths(m):
  return b+'\n{.grid colWidths="'+' '.join(['250']+['125']*(n-1))+'"}'
 s=re.sub(r'(?m)^\|.*(?:\n\|.*)*',widths,s)
 write_worksheet(D/'Brayton fan and salt pump balance - Hurmet.md', s)
-paths=[D/'brayton_fan_pump_balance.py',D/'brayton-cooler-results.json',D.parent/'steam-generator/Generator sizing - Hurmet.md']
+paths=[D/'brayton_fan_pump_balance.py',D/'brayton-cooler-results.json',D.parents[1]/'heat-transport/steam-generator/calculations/Generator sizing - Hurmet.md']
 out=dict(date='2026-10-13',cases=cases,zero_margin_10K=balance,sensitivity=sensitivity,design_flow_65K=fullflow,hurmet_checks=checks,source_hashes={str(p.relative_to(D.parent.parent)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths})
 (D/'brayton-fan-pump-results.json').write_text(json.dumps(out,indent=2)+'\n')
 print(json.dumps({'cases':cases,'zero_margin_MW':balance['heat_W']/1e6,'checks':len(checks)},indent=2))

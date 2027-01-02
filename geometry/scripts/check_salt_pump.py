@@ -8,7 +8,8 @@ out=Path(bpy.data.filepath).parent
 scenes=sorted(bpy.data.scenes,key=lambda s:s.name)
 assert len(scenes)==14
 assert all(s.camera and s.camera.data.type=='ORTHO' for s in scenes)
-assert bpy.context.scene==scenes[9] and scenes[9].camera.data.name=='pedestal'
+assert bpy.context.scene==scenes[1] and scenes[1].camera.data.name=='assembled'
+assert scenes[9].camera.data.name=='pedestal'
 assert all((out/(s.camera.data.name+'.png')).stat().st_size>10000 for s in scenes)
 assert all(s.camera.data.name+'.png' in (out/'index.html').read_text() for s in scenes)
 def points(prefix):

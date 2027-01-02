@@ -4,7 +4,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import tomllib
 
-DEFAULT_MODEL = Path(__file__).resolve().parents[1] / 'steam-generator.toml'
+DEFAULT_MODEL = Path(__file__).resolve().parents[3] / 'heat-transport/steam-generator/parameters.toml'
 
 
 def _numbers(table):
@@ -25,7 +25,7 @@ def _numbers(table):
 
 
 def load(path=DEFAULT_MODEL):
-    root = Path(path).parent
+    root = Path(path).resolve().parents[2] / 'design/engineering'
     return from_records(*(tomllib.loads(p.read_text()) for p in
                           (Path(path), root/'coolant-system.toml', root/'insulation.toml')))
 

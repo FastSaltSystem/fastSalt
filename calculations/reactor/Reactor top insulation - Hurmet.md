@@ -240,7 +240,7 @@ local hot spots even if the average surface meets the target.
 
 [Independent verification and reproduction][5].
 
-[1]: ../steam-generator/Generator%20sizing%20-%20Hurmet.md
+[1]: ../../heat-transport/steam-generator/calculations/Generator%20sizing%20-%20Hurmet.md
 
 [2]: ../steam-generator/Steam%20and%20feedwater%20insulation%20-%20Hurmet.md
 
