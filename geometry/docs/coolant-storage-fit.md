@@ -2,7 +2,7 @@
 
 ## Standalone TK-401 model
 
-The [D-102 tank](../../decisions/index.md#d-102--tk-401-storage-diameter) measures **12 m × 16 m** before insulation. The [D-096 installed inventory](../../calculations/steam-generator/installed-hydraulics/README.md) gives 1,122.47 m³ at 890 K and a 1,234.72 m³ target with the 10% allowance. The 1,337.47 m³ working volume leaves **102.75 m³** beyond the target. See [INC-001](../../systems/inconsistencies.md#inc-001).
+The [D-102 tank](../../decisions/index.md#d-102--tk-401-storage-diameter) measures **12 m × 16 m** before insulation. The [D-096 installed inventory](../../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) gives 1,122.47 m³ at 890 K and a 1,234.72 m³ target with the 10% allowance. The 1,337.47 m³ working volume leaves **102.75 m³** beyond the target. See [INC-001](../../systems/inconsistencies.md#inc-001).
 
 Scene 03 uses the installed hot charge. The [D-092 tee reference](../../calculations/reactor/coolant-inventory-check.md) still supplies the tank wall, end, heel and freeboard calculations. The jacket diameter is 12.702 m. The center stays at (20.35, 20.70) m and the silo inside radius stays at 7.55 m. Including retaining bands, the clearances are 0.944 m to the west wall, 1.144 m to the arc and 1.622 m to the drum. The top gas line clears the roof by 1.04 m. The receiving opening, B-401 and H-401 interfaces and J-401 elevation of 0.20 m above the slab are unchanged.
 
@@ -15,7 +15,7 @@ python3 scripts/rebuild_plant.py coolant-storage --check
 python3 scripts/rebuild_plant.py coolant-storage --run
 ```
 
-Open [the Compact model](../outputs/coolant-storage-standalone/WISTR-coolant-storage.blend) or [the layout report](../outputs/coolant-storage-standalone/layout.json). The builder reads [tank dimensions](../../design/engineering/coolant-storage.toml), [tank deductions](../../calculations/reactor/coolant-inventory-results.json) and [installed charge](../../calculations/steam-generator/installed-hydraulics/results.json) directly. No previous Blender file is needed. The full-detail installation input sits beside the viewing file. For seven optional images run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/build_coolant_storage.py`.
+Open [the Compact model](../outputs/coolant-storage-standalone/WISTR-coolant-storage.blend) or [the layout report](../outputs/coolant-storage-standalone/layout.json). The builder reads [tank dimensions](../../design/engineering/coolant-storage.toml), [tank deductions](../../calculations/reactor/coolant-inventory-results.json) and [installed charge](../../heat-transport/steam-generator/calculations/installed-hydraulics/results.json) directly. No previous Blender file is needed. The full-detail installation input sits beside the viewing file. For seven optional images run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/build_coolant_storage.py`.
 
 | Scene | Contents |
 | --- | --- |

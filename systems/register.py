@@ -21,10 +21,41 @@ SOURCE = HERE / "subsystems.toml"
 GEOMETRY_LINK = "../geometry"
 
 
+def model_root(row):
+    """Subsystem-owned geometry paths start at the repository root."""
+    return HUB if "folder" in row else MODELS
+
+
 def model_files(models):
     return {path.relative_to(models).as_posix()
             for folder in ("scripts", "src", "models", "docs", "tests", "references", "results")
             for path in (models / folder).rglob("*") if path.is_file()}
+
+
+def overview_folders(data, key):
+    """Shared site-only records point to the owner's viewing file."""
+    row = data[key]
+    return data[row.get("shared_view", key)]["first_look"]
+
+
+def check_views(data, current):
+    seen = set()
+    for key, row in data.items():
+        views = row.get("first_look", {})
+        if not row["stages"]:
+            if views or not data.get(row.get("shared_view"), {}).get("first_look"):
+                raise ValueError(f"Missing shared view for {key}")
+            continue
+        if not views or "shared_view" in row or not views.keys() <= set(current).intersection(row["stages"]):
+            raise ValueError(f"Invalid FirstLook stage for {key}")
+        if "folder" in row and row["folder"] != next(iter(views.values())):
+            raise ValueError(f"FirstLook must accompany the {key} guide")
+        for folder in views.values():
+            guide = (HUB / folder / "README.md").resolve()
+            if (not guide.is_relative_to(HUB) or guide in seen or not guide.is_file()
+                    or "FirstLook.blend" not in guide.read_text()):
+                raise ValueError(f"Check FirstLook guide for {key} in {folder}")
+            seen.add(guide)
 
 
 def check(data, models):
@@ -42,8 +73,9 @@ def check(data, models):
         needs = call.args[3] if len(call.args) > 3 else next(
             (kw.value for kw in call.keywords if kw.arg == "needs"), None)
         dependencies[stage] = ast.literal_eval(needs).split() if needs else []
-        builders[stage] = f"scripts/{script}.py"
-        if builders[stage] not in files:
+        path = f"{script}.py" if "/" in script else f"geometry/scripts/{script}.py"
+        builders[stage] = impact.selector(path)
+        if not (models.parent / path).is_file():
             raise ValueError(f"Missing builder for {stage}")
     impact.ordered(dependencies, dependencies)
     stages = Counter(dependencies.keys())
@@ -53,11 +85,18 @@ def check(data, models):
     for key, row in data.items():
         if not row["name"] or not row["scope"] or not row["hub"] or not row["models"]:
             raise ValueError(f"Incomplete record for {key}")
+        if "folder" in row:
+            folder = row["folder"]
+            if not (HUB / folder / "README.md").is_file():
+                raise ValueError(f"Missing subsystem guide for {key}")
+            for stage in row["stages"]:
+                if not builders[stage].startswith(f"hub:{folder}/geometry/"):
+                    raise ValueError(f"{stage} builder outside {folder}/geometry")
         for other in row["review"]:
             if other not in data or other == key:
                 raise ValueError(f"Invalid review reference {key} -> {other}")
         for target in row["models"].values():
-            if target not in files:
+            if not (model_root(row) / target).is_file():
                 raise ValueError(f"{key} missing model source {target}")
         for target in row["hub"].values():
             path, _, anchor = target.partition("#")
@@ -70,6 +109,7 @@ def check(data, models):
                                   for h in headings}:
                     raise ValueError(f"{key} missing section {target}")
     current = impact.ordered(dependencies, ["plant"])
+    check_views(data, current)
     rules = tomllib.loads((HERE / "dependencies.toml").read_text())
     # The circulation adapter pins the approved source files. A change to a
     # worksheet requires adoption review before it can drive a geometry rebuild.
@@ -106,6 +146,10 @@ def render(data, count, earlier, records):
         " · ".join([related(k) for k in data][6:11]), "",
         " · ".join([related(k) for k in data][11:]), "",
         "## Where to start",
+        "",
+        "Open `FirstLook.blend` beside the guide for each model. "
+        "The [Compact build](../geometry/docs/plant-rebuild.md#first-look) creates the files locally. "
+        "The local browser register links directly to each available file.",
         "",
         "- **Change tracking.** [Tube dimensions](steam-generator-impact.md) · [Pump geometry](pump-impact.md) · [Coolant routing](circulation-impact.md) · [Storage](storage-impact.md) · [Shaft diameter](shaft-impact.md) · [Main bore](bore-impact.md) · [Parameter register](coolant-parameters.md) · [Run the tracker](tracking.md). "
         "Compare an edit with the current model and follow the affected calculations, P&ID and interfaces.",
@@ -147,6 +191,9 @@ def render(data, count, earlier, records):
         "",
     ]
     for key, item in data.items():
+        guides = {stage: str(Path(folder) / "README.md")
+                  for stage, folder in overview_folders(data, key).items()}
+        label = "Shared site view" if "shared_view" in item else "FirstLook guides"
         labels = ", ".join(f"`{s}`" for s in item["stages"]) or "Shared site geometry only"
         recipients = ", ".join(map(related, item["review"])) or "Check the integrated views and review package"
         pending = " · ".join(f"[{i}](inconsistencies.md#{i.lower()})"
@@ -154,8 +201,9 @@ def render(data, count, earlier, records):
         lines.extend([
             f'<a id="{key}"></a>', "", f'### {item["name"]}', "", item["scope"], "",
             "| Record | Where to look |", "| --- | --- |",
+            f"| {label} | " + links(guides, "../") + " |",
             "| Engineering | " + links(item["hub"], "../") + " |",
-            "| Geometry | " + links(item["models"], GEOMETRY_LINK + "/") + " |",
+            "| Geometry | " + links(item["models"], "../" if "folder" in item else GEOMETRY_LINK + "/") + " |",
             f"| Build stages | {labels} |", f"| Review after a change | {recipients} |",
             *([f"| Open findings | {pending} |"] if pending else []), "",
         ])
@@ -202,6 +250,11 @@ def local_view(data, models, records):
     for key, item in data.items():
         review = " · ".join(map(jump, item["review"])) or "Review the integrated installation"
         stages = " · ".join(f'<code>{s}</code>' for s in item["stages"]) or "Included in site geometry"
+        views = overview_folders(data, key)
+        available = {stage: str(Path(folder) / "FirstLook.blend")
+                     for stage, folder in views.items() if (HUB / folder / "FirstLook.blend").is_file()}
+        label = "Shared site view" if "shared_view" in item else "FirstLook.blend"
+        overview = f"<dt>{label}</dt><dd>{links(HUB, available)}</dd>" if available else ""
         working = ""
         if key in {"steam-generator", "steam-generator-gallery", "site", "reactor-core", "gas-services", "coolant", "reactor-building", "reactor-vessel", "absorber", "fuel-maintenance", "vessel-cooling", "coolant-storage"}:
             candidates = {
@@ -309,8 +362,8 @@ def local_view(data, models, records):
         findings = f"<dt>Open findings</dt><dd>{links_open}</dd>" if links_open else ""
         rows.append(f"""<section id="{key}"><h2>{escape(item["name"])}</h2>
 <p>{escape(item["scope"])}</p>
-<dl><dt>Engineering</dt><dd>{links(HUB, item["hub"])}</dd>
-<dt>Geometry</dt><dd>{links(models, item["models"])}</dd>
+<dl>{overview}<dt>Engineering</dt><dd>{links(HUB, item["hub"])}</dd>
+<dt>Geometry</dt><dd>{links(model_root(item), item["models"])}</dd>
 {working}{findings}<dt>Build stages</dt><dd>{stages}</dd>
 <dt>Related systems</dt><dd>{review}</dd></dl></section>""")
     text = """<!doctype html><html lang="en"><meta charset="utf-8">

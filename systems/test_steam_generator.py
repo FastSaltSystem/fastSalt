@@ -13,8 +13,8 @@ from fast_salt_engineering import steam_generator as sg
 class SteamGeneratorTests(unittest.TestCase):
     def setUp(self):
         self.doc, self.coolant, self.insulation = [
-            tomllib.loads((ENGINEERING / name).read_text())
-            for name in ("steam-generator.toml", "coolant-system.toml", "insulation.toml")
+            tomllib.loads(path.read_text())
+            for path in (sg.DEFAULT_MODEL, ENGINEERING / "coolant-system.toml", ENGINEERING / "insulation.toml")
         ]
 
     def resolve(self):

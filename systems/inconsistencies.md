@@ -31,7 +31,7 @@ D-103 adopts 3.05 MW for three drives at 209.47 kPa mean rise. The pressure prof
 
 Verify the actual liquid level, effective chamber area and local losses. Recheck the pressure profile, pump schedule, P&ID, run-down and station load balance if those inputs change.
 
-[installed-hydraulics](../calculations/steam-generator/installed-hydraulics/README.md) · [coolant-system](../design/pids/coolant-system/README.md#normal-pump-duty) · [coolant-system.toml](../design/engineering/coolant-system.toml)
+[installed-hydraulics](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) · [coolant-system](../design/pids/coolant-system/README.md#normal-pump-duty) · [coolant-system.toml](../design/engineering/coolant-system.toml)
 
 ### INC-003
 
@@ -41,7 +41,7 @@ The D-096 takeoff gives 67.91 t per framed shipment and 844.33 t dry or 1,034.43
 
 Confirm modeled hardware, panel allowances and actual lifting fixtures. The later plenum braces are envelope geometry only. Establish their sections and connections before checking their mass, load paths and stiffness. Confirm hot post contact under INC-015.
 
-[installed-mass](../calculations/steam-generator/installed-mass/README.md) · [steam-generator-parameters.md](../systems/steam-generator-parameters.md#what-needs-attention-first) · [secondary-access](../calculations/steam-generator/secondary-access/README.md#dry-mass-comparison) · [geometry-reconciliation.md](../calculations/geometry-reconciliation.md#tube-supports-and-gravity-loads)
+[installed-mass](../heat-transport/steam-generator/calculations/installed-mass/README.md) · [parameter-audit.md](../heat-transport/steam-generator/design/parameter-audit.md#what-needs-attention-first) · [secondary-access](../heat-transport/steam-generator/calculations/secondary-access/README.md#dry-mass-comparison) · [geometry-reconciliation.md](../calculations/geometry-reconciliation.md#tube-supports-and-gravity-loads)
 
 ### INC-011
 
@@ -91,7 +91,7 @@ The installed 10 m legs have seven bands. The gravity result changes with post e
 
 Document the mechanical restraint and thermal conductance bases separately. Check the installed length, hot movement and updated loads from INC-003 against the applicable studies.
 
-[geometry-reconciliation.md](../calculations/geometry-reconciliation.md#tube-supports-and-gravity-loads) · [steam-generator-parameters.md](../systems/steam-generator-parameters.md#repeated-fluid-properties)
+[geometry-reconciliation.md](../calculations/geometry-reconciliation.md#tube-supports-and-gravity-loads) · [parameter-audit.md](../heat-transport/steam-generator/design/parameter-audit.md#repeated-fluid-properties)
 
 ### INC-016
 
@@ -101,7 +101,7 @@ The upper cover model shows 36 mm nominal insertion. The retained high-load sens
 
 Confirm actual effective engagement and the applicable hot-load and seal-retention case. Record the engineering disposition before treating the fit check as evidence of joint adequacy.
 
-[upper-covers](../calculations/steam-generator/modular-generator/upper-covers/README.md) · [design-basis.md](../design/design-basis.md)
+[upper-covers](../heat-transport/steam-generator/calculations/modular-generator/upper-covers/README.md) · [design-basis.md](../design/design-basis.md)
 
 ### INC-017
 
@@ -131,7 +131,7 @@ RS-007 lists the student deliverables as outstanding. The earlier component work
 
 Identify the final MSU files and revision, compare their scope and assumptions with D-096, and record which results apply or why they remain historical.
 
-[studies.md](../research/studies.md) · [steam-generator-project.md](../collaboration/steam-generator-project.md) · [interfaces.md](../design/interfaces.md#if-001-reactor-and-steam-generator)
+[studies.md](../research/studies.md) · [msu-project.md](../heat-transport/steam-generator/design/msu-project.md) · [interfaces.md](../design/interfaces.md#if-001-reactor-and-steam-generator)
 
 ### INC-020
 
@@ -171,11 +171,11 @@ Link the reviewed shutdown-margin assessment for the stored configuration and th
 
 With the earlier 11.5 m tank, the installed D-096 charge left a 6.83 m³ shortfall against the target with 10% allowance. The former tee inventory showed an 11.56 m³ surplus.
 
-**Closed 2027-01-01** · [Evidence](../calculations/steam-generator/installed-hydraulics/test.jl)
+**Closed 2027-01-01** · [Evidence](../heat-transport/steam-generator/calculations/installed-hydraulics/test.jl)
 
 D-102 adopts 12 m bare diameter at 16 m height. Working capacity is 1,337.47 m³ against a 1,234.72 m³ target, leaving 102.75 m³. The Blender section uses the installed inventory. Both plant exports match the storage assembly and P&ID Sheet 2 uses the same tank record. INC-023 covers local access.
 
-[installed-hydraulics](../calculations/steam-generator/installed-hydraulics/README.md) · [coolant-storage.toml](../design/engineering/coolant-storage.toml) · [coolant-storage-fit.md](../geometry/docs/coolant-storage-fit.md) · [coolant-system](../design/pids/coolant-system/README.md) · [index.md](../decisions/index.md#d-102--tk-401-storage-diameter)
+[installed-hydraulics](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) · [coolant-storage.toml](../design/engineering/coolant-storage.toml) · [coolant-storage-fit.md](../geometry/docs/coolant-storage-fit.md) · [coolant-system](../design/pids/coolant-system/README.md) · [index.md](../decisions/index.md#d-102--tk-401-storage-diameter)
 
 ### INC-004
 
@@ -187,7 +187,7 @@ The earlier frame cleared the 160 mm tool by at least 35 mm. The installed diago
 
 D-108 retains the frame. Tilting the external 160 mm tool envelope 2.5° toward the bank center at the eight end ports clears all 80 positions including the shoes, with about 25 mm minimum clearance. The 560 sampled plug positions also cleared. Actual handling and reach require the selected tool.
 
-[sg-gallery-d096.md](../geometry/docs/sg-gallery-d096.md#scope-of-checks) · [secondary-access](../calculations/steam-generator/secondary-access/README.md) · [index.md](../decisions/index.md#d-108--inspection-access-at-the-end-modules)
+[sg-gallery-d096.md](../geometry/docs/sg-gallery-d096.md#scope-of-checks) · [secondary-access](../heat-transport/steam-generator/calculations/secondary-access/README.md) · [index.md](../decisions/index.md#d-108--inspection-access-at-the-end-modules)
 
 ### INC-005
 
@@ -199,7 +199,7 @@ The 450 mm ends give 58.0 °C in the comparison. The retained 400 mm sides and s
 
 D-104 retains 400 mm of mineral wool on the sides and shoulders and 450 mm at both ends. The owner accepted the 0.12 °C difference for this thickness decision. The 60 °C comparison target, enclosure dimensions, heat-loss estimate and mass allowance remain unchanged.
 
-[geometry-reconciliation.md](../calculations/geometry-reconciliation.md#generator-end-insulation) · [insulation.toml](../design/engineering/insulation.toml) · [installed-mass](../calculations/steam-generator/installed-mass/README.md)
+[geometry-reconciliation.md](../calculations/geometry-reconciliation.md#generator-end-insulation) · [insulation.toml](../design/engineering/insulation.toml) · [installed-mass](../heat-transport/steam-generator/calculations/installed-mass/README.md)
 
 ### INC-006
 
@@ -255,11 +255,11 @@ Removed the two extra copies. The original jambs retain their meshes and positio
 
 Earlier studies counted inspection tees and missed the cavities behind the removable covers.
 
-**Closed 2027-01-01** · [Evidence](../calculations/steam-generator/installed-hydraulics/test.jl)
+**Closed 2027-01-01** · [Evidence](../heat-transport/steam-generator/calculations/installed-hydraulics/test.jl)
 
 Reconciled in fastSalt PR 44. The installed study checks passage volumes independently and verifies all three pressure loops. D-102 resolved INC-001. INC-002 remains open.
 
-[installed-hydraulics](../calculations/steam-generator/installed-hydraulics/README.md) · [results.json](../calculations/steam-generator/installed-hydraulics/results.json)
+[installed-hydraulics](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) · [results.json](../heat-transport/steam-generator/calculations/installed-hydraulics/results.json)
 
 ### INC-022
 

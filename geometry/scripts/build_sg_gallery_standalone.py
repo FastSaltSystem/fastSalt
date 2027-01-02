@@ -8,6 +8,7 @@ from mathutils import Matrix, Vector
 
 root = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(root/'scripts'), str(root/'src')]
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "heat-transport/steam-generator/geometry"))
 from sg_bank_geometry import standalone_geometry
 from textual_graphics.blender_detail import add_detail_argument, save_model
 

@@ -27,10 +27,10 @@ def modular_headers(gen):
     return 2*(barrels+reducers),sum(bores)/len(bores)
 
 
-PROFILES=ROOT.parent/'steam-generator/counterflow/straight-support-stability/inputs.json'
+PROFILES=ROOT.parents[1]/'heat-transport/steam-generator/calculations/counterflow/straight-support-stability/inputs.json'
 SG=ROOT.parent/'steam-generator'
 ROUTES=SG/'modular-pump/routes.json'
-SUPPORT=SG/'modular-generator/sg-open-plenum/expected.json'
+SUPPORT=ROOT.parents[1]/'heat-transport/steam-generator/calculations/modular-generator/sg-open-plenum/expected.json'
 
 
 def channel_dimensions(path):
@@ -44,7 +44,7 @@ def channel_dimensions(path):
 
 def extract(models,hub,*,channels=None):
     c = load_circulation(hub/'design/engineering/coolant-system.toml')
-    gen=steam_generator.load(hub/'design/engineering/steam-generator.toml')
+    gen=steam_generator.load(hub/'heat-transport/steam-generator/parameters.toml')
     bank,header,cross,ref=gen.bundle,gen.header,gen.crossover,gen.reference
     sys.path[:0]=[str(models/'src'),str(models/'models')]
     import wistr_reactor as reactor
@@ -107,11 +107,12 @@ def extract(models,hub,*,channels=None):
       'HotTemperature':(c.hot,'K'),'ColdTemperature':(c.cold,'K'),
       'DensityIntercept':(c.density_intercept,"'kg/m3'"),'DensitySlope':(c.density_slope,"'kg.m-3.K-1'"),
     }
-    sources=[hub/'design/engineering/steam-generator.toml',Path(steam_generator.__file__),
+    sources=[hub/'heat-transport/steam-generator/parameters.toml',Path(steam_generator.__file__),
              PROFILES,ROUTES,SUPPORT,storagepath,corepath,hub/'design/engineering/fast_salt_engineering/circulation.py',models/'models/wistr_reactor.py',
-             *[models/'scripts'/f'build_{n}.py' for n in
-               ('sg_five','sg_ten','sg_upper_tees','sg_salt_tees','sg_modular_gallery','salt_pump')],
-             ROOT.parent/'steam-generator/counterflow/counterflow-sizing/study.py']
+             *[hub/'heat-transport/steam-generator/geometry'/f'build_{n}.py' for n in
+               ('sg_five','sg_ten','sg_upper_tees','sg_salt_tees')],
+             models/'scripts/build_sg_modular_gallery.py', models/'scripts/build_salt_pump.py',
+             ROOT.parents[1]/'heat-transport/steam-generator/calculations/counterflow/counterflow-sizing/study.py']
     return inputs,routes,sources,dict(end_radii_m=ends,nominal_leg_height_m=bank.active_leg_m)
 
 

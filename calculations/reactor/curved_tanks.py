@@ -88,7 +88,7 @@ sheet.append('The agreement checks the model arithmetic. The inventory source an
 (output/'refs.json').write_text(json.dumps(refs,indent=2)+'\n')
 (output/'source.txt').write_text('\n\n'.join(sheet)+'\n')
 subprocess.run(['node',str(HERE.parent/'steam-generator/modular-pump/check.cjs'),name,
-                '../../../steam-generator/outputs/geometry-review/worksheet.html'],cwd=output,check=True)
+                '../../../../heat-transport/steam-generator/calculations/outputs/geometry-review/worksheet.html'],cwd=output,check=True)
 if '--refresh' in sys.argv:
     shutil.copyfile(output/name,HERE/name)
 assert (HERE/name).read_bytes()==(output/name).read_bytes()

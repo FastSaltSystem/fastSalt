@@ -8,7 +8,7 @@ out=here.parent/'geometry/outputs'
 def read(path):
     return json.loads(path.read_text())
 
-geo=read(here/'steam-generator/modular-generator/installed-geometry.json')
+geo=read(here.parent/'heat-transport/steam-generator/calculations/modular-generator/installed-geometry.json')
 for key,folder in [('module','sg-five'),('bank','sg-ten'),('upper','sg-upper-tees'),
                    ('lower','sg-salt-tees'),('gallery','sg-modular-gallery'),
                    ('frame','sg-transverse-plenum'),('exhaust','sg-square-exhaust'),
@@ -42,7 +42,7 @@ print('Matched gallery, frame, covers, exhaust, tee, module, bank and maintenanc
 ins=read(out/'insulation-fit/checks.json')
 design=tomllib.loads((here.parent/'design/engineering/insulation.toml').read_text())
 assert ins['basis']==design
-gallery=read(here/'steam-generator/modular-generator/gallery-check.json')
+gallery=read(here.parent/'heat-transport/steam-generator/calculations/modular-generator/gallery-check.json')
 panels=gallery['panels']
 cover=gallery['covers']
 assert ins['end_faces']==12 and ins['generator_count']==6 and ins['moving_covers']==6

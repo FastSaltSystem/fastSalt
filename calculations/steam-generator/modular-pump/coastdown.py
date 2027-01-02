@@ -68,7 +68,7 @@ print("runner salt if solid rotation",wet)
 # Loop inertia expressed as sum L/A times the squared fraction of the circuit's mass flow.
 def A(d):return pi*d*d/4
 def group(n,d,L):return L/(2*n*A(d)) # n paths per generator
-data=json.loads((sg/'counterflow/straight-support-stability/inputs.json').read_text())['salt']
+data=json.loads((root/'heat-transport/steam-generator/calculations/counterflow/straight-support-stability/inputs.json').read_text())['salt']
 def tube(path):
     x=np.array(path)
     length=.001*np.hypot(*np.diff(x[:,:2],axis=0).T)

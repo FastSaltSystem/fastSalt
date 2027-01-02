@@ -10,9 +10,9 @@ status = "Closed"
 systems = ["coolant-storage", "steam-generator", "coolant"]
 finding = "With the earlier 11.5 m tank, the installed D-096 charge left a 6.83 m³ shortfall against the target with 10% allowance. The former tee inventory showed an 11.56 m³ surplus."
 next = "D-102 adopts 12 m bare diameter at 16 m height. Working capacity is 1,337.47 m³ against a 1,234.72 m³ target, leaving 102.75 m³. The Blender section uses the installed inventory. Both plant exports match the storage assembly and P&ID Sheet 2 uses the same tank record. INC-023 covers local access."
-sources = ["calculations/steam-generator/installed-hydraulics/README.md", "design/engineering/coolant-storage.toml", "geometry/docs/coolant-storage-fit.md", "design/pids/coolant-system/README.md", "decisions/index.md#d-102--tk-401-storage-diameter"]
+sources = ["heat-transport/steam-generator/calculations/installed-hydraulics/README.md", "design/engineering/coolant-storage.toml", "geometry/docs/coolant-storage-fit.md", "design/pids/coolant-system/README.md", "decisions/index.md#d-102--tk-401-storage-diameter"]
 closed = 2027-01-01
-evidence = "calculations/steam-generator/installed-hydraulics/test.jl"
+evidence = "heat-transport/steam-generator/calculations/installed-hydraulics/test.jl"
 
 [[item]]
 id = "INC-002"
@@ -21,7 +21,7 @@ status = "Verification"
 systems = ["coolant-pump", "coolant", "steam-generator", "power-plant"]
 finding = "D-103 adopts 3.05 MW for three drives at 209.47 kPa mean rise. The pressure profile and P&ID use the full chamber area and 1 bar(g) at the 17.016 m crossover axis. Retaining the earlier effective area gives 3.114 MW."
 next = "Verify the actual liquid level, effective chamber area and local losses. Recheck the pressure profile, pump schedule, P&ID, run-down and station load balance if those inputs change."
-sources = ["calculations/steam-generator/installed-hydraulics/README.md", "design/pids/coolant-system/README.md#normal-pump-duty", "design/engineering/coolant-system.toml"]
+sources = ["heat-transport/steam-generator/calculations/installed-hydraulics/README.md", "design/pids/coolant-system/README.md#normal-pump-duty", "design/engineering/coolant-system.toml"]
 
 [[item]]
 id = "INC-003"
@@ -30,7 +30,7 @@ status = "Verification"
 systems = ["steam-generator", "steam-generator-gallery"]
 finding = "The D-096 takeoff gives 67.91 t per framed shipment and 844.33 t dry or 1,034.43 t flooded per generator. The 1.05% flooded increase includes 4.49 t of additional salt. The hot upper assembly rises from 1.58 to 2.00 t. The girder, post and bundle checks use these updated loads."
 next = "Confirm modeled hardware, panel allowances and actual lifting fixtures. The later plenum braces are envelope geometry only. Establish their sections and connections before checking their mass, load paths and stiffness. Confirm hot post contact under INC-015."
-sources = ["calculations/steam-generator/installed-mass/README.md", "systems/steam-generator-parameters.md#what-needs-attention-first", "calculations/steam-generator/secondary-access/README.md#dry-mass-comparison", "calculations/geometry-reconciliation.md#tube-supports-and-gravity-loads"]
+sources = ["heat-transport/steam-generator/calculations/installed-mass/README.md", "heat-transport/steam-generator/design/parameter-audit.md#what-needs-attention-first", "heat-transport/steam-generator/calculations/secondary-access/README.md#dry-mass-comparison", "calculations/geometry-reconciliation.md#tube-supports-and-gravity-loads"]
 
 [[item]]
 id = "INC-004"
@@ -39,7 +39,7 @@ status = "Closed"
 systems = ["steam-generator-gallery", "steam-generator"]
 finding = "The earlier frame cleared the 160 mm tool by at least 35 mm. The installed diagonals obstruct 8 of 80 straight approaches per bank at modules 01 and 10. The worst projected gap is −5 mm. The plugs themselves cleared the sampled stroke."
 next = "D-108 retains the frame. Tilting the external 160 mm tool envelope 2.5° toward the bank center at the eight end ports clears all 80 positions including the shoes, with about 25 mm minimum clearance. The 560 sampled plug positions also cleared. Actual handling and reach require the selected tool."
-sources = ["geometry/docs/sg-gallery-d096.md#scope-of-checks", "calculations/steam-generator/secondary-access/README.md", "decisions/index.md#d-108--inspection-access-at-the-end-modules"]
+sources = ["geometry/docs/sg-gallery-d096.md#scope-of-checks", "heat-transport/steam-generator/calculations/secondary-access/README.md", "decisions/index.md#d-108--inspection-access-at-the-end-modules"]
 closed = 2027-01-01
 evidence = "geometry/docs/sg-gallery-d096.md#maintenance-access"
 
@@ -50,7 +50,7 @@ status = "Closed"
 systems = ["steam-generator-gallery", "steam-generator"]
 finding = "The 450 mm ends give 58.0 °C in the comparison. The retained 400 mm sides and shoulders give 60.12 °C against a 60 °C target under the same assumptions."
 next = "D-104 retains 400 mm of mineral wool on the sides and shoulders and 450 mm at both ends. The owner accepted the 0.12 °C difference for this thickness decision. The 60 °C comparison target, enclosure dimensions, heat-loss estimate and mass allowance remain unchanged."
-sources = ["calculations/geometry-reconciliation.md#generator-end-insulation", "design/engineering/insulation.toml", "calculations/steam-generator/installed-mass/README.md"]
+sources = ["calculations/geometry-reconciliation.md#generator-end-insulation", "design/engineering/insulation.toml", "heat-transport/steam-generator/calculations/installed-mass/README.md"]
 closed = 2027-01-01
 evidence = "decisions/index.md#d-104--steam-generator-insulation-thickness"
 
@@ -150,7 +150,7 @@ status = "Verification"
 systems = ["steam-generator", "steam-generator-gallery"]
 finding = "The installed 10 m legs have seven bands. The gravity result changes with post engagement. The thermal study gives 9.61 m or 11.30 m at different contact conductances. Neither the fitted bands nor the earlier 7 m bend study establishes the assumed contact."
 next = "Document the mechanical restraint and thermal conductance bases separately. Check the installed length, hot movement and updated loads from INC-003 against the applicable studies."
-sources = ["calculations/geometry-reconciliation.md#tube-supports-and-gravity-loads", "systems/steam-generator-parameters.md#repeated-fluid-properties"]
+sources = ["calculations/geometry-reconciliation.md#tube-supports-and-gravity-loads", "heat-transport/steam-generator/design/parameter-audit.md#repeated-fluid-properties"]
 
 [[item]]
 id = "INC-016"
@@ -159,7 +159,7 @@ status = "Verification"
 systems = ["steam-generator"]
 finding = "The upper cover model shows 36 mm nominal insertion. The retained high-load sensitivity requires 42.4 mm of effective thread in a 43 mm blind envelope. This comparison depends on retained load and temperature."
 next = "Confirm actual effective engagement and the applicable hot-load and seal-retention case. Record the engineering disposition before treating the fit check as evidence of joint adequacy."
-sources = ["calculations/steam-generator/modular-generator/upper-covers/README.md", "design/design-basis.md"]
+sources = ["heat-transport/steam-generator/calculations/modular-generator/upper-covers/README.md", "design/design-basis.md"]
 
 [[item]]
 id = "INC-017"
@@ -186,7 +186,7 @@ status = "Verification"
 systems = ["steam-generator"]
 finding = "RS-007 lists the student deliverables as outstanding. The earlier component work and the installed modular counterflow study have different design histories."
 next = "Identify the final MSU files and revision, compare their scope and assumptions with D-096, and record which results apply or why they remain historical."
-sources = ["research/studies.md", "collaboration/steam-generator-project.md", "design/interfaces.md#if-001-reactor-and-steam-generator"]
+sources = ["research/studies.md", "heat-transport/steam-generator/design/msu-project.md", "design/interfaces.md#if-001-reactor-and-steam-generator"]
 
 [[item]]
 id = "INC-020"
@@ -204,9 +204,9 @@ status = "Closed"
 systems = ["steam-generator", "coolant-storage", "coolant-pump", "steam-generator-gallery"]
 finding = "Earlier studies counted inspection tees and missed the cavities behind the removable covers."
 next = "Reconciled in fastSalt PR 44. The installed study checks passage volumes independently and verifies all three pressure loops. D-102 resolved INC-001. INC-002 remains open."
-sources = ["calculations/steam-generator/installed-hydraulics/README.md", "calculations/steam-generator/installed-hydraulics/results.json"]
+sources = ["heat-transport/steam-generator/calculations/installed-hydraulics/README.md", "heat-transport/steam-generator/calculations/installed-hydraulics/results.json"]
 closed = 2027-01-01
-evidence = "calculations/steam-generator/installed-hydraulics/test.jl"
+evidence = "heat-transport/steam-generator/calculations/installed-hydraulics/test.jl"
 
 [[item]]
 id = "INC-022"

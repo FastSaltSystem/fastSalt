@@ -4,7 +4,7 @@ The [circulation inputs](coolant-circulation.md) supply the port offsets, shaft 
 
 [Open the fourteen views](../outputs/salt-pump/index.html) · [Blender study](../outputs/salt-pump/WISTR-mixed-flow-pump.blend) · [Geometry checks](../outputs/salt-pump/checks.json)
 
-The standalone model opens on [scene 10](../outputs/salt-pump/pedestal.png). The [three installed pumps](gallery-pumps.md) use this pedestal. The standalone model uses the design point from the [modular pump study](../../calculations/steam-generator/Modular%20coolant%20pumps%20-%20Hurmet.md). The rotor silhouette and vane count use the [mixed-flow comparison pump](https://www.mdpi.com/1996-1073/10/2/191) as a reference. The blade surfaces are illustrative.
+The standalone model opens on the complete drive and casing in scene 02. See the pedestal in [scene 10](../outputs/salt-pump/pedestal.png). The [three installed pumps](gallery-pumps.md) use this pedestal. The standalone model uses the design point from the [modular pump study](../../calculations/steam-generator/Modular%20coolant%20pumps%20-%20Hurmet.md). The rotor silhouette and vane count use the [mixed-flow comparison pump](https://www.mdpi.com/1996-1073/10/2/191) as a reference. The blade surfaces are illustrative.
 
 ## What to look for
 

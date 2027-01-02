@@ -35,17 +35,17 @@ The inventory is a useful example of the engineering handoff. Changing Blender g
 
 ## Steam generator inputs
 
-The `passages` action reruns the [installed salt study](../calculations/steam-generator/installed-hydraulics/README.md) for cover, elbow, hydraulic or storage changes. Reconcile its source hashes and input studies first. Check the storage margin before adopting a new tank or pressure schedule. An edit to a water-side inspection opening alone does not change this calculation.
+The `passages` action reruns the [installed salt study](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) for cover, elbow, hydraulic or storage changes. Reconcile its source hashes and input studies first. Check the storage margin before adopting a new tank or pressure schedule. An edit to a water-side inspection opening alone does not change this calculation.
 
-The [generator record](../design/engineering/steam-generator.toml) drives the [tube example](steam-generator-impact.md). Try these individual changes from the repository root.
+The [generator record](../heat-transport/steam-generator/parameters.toml) drives the [tube example](steam-generator-impact.md). Try these individual changes from the repository root.
 
 ```sh
-python3 systems/register.py impact --file 'hub:design/engineering/steam-generator.toml#tube.pitch_mm'
-python3 systems/register.py impact --file 'hub:design/engineering/steam-generator.toml#secondary.water.inspection_id_mm'
-python3 systems/register.py impact --file 'hub:design/engineering/steam-generator.toml#thermal.contact_W_m2K'
+python3 systems/register.py impact --file 'hub:heat-transport/steam-generator/parameters.toml#tube.pitch_mm'
+python3 systems/register.py impact --file 'hub:heat-transport/steam-generator/parameters.toml#secondary.water.inspection_id_mm'
+python3 systems/register.py impact --file 'hub:heat-transport/steam-generator/parameters.toml#thermal.contact_W_m2K'
 ```
 
-Tube pitch starts at the tube layout and reaches the inventory and pressure studies. Inspection bore starts at the module and calls for tool access and mass checks. Thermal contact conductance requires calculation review only. For an array such as the reduced header bores, request the whole file. See the [parameter audit](steam-generator-parameters.md) for the separate tee and installed cases.
+Tube pitch starts at the tube layout and reaches the inventory and pressure studies. Inspection bore starts at the module and calls for tool access and mass checks. Thermal contact conductance requires calculation review only. For an array such as the reduced header bores, request the whole file. See the [parameter audit](../heat-transport/steam-generator/design/parameter-audit.md) for the separate tee and installed cases.
 
 ## Coolant checks
 
@@ -61,8 +61,8 @@ python3 systems/register.py impact steam-generator
 python3 systems/register.py impact pump
 python3 systems/register.py impact circulation
 python3 systems/register.py impact seals
-python3 systems/register.py impact --file geometry/scripts/build_sg_secondary_access.py
-python3 systems/register.py impact --file geometry/scripts/sg_dimensions.py --file calculations/reactor/coolant-inventory-results.json --json
+python3 systems/register.py impact --file heat-transport/steam-generator/geometry/build_sg_secondary_access.py
+python3 systems/register.py impact --file heat-transport/steam-generator/geometry/sg_dimensions.py --file calculations/reactor/coolant-inventory-results.json --json
 ```
 
 The tracker compares the working tree with `HEAD`, including staged, unstaged and untracked nonignored files. To include branch commits use `--base origin/main`. The build graph comes from the working copy of [plant_build.py](../geometry/models/plant_build.py).

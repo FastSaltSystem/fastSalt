@@ -15,6 +15,8 @@ The [v0.1 review](../results/2026-12-30/README.md) preserves D-093. Check the re
 
 ## Where to start
 
+Open `FirstLook.blend` beside the guide for each model. The [Compact build](../geometry/docs/plant-rebuild.md#first-look) creates the files locally. The local browser register links directly to each available file.
+
 - **Change tracking.** [Tube dimensions](steam-generator-impact.md) · [Pump geometry](pump-impact.md) · [Coolant routing](circulation-impact.md) · [Storage](storage-impact.md) · [Shaft diameter](shaft-impact.md) · [Main bore](bore-impact.md) · [Parameter register](coolant-parameters.md) · [Run the tracker](tracking.md). Compare an edit with the current model and follow the affected calculations, P&ID and interfaces.
 - **Steam generator example.** Build `module` for the five-section unit, `bank` for a ten-module generator or `gallery-d096` for the six-generator gallery. All three build without the site. The `install-gallery` stage connects the gallery to the site. The `plant` stage checks the installed banks.
 - **Coolant storage example.** Run `python3 scripts/rebuild_plant.py coolant-storage --run` from `geometry/`. The tank, silo and preparation room build in one stage.
@@ -41,6 +43,7 @@ The reactor-core target builds six seated fuel sectors, reflectors, service tube
 
 | Record | Where to look |
 | --- | --- |
+| FirstLook guides | [reactor-core](../reactor/core/README.md) |
 | Engineering | [Design basis](../design/design-basis.md) · [Core loss](../calculations/reactor/core-coolant-loss-check.md) · [University studies](../research/studies.md) |
 | Geometry | [Core guide](../geometry/docs/reactor-core.md) · [Builder](../geometry/scripts/build_reactor_core.py) · [Interfaces](../geometry/scripts/core_interface.py) · [Comparison](../geometry/scripts/check_reactor_core.py) · [Sector caps](../geometry/docs/sector-caps.md) · [Layout](../geometry/models/wistr_reactor.py) · [Tubes](../geometry/src/textual_graphics/reactor_tubing.py) |
 | Build stages | `reactor-core`, `reactor` |
@@ -55,6 +58,7 @@ The vessel structure includes the shell, spider, nozzles, supports and concrete 
 
 | Record | Where to look |
 | --- | --- |
+| FirstLook guides | [vessel-well](../reactor/vessel/README.md) · [sector-caps](../reactor/vessel/sector-caps/README.md) · [insulated-covers](../reactor/vessel/insulated-covers/README.md) |
 | Engineering | [Covers](../design/reactor-insulation-cover.md) · [Insulation](../design/engineering/insulation.toml) · [Lift check](../calculations/geometry-reconciliation.md#removable-vessel-covers) |
 | Geometry | [Sector caps](../geometry/docs/sector-caps.md) · [Cap builder](../geometry/scripts/build_sector_caps.py) · [Cap check](../geometry/scripts/check_sector_caps.py) · [Vessel and well](../geometry/docs/vessel-well.md) · [Builder](../geometry/scripts/build_vessel_well.py) · [Crossings](../geometry/models/vessel-crossings.json) · [Geometry check](../geometry/scripts/check_vessel_well.py) · [Vessel](../geometry/src/textual_graphics/reactor_geometry.py) · [Lifting](../geometry/src/textual_graphics/reactor_lifting.py) · [Fit](../geometry/docs/insulation-fit.md) · [Cover builder](../geometry/scripts/build_removable_covers.py) · [Cover check](../geometry/scripts/check_insulated_covers.py) |
 | Build stages | `vessel-well`, `sector-caps`, `cover`, `cassette`, `covers`, `insulated-covers` |
@@ -69,6 +73,7 @@ The absorber-system target builds six internal tank envelopes, twelve hot-plenum
 
 | Record | Where to look |
 | --- | --- |
+| FirstLook guides | [absorber-system](../reactor/absorber/README.md) |
 | Engineering | [Inputs](../design/engineering/absorber-system.toml) · [P&ID](../design/pids/absorber-system/README.md) · [Capacity](../calculations/reactor/Absorber%20capacity%20and%20gas%20modules%20-%20Hurmet.md) |
 | Geometry | [Standalone guide](../geometry/docs/absorber-system.md) · [Builder](../geometry/scripts/build_absorber_system.py) · [Comparison](../geometry/scripts/check_absorber_system.py) · [Reservoirs](../geometry/docs/plenum-reservoirs.md) · [Services](../geometry/docs/absorber-gas.md) |
 | Build stages | `absorber-system`, `absorber-layout`, `absorbers`, `absorber-gas` |
@@ -83,6 +88,7 @@ The fuel-maintenance target builds six vessel-mounted tanks, 18 transfer circuit
 
 | Record | Where to look |
 | --- | --- |
+| FirstLook guides | [fuel-maintenance](../reactor/fuel-maintenance/README.md) |
 | Engineering | [P&ID](../design/pids/fuel-maintenance/README.md) · [Storage](../calculations/reactor/Curved%20maintenance%20tank%20capacity%20-%20Hurmet.md) · [Fit review](../calculations/geometry-reconciliation.md#fuel-maintenance) |
 | Geometry | [Standalone guide](../geometry/docs/fuel-maintenance.md) · [Builder](../geometry/scripts/build_fuel_system.py) · [Comparison](../geometry/scripts/check_fuel_system.py) · [Tank layout](../geometry/docs/tank-air.md) · [Connections](../geometry/docs/fuel-pairs.md) · [Pressure units](../geometry/docs/catwalk-pressure.md) |
 | Build stages | `fuel-maintenance`, `fuel`, `storage`, `pressure`, `fuel-pairs`, `tanks` |
@@ -97,6 +103,7 @@ Vessel cooling owns the upper and lower fin banks, both baffles, bottom divider,
 
 | Record | Where to look |
 | --- | --- |
+| FirstLook guides | [vessel-cooling](../reactor/vessel-cooling/README.md) |
 | Engineering | [Air study](../calculations/reactor/vessel-air-check.md) · [Options](../calculations/reactor/vessel-air-options.md) |
 | Geometry | [Cooling guide](../geometry/docs/vessel-cooling.md) · [Builder](../geometry/scripts/build_vessel_cooling.py) · [Interfaces](../geometry/scripts/cooling_interface.py) · [Geometry check](../geometry/scripts/check_vessel_cooling.py) · [Installed structure](../geometry/docs/vessel-well.md) · [Baffles](../geometry/scripts/well_geometry.py) · [Fins](../geometry/scripts/fin_geometry.py) · [Clearance study](../geometry/scripts/build_vessel_fins.py) |
 | Build stages | `vessel-cooling`, `well`, `baffle`, `air-path`, `collector`, `compact-well`, `passages`, `fins` |
@@ -111,6 +118,7 @@ The circulation target builds three loops and the pump row from source in two st
 
 | Record | Where to look |
 | --- | --- |
+| FirstLook guides | [circulation](../heat-transport/coolant-circuit/README.md) |
 | Engineering | [Parameter register](../systems/coolant-parameters.md) · [Shared inputs](../design/engineering/coolant-system.toml) · [P&ID](../design/pids/coolant-system/README.md) · [Pressure](../calculations/reactor/coolant-pressure-check.md) |
 | Geometry | [Build guide](../geometry/docs/coolant-circulation.md) · [Assembly](../geometry/scripts/build_coolant_circulation.py) · [Routes](../geometry/scripts/coolant_routes.py) · [Headers and branches](../geometry/scripts/coolant_headers.py) · [Connections](../geometry/scripts/coolant_interface.py) · [D-096 comparison](../geometry/scripts/check_coolant_circulation.py) · [Earlier assembly](../geometry/models/coolant_assembly.py) · [Earlier routes](../geometry/scripts/build_gallery_routes.py) · [Earlier branches](../geometry/scripts/build_gallery_branches.py) |
 | Build stages | `circulation`, `coolant-layout`, `routes`, `branches` |
@@ -125,7 +133,8 @@ TK-401, transfer connections, preparation space and inventory. The tank-bay stag
 
 | Record | Where to look |
 | --- | --- |
-| Engineering | [Parameter register](../systems/coolant-parameters.md) · [Inventory source](../calculations/reactor/coolant_inventory.py) · [Core channels](../calculations/reactor/core-coolant-loss-results.json) · [Tank inputs](../design/engineering/coolant-storage.toml) · [Installed inventory](../calculations/steam-generator/installed-hydraulics/README.md) · [Inventory](../calculations/reactor/coolant-inventory-check.md) · [P&ID](../design/pids/coolant-system/README.md) |
+| FirstLook guides | [coolant-storage](../heat-transport/coolant-storage/README.md) |
+| Engineering | [Parameter register](../systems/coolant-parameters.md) · [Inventory source](../calculations/reactor/coolant_inventory.py) · [Core channels](../calculations/reactor/core-coolant-loss-results.json) · [Tank inputs](../design/engineering/coolant-storage.toml) · [Installed inventory](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) · [Inventory](../calculations/reactor/coolant-inventory-check.md) · [P&ID](../design/pids/coolant-system/README.md) |
 | Geometry | [Tank and silo](../geometry/docs/coolant-storage-fit.md) · [Builder](../geometry/scripts/build_coolant_storage.py) · [Installation](../geometry/scripts/storage_installation.py) · [Storage comparison](../geometry/scripts/check_coolant_storage.py) |
 | Build stages | `tank-bay`, `coolant-storage` |
 | Review after a change | [Coolant circuit](#coolant), [Gas services](#gas-services), [Reactor building](#reactor-building), [Site and service buildings](#site) |
@@ -139,6 +148,7 @@ Pump, drive, seal and pedestal. The pump target builds a single pump. The circul
 
 | Record | Where to look |
 | --- | --- |
+| FirstLook guides | [pump](../heat-transport/coolant-pump/README.md) |
 | Engineering | [Parameter register](../systems/coolant-parameters.md) · [Studies](../calculations/steam-generator/modular-pump/README.md) · [Julia example](../calculations/steam-generator/modular-pump/julia-trial/README.md) · [Seal P&ID](../design/pids/coolant-system/README.md#coolant-pump-seal-gas) |
 | Geometry | [Pump](../geometry/docs/salt-pump.md) · [Frames and nozzle fit](../geometry/scripts/coolant_pump_fit.py) · [Installation](../geometry/docs/gallery-pumps.md) |
 | Build stages | `pump`, `pumps` |
@@ -153,8 +163,9 @@ Tube bundles, five-section modules, manifolds and ten-module bank. The preferred
 
 | Record | Where to look |
 | --- | --- |
-| Engineering | [Generator inputs](../design/engineering/steam-generator.toml) · [Parameter audit](../systems/steam-generator-parameters.md) · [Salt hydraulics](../calculations/steam-generator/installed-hydraulics/README.md) · [Modular studies](../calculations/steam-generator/modular-generator/README.md) · [Upper covers](../calculations/steam-generator/modular-generator/upper-covers/README.md) · [Inspection alternatives](../calculations/steam-generator/secondary-access/README.md) · [MSU brief](../collaboration/steam-generator-project.md) |
-| Geometry | [Dimensions](../geometry/scripts/sg_dimensions.py) · [Components](../geometry/scripts/sg_components.py) · [Headers](../geometry/scripts/sg_headers.py) · [Current module](../geometry/docs/sg-secondary-access.md) · [Preferred bank](../geometry/docs/sg-bank-d096.md) · [Bank comparison](../geometry/scripts/check_sg_bank.py) · [Earlier frame study](../geometry/docs/sg-ten.md) |
+| FirstLook guides | [bank](../heat-transport/steam-generator/README.md) |
+| Engineering | [Subsystem](../heat-transport/steam-generator/README.md) · [Generator inputs](../heat-transport/steam-generator/parameters.toml) · [Parameter audit](../heat-transport/steam-generator/design/parameter-audit.md) · [Salt hydraulics](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) · [Modular studies](../heat-transport/steam-generator/calculations/modular-generator/README.md) · [Upper covers](../heat-transport/steam-generator/calculations/modular-generator/upper-covers/README.md) · [Inspection alternatives](../heat-transport/steam-generator/calculations/secondary-access/README.md) · [MSU brief](../heat-transport/steam-generator/design/msu-project.md) |
+| Geometry | [Dimensions](../heat-transport/steam-generator/geometry/sg_dimensions.py) · [Components](../heat-transport/steam-generator/geometry/sg_components.py) · [Headers](../heat-transport/steam-generator/geometry/sg_headers.py) · [Current module](../heat-transport/steam-generator/geometry/docs/sg-secondary-access.md) · [Preferred bank](../heat-transport/steam-generator/geometry/docs/sg-bank-d096.md) · [Bank comparison](../heat-transport/steam-generator/geometry/check_sg_bank.py) · [Earlier frame study](../heat-transport/steam-generator/geometry/docs/sg-ten.md) |
 | Build stages | `tube-layout`, `tube-bends`, `top-headers`, `bundles`, `counterflow`, `casing`, `inlet`, `base`, `seats`, `panels`, `five`, `ten`, `tees`, `upper-tees`, `upper`, `lower`, `module`, `bank` |
 | Review after a change | [Coolant circuit](#coolant), [Coolant preparation and storage](#coolant-storage), [Coolant pumps](#coolant-pump), [Steam generator gallery](#steam-generator-gallery), [Gas services](#gas-services), [Steam power plant](#power-plant) |
 | Open findings | [INC-002](inconsistencies.md#inc-002) · [INC-003](inconsistencies.md#inc-003) · [INC-015](inconsistencies.md#inc-015) · [INC-016](inconsistencies.md#inc-016) · [INC-019](inconsistencies.md#inc-019) |
@@ -167,7 +178,8 @@ The gallery-d096 target builds six preferred generators with frames, insulation,
 
 | Record | Where to look |
 | --- | --- |
-| Engineering | [Generator inputs](../design/engineering/steam-generator.toml) · [Parameter audit](../systems/steam-generator-parameters.md) · [Installed review](../calculations/geometry-reconciliation.md#steam-generator-gallery) · [Supports](../calculations/steam-generator/modular-generator/Open%20plenum%20supports%20-%20Hurmet.md) · [Insulation](../design/engineering/insulation.toml) |
+| FirstLook guides | [gallery-d096](../heat-transport/steam-generator-gallery/README.md) |
+| Engineering | [Generator inputs](../heat-transport/steam-generator/parameters.toml) · [Parameter audit](../heat-transport/steam-generator/design/parameter-audit.md) · [Installed review](../calculations/geometry-reconciliation.md#steam-generator-gallery) · [Supports](../heat-transport/steam-generator/calculations/modular-generator/Open%20plenum%20supports%20-%20Hurmet.md) · [Insulation](../design/engineering/insulation.toml) |
 | Geometry | [Build instructions](../geometry/docs/plant-rebuild.md) · [Standalone gallery](../geometry/scripts/build_sg_gallery_standalone.py) · [Frame and panels](../geometry/scripts/sg_gallery_frame.py) · [Air and enclosure](../geometry/scripts/sg_gallery_air.py) · [Piping](../geometry/scripts/sg_gallery_services.py) · [Site interfaces](../geometry/scripts/install_sg_gallery.py) · [Gallery comparison](../geometry/scripts/check_sg_gallery.py) · [Installed gallery](../geometry/docs/sg-gallery-d096.md) · [Final assembly](../geometry/scripts/build_sg_gallery_d096.py) · [Earlier bracing](../geometry/docs/sg-transverse-plenum.md) |
 | Build stages | `gallery-d096`, `install-gallery`, `gallery`, `air`, `fans`, `exhaust`, `banks`, `plenum`, `bracing`, `cross-bracing`, `frame` |
 | Review after a change | [Steam generator](#steam-generator), [Coolant circuit](#coolant), [Coolant pumps](#coolant-pump), [Reactor building](#reactor-building), [Steam power plant](#power-plant), [Site and service buildings](#site) |
@@ -181,6 +193,7 @@ The gas-services target builds the nitrogen tank, vaporizer, distribution to gas
 
 | Record | Where to look |
 | --- | --- |
+| FirstLook guides | [gas-services](../site/gas-services/README.md) |
 | Engineering | [Interfaces](../design/interfaces.md) · [Coolant](../design/pids/coolant-system/README.md) · [Absorber](../design/pids/absorber-system/README.md) · [Fuel](../design/pids/fuel-maintenance/README.md) |
 | Geometry | [Gas Services](../geometry/docs/gas-services.md) · [Builder](../geometry/scripts/build_gas_services.py) · [Interfaces](../geometry/scripts/gas_interface.py) · [Comparison](../geometry/scripts/check_gas_services.py) · [Installed branches](../geometry/docs/gallery-pumps.md) · [Earlier channel](../geometry/docs/catwalk-gas.md) · [Earlier coolant return](../geometry/scripts/build_coolant_gas_return.py) · [Absorber services](../geometry/docs/absorber-gas.md) |
 | Build stages | `gas-services`, `coolant-gas`, `catwalk` |
@@ -195,6 +208,7 @@ Separate converter building and handoff to refining. The site model reserves spa
 
 | Record | Where to look |
 | --- | --- |
+| Shared site view | [site-buildings](../site/service-buildings/README.md) |
 | Engineering | [Source review](../design/conversion-refining-review.md) · [Publications](../publications/index.md) |
 | Geometry | [Site study](../geometry/docs/site-study.md) · [Building envelopes](../geometry/src/textual_graphics/site_process_buildings.py) |
 | Build stages | Shared site geometry only |
@@ -208,6 +222,7 @@ Refining and return interfaces. Site buildings supply the shared room. The site 
 
 | Record | Where to look |
 | --- | --- |
+| Shared site view | [site-buildings](../site/service-buildings/README.md) |
 | Engineering | [Source review](../design/conversion-refining-review.md) · [Interfaces](../design/interfaces.md) · [Publications](../publications/index.md) |
 | Geometry | [Buildings](../geometry/src/textual_graphics/site_process_buildings.py) · [Distribution](../geometry/src/textual_graphics/site_salt_distribution.py) |
 | Build stages | Shared site geometry only |
@@ -221,6 +236,7 @@ The reactor-building target builds the shell, circular crane, floor, stair, catw
 
 | Record | Where to look |
 | --- | --- |
+| FirstLook guides | [reactor-site](../site/reactor-building/README.md) · [reactor-building](../site/reactor-building/structure/README.md) |
 | Engineering | [Interfaces](../design/interfaces.md) · [Maintenance envelope](../calculations/geometry-reconciliation.md#removable-vessel-covers) |
 | Geometry | [Structure guide](../geometry/docs/reactor-building.md) · [Building layout](../geometry/models/reactor_building_layout.py) · [Structure](../geometry/scripts/build_reactor_building.py) · [Building interfaces](../geometry/scripts/building_interface.py) · [Structure comparison](../geometry/scripts/check_reactor_building.py) · [Site guide](../geometry/docs/reactor-site.md) · [Site assembly](../geometry/scripts/build_reactor_site.py) · [Shared services](../geometry/scripts/site_services.py) · [Site comparison](../geometry/scripts/check_reactor_site.py) · [Installation](../geometry/docs/installation.md) · [Layout](../geometry/models/wistr_installation.py) · [Clearances](../geometry/scripts/build_support_clearances.py) |
 | Build stages | `installation`, `clearances`, `reactor-building`, `reactor-site` |
@@ -235,6 +251,7 @@ Use turbine-d096 for the current hall, machinery, 59 pipe routes and two mains t
 
 | Record | Where to look |
 | --- | --- |
+| FirstLook guides | [turbine-d096](../power-plant/README.md) |
 | Engineering | [Equipment sizing](../calculations/power-cycle/motor-equipment-sizing.json) · [Cycle](../calculations/power-cycle/README.md) · [Power balance](../calculations/geometry-reconciliation.md#power-and-external-evidence) · [Steam piping](../calculations/steam-generator/steam-water-pipe-check.md) · [Brayton study](../research/auxiliary-brayton-cooling/README.md) |
 | Geometry | [Equipment](../geometry/docs/turbine-equipment.md) · [Piping](../geometry/docs/turbine-piping.md) · [Builder](../geometry/scripts/build_turbine_plant.py) · [Gallery connections](../geometry/scripts/turbine_interface.py) · [Comparison](../geometry/scripts/check_turbine_plant.py) |
 | Build stages | `turbine`, `turbine-d096` |
@@ -249,6 +266,7 @@ The site-buildings target builds the shared gas treatment and fuel recycling roo
 
 | Record | Where to look |
 | --- | --- |
+| FirstLook guides | [site-buildings](../site/service-buildings/README.md) |
 | Engineering | [Overview](../design/system-overview.md) · [Building interfaces](../design/interfaces.md) |
 | Geometry | [Building guide](../geometry/docs/site-buildings.md) · [Builder](../geometry/scripts/build_site_buildings.py) · [Collections](../geometry/scripts/site_buildings_interface.py) · [Comparison](../geometry/scripts/check_site_buildings.py) · [Layout](../geometry/models/wistr_site.py) · [Earlier services](../geometry/docs/compact-services-draft.md) · [Control annex](../geometry/docs/control-annex.md) |
 | Build stages | `site-buildings`, `services`, `compact-services`, `site` |
@@ -263,6 +281,7 @@ Cross-system fit, shared insulation and final D-096 assembly. Inspect scene 11 f
 
 | Record | Where to look |
 | --- | --- |
+| FirstLook guides | [plant](../README.md) |
 | Engineering | [Design basis](../design/design-basis.md) · [Decisions](../decisions/index.md) · [Reconciliation](../calculations/geometry-reconciliation.md) · [Review log](../collaboration/review-log-v0.1.md) |
 | Geometry | [Build map](../geometry/models/plant_build.py) · [Rebuild guide](../geometry/docs/plant-rebuild.md) · [Geometry fingerprints](../geometry/models/plant-d096-geometry.json) · [Reference check](../geometry/scripts/check_plant_geometry.py) |
 | Build stages | `insulation`, `plant` |

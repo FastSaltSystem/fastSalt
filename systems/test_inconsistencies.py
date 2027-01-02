@@ -50,7 +50,7 @@ class RegisterTests(unittest.TestCase):
         self.assertIn(f'**{sum(r["status"] != "Closed" for r in records)} open**', md)
 
     def test_tee_reference_and_installed_case_are_distinct(self):
-        inventory = json.loads((ROOT / "calculations/steam-generator/installed-hydraulics/results.json")
+        inventory = json.loads((ROOT / "heat-transport/steam-generator/calculations/installed-hydraulics/results.json")
                                .read_text())["inventory"]
         earlier = inventory["reference"]["margin_m3"]
         installed = inventory["nominal"]["margin_m3"]

@@ -2,7 +2,7 @@
 
 **All six generators together move about 18 kg/s of air and transfer 10 MW to it if the illustrated passages have uniformly hot walls.** With the same dimpled shape scaled to the area of a 20 mm round bore, the calculation gives 10 kg/s and 5.9 MW. These are two possible geometries. They do not establish a lower or upper bound on available cooling.
 
-The gallery calculation assumes open dampers, no fans, 25 °C outdoor air, 101.325 kPa absolute pressure and no wind. The air passages see a prescribed 850 K (577 °C) wall, the midpoint of the 810–890 K salt temperatures in the [steam generator workbook](WISTR%20Steam%20Generator%20%20Full%20Hurmet%20Workbook.md). The air wall temperature during an actual event is unknown. The [workbook limitations](WISTR%20SG%20Report%20–%20Limitations%20Section.md) identify emergency air cooling as a separate problem.
+The gallery calculation assumes open dampers, no fans, 25 °C outdoor air, 101.325 kPa absolute pressure and no wind. The air passages see a prescribed 850 K (577 °C) wall, the midpoint of the 810–890 K salt temperatures in the [steam generator workbook](../../heat-transport/steam-generator/calculations/WISTR%20Steam%20Generator%20%20Full%20Hurmet%20Workbook.md). The air wall temperature during an actual event is unknown. The [workbook limitations](../../heat-transport/steam-generator/calculations/WISTR%20SG%20Report%20%E2%80%93%20Limitations%20Section.md) identify emergency air cooling as a separate problem.
 
 ## What changes the answer
 
@@ -50,7 +50,7 @@ The north, center and south pairs carry 6.12, 6.11 and 6.10 kg/s respectively. T
 
 ## Calculation and checks
 
-[Python solver](gallery_air.py) · [Hurmet balance sheet](Steam%20generator%20air%20cooling%20-%20Hurmet.md) · [Hurmet checker](check_gallery_air.cjs)
+[Python solver](gallery_air.py) · [Hurmet balance sheet](../../heat-transport/steam-generator/calculations/Steam%20generator%20air%20cooling%20-%20Hurmet.md) · [Hurmet checker](check_gallery_air.cjs)
 
 The steady solver balances the height integral of g times the outdoor-to-local density difference against total pressure losses. It bisects each pair flow and iterates their common inlet loss. The [Argonne natural draft experiments, section 6.3](https://publications.anl.gov/anlpubs/2016/10/131187.pdf#page=167) illustrate the sensitivity to outdoor conditions. Their facility is different from this gallery.
 

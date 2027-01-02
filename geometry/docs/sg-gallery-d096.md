@@ -2,9 +2,11 @@
 
 [Saved checkpoint](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-gallery-d096-2026-12-31/README.md) · [Blender model](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-gallery-d096-2026-12-31/WISTR-gallery-D096.blend) · [Geometry checks](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-gallery-d096-2026-12-31/checks.json) · [Eight local views after rebuilding](../outputs/sg-gallery-d096/index.html)
 
-The installed gallery applies the [D-096 module](sg-secondary-access.md) to the [D-093 installation](insulation-fit.md). The six banks keep their 6.4 m spacing and ten modules per bank at 2.36 m pitch. The gallery, pump locations, tube fields, support frames and exhaust ducts retain their earlier dimensions.
+The installed gallery applies the [D-096 module](../../heat-transport/steam-generator/geometry/docs/sg-secondary-access.md) to the [D-093 installation](insulation-fit.md). The six banks keep their 6.4 m spacing and ten modules per bank at 2.36 m pitch. The gallery, pump locations, tube fields, support frames and exhaust ducts retain their earlier dimensions.
 
 ## Viewing the installation
+
+The plant opens on scene 11. Select scene 30 to examine the six generators inside the gallery.
 
 | Blender scene | What to look for |
 | --- | --- |
@@ -20,7 +22,7 @@ Scenes 30–37 isolate selected parts, omitting the dense tube bundles. The comp
 
 ## Interfaces
 
-Each five-section module has two welded steam manifolds and two welded feedwater manifolds. The 240 manifolds retain their vertical tee plugs and gain 480 downward inspection plugs. The [lower covers](sg-lower-covers.md) replace the old salt tees. The stepped headers meet the integral elbows at flanges. The [upper covers](sg-removable.md) retain their studs and three curved crossovers per module.
+Each five-section module has two welded steam manifolds and two welded feedwater manifolds. The 240 manifolds retain their vertical tee plugs and gain 480 downward inspection plugs. The [lower covers](../../heat-transport/steam-generator/geometry/docs/sg-lower-covers.md) replace the old salt tees. The stepped headers meet the integral elbows at flanges. The [upper covers](../../heat-transport/steam-generator/geometry/docs/sg-removable.md) retain their studs and three curved crossovers per module.
 
 To match the side collector, the common gas line and jacket opening move 665 mm toward negative gallery Y. The line rises 120 mm. Each receiver and its branch move sideways with the line, keeping their elevations. The inlet riser shortens by 120 mm. The six branches still terminate on the existing H-401 header. Each bank has nine jumpers and one closed far end.
 

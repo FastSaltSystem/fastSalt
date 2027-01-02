@@ -2,9 +2,9 @@
 
 [Browse ten views](../outputs/sg-gallery-detail/index.html) · [Open Blender](../outputs/sg-gallery-detail/WISTR-gallery-detail.blend) · [Plan](../outputs/sg-gallery-detail/plan.png) · [Section](../outputs/sg-gallery-detail/section.png) · [Geometry checks](../outputs/sg-gallery-detail/checks.json)
 
-The [individual generator](sg-detail.md) supplies the raised tube sheets, twin chambers and Y connections for each service, end covers, stepped headers, eight drops per salt header and a cold-side gas collector. Each generator uses 329 objects with shared mesh data. The straight tube runs and crowns are envelopes. Use the individual model to inspect representative tubes and sheet drilling.
+The [individual generator](../../heat-transport/steam-generator/geometry/docs/sg-detail.md) supplies the raised tube sheets, twin chambers and Y connections for each service, end covers, stepped headers, eight drops per salt header and a cold-side gas collector. Each generator uses 329 objects with shared mesh data. The straight tube runs and crowns are envelopes. Use the individual model to inspect representative tubes and sheet drilling.
 
-The [previous gallery](dual-u-study.md) supplies the reactor, pumps, fans, exhaust components and turbine machinery. This separate fit study leaves both source files unchanged.
+The [previous gallery](../../heat-transport/steam-generator/geometry/docs/dual-u-study.md) supplies the reactor, pumps, fans, exhaust components and turbine machinery. This separate fit study leaves both source files unchanged.
 
 ## Layout
 
@@ -38,7 +38,7 @@ The builder checks the 24 downward elbows at sheet elevation and the 24 gallery 
 
 ## Rebuild
 
-Use Blender 5.2 from `geometry/`. Generate the branch model and routes in the final branch step of the [gallery guide](dual-u-study.md), then the full-size generator and checks in the [detail guide](sg-detail.md). Run the following command.
+Use Blender 5.2 from `geometry/`. Generate the branch model and routes in the final branch step of the [gallery guide](../../heat-transport/steam-generator/geometry/docs/dual-u-study.md), then the full-size generator and checks in the [detail guide](../../heat-transport/steam-generator/geometry/docs/sg-detail.md). Run the following command.
 
 ```sh
 /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python scripts/build_gallery_detail.py

@@ -18,6 +18,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+GENERATOR = ROOT / 'heat-transport/steam-generator/calculations'
 SG = HERE.parent / 'steam-generator'
 PUMP = SG / 'modular-pump'
 PID = ROOT / 'design/pids/coolant-system/coolant-gallery.toml'
@@ -293,9 +294,9 @@ saveDate: 2027-01-01
 if __name__ == '__main__':
     p = load_pump()
     files = [HERE/'coolant-inventory-results.json', PUMP/'study.py', PUMP/'routes.json', SG/'Modular coolant pumps - Hurmet.md',
-             SG/'gallery_coupled.py', SG/'counterflow/counterflow-sizing/study.py',
-             SG/'counterflow/counterflow-sizing/thermal.py', SG/'counterflow/counterflow-sizing/water.csv',
-             SG/'counterflow/straight-support-stability/inputs.json', SG/'gallery_pumped.py',
+             SG/'gallery_coupled.py', GENERATOR/'counterflow/counterflow-sizing/study.py',
+             GENERATOR/'counterflow/counterflow-sizing/thermal.py', GENERATOR/'counterflow/counterflow-sizing/water.csv',
+             GENERATOR/'counterflow/straight-support-stability/inputs.json', SG/'gallery_pumped.py',
              SG/'gallery_reflow.py', SG/'gallery_branches.py', SG/'gallery_air.py', Path(__file__),
              ROOT/'design/engineering/fast_salt_engineering/circulation.py',
              steam_generator.DEFAULT_MODEL, Path(steam_generator.__file__)]
@@ -305,7 +306,7 @@ if __name__ == '__main__':
         data = calculate(p)
         target = OUT/reference.name
     else:
-        passages = SG/'installed-hydraulics/results.json'
+        passages = GENERATOR/'installed-hydraulics/results.json'
         data = calculate(p, json.loads(passages.read_text()))
         files.extend([reference, passages])
         target = OUT/'coolant-pressure-results.json'

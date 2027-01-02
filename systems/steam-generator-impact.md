@@ -5,13 +5,13 @@ Local geometry · D-096 · Review plan only
 
 ## Inputs covered by rules
 
-- `hub:design/engineering/steam-generator.toml#tube.pitch_mm`
+- `hub:heat-transport/steam-generator/parameters.toml#tube.pitch_mm`
 
 ## Rebuild · 14 stages
 
 | Stage | Subsystem | Trigger |
 |---|---|---|
-| `tube-layout` | Steam generator | hub:design/engineering/steam-generator.toml#tube.pitch_mm |
+| `tube-layout` | Steam generator | hub:heat-transport/steam-generator/parameters.toml#tube.pitch_mm |
 | `tube-bends` | Steam generator | tube-layout |
 | `top-headers` | Steam generator | tube-bends |
 | `bundles` | Steam generator | top-headers |
@@ -34,9 +34,9 @@ Preview in `geometry/` after checking reused inputs.
 
 | Action | Study or record | Trigger | Reason |
 |---|---|---|---|
-| Check inputs | [Tube profiles and installed dimensions](../calculations/steam-generator/counterflow/straight-support-stability/inputs.json) | hub:design/engineering/steam-generator.toml#tube.pitch_mm | Compare the saved profiles with the rebuilt tube paths. Check the 10 m installed legs separately from the 7 m source geometry. |
-| Recalculate | [Counterflow sizing and heat transfer](../calculations/steam-generator/counterflow/counterflow-sizing/study.py) | Tube profiles and installed dimensions | Recheck the flow areas and heat transfer using the revised profiles. Carry the current crossover count into the installed gallery review. |
-| Check inputs | [Installed geometry and pipe routes](../calculations/steam-generator/modular-generator/installed-geometry.json) | Tube profiles and installed dimensions | Check the module pitch, headers, branch lengths and openings against the installed bank before reusing the saved geometry and routes. |
+| Check inputs | [Tube profiles and installed dimensions](../heat-transport/steam-generator/calculations/counterflow/straight-support-stability/inputs.json) | hub:heat-transport/steam-generator/parameters.toml#tube.pitch_mm | Compare the saved profiles with the rebuilt tube paths. Check the 10 m installed legs separately from the 7 m source geometry. |
+| Recalculate | [Counterflow sizing and heat transfer](../heat-transport/steam-generator/calculations/counterflow/counterflow-sizing/study.py) | Tube profiles and installed dimensions | Recheck the flow areas and heat transfer using the revised profiles. Carry the current crossover count into the installed gallery review. |
+| Check inputs | [Installed geometry and pipe routes](../heat-transport/steam-generator/calculations/modular-generator/installed-geometry.json) | Tube profiles and installed dimensions | Check the module pitch, headers, branch lengths and openings against the installed bank before reusing the saved geometry and routes. |
 | Recalculate | [Coolant inventory and storage allowance](../calculations/reactor/coolant_inventory.py) | Installed geometry and pipe routes | Check the reactor plenums, core tube count and bore, pump cavities, routes and six generators against the inventory inputs. Recalculate the charge if the wetted geometry changes. |
 | Review | [TK-401 capacity](../calculations/reactor/coolant-inventory-check.md) | Coolant inventory and storage allowance | Rerun the storage section of coolant_inventory.py for revised inputs. Compare required and working volumes, then refresh the tank model if its dimensions or displayed volumes change. |
 | Recalculate | [Pump head and electrical power](../calculations/steam-generator/modular-pump/study.py) | Coolant inventory and storage allowance, Counterflow sizing and heat transfer | The pump study combines the counterflow model with the routes and inventory. Reconcile its saved pump worksheet before calculating station pressures. |
@@ -45,13 +45,13 @@ Preview in `geometry/` after checking reused inputs.
 | Recalculate | [Impeller, shaft, gas cushion and pump worksheets](../calculations/steam-generator/modular-pump/design.py) | Pump head and electrical power, Pump coastdown | Compare the calculated duty and rotor assumptions with the standalone pump. The worksheet generator runs the underlying studies together. Review the generated copies before refreshing the seven published sheets. |
 | Review | [Pump seal supply, return and regulators](../design/pids/coolant-system/README.md) | Coolant pressure profile | Trace the seal supply, return and sensing connections at P-101 through P-103 to the shared headers. Compare PDCV-604A through C and the gas cushion assumptions with the P&ID. |
 | Review | [Shared coolant inputs and Julia pump report](../calculations/steam-generator/modular-pump/julia-trial/README.md) | Coolant pressure profile | Check the adopted values and source hashes in coolant-system.toml before refreshing the Unitful, Quarto and Pluto comparison. |
-| Recalculate | [Natural circulation, heat removal and support loads](../calculations/steam-generator/modular-generator/gallery_check.py) | Coolant pressure profile, Installed geometry and pipe routes | Use the installed gallery review for the air and salt paths, flooded weight and supports. Keep the earlier studies as historical comparisons. |
-| Review | [Manifold mass and support loads](../calculations/steam-generator/installed-mass/Study.jl) | Tube profiles and installed dimensions | Refresh the installed bank measurements after geometry changes. Reconcile module and generator weights and repeat the gravity checks. |
-| Review | [Inspection access and frame clearance](../calculations/steam-generator/secondary-access/README.md) | Tube profiles and installed dimensions | Recheck plug travel and the D-108 tool envelope against the braces and floor shoes. Compare the eight angled end positions with the straight approach. |
+| Recalculate | [Natural circulation, heat removal and support loads](../heat-transport/steam-generator/calculations/modular-generator/gallery_check.py) | Coolant pressure profile, Installed geometry and pipe routes | Use the installed gallery review for the air and salt paths, flooded weight and supports. Keep the earlier studies as historical comparisons. |
+| Review | [Manifold mass and support loads](../heat-transport/steam-generator/calculations/installed-mass/Study.jl) | Tube profiles and installed dimensions | Refresh the installed bank measurements after geometry changes. Reconcile module and generator weights and repeat the gravity checks. |
+| Review | [Inspection access and frame clearance](../heat-transport/steam-generator/calculations/secondary-access/README.md) | Tube profiles and installed dimensions | Recheck plug travel and the D-108 tool envelope against the braces and floor shoes. Compare the eight angled end positions with the straight approach. |
 | Review | [Coolant P&ID](../design/pids/coolant-system/README.md) | Coolant pressure profile, Installed geometry and pipe routes, Pump seal supply, return and regulators | Check the affected tags, pump duty, branches, TK-401 insulation and sensing points against the drawing. |
 | Review | [Gas collection interfaces](../design/interfaces.md) | Tube profiles and installed dimensions | Check whether the crossover taps or shared gas connections moved. |
 | Review | [Turbine and feedwater interfaces](../calculations/steam-generator/steam-water-pipe-check.md) | Counterflow sizing and heat transfer, Installed geometry and pipe routes | Check the boundary conditions and header connections before deciding whether the turbine model needs changes. |
-| Recalculate | [D-096 salt covers, inventory and hydraulic duty](../calculations/steam-generator/installed-hydraulics/Study.jl) | Natural circulation, heat removal and support loads, Pump coastdown, TK-401 capacity | Recalculate the installed cavities and flow paths. Compare TK-401 margin, pressure profile, pump duty, coastdown and natural circulation with the earlier tee case. |
+| Recalculate | [D-096 salt covers, inventory and hydraulic duty](../heat-transport/steam-generator/calculations/installed-hydraulics/Study.jl) | Natural circulation, heat removal and support loads, Pump coastdown, TK-401 capacity | Recalculate the installed cavities and flow paths. Compare TK-401 margin, pressure profile, pump duty, coastdown and natural circulation with the earlier tee case. |
 | Review | [Design basis and published results](../calculations/geometry-reconciliation.md) | D-096 salt covers, inventory and hydraulic duty, Impeller, shaft, gas cushion and pump worksheets, Natural circulation, heat removal and support loads, Inspection access and frame clearance, Manifold mass and support loads, Shared coolant inputs and Julia pump report, TK-401 capacity, Pump coastdown, Turbine and feedwater interfaces, Gas collection interfaces, Coolant P&ID | Compare the current summary with the reviewed results. Preserve dated releases and record any new design decision separately. |
 
 Review the changed inputs before rerunning studies. A file edit can be cosmetic. This plan does not establish whether results are current or run any builds or calculations.

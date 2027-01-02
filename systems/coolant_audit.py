@@ -14,7 +14,7 @@ from fast_salt_engineering import steam_generator
 
 BASIS = "design/engineering/coolant-system.toml"
 STORAGE = "design/engineering/coolant-storage.toml"
-INSTALLED = "calculations/steam-generator/installed-hydraulics/results.json"
+INSTALLED = "heat-transport/steam-generator/calculations/installed-hydraulics/results.json"
 CORE = "calculations/reactor/core-coolant-loss-results.json"
 PUMP = "calculations/steam-generator/modular-pump"
 
@@ -107,7 +107,7 @@ def compare_files(hub, models, local):
             elif hashlib.sha256(file.read_bytes()).hexdigest() != expected:
                 issues.append(f"{source} has an earlier hash for {path}")
 
-    gen = steam_generator.load(hub / "design/engineering/steam-generator.toml")
+    gen = steam_generator.load(hub / "heat-transport/steam-generator/parameters.toml")
     group("Steam generator", "Shared dimensions versus the saved tee-based inventory and pressure case.")
     for name, expected, unit in (
             ("UnitsPerLoop",gen.per_loop,""), ("ModuleCount",gen.bundle.modules,""),

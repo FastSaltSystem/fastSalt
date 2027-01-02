@@ -1,6 +1,6 @@
 # Coolant circulation and storage · shared parameters
 
-See the [D-096 generator study](../calculations/steam-generator/installed-hydraulics/README.md) for revised pump and tank estimates. Use D-102 for the tank, D-096 for the installed inventory and D-103 for adopted pump duty. D-092 supplies the tee comparison.
+See the [D-096 generator study](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) for revised pump and tank estimates. Use D-102 for the tank, D-096 for the installed inventory and D-103 for adopted pump duty. D-092 supplies the tee comparison.
 
 [Shared coolant record](../design/engineering/coolant-system.toml) · [Input reader](../design/engineering/fast_salt_engineering/circulation.py) · [Pump change](pump-impact.md) · [Routing change](circulation-impact.md) · [Tracker guide](tracking.md)
 
@@ -20,7 +20,7 @@ Edit the three D-096 circulation pumps P-101 through P-103 and their common pipe
 | Pump ports | `gallery.suction_z_m`, `gallery.discharge_z_m` above the original floor and `pump_geometry` for the inlet length and outlet reach | Compute the relative rise from the two elevations. Blender supplies the row X, pitch and site datum. Compare with the saved endpoints. |
 | Rotor and shaft | `pump_geometry` for nominal rpm and shaft diameters in mm. The input reader defines the hub and tip profiles. | Pump geometry, shaft, bearings and coastdown. The impeller sizing estimate remains independent of nominal speed. |
 | Pedestal | `pump_geometry` for spacer count, pitch radius, height, diameters and stud size | Pump hardware, installed counts, support and bearing studies |
-| Main and branch losses | `hydraulics.main_k` and `hydraulics.branch_k` | [Duty](../calculations/steam-generator/modular-pump/study.py), [pressure allocation](../calculations/reactor/coolant_pressure_profile.py) and [installed gallery](../calculations/steam-generator/modular-generator/gallery_check.py) |
+| Main and branch losses | `hydraulics.main_k` and `hydraulics.branch_k` | [Duty](../calculations/steam-generator/modular-pump/study.py), [pressure allocation](../calculations/reactor/coolant_pressure_profile.py) and [installed gallery](../heat-transport/steam-generator/calculations/modular-generator/gallery_check.py) |
 
 ## Coolant inventory and TK-401
 
@@ -32,7 +32,7 @@ Edit the three D-096 circulation pumps P-101 through P-103 and their common pipe
 | Wall, ends, heel, freeboard and uncertainty | Storage record, `capacity_screen` | Compare the working volume with the hot drain including its allowance. Blender divides the total end allowance equally between the ends. |
 | Fill and storage temperature | Storage record, `temperatures.fill_and_storage_K` | Both use the same assumption. The earlier flooded-weight check retains its own reference temperature. |
 
-For a [tank change](storage-impact.md), review the [D-096 installed case](../calculations/steam-generator/installed-hydraulics/README.md) and [INC-001](inconsistencies.md#inc-001). To reproduce the D-092 tee reference, run `python3 calculations/reactor/coolant_inventory.py --output calculations/reactor/outputs/inventory-review`. Compare the trial JSON with the [saved inventory](../calculations/reactor/coolant-inventory-results.json) before adopting results. A capacity allowance alone leaves the physical envelope unchanged. Refresh the pressure source hashes and [installed study](../calculations/steam-generator/installed-hydraulics/README.md#reproduce) before rebuilding the storage section and P&ID. Run the tracker again for the downstream users of the published inventory.
+For a [tank change](storage-impact.md), review the [D-096 installed case](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) and [INC-001](inconsistencies.md#inc-001). To reproduce the D-092 tee reference, run `python3 calculations/reactor/coolant_inventory.py --output calculations/reactor/outputs/inventory-review`. Compare the trial JSON with the [saved inventory](../calculations/reactor/coolant-inventory-results.json) before adopting results. A capacity allowance alone leaves the physical envelope unchanged. Refresh the pressure source hashes and [installed study](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md#reproduce) before rebuilding the storage section and P&ID. Run the tracker again for the downstream users of the published inventory.
 
 ## Review a change
 

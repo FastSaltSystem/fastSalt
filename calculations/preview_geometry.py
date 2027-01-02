@@ -11,8 +11,8 @@ out.mkdir(exist_ok=True,parents=True)
 page=subprocess.check_output(['pandoc','-f','gfm','-t','html5','geometry-reconciliation.md'],
                              cwd=here,text=True)
 targets={
-    'steam-generator/modular-generator/Modular gallery review - Hurmet.md':
-        'steam-generator/outputs/geometry-review/worksheet.html',
+    '../heat-transport/steam-generator/calculations/modular-generator/Modular gallery review - Hurmet.md':
+        '../heat-transport/steam-generator/calculations/outputs/geometry-review/worksheet.html',
     'reactor/Curved maintenance tank capacity - Hurmet.md':'reactor/outputs/curved-tanks/worksheet.html',
     'reactor/coolant-inventory-check.md':'reactor/outputs/coolant-inventory/coolant-inventory.html',
     'reactor/coolant-pressure-check.md':'reactor/outputs/coolant-pressure/coolant-pressure.html',

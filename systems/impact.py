@@ -146,7 +146,7 @@ def plan(files, current, dependencies, builders, rules):
     whole_stages = set()
     mapped, direct, build = set(), {}, {}
     for stage in current:
-        inputs = {"models:" + builders[stage], *rules["build"].get(stage, [])}
+        inputs = {builders[stage], *rules["build"].get(stage, [])}
         if files & inputs:
             whole_stages.add(stage)
         hits = sorted((files & inputs) | {k for k, g in selected.items() if stage in g.get("stages", [])})

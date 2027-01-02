@@ -27,6 +27,15 @@ class ImpactTests(unittest.TestCase):
     def plan(self, *paths):
         return impact.plan(paths, self.current, self.graph, self.builders, self.rules)
 
+    def test_generator_owns_its_builders(self):
+        row = self.data["steam-generator"]
+        root = register.HUB / row["folder"]
+        for stage in row["stages"]:
+            self.assertTrue(self.builders[stage].startswith("hub:heat-transport/steam-generator/geometry/"))
+        self.assertTrue((root / "parameters.toml").is_file())
+        self.assertEqual(self.plan(impact.selector(row["folder"] + "/geometry/build_sg_bank.py"))["roots"], ["bank"])
+        self.assertIn("plant", self.plan(impact.selector(row["folder"] + "/parameters.toml#tube.pitch_mm"))["build"])
+
     def test_storage_sources(self):
         for path in ("models:models/wistr_reactor.py", "hub:" + register.coolant_audit.CORE):
             p = self.plan(path)
@@ -54,7 +63,7 @@ class ImpactTests(unittest.TestCase):
         self.assertIn("storage_fit", tank["tasks"])
         combined = self.plan(example("storage"), example("shaft"))
         self.assertEqual(set(combined["tasks"]), shaft["tasks"].keys() | tank["tasks"].keys())
-        self.assertIn("sizing", self.plan(example("shaft"), "models:scripts/sg_dimensions.py")["tasks"])
+        self.assertIn("sizing", self.plan(example("shaft"), "hub:heat-transport/steam-generator/geometry/sg_dimensions.py")["tasks"])
         bad = example("shaft") + "_unknown"
         self.assertEqual(self.plan(bad)["unmapped"], [bad])
 
@@ -106,7 +115,7 @@ class ImpactTests(unittest.TestCase):
         self.assertNotIn("reactor-building", p["build"])
 
     def test_tube_change(self):
-        p = self.plan("models:scripts/sg_dimensions.py")
+        p = self.plan("hub:heat-transport/steam-generator/geometry/sg_dimensions.py")
         self.assertEqual(p["roots"], ["tube-layout"])
         self.assertEqual(len(p["build"]), 14)
         self.assertFalse(set(p["build"]).intersection(self.old))
@@ -122,19 +131,19 @@ class ImpactTests(unittest.TestCase):
 
     def test_installed_salt_passages(self):
         for key in ("cover.rim_mm", "header.elbow_radius_mm", "crossover.bend_radius_mm"):
-            p = self.plan("hub:design/engineering/steam-generator.toml#" + key)
+            p = self.plan("hub:heat-transport/steam-generator/parameters.toml#" + key)
             self.assertTrue({"inventory", "passages", "summary"} <= set(p["tasks"]))
-        study = self.plan("hub:calculations/steam-generator/installed-hydraulics/Study.jl")
+        study = self.plan("hub:heat-transport/steam-generator/calculations/installed-hydraulics/Study.jl")
         self.assertEqual(set(study["tasks"]), {"passages", "summary"})
         self.assertEqual(self.plan("hub:" + register.coolant_audit.INSTALLED)["roots"], ["coolant-storage"])
 
     def test_module_access_does_not_trigger_hydraulics(self):
-        p = self.plan("models:scripts/build_sg_secondary_access.py")
+        p = self.plan("hub:heat-transport/steam-generator/geometry/build_sg_secondary_access.py")
         self.assertEqual(p["roots"], ["module"])
         self.assertEqual(set(p["tasks"]), {"access", "manifold_mass", "summary"})
 
     def test_generator_parameter_paths(self):
-        source = "hub:design/engineering/steam-generator.toml#"
+        source = "hub:heat-transport/steam-generator/parameters.toml#"
         p = self.plan(source + "secondary.water.inspection_id_mm")
         self.assertEqual(p["roots"], ["module"])
         self.assertEqual(set(p["tasks"]), {"access", "manifold_mass", "summary"})
@@ -254,7 +263,7 @@ class ImpactTests(unittest.TestCase):
                           register.coolant_audit.BASIS, "design/pids/coolant-system/coolant-gallery.toml",
                           "calculations/reactor/coolant_inventory.py",
                           "calculations/steam-generator/gallery_branches.py",
-                          "calculations/steam-generator/modular-generator/gallery_check.py"])
+                          "heat-transport/steam-generator/calculations/modular-generator/gallery_check.py"])
             paths.update(str(p.relative_to(register.HUB)) for p in
                          (register.HUB / register.coolant_audit.PUMP).iterdir() if p.suffix in (".md", ".py"))
             for path in paths:
@@ -301,7 +310,7 @@ class ImpactTests(unittest.TestCase):
             self.assertEqual(issues(), {"Coolant audit incomplete"})
 
     def test_multiple_roots_and_shared_descendants(self):
-        p = self.plan("models:scripts/sg_dimensions.py", "models:scripts/coolant_headers.py")
+        p = self.plan("hub:heat-transport/steam-generator/geometry/sg_dimensions.py", "models:scripts/coolant_headers.py")
         self.assertEqual(p["roots"], ["tube-layout", "circulation"])
         self.assertEqual(p["build"]["install-gallery"], ["gallery-d096", "circulation"])
         self.assertEqual(len(p["build"]), 15)
@@ -310,9 +319,9 @@ class ImpactTests(unittest.TestCase):
         self.assertNotIn("--from", text)
 
     def test_unmapped_and_historical_are_visible(self):
-        names = ["hub:unknown.md", "models:" + self.builders["ten"]]
+        names = ["hub:unknown.md", self.builders["ten"]]
         p = self.plan(*names)
-        self.assertEqual(p["unmapped"], names)
+        self.assertEqual(p["unmapped"], sorted(names))
         self.assertFalse(p["build"])
         self.assertFalse(self.plan()["tasks"])
 
@@ -355,8 +364,8 @@ class ImpactTests(unittest.TestCase):
 
     def test_repository_paths(self):
         self.assertEqual(register.MODELS, register.HUB / "geometry")
-        self.assertEqual(impact.selector("geometry/scripts/sg_dimensions.py"),
-                         "models:scripts/sg_dimensions.py")
+        self.assertEqual(impact.selector("heat-transport/steam-generator/geometry/sg_dimensions.py"),
+                         "hub:heat-transport/steam-generator/geometry/sg_dimensions.py")
         self.assertEqual(impact.selector("design/file.toml#value"), "hub:design/file.toml#value")
         self.assertEqual(impact.selector("models:scripts/pump_row.py"), "models:scripts/pump_row.py")
 
@@ -365,7 +374,7 @@ class ImpactTests(unittest.TestCase):
             text = subprocess.check_output([sys.executable, "-B", "scripts/rebuild_plant.py",
                                             "plant", "--from", stage], cwd=self.models, text=True)
             expected = re.findall(r"^ *[0-9]+ +([a-z0-9-]+) +", text, re.M)
-            self.assertEqual(list(self.plan("models:" + self.builders[stage])["build"]), expected, stage)
+            self.assertEqual(list(self.plan(self.builders[stage])["build"]), expected, stage)
 
 
 if __name__ == "__main__":

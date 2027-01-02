@@ -10,21 +10,21 @@ scope = "SG-101 through SG-103 identify circuit pairs. Each expands into units A
 
 [sources.motor_envelope]
 path = "calculations/steam-generator/Coolant pump estimate - Hurmet.md"
-sha256 = "e2f16e7c18ffcc8686c2f0e767cc80fa6a087291b97595b0f1ca33be3014ad69"
+sha256 = "266fc100ce4681c958f934ecb0a81d665b4c48986fc69218ea0480b2b63f7120"
 role = "Explicitly adopted worksheet values; not automatic Hurmet evaluation"
 
 [sources.wall]
 path = "calculations/steam-generator/Molten-salt coolant pipe wall - Hurmet.md"
-sha256 = "815b940c585ceb1680436a2afd0816cfef10ec6b64474a6b1400ce9b35224c8c"
+sha256 = "b9f17600e58361bf6280cfe903c09783cae47d3646848a32f5e4f810999dbb34"
 role = "Explicitly adopted worksheet values; not automatic Hurmet evaluation"
 
 [sources.insulation]
 path = "calculations/steam-generator/Molten-salt coolant insulation - Hurmet.md"
-sha256 = "bc16a73b29c2a4e1aee974537264e3404ec3334bfc822c29b6c3c7387fe33945"
+sha256 = "bba794bb9b40acf0e4567b55102a316d30c3f4ae1418cccbc13243551a333bfc"
 role = "Explicitly adopted worksheet values; not automatic Hurmet evaluation"
 
 [sources.generator]
-path = "calculations/steam-generator/counterflow/Counterflow sizing - Hurmet.md"
+path = "heat-transport/steam-generator/calculations/counterflow/Counterflow sizing - Hurmet.md"
 sha256 = "1dc27961b5b3448167f3b2f366fcba2b0cec000f4f23e4c2c195b4f445f166e6"
 role = "Counterflow generator thermal target per unit"
 
@@ -262,7 +262,7 @@ role = "D-091 modular gallery only. Normal operation, 30 December 2026."
 
 [sources.tee_reference]
 path = "calculations/reactor/coolant-pressure-tee-reference.json"
-sha256 = "9b9f148ee3c83aab805220be45cd0d75b7821056e55a25eb4833eea1f655d557"
+sha256 = "7e12171265372c3837b7aef0e6f3343e32fbeae543c70442a46d83a3e56a4d1c"
 role = "D-091 reference for installed passage corrections and historical run-down."
 
 [sources.pressure]
@@ -272,7 +272,7 @@ role = "D-103 full chamber area and curved elbows. Nominal operation, 1 January 
 
 [sources.gallery_results]
 path = "calculations/reactor/coolant-pressure-results.json"
-sha256 = "5de97b441403e6cd4b26bd80938b4554f8990ab3e753b14cc309ef390960747f"
+sha256 = "22d47cad61e1f2d24799907e0345796273e730cb31ab62e4a9383d2999b3f35a"
 role = "D-103 full chamber area and curved elbows. Nominal operation, 1 January 2027."
 
 # Gallery variant. Each existing 500 MW circuit now serves two equal target loads.

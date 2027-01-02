@@ -62,7 +62,7 @@ The helpers also need Python 3 from `PATH` (or the `PYTHON` environment variable
 | [T-grid cover - Hurmet.md](reactor/T-grid%20cover%20-%20Hurmet.md) | 17 |
 | [Zirconia cover supports - Hurmet.md](reactor/Zirconia%20cover%20supports%20-%20Hurmet.md) | 8 |
 | [Coolant pump estimate - Hurmet.md](steam-generator/Coolant%20pump%20estimate%20-%20Hurmet.md) | 11 |
-| [Generator sizing - Hurmet.md](steam-generator/Generator%20sizing%20-%20Hurmet.md) | 79 |
+| [Generator sizing - Hurmet.md](../heat-transport/steam-generator/calculations/Generator%20sizing%20-%20Hurmet.md) | 79 |
 | [Itemized coolant pump estimate - Hurmet.md](steam-generator/Itemized%20coolant%20pump%20estimate%20-%20Hurmet.md) | 62 |
 | [Molten-salt coolant insulation - Hurmet.md](steam-generator/Molten-salt%20coolant%20insulation%20-%20Hurmet.md) | 30 |
 | [Molten-salt coolant pipe wall - Hurmet.md](steam-generator/Molten-salt%20coolant%20pipe%20wall%20-%20Hurmet.md) | 22 |

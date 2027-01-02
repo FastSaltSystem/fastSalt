@@ -1,6 +1,6 @@
 # Pump estimate verification
 
-10 October 2026. Source: [original generator worksheet](Generator%20sizing%20-%20Hurmet.md).
+10 October 2026. Source: [original generator worksheet](../../heat-transport/steam-generator/calculations/Generator%20sizing%20-%20Hurmet.md).
 Source SHA-256: `c43db3790ba8e3346253e4c9faf00d4ee643b1f348d8aad0e25c39083a359c04`.
 
 [Pump worksheet](Coolant%20pump%20estimate%20-%20Hurmet.md) was recalculated with the

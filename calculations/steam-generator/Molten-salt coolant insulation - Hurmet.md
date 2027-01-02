@@ -252,7 +252,7 @@ containment or insulation resistance to a salt leak. Actual route lengths,
 room/radiant conditions and conductivity must be confirmed. See
 [verification][5].
 
-[1]: Generator%20sizing%20-%20Hurmet.md
+[1]: ../../heat-transport/steam-generator/calculations/Generator%20sizing%20-%20Hurmet.md
 
 [2]: Coolant%20pump%20estimate%20-%20Hurmet.md
 

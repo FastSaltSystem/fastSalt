@@ -8,9 +8,41 @@ An open research and design project investigating conversion of spent nuclear fu
 
 *30 December 2026. The gallery between the turbine hall and reactor building houses three pairs of steam generators. [See inside the plant](results/2026-12-30/README.md#views-of-the-installed-model).*
 
-For an offline copy, download **WISTR-review-v0.1.zip** from the [v0.1 release](https://github.com/FastSaltSystem/fastSalt/releases/tag/v0.1), extract the folder and open **index.html**. The package includes the model views, drawings, searchable worksheet register and a comment form.
+## For outside reviewers
+
+**Review in a browser.** Download **WISTR-review-v0.1.zip** from the [v0.1 release](https://github.com/FastSaltSystem/fastSalt/releases/tag/v0.1), extract it and open `index.html`. This December 2026 snapshot includes model images, drawings, a searchable worksheet register and a comment form. It contains no Blender files.
+
+**Explore the 3D models.** If the [release you are reviewing](https://github.com/FastSaltSystem/fastSalt/releases) includes a `FirstLook.zip` asset, extract it and open `FirstLook.blend` in Blender. To build the models from source, follow the steps below. GitHub’s source download contains the scripts and inputs. The build creates the `FirstLook.blend` files on your computer.
+
+### Generate the Blender files
+
+1. Install **Python 3.11 or later** and **Blender 5.2**. We tested Blender 5.2.2 LTS.
+2. On the [fastSalt repository page](https://github.com/FastSaltSystem/fastSalt), select the branch or tag containing these instructions, choose **Code → Download ZIP** and extract it. You can also [clone the repository](#working-from-one-checkout).
+3. Open a terminal in the extracted folder containing this README and the `geometry` directory. Run one of the following commands. On Windows, use `py -3` in place of `python3`.
+
+**Whole plant and all subsystem views** (18 files)
+
+```sh
+python3 geometry/scripts/rebuild_plant.py plant --run
+```
+
+Open **`FirstLook.blend`** beside this README. In Blender’s **Scene** selector, choose **11** for the whole plant, **20** for the open reactor building, **16** for the pumps or **30** for the open steam generator gallery.
+
+**Steam generator only** (a smaller first build)
+
+```sh
+python3 geometry/scripts/rebuild_plant.py bank --run
+```
+
+Open **`heat-transport/steam-generator/FirstLook.blend`**. The [steam generator guide](heat-transport/steam-generator/README.md#first-look-in-blender) describes its six scenes.
+
+If the build cannot find Blender, append `--blender "/full/path/to/blender"` to the command, using the path to your Blender executable. Rebuilding replaces the generated files. Use **Save As** to keep your own edits. See the [build and verification guide](geometry/docs/plant-rebuild.md#first-look) for details.
 
 ## Start here
+
+[Reactor](reactor/README.md) · [Heat transport](heat-transport/README.md) · [Steam power plant](power-plant/README.md) · [Buildings and services](site/README.md) · [Build the local Blender files](geometry/docs/plant-rebuild.md#first-look)
+
+Open the [steam generator](heat-transport/steam-generator/README.md) to see the first subsystem organized by subject. Its design record, studies, Blender sources and checks live together. Use the register below for other systems.
 
 | I want to… | Start with |
 | --- | --- |
@@ -23,7 +55,7 @@ For an offline copy, download **WISTR-review-v0.1.zip** from the [v0.1 release](
 | Find research and project history | [Research studies](research/studies.md), [publication index](publications/index.md), [decision record](decisions/index.md) |
 | See discrepancies, decisions needed and closure evidence | [Inconsistency register](systems/inconsistencies.md) · [Correction policy](decisions/index.md#d-101--resolving-design-inconsistencies) |
 | Follow review comments and resolutions | [WISTR v0.1 review log](collaboration/review-log-v0.1.md) |
-| Join the work | [Contributing](CONTRIBUTING.md), [responsibilities](collaboration/contributors.md), [MSU steam-generator project](collaboration/steam-generator-project.md) |
+| Join the work | [Contributing](CONTRIBUTING.md), [responsibilities](collaboration/contributors.md), [MSU steam-generator project](heat-transport/steam-generator/design/msu-project.md) |
 
 The publication index identifies research and source documents; many original-file links refer to the project owner's local collection. It is a bibliography, not a public document-download library. The selected PDFs and images under **Viewable results** are included in these repositories.
 
@@ -46,7 +78,7 @@ python3 systems/register.py --check
 python3 geometry/scripts/rebuild_plant.py plant --check
 ```
 
-To build the current plant, follow the [D-096 rebuild and verification guide](geometry/docs/consolidation.md). The [original models repository](https://github.com/FastSaltSystem/fastSaltModels) preserves earlier history, releases and Blender checkpoints. The current build needs only this checkout.
+The two `--check` commands verify the inputs without generating models. To [generate the Blender files](#generate-the-blender-files), replace `--check` with `--run` on the `rebuild_plant.py` command. See the [D-096 verification guide](geometry/docs/consolidation.md) for the geometry comparison. The [original models repository](https://github.com/FastSaltSystem/fastSaltModels) preserves earlier history, releases and Blender checkpoints. The current build needs only this checkout.
 
 University solver and student projects remain separate. PMS remains a separate mechanical simulation tool.
 

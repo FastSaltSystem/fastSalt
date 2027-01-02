@@ -16,7 +16,7 @@ import numpy as np
 
 HERE=Path(__file__).resolve().parent
 SG=HERE.parent
-CF=SG/'counterflow'
+CF=SG.parents[1]/'heat-transport/steam-generator/calculations/counterflow'
 OUT=globals().get('STUDY_OUTPUT', SG/'outputs'/'modular-pump')
 OUT.mkdir(parents=True,exist_ok=True)
 for name in ('study.py','thermal.py','gallery.json','previous.json','model.json','water.csv'):

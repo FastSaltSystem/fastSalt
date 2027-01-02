@@ -1070,7 +1070,7 @@ The revised inventory is approximately **452.3 m³**, including **55.1 m³ in al
 
 The shared TOML, P&ID and resolved graphics duty metadata use the checked revision. Existing 2 MW motor reservations and physical equipment/pipe envelopes are retained. Actual SG contact conductance, hydraulic extensions, local coefficients, roughness and pump curves/NPSH remain provisional. No protection setpoints, relief capacity or SG-failure assessment are established. Older Generator sizing and Brayton worksheets remain explicitly historical cases.
 
-The corrected workbook is versioned in `calculations/steam-generator/sources/counterSG.xlsx`; the supplied original and pre-update calculations are archived in `calculations/steam-generator/revisions/before-counterSG-2026-10-14/`.
+The corrected workbook is versioned in `heat-transport/steam-generator/calculations/sources/counterSG.xlsx`; the supplied original and pre-update calculations are archived in `heat-transport/steam-generator/calculations/revisions/before-counterSG-2026-10-14/`.
 
 ## D-064 — Attached coolant tank bay and three-item laydown draft
 
@@ -1280,9 +1280,9 @@ The owner chose an 11.5 m bare diameter and retained the 16 m height. This super
 
 ## D-094 — Removable upper salt manifold covers
 
-31 December 2026. Prefer the [five-section module with retained studs](../calculations/steam-generator/modular-generator/upper-covers/README.md) in fastSaltModels ed8ed3d. Lift both covers together with the three curved crossovers to expose the tube mouths. Retain the fixed side gas header, three detachable branches and lower inspection tees. The crossovers obstruct top-entry bolts. Tapping 64 M18 studs per cover into the fixed rims avoids loose hardware below and helps locate the covers.
+31 December 2026. Prefer the [five-section module with retained studs](../heat-transport/steam-generator/calculations/modular-generator/upper-covers/README.md) in fastSaltModels ed8ed3d. Lift both covers together with the three curved crossovers to expose the tube mouths. Retain the fixed side gas header, three detachable branches and lower inspection tees. The crossovers obstruct top-entry bolts. Tapping 64 M18 studs per cover into the fixed rims avoids loose hardware below and helps locate the covers.
 
-Use the 3/16-inch spring-energized C-ring and reserve 36 mm stud insertion in a 43 mm blind envelope. The [thread comparison](../calculations/steam-generator/modular-generator/upper-covers/Upper%20cover%20studs%20-%20Hurmet.md) leaves long-term hot service unresolved. This decision applies only to the standalone module. The installed assembly and v0.1 review remain unchanged.
+Use the 3/16-inch spring-energized C-ring and reserve 36 mm stud insertion in a 43 mm blind envelope. The [thread comparison](../heat-transport/steam-generator/calculations/modular-generator/upper-covers/Upper%20cover%20studs%20-%20Hurmet.md) leaves long-term hot service unresolved. This decision applies only to the standalone module. The installed assembly and v0.1 review remain unchanged.
 
 ## D-095 — Removable lower salt manifold covers
 
@@ -1294,7 +1294,7 @@ The cover needs to move inward and upward during assembly. Leaving the rim clear
 
 31 December 2026. Select the [five-section module in fastSaltModels c29088c](https://github.com/FastSaltSystem/fastSaltModels/tree/c29088c6657b6c03cd63c235c77a313741c5eabc/baselines/sg-secondary-access-2026-12-31). Retain the welded half shells, solid ends and existing plugged tees on both water and both steam manifolds. Add two downward inspection ports per manifold at ±615 mm from the module midplane. Keep the D-094 and D-095 removable salt covers.
 
-The [access and mass studies](../calculations/steam-generator/secondary-access/README.md) show the maximum horizontal distance to an inspection entry falling from 1,309.9 to 484.1 mm. The added ports increase dry manifold mass by 122 kg per module. Including the drilled sheets, the selected set weighs 9.13 t versus 56.84 t for the removable skirtless alternative. Confirm plugging-tool access, local reinforcement and closure performance before carrying the change into the installed bank. The gallery and v0.1 review remain unchanged.
+The [access and mass studies](../heat-transport/steam-generator/calculations/secondary-access/README.md) show the maximum horizontal distance to an inspection entry falling from 1,309.9 to 484.1 mm. The added ports increase dry manifold mass by 122 kg per module. Including the drilled sheets, the selected set weighs 9.13 t versus 56.84 t for the removable skirtless alternative. Confirm plugging-tool access, local reinforcement and closure performance before carrying the change into the installed bank. The gallery and v0.1 review remain unchanged.
 
 ## D-097 — Engineering calculations and reports
 
@@ -1337,13 +1337,13 @@ Use the [change tracker](../systems/tracking.md) to identify related work. A rep
 
 1 January 2027. The owner selected a **12 m bare diameter** for TK-401. Keep the 16 m height, tank center, bottom elevation, silo, shared walls and service interfaces. The [storage record](../design/engineering/coolant-storage.toml) retains 25 mm radial and 100 mm total end deductions, 20% freeboard, 5% heel and a separate 10% inventory allowance.
 
-The [D-096 installed balance](../calculations/steam-generator/installed-hydraulics/README.md) gives a 1,122.47 m³ hot charge and a 1,234.72 m³ target. Working capacity rises from 1,227.89 to 1,337.47 m³, leaving **102.75 m³** beyond the target. The previous 11.5 m diameter left a 6.83 m³ deficit. The D-092 comparison in the worksheet uses the same enlarged tank. The dated v0.1 review retains the previous dimensions.
+The [D-096 installed balance](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) gives a 1,122.47 m³ hot charge and a 1,234.72 m³ target. Working capacity rises from 1,227.89 to 1,337.47 m³, leaving **102.75 m³** beyond the target. The previous 11.5 m diameter left a 6.83 m³ deficit. The D-092 comparison in the worksheet uses the same enlarged tank. The dated v0.1 review retains the previous dimensions.
 
 The [storage model](../geometry/docs/coolant-storage-fit.md) and [P&ID Sheet 2](../design/pids/coolant-system/README.md) use the shared tank record. Both plant exports match the standalone assembly. This resolves [INC-001](../systems/inconsistencies.md#inc-001) for the adopted inventory assumptions. Check [V-402 access](../systems/inconsistencies.md#inc-023) separately.
 
 ## D-103 — Nominal coolant pump power
 
-1 January 2027. Adopt **3.05 MW total electrical input** for P-101 through P-103 at 18,500 kg/s. The [installed generator study](../calculations/steam-generator/installed-hydraulics/README.md) uses the full chamber area, removable covers and curved elbows. With pump and motor efficiencies of 80% and 96%, the calculated input is 3.046614 MW. Retain the unrounded circuit results in the [engineering record](../design/engineering/coolant-system.toml).
+1 January 2027. Adopt **3.05 MW total electrical input** for P-101 through P-103 at 18,500 kg/s. The [installed generator study](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) uses the full chamber area, removable covers and curved elbows. With pump and motor efficiencies of 80% and 96%, the calculated input is 3.046614 MW. Retain the unrounded circuit results in the [engineering record](../design/engineering/coolant-system.toml).
 
 The [pressure profile](../calculations/reactor/coolant-pressure-check.md) and [P&ID Sheet 1](../design/pids/coolant-system/README.md#normal-pump-duty) replace the D-091 tee duty with a mean rise of 209.47 kPa and 12.90 m of cold salt. Keep the 1 bar(g) reference at the installed crossover axis, 17.016 m above the building floor. Motor allowances and protection settings stay unchanged. [INC-002](../systems/inconsistencies.md#inc-002) tracks verification of the liquid level, effective flow area and local losses.
 
@@ -1351,7 +1351,7 @@ The [pressure profile](../calculations/reactor/coolant-pressure-check.md) and [P
 
 1 January 2027. Retain the [existing mineral wool thicknesses](../design/engineering/insulation.toml) of **400 mm on the sides and shoulders** and **450 mm at both ends**. The owner considers the calculated side temperature of 60.12 °C close enough to the 60 °C comparison target to keep the current thickness. The target remains unchanged.
 
-The [panel calculation](../calculations/geometry-reconciliation.md#generator-end-insulation) gives 58.0 °C at the ends and 97.1 kW of panel heat loss per generator. The [installed enclosure](../geometry/docs/insulation-fit.md) and [mass estimate](../calculations/steam-generator/installed-mass/README.md) already use these thicknesses. This closes [INC-005](../systems/inconsistencies.md#inc-005). Local thermal bridges remain outside the panel calculation.
+The [panel calculation](../calculations/geometry-reconciliation.md#generator-end-insulation) gives 58.0 °C at the ends and 97.1 kW of panel heat loss per generator. The [installed enclosure](../geometry/docs/insulation-fit.md) and [mass estimate](../heat-transport/steam-generator/calculations/installed-mass/README.md) already use these thicknesses. This closes [INC-005](../systems/inconsistencies.md#inc-005). Local thermal bridges remain outside the panel calculation.
 
 ## D-105 — Fuel storage elevation and sector removal
 
@@ -1378,3 +1378,15 @@ The installation check covers the parked geometry. [INC-012](../systems/inconsis
 1 January 2027. Retain the end support rows, transverse X-braces, floor shoes and inspection ports. Maintenance can approach the end ports at a slight angle and work around the shoes. A straight path from the floor is unnecessary.
 
 The [installed geometry check](../geometry/docs/sg-gallery-d096.md#maintenance-access) uses a 2.5° tilt as an example. It closes the frame layout question in [INC-004](../systems/inconsistencies.md#inc-004). Tool selection, handling and reach inside the manifold remain part of maintenance planning.
+
+## D-109 — Steam generator subsystem folder
+
+Keep the [steam generator working files](../heat-transport/steam-generator/README.md) together under `heat-transport/steam-generator/`. This revises the location of the generator sources in [D-100](#d-100--keep-model-sources-and-engineering-together). The five-section module and ten-module bank belong to this subsystem. Gallery integration, circuit instruments, pump studies and the shared build tools retain their existing owners. Use shared inputs directly and review related changes in one pull request.
+
+The [migration checks](../heat-transport/steam-generator/verification/README.md) compare the calculations and geometry with the existing records. D-096 remains the design basis. The other subsystems can move separately after review of this prototype.
+
+## D-110 — FirstLook overviews
+
+Place a self-contained `FirstLook.blend` beside the README for each independently modeled subsystem and at the project root for the integrated plant. Open on the complete assembly, with named scenes for key details. The [subsystem register](../systems/subsystems.toml) identifies each viewing stage and folder. Shared geometry can point to its owner's overview. These guides establish entry points while working files move separately under [D-109](#d-109--steam-generator-subsystem-folder).
+
+The [Compact build](../geometry/docs/plant-rebuild.md#first-look) refreshes local copies. Keep the generators, register and guides in Git. The existing checkpoint policy still applies.

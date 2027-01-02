@@ -8,7 +8,9 @@
 
 ## Subsystem register and D-096 rebuild
 
-The [D-096 salt balance](calculations/steam-generator/installed-hydraulics/README.md) uses [the shared dimensions](design/engineering/steam-generator.toml) for the removable covers and curved elbows. The [D-102 tank](decisions/index.md#d-102--tk-401-storage-diameter) measures **12 m × 16 m** and provides 1,337.47 m³ of working capacity, leaving **102.75 m³** beyond the target including the 10% allowance. It fits the existing silo. [V-402 access](systems/inconsistencies.md#inc-023) remains to be checked. The [D-103 pump schedule](decisions/index.md#d-103--nominal-coolant-pump-power) uses **3.05 MW electrical** across three pumps. [INC-002](systems/inconsistencies.md#inc-002) tracks the liquid level, local losses and effective flow area. The [D-096 mass comparison](calculations/steam-generator/installed-mass/README.md) gives 844.3 t dry and 1,034.4 t flooded per generator, up 1.05% flooded. Brace sections and actual post engagement remain open.
+The [steam generator](heat-transport/steam-generator/README.md) is the first subsystem with its own working folder under `heat-transport/`. Its 18 build stages include the earlier studies. The current generator requires nine stages through `bank`. The [Compact build](geometry/docs/plant-rebuild.md#first-look) creates 18 local `FirstLook.blend` files, including the integrated plant. The [subsystem register](systems/README.md) links to their guides. The gallery and shared plant tooling stay in their existing locations. See [D-109](decisions/index.md#d-109--steam-generator-subsystem-folder) and the [migration checks](heat-transport/steam-generator/verification/README.md).
+
+The [D-096 salt balance](heat-transport/steam-generator/calculations/installed-hydraulics/README.md) uses [the shared dimensions](heat-transport/steam-generator/parameters.toml) for the removable covers and curved elbows. The [D-102 tank](decisions/index.md#d-102--tk-401-storage-diameter) measures **12 m × 16 m** and provides 1,337.47 m³ of working capacity, leaving **102.75 m³** beyond the target including the 10% allowance. It fits the existing silo. [V-402 access](systems/inconsistencies.md#inc-023) remains to be checked. The [D-103 pump schedule](decisions/index.md#d-103--nominal-coolant-pump-power) uses **3.05 MW electrical** across three pumps. [INC-002](systems/inconsistencies.md#inc-002) tracks the liquid level, local losses and effective flow area. The [D-096 mass comparison](heat-transport/steam-generator/calculations/installed-mass/README.md) gives 844.3 t dry and 1,034.4 t flooded per generator, up 1.05% flooded. Brace sections and actual post engagement remain open.
 
 The [register](systems/README.md) maps the engineering sources and model build stages in this repository. Follow the [steam generator](systems/README.md#steam-generator) and [gallery](systems/README.md#steam-generator-gallery) entries together for D-096. The independent ten-module bank matches D-096 in both installation views. The register covers 29 current plant stages and 49 earlier stages in [geometry](geometry/README.md). A [clean rebuild](geometry/docs/consolidation.md) reproduced the Compact and Full D-096 geometry records. The `gallery-d096` target builds all six generators independently in ten stages. Its 39 gallery collections agree with D-096 within 0.008 mm. The `install-gallery` stage connects the result to the site. The [inclined inspection check](geometry/docs/sg-gallery-d096.md#maintenance-access) clears all 80 positions per bank with the original end supports and floor shoes.
 
@@ -40,11 +42,11 @@ The [coolant circulation system](systems/README.md#coolant) builds from empty ou
 
 ## Preferred steam generator module — 31 December 2026
 
-D-096 retains [welded water and steam manifolds](decisions/index.md#d-096--welded-water-and-steam-manifolds) with two additional inspection ports each. The [comparison studies](calculations/steam-generator/secondary-access/README.md) give 9.13 t per module for this hardware including sheets, versus 56.84 t with removable hemispheres. Tool reach and pressure details remain open.
+D-096 retains [welded water and steam manifolds](decisions/index.md#d-096--welded-water-and-steam-manifolds) with two additional inspection ports each. The [comparison studies](heat-transport/steam-generator/calculations/secondary-access/README.md) give 9.13 t per module for this hardware including sheets, versus 56.84 t with removable hemispheres. Tool reach and pressure details remain open.
 
 D-095 selects [removable lower salt manifold covers](decisions/index.md#d-095--removable-lower-salt-manifold-covers) with integral elbows and 64 removable M18 bolts per cover. The [saved model and assembly movie](https://github.com/FastSaltSystem/fastSaltModels/tree/90db52498aded8e79af6af9212cc1f122d20e68b/baselines/sg-lower-covers-2026-12-31) show how the covers clear the fixed supports.
 
-D-094 selects [paired removable upper salt covers](calculations/steam-generator/modular-generator/upper-covers/README.md) with retained M18 studs for the five-section module. The long-term tapped joint check remains open. The [installed D-096 gallery](geometry/docs/sg-gallery-d096.md) now includes the covers. The v0.1 package preserves D-093.
+D-094 selects [paired removable upper salt covers](heat-transport/steam-generator/calculations/modular-generator/upper-covers/README.md) with retained M18 studs for the five-section module. The long-term tapped joint check remains open. The [installed D-096 gallery](geometry/docs/sg-gallery-d096.md) now includes the covers. The v0.1 package preserves D-093.
 
 ## Outside review v0.1 — 30 December 2026
 
@@ -62,7 +64,7 @@ The package follows the D-093 geometry, with six model views, 16 drawing sheets 
 
 ## Modular steam generator studies — 30 December 2026
 
-[Three historical studies](calculations/steam-generator/modular-generator/README.md) preserve the shipping comparison, side-opening reinforcement and open-plenum supports. They document earlier layouts. The updated gravity check includes the solid ends and inspection tees. Shipping fixtures, tee reinforcement and bracing connections remain open.
+[Three historical studies](heat-transport/steam-generator/calculations/modular-generator/README.md) preserve the shipping comparison, side-opening reinforcement and open-plenum supports. They document earlier layouts. The updated gravity check includes the solid ends and inspection tees. Shipping fixtures, tee reinforcement and bracing connections remain open.
 
 ## Coolant pump studies — 30 December 2026
 
@@ -80,7 +82,7 @@ The earlier [D-092 inventory check](calculations/reactor/coolant-inventory-check
 
 ## Counterflow steam generator studies — 29 December 2026
 
-[Eight studies and five Hurmet worksheets](calculations/steam-generator/counterflow/README.md) record the earlier 7 m structural trials, 50-section sizing, bottom air entry, circulation, exhaust options and enclosure heat loss. The 400 mm panel lies close to the 60 °C comparison target. Check the 10 m supports, contact conductance and widened gallery routes before applying the estimates to the complete installation.
+[Eight studies and five Hurmet worksheets](heat-transport/steam-generator/calculations/counterflow/README.md) record the earlier 7 m structural trials, 50-section sizing, bottom air entry, circulation, exhaust options and enclosure heat loss. The 400 mm panel lies close to the 60 °C comparison target. Check the 10 m supports, contact conductance and widened gallery routes before applying the estimates to the complete installation.
 
 ## Six-generator coolant P&ID — 28 December 2026
 
@@ -316,7 +318,7 @@ Earlier site checkpoint: fastSaltModels `a6bbc77`, preserved with its Blender sc
 | Reactor top insulation | No-hood-flow thermal estimate: conditional 500 mm calcium silicate, about 5 kW through the top; room-condition sensitivity and 6.4 t insulation mass documented; six fitted covers now replace the hood in the graphics; local service wells and thermal bridges need an updated heat balance | [Hurmet worksheet](calculations/reactor/Reactor%20top%20insulation%20-%20Hurmet.md) |
 | Removable insulation cover | Five grids, bottom grooves and flat upper bearing retained; six fitted covers with hook pockets and removable service inserts are in the reactor. Earlier source cassette ~2.16 t; earlier fitted estimate 2.10 t excludes separate thermal inserts. D-038 installation copies add open-bottom channels, local insulation strips and extended pickups; revised mass/strength/thermal checks pending | [Cover and integration](geometry/docs/tgrid-insulation-cover.md) |
 | Research evidence | Sixteen indexed work groups, including historical designs and manuscripts; later UM accident work reported but not yet documented here | [Publication library](publications/index.md), [study register](research/studies.md) |
-| MSU collaboration | Initial component brief prepared; current student work, repository, contacts, and agreed inputs still to collect | [Student project brief](collaboration/steam-generator-project.md) |
+| MSU collaboration | Initial component brief prepared; current student work, repository, contacts, and agreed inputs still to collect | [Student project brief](heat-transport/steam-generator/design/msu-project.md) |
 | Workshop presentation | October 27–29, 2026; working title “Fast Salt System - Progress”; ten-slide outline drafted for 14 minutes plus margin and 5 minutes for questions; working visuals refreshed; annotated Rankine-cycle diagrams delivered as editable PowerPoint and PNG, now including the motor-driven BFP alternative with revised heater paths; research figure and final slide composition pending | [Presentation preparation](presentations/README.md) |
 
 D-046 adds low insulated salt-storage distribution in the composed site: a fuel valve-box reservation with six supply/return pairs to the maintenance tanks, plus coolant supply to the storage-tank bottom. Long fuel/coolant runs are centred 0.20/0.40 m above floor. [Floor-routing view and limits](geometry/docs/site-study.md#low-insulated-salt-distribution--d-046).

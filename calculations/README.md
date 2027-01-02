@@ -1,10 +1,12 @@
 # Calculations
 
+Start with the [steam generator subsystem](../heat-transport/steam-generator/README.md) for the generator studies. The [pump studies](steam-generator/modular-pump/README.md), circuit calculations and shared worksheet tools remain in this tree.
+
 [WISTR v0.1 worksheet register](../results/2026-12-30/worksheets.md) · [Offline review ZIP](../results/WISTR-review-v0.1.zip)
 
 Extract the ZIP and open **index.html** for searchable, static previews. The register includes earlier studies and four archived versions. Check the applicable geometry before comparing results.
 
-[Current geometry, calculations and outstanding differences](geometry-reconciliation.md) · [D-096 salt inventory, storage and hydraulic results](steam-generator/installed-hydraulics/README.md)
+[Current geometry, calculations and outstanding differences](geometry-reconciliation.md) · [D-096 salt inventory, storage and hydraulic results](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md)
 
 ## New engineering studies
 
@@ -67,15 +69,15 @@ The 30 December 2026 studies cover duty, impeller comparison, shaft bending, the
 
 ## Modular steam generator studies
 
-[Installed mass and gravity checks](steam-generator/installed-mass/README.md) · D-096 with removable salt covers and secondary access ports. Use 67.9 t per framed shipment, 844.3 t dry and 1,034.4 t flooded per generator for comparison.
+[Installed mass and gravity checks](../heat-transport/steam-generator/calculations/installed-mass/README.md) · D-096 with removable salt covers and secondary access ports. Use 67.9 t per framed shipment, 844.3 t dry and 1,034.4 t flooded per generator for comparison.
 
-[Study guide and source files](steam-generator/modular-generator/README.md) · [Local report index](steam-generator/outputs/modular-generator/index.html)
+[Study guide and source files](../heat-transport/steam-generator/calculations/modular-generator/README.md) · [Local report index](../heat-transport/steam-generator/calculations/outputs/modular-generator/index.html)
 
-The 30 December 2026 studies compare [shipping five or ten sections](steam-generator/modular-generator/Steam%20generator%20shipping%20modules%20-%20Hurmet.md), [reinforcing side openings](steam-generator/modular-generator/Side%20opening%20reinforcement%20-%20Hurmet.md) and [supporting a generator over the air plenum](steam-generator/modular-generator/Open%20plenum%20supports%20-%20Hurmet.md). The guide distinguishes each historical calculation from subsequent changes to the manifold ends, inspection tees and frame bracing.
+The 30 December 2026 studies compare [shipping five or ten sections](../heat-transport/steam-generator/calculations/modular-generator/Steam%20generator%20shipping%20modules%20-%20Hurmet.md), [reinforcing side openings](../heat-transport/steam-generator/calculations/modular-generator/Side%20opening%20reinforcement%20-%20Hurmet.md) and [supporting a generator over the air plenum](../heat-transport/steam-generator/calculations/modular-generator/Open%20plenum%20supports%20-%20Hurmet.md). The guide distinguishes each historical calculation from subsequent changes to the manifold ends, inspection tees and frame bracing.
 
 ## Counterflow steam generators
 
-[Study guide and results](steam-generator/counterflow/README.md) · [Enclosure insulation](steam-generator/counterflow/Enclosure%20insulation%20-%20Hurmet.md) · [Local report index](steam-generator/outputs/counterflow/index.html)
+[Study guide and results](../heat-transport/steam-generator/calculations/counterflow/README.md) · [Enclosure insulation](../heat-transport/steam-generator/calculations/counterflow/Enclosure%20insulation%20-%20Hurmet.md) · [Local report index](../heat-transport/steam-generator/calculations/outputs/counterflow/index.html)
 
 The 29 December 2026 studies cover the tube supports, 50-section thermal sizing, bottom inlet resistance, natural circulation, larger exhaust ducts and mineral wool panels. The guide separates results for the earlier structural trials from the 10 m gallery layout.
 
@@ -83,8 +85,8 @@ The 29 December 2026 studies cover the tube supports, 50-section thermal sizing,
 
 | Worksheet | Role and status | Checks |
 | --- | --- | --- |
-| [Generator sizing — Hurmet](steam-generator/Generator%20sizing%20-%20Hurmet.md) | Original published worksheet with preliminary inputs | [Conversion comparison](steam-generator/conversion-check.md) |
-| [Generator sizing — Pluto](steam-generator/Generator%20sizing%20-%20Pluto.jl) | Comparison experiment; not a parallel official worksheet to maintain | [Experiment notes](steam-generator/Pluto%20-%20getting%20started.md) |
+| [Generator sizing — Hurmet](../heat-transport/steam-generator/calculations/Generator%20sizing%20-%20Hurmet.md) | Original published worksheet with preliminary inputs | [Conversion comparison](../heat-transport/steam-generator/calculations/conversion-check.md) |
+| [Generator sizing — Pluto](../heat-transport/steam-generator/calculations/Generator%20sizing%20-%20Pluto.jl) | Comparison experiment; not a parallel official worksheet to maintain | [Experiment notes](../heat-transport/steam-generator/calculations/Pluto%20-%20getting%20started.md) |
 
 The source Calca file remains in the project owner's original calculation collection. Its location is recorded in the conversion comparison.
 
@@ -211,7 +213,7 @@ comparisons, two sensitivities and four-case pipe-velocity checks passed.
 
 [Simple CO₂ Brayton cooler — Hurmet](power-cycle/Simple%20CO2%20Brayton%20cooler%20-%20Hurmet.md) screens a compact, unrecuperated high-pressure working loop and its separate dry cooler. It includes same-pressure nitrogen and compressor-temperature comparisons. Twelve Hurmet checks pass. Student emergency-air-passage calculations are excluded.
 
-[Coolant inventory and storage capacity — Hurmet](reactor/Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md) records the earlier D-092 tee case of 1,044.8 m³. For the installed covers use the [D-096 inventory and hydraulics](steam-generator/installed-hydraulics/README.md). The 12 m × 16 m TK-401 provides 1,337.47 m³ working capacity. [Volume breakdown and checks](reactor/coolant-inventory-check.md).
+[Coolant inventory and storage capacity — Hurmet](reactor/Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md) records the earlier D-092 tee case of 1,044.8 m³. For the installed covers use the [D-096 inventory and hydraulics](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md). The 12 m × 16 m TK-401 provides 1,337.47 m³ working capacity. [Volume breakdown and checks](reactor/coolant-inventory-check.md).
 
 
 [Normal coolant pressure profile — Hurmet](reactor/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md) follows the three modular gallery circuits from the 1 bar(g) crossover reference. Estimated mean pressures are 2.28 bar(g) suction, 4.23 bar(g) discharge and 4.90 bar(g) at the bottom-plenum midpoint. [Results, assumptions and 47 Hurmet checks](reactor/coolant-pressure-check.md).
@@ -226,7 +228,7 @@ Use the [modular pump studies](steam-generator/modular-pump/README.md) for all t
 
 ## Historical SG workbook — D-063
 
-[Source and correction record](steam-generator/sources/README.md). Corrected `counterSG.xlsx` labels; independently reproduced 11.920866 m length. The compact October estimates used this geometry. Earlier Generator sizing and auxiliary Brayton calculations remain historical.
+[Source and correction record](../heat-transport/steam-generator/calculations/sources/README.md). Corrected `counterSG.xlsx` labels; independently reproduced 11.920866 m length. The compact October estimates used this geometry. Earlier Generator sizing and auxiliary Brayton calculations remain historical.
 
 ## Absorber system
 

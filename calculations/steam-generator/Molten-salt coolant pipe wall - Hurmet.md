@@ -226,7 +226,7 @@ reproduction.
 
 [1]: Coolant%20pump%20estimate%20-%20Hurmet.md
 
-[2]: Generator%20sizing%20-%20Hurmet.md
+[2]: ../../heat-transport/steam-generator/calculations/Generator%20sizing%20-%20Hurmet.md
 
 [3]: Steam%20and%20feedwater%20pipe%20sizing%20-%20Hurmet.md
 
