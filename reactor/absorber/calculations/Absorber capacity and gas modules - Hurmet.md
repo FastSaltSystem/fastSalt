@@ -3,18 +3,18 @@ decimalFormat: 1,000,000.
 fontSize: 12
 pageSize: letter
 dateFormat: yyyy-mm-dd
-saveDate: 2026-12-26
+saveDate: 2027-01-02
 ---------------
 
 # Absorber capacity and gas module screen
 
 ¢` format = "h3" `
 
-Revision B, 26 December 2026. Each of six stationary absorber tanks has a
-primary and a secondary chamber. Each chamber has its own salt reservoir inside
-the hot plenum and its own gas module on the catwalk. The source charges remain
-158.9 L and 193.8 L. The mapping of primary and secondary to the inner and
-outer connections is open.
+WISTR tank envelope update, 2 January 2027. Each of six stationary absorber
+tanks has a primary and a secondary chamber. Each chamber has its own salt
+reservoir inside the hot plenum and its own gas module on the catwalk. The
+source charges remain 158.9 L and 193.8 L. A is the inner primary chamber and B
+is the outer secondary chamber.
 
 ## Reservoir location and connections
 
@@ -37,10 +37,11 @@ module envelope. Internal packaging remains open.
 
 ## Geometry and assumptions
 
-The active core spans Z = -7.27 to -3.87 m. The absorber tank starts at the
-active core bottom and ends at the plenum floor, Z = -3.62 m. Both cases
-exclude the bottom reflector. The upper gas case counts the 0.25 m above the
-active core as gas space. The internal partition remains undefined.
+The tank spans the active core from Z = −7.27 to −3.87 m. The top reflector
+extends to the plenum floor at −3.62 m. The 250 mm above the tank and the outer
+300 mm are solid reflector pieces. Both roof and floor reduce the clear height.
+The single 1 mm partition separates the inner primary and outer secondary
+chambers.
 
 Pressures are absolute. The worksheet treats the reservoir as a bounding
 cylinder. The rounded ends, wall thickness, fittings, residual salt and thermal
@@ -67,13 +68,19 @@ surge pressure. Calculated pressures are screening results only.
 
 ¢` ActiveHeight = 3.4 m `
 
-¢` AbsorberTankLength = 2.1 m `
+¢` TankEnd = 1.9 m `
 
-¢` AbsorberTankWidth = 0.08 m `
+¢` AbsorberTankWidth = 0.06115 m `
 
-¢` AbsorberTankHeight = 3.65 m `
+¢` AbsorberTankHeight = 3.4 m `
 
-¢` WallTrial = 0.003 m `
+¢` TankWall = 0.002 m `
+
+¢` Partition = 0.001 m `
+
+¢` TankStart = 0.06 m `
+
+¢` DividerRadius = 0.88 m `
 
 ¢` TankDiameter = 0.68 m `
 
@@ -87,9 +94,7 @@ surge pressure. Calculated pressures are screening results only.
 
 ¢` AbsorberTankBottom = -7.27 m `
 
-¢` AbsorberTankTop = -3.62 m `
-
-¢` UpperGasHeight = 0.25 m `
+¢` AbsorberTankTop = -3.87 m `
 
 ¢%%` Density = (SourcePressure - SurgeInitial) / (Gravity SourceHead) = 〔3,367〕
 kg/m3 `
@@ -102,22 +107,69 @@ kg/m3 `
 
 ¢%%` TankLitres = TankVolume = 〔323〕 L `
 
+¢%%` AbsorberTankLength = TankEnd - TankStart = 〔1.84〕 m `
+
 ¢%%` AbsorberTankGrossL = AbsorberTankLength AbsorberTankWidth
-AbsorberTankHeight = 〔613〕 L `
+AbsorberTankHeight = 〔383〕 L `
 
 ¢%%` AbsorberTankActiveL = AbsorberTankLength AbsorberTankWidth ActiveHeight =
-〔571〕 L `
+〔383〕 L `
 
-¢%%` TrialNetL = (AbsorberTankLength - 3 WallTrial) (AbsorberTankWidth - 2
-WallTrial) ActiveHeight = 〔526〕 L `
+¢%%` NetActiveL = (AbsorberTankLength - 2 TankWall - Partition)
+(AbsorberTankWidth - 2 TankWall) (AbsorberTankHeight - 2 TankWall) = 〔356〕 L `
+
+¢%%` PrimaryActiveL = (DividerRadius - TankStart - TankWall - Partition / 2)
+(AbsorberTankWidth - 2 TankWall) (AbsorberTankHeight - 2 TankWall) = 〔159〕 L `
+
+¢%%` SecondaryActiveL = NetActiveL - PrimaryActiveL = 〔197〕 L `
 
 ¢%%` ChargeTotalL = (PrimaryCharge + SecondaryCharge) = 〔353〕 L `
 
 ¢%%` ReservoirTrialL = 0.8 TankLitres = 〔259〕 L `
 
-The 3 mm wall/partition trial and 80% reservoir allowance are capacity
-sensitivities only. No metal thickness, usable fill fraction or chamber
-division is adopted. TankDiameter and TankHeight describe the reservoir.
+### Comparison with Michigan
+
+W10 Table 33 and W11 Table 1 give totals for six tanks. Differences below are
+the model volumes minus those totals. The clear volumes exclude piping,
+fittings and any operating allowance.
+
+¢` TankCount = 6 `
+
+¢` MichiganPrimary = 955 L `
+
+¢%%` PrimaryTotalL = TankCount PrimaryActiveL = 〔952〕 L `
+
+¢%%` PrimaryDifferenceL = PrimaryTotalL - MichiganPrimary = 〔-3.03〕 L `
+
+¢` MichiganSecondary = 1183 L `
+
+¢%%` SecondaryTotalL = TankCount SecondaryActiveL = 〔1,185〕 L `
+
+¢%%` SecondaryDifferenceL = SecondaryTotalL - MichiganSecondary = 〔1.87〕 L `
+
+### Comparison with the earlier injection study
+
+The Calca notes use a 1 m secondary span. The injection workbook carries the
+same 193.8 L in Q44. The geometric comparison leaves those source charges
+unchanged.
+
+¢` StudySpan = 1 m `
+
+¢` StudyWidth = 0.057 m `
+
+¢` StudyHeight = 3.4 m `
+
+¢%%` StudySecondaryL = StudySpan StudyWidth StudyHeight = 〔194〕 L `
+
+¢%%` SecondaryChargeDifferenceL = SecondaryActiveL - StudySecondaryL = 〔3.68〕 L `
+
+The published tank has a 57.15 mm inside width and two 2 mm walls. The model
+uses 2 mm end and bottom walls and one 1 mm divider. The divider radius is
+estimated from W10 Figure 81. The clear height is 3,396 mm. The primary cavity
+is 0.24 L smaller than the historical charge. The secondary cavity is 3.68 L
+larger. Geometric capacity and reference charge are separate quantities. These
+geometric volumes exclude internal fittings. The 80% reservoir allowance is a
+sensitivity only. TankDiameter and TankHeight describe the reservoir.
 AbsorberTank dimensions describe the in-core tank.
 
 ## Corrected source balance
@@ -135,7 +187,7 @@ The result reproduces about 319.6 and 389.7 litres. Eq 14 has a sign
 inconsistency. Eq 17 gives head = hp + initial salt depth - filled height -
 reservoir level drop. At equal flow, velocity depends on cross-sectional area.
 
-## Current reservoir and elevation screen
+## Historical charge screen at current reservoir elevations
 
 For each circuit, p0 is the static pressure needed to hold its chamber empty. On
 switching, the pressure vessel mixes with the reservoir headspace. Final
@@ -146,7 +198,7 @@ from final hydrostatic balance and conservation of gas. The equilibrium
 calculation does not address carryover. Both D-071 service isolation valves are
 closed for this balance. It excludes shared headers and module-side dead legs.
 
-### Active Band primary
+### Source Charge primary
 
 ¢%%` ActivePrimaryVolume = PrimaryCharge = 〔0.159〕 m3 `
 
@@ -178,7 +230,7 @@ SurgeInitial) = 〔0.863〕 m3 `
 
 ¢%%` ActivePrimaryP0kPa = ActivePrimaryP0 = 〔255〕 kPa `
 
-### Active Band secondary
+### Source Charge secondary
 
 ¢%%` ActiveSecondaryVolume = SecondaryCharge = 〔0.194〕 m3 `
 
@@ -211,81 +263,15 @@ ActiveSecondaryHf - SurgeInitial) = 〔0.988〕 m3 `
 
 ¢%%` ActiveSecondaryP0kPa = ActiveSecondaryP0 = 〔259〕 kPa `
 
-### Upper Gas Space primary
-
-¢%%` UpperPrimaryVolume = PrimaryCharge = 〔0.159〕 m3 `
-
-¢%%` UpperPrimaryGasVolume = UpperPrimaryVolume / ActiveHeight * UpperGasHeight
-= 〔0.0117〕 m3 `
-
-¢%%` UpperPrimaryDepth = UpperPrimaryVolume / TankArea = 〔0.438〕 m `
-
-¢%%` UpperPrimaryHp = ReservoirBottom - CoreBottom = 〔4.27〕 m `
-
-¢%%` UpperPrimaryHf = ReservoirBottom - CoreTop = 〔0.87〕 m `
-
-¢%%` UpperPrimaryP0 = SurgeInitial + Gradient (UpperPrimaryHp +
-UpperPrimaryDepth) = 〔255〕 kPa `
-
-¢%%` UpperPrimaryFinal = (UpperPrimaryP0 UpperPrimaryVolume + SurgeInitial
-(TankVolume - UpperPrimaryVolume)) / (UpperPrimaryVolume + TankVolume) = 〔118〕 kPa `
-
-¢%%` UpperPrimarySurge = (UpperPrimaryP0 UpperPrimaryVolume + (UpperPrimaryP0 -
-UpperPrimaryFinal - Gradient UpperPrimaryHf) UpperPrimaryGasVolume) /
-(UpperPrimaryFinal + Gradient UpperPrimaryHf - SurgeInitial) = 〔0.89〕 m3 `
-
-¢%%` UpperPrimaryPressureL = UpperPrimaryVolume = 〔159〕 L `
-
-¢%%` UpperPrimarySurgeL = UpperPrimarySurge = 〔890〕 L `
-
-¢%%` UpperPrimaryTotalL = (UpperPrimaryVolume + UpperPrimarySurge) = 〔1,049〕 L `
-
-¢%%` UpperPrimaryP0kPa = UpperPrimaryP0 = 〔255〕 kPa `
-
-### Upper Gas Space secondary
-
-¢%%` UpperSecondaryVolume = SecondaryCharge = 〔0.194〕 m3 `
-
-¢%%` UpperSecondaryGasVolume = UpperSecondaryVolume / ActiveHeight *
-UpperGasHeight = 〔0.0143〕 m3 `
-
-¢%%` UpperSecondaryDepth = UpperSecondaryVolume / TankArea = 〔0.534〕 m `
-
-¢%%` UpperSecondaryHp = ReservoirBottom - CoreBottom = 〔4.27〕 m `
-
-¢%%` UpperSecondaryHf = ReservoirBottom - CoreTop = 〔0.87〕 m `
-
-¢%%` UpperSecondaryP0 = SurgeInitial + Gradient (UpperSecondaryHp +
-UpperSecondaryDepth) = 〔259〕 kPa `
-
-¢%%` UpperSecondaryFinal = (UpperSecondaryP0 UpperSecondaryVolume + SurgeInitial
-(TankVolume - UpperSecondaryVolume)) / (UpperSecondaryVolume + TankVolume) =
-〔122〕 kPa `
-
-¢%%` UpperSecondarySurge = (UpperSecondaryP0 UpperSecondaryVolume +
-(UpperSecondaryP0 - UpperSecondaryFinal - Gradient UpperSecondaryHf)
-UpperSecondaryGasVolume) / (UpperSecondaryFinal + Gradient UpperSecondaryHf -
-SurgeInitial) = 〔1.02〕 m3 `
-
-¢%%` UpperSecondaryPressureL = UpperSecondaryVolume = 〔194〕 L `
-
-¢%%` UpperSecondarySurgeL = UpperSecondarySurge = 〔1,019〕 L `
-
-¢%%` UpperSecondaryTotalL = (UpperSecondaryVolume + UpperSecondarySurge) =
-〔1,212〕 L `
-
-¢%%` UpperSecondaryP0kPa = UpperSecondaryP0 = 〔259〕 kPa `
-
 ## Interpretation
 
 The cylinder enclosing each reservoir has a volume of 323.2 L. At the trial
 allowance of 80%, 258.6 L exceeds either individual source charge. Each charge
 has its own reservoir. Actual usable volume remains to be measured.
 
-With the active band alone, the combined ideal gas volumes are 1022 L for the
-primary and 1182 L for the secondary. Including the upper gas space gives 1049
-L and 1212 L respectively. The upper enclosure offers 929.5 L of gross space
-before equipment. The lower cylinder alone falls short in all four cases.
+The original charges give combined ideal gas volumes of 1022 L for the primary
+and 1182 L for the secondary. Both exceed the lower cylinder envelope. The
+model has no separate upper gas compartment.
 
 The original report gives 18.2 s and 22.2 s for its earlier configuration. There
 is no new injection-time prediction. The drawn tubes establish endpoints only.
@@ -320,7 +306,7 @@ dimensioned drawing of the current installation.
 | Report or calculation file reference  | To be supplied |
 | Geometry/model file and revision used | To be supplied |
 | Reviewer, review date and status      | Not reviewed   |
-{.grid colWidths="null null"}
+{.grid}
 
 ### Inputs and assumptions supplied by the team
 
@@ -333,7 +319,7 @@ rows as needed.
 | Input or assumption | Value or description | Units          | Source/revision | Status  |
 |---------------------|----------------------|----------------|-----------------|---------|
 | To be supplied      | To be supplied       | To be supplied | To be supplied  | Pending |
-{.grid colWidths="null null null null null"}
+{.grid}
 
 ### Team-reported results
 
@@ -352,7 +338,7 @@ they are not calculated or validated by this worksheet.
 | Reported uncertainty or | Pending         | Pending           | As reported    | Pending               |
 | range                   |                 |                   |                |                       |
 +-------------------------+-----------------+-------------------+----------------+-----------------------+
-{.grid colWidths="null null null null null"}
+{.grid}
 
 ### Review notes and revision record
 
@@ -370,7 +356,7 @@ they are not calculated or validated by this worksheet.
 +--------------------------------------------------+----------------+
 | Revision, date, author and description of change | To be supplied |
 +--------------------------------------------------+----------------+
-{.grid colWidths="null null"}
+{.grid}
 
 This section is maintained in this Hurmet Markdown file and preserved by the
 worksheet generator. Keep its heading and the following Sources and
@@ -379,10 +365,10 @@ reproduction heading when editing.
 ## Sources and reproduction
 
 The engineering basis preserves the original AbsorberSaltInjectionTime.docx
-hash. The Blender measurements come from absorber-plenum-audit.json, scene 04
-of WISTR-bottom-feed.blend, fastSaltModels revision b5812b2. D-078 records the
-relocation. The earlier absorber-geometry-audit.json records the original
-installation.
+hash. The in-core tanks use W11 Table 1 and absorber-tanks-audit.json. The
+earlier absorber-plenum-audit.json supplies the unchanged reservoir and module
+measurements. D-078 records the relocation. The earlier
+absorber-geometry-audit.json records the original installation.
 
 General gas-law reference: [DOE Fundamentals Handbook, Thermodynamics volume
 1][2]. Absolute pressures and temperatures are required. This does not validate

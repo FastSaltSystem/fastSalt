@@ -162,6 +162,8 @@ class PlantBuildTests(unittest.TestCase):
                          ["absorber-system", "reactor-site", "install-gallery", "pumps", "insulation", "plant"])
         for i in range(1,7):
             self.assertEqual(category(f"reactor.absorber_{i}.rectangular_tank"), "Tanks")
+            for part in ("top_reflector","radial_reflector"):
+                self.assertEqual(category(f"reactor.absorber_{i}.{part}"),"Reflectors")
             self.assertIn(category(f"reactor.absorber_tubes_{i}.centre_salt"), INTERNAL)
             self.assertIsNone(category(f"reactor.vessel_absorber_support_{i}"))
             for j in (2*i-1,2*i):
@@ -188,6 +190,39 @@ class PlantBuildTests(unittest.TestCase):
                 self.assertEqual(category(f"TK-FM-{i:02}.{suffix}"), key)
         for name in ("reactor.sector_plug_1.body", "Tray.base", "TK-401", "equipment.absorber_module_1"):
             self.assertIsNone(category(name))
+
+    def test_core_lattice(self):
+        import math
+        import wistr_reactor as r
+        import coolant_lattice as c
+        report = c.verify(r.dimensions(),r.CORE['sectors'])
+        self.assertEqual((report['total_aligned_passages'],len(c.ROWS)), (24576,82))
+        self.assertEqual((c.PITCH,c.OD,c.BORE),(.022,.016,.014))
+        self.assertAlmostEqual(c.tank.WIDTH, .06115)
+        self.assertEqual((c.tank.START,c.tank.END),(.060,r.dimensions()['core_radius']))
+        g = c.tank.GEOMETRY
+        self.assertAlmostEqual(g['absorber_top_z_m'],g['core_top_z_m'])
+        self.assertAlmostEqual(g['plenum_floor_z_m']-g['absorber_top_z_m'],r.LAYERS['top_reflector'])
+        ports = c.tank.ports(r.ABSORBER_TUBES['pair_connection_spacing'])
+        self.assertAlmostEqual(ports['outer','a'],1.8125)
+        self.assertAlmostEqual(ports['outer','b'],1.8675)
+        for key,expected in [('centre',158.6615445),('outer',197.4778245)]:
+            lo,hi = c.tank.CHAMBERS[key]
+            volume = (hi-lo)*g['absorber_inner_width_m']*(g['active_height_m']-2*c.tank.WALL)
+            self.assertAlmostEqual(1000*volume,expected)
+        self.assertAlmostEqual(report['minimum_clearances_m']['tank_to_tank'],.007042547)
+        self.assertAlmostEqual(report['minimum_clearances_m']['tank_to_channel'],.0189)
+        a, b = c.tank.CHAMBERS.values()
+        self.assertAlmostEqual(b[0]-a[1], .001)
+        self.assertAlmostEqual((b[0]+a[1])/2, .880)
+        self.assertAlmostEqual(c.tank.PRIMARY_CENTER, (a[0]+a[1])/2)
+        self.assertAlmostEqual((c.GAP - c.tank.WIDTH) / 2, .003)
+        self.assertEqual(len(set(c.published_sites()) & set(c.sites())),4094)
+        self.assertEqual(set(c.sites())-set(c.published_sites()),{(60,33),(54,40)})
+        self.assertEqual(report['tubes_by_region'],[325,495,720,738,725,1093])
+        for a,b in [((0,0),(1,0)),((0,0),(0,1)),((0,1),(1,0))]:
+            self.assertAlmostEqual(math.dist(c.point(*a),c.point(*b)),c.PITCH)
+        self.assertGreater(min(report['minimum_clearances_m'].values()),0)
 
     def test_independent_core(self):
         import core_interface as core

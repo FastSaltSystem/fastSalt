@@ -7,9 +7,9 @@
 folder = "reactor/core"
 first_look = { reactor-core = "reactor/core" }
 name = "Reactor core"
-scope = "The reactor-core target builds six seated fuel sectors, reflectors, service tubes, tubing support frames and the illustrative coolant passage pattern directly from Python. Each sector carries its frame during removal. All 228 meshes match the historical reactor study. D-096 imports only the six frames (36 parts) from this assembly. Use vessel-well for the installed structure."
+scope = "The reactor-core target builds six seated fuel sectors, reflectors, service tubes, tubing support frames and the 24,576 hollow coolant tubes. Scenes 02 and 15 include the six absorber tanks and their top and radial reflectors. See the core guide for WISTR dimensions, row placement and hardware conflicts. The historical lifting study keeps its illustrative pattern. D-096 imports only the six frames (36 parts) from this assembly. Use vessel-well for the installed structure."
 hub = {"Subsystem"="reactor/core/README.md", "Verification"="reactor/core/verification/README.md", "Design basis"="design/design-basis.md", "Core loss"="reactor/core/calculations/core-coolant-loss-check.md", "University studies"="research/studies.md"}
-models = {"Core guide"="reactor/core/geometry/docs/reactor-core.md", "Builder"="reactor/core/geometry/build_reactor_core.py", "Interfaces"="reactor/core/geometry/core_interface.py", "Comparison"="reactor/core/geometry/check_reactor_core.py", "Sector caps"="reactor/vessel/sector-caps/geometry/docs/sector-caps.md", "Layout"="geometry/models/wistr_reactor.py", "Tubes"="geometry/src/textual_graphics/reactor_tubing.py"}
+models = {"Core guide"="reactor/core/geometry/docs/reactor-core.md", "Tube layout"="reactor/core/geometry/coolant_lattice.py", "Builder"="reactor/core/geometry/build_reactor_core.py", "Interfaces"="reactor/core/geometry/core_interface.py", "Comparison"="reactor/core/geometry/check_reactor_core.py", "Sector caps"="reactor/vessel/sector-caps/geometry/docs/sector-caps.md", "Layout"="geometry/models/wistr_reactor.py", "Tubes"="geometry/src/textual_graphics/reactor_tubing.py"}
 stages = ["reactor-core", "reactor"]
 review = ["reactor-vessel", "absorber", "fuel-maintenance", "coolant", "coolant-storage"]
 
@@ -27,7 +27,7 @@ review = ["reactor-core", "absorber", "fuel-maintenance", "vessel-cooling", "coo
 folder = "reactor/absorber"
 first_look = { absorber-system = "reactor/absorber" }
 name = "Absorber system"
-scope = "The absorber-system target builds six internal tank envelopes, twelve hot-plenum reservoirs, twelve catwalk modules and their connections from Python and the P&ID. The site imports the Full assembly. The earlier studies supply context and verification."
+scope = "The absorber-system target builds six 61.15 mm wide tanks with one divider and two reflector pieces each, twelve hot-plenum reservoirs, twelve catwalk modules and their connections from Python and the P&ID. The site imports the Full assembly. The earlier studies supply context and verification."
 hub = {"Subsystem"="reactor/absorber/README.md", "Verification"="reactor/absorber/verification/README.md", "Inputs"="reactor/absorber/parameters.toml", "P&ID"="reactor/absorber/design/pid/README.md", "Capacity"="reactor/absorber/calculations/Absorber capacity and gas modules - Hurmet.md"}
 models = {"Standalone guide"="reactor/absorber/geometry/docs/absorber-system.md", "Builder"="reactor/absorber/geometry/build_absorber_system.py", "Comparison"="reactor/absorber/geometry/check_absorber_system.py", "Reservoirs"="reactor/absorber/geometry/docs/plenum-reservoirs.md", "Services"="reactor/absorber/geometry/docs/absorber-gas.md"}
 stages = ["absorber-system", "absorber-layout", "absorbers", "absorber-gas"]
@@ -167,7 +167,7 @@ review = ["reactor-building", "vessel-cooling", "steam-generator-gallery", "powe
 folder = "."
 first_look = { plant = "." }
 name = "Integrated plant"
-scope = "Cross-system fit, shared insulation and final D-096 assembly. Inspect scene 11 for the complete installation and scene 20 for the open reactor building. All 3,385 site objects match in Compact and Full, including 174 internal absorber meshes and 17 crane objects. The plant contains 37 scenes and 60 installed generator modules."
+scope = "Cross-system fit, shared insulation and final D-096 assembly. Inspect scene 11 for the complete installation and scene 20 for the open reactor building. The previous 3,385-object comparison predates D-121. Rebuild the site before comparing the additional twelve absorber reflector pieces. The plant contains 37 scenes and 60 installed generator modules."
 hub = {"Design basis"="design/design-basis.md", "Decisions"="decisions/index.md", "Reconciliation"="calculations/geometry-reconciliation.md", "Review log"="collaboration/review-log-v0.1.md"}
 models = {"Build map"="geometry/models/plant_build.py", "Rebuild guide"="geometry/docs/plant-rebuild.md", "Geometry fingerprints"="geometry/models/plant-d096-geometry.json", "Reference check"="geometry/scripts/check_plant_geometry.py"}
 stages = ["insulation", "plant"]

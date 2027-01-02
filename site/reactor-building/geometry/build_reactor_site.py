@@ -198,7 +198,7 @@ for collection in absorber_groups:
 D.batch_remove(ids=absorber_groups)
 D.orphans_purge(do_recursive=True)
 bpy.context.view_layer.update()
-assert sum(bool(absorber.category(o.name)) for o in react.objects)==850
+assert sum(bool(absorber.category(o.name)) for o in react.objects)==862
 # Use the independent tank and service geometry. The site owns the penetrations.
 finishes = {m.name: m for m in D.materials}
 fuel_groups = append_groups(inputs/fuel.INPUT, list(fuel.GROUPS.values()))
@@ -219,7 +219,7 @@ assert sum(bool(fuel.category(o.name)) for o in react.objects)==1093
 check_crossings(crossings(react.objects))
 cooling.check_sleeve(react.objects)
 counts = {g.name: len(g.objects) for g in groups}
-assert tuple(counts.values()) == (3058, 4, 28, 28, 238, 17, 12), counts
+assert tuple(counts.values()) == (3070, 4, 28, 28, 238, 17, 12), counts
 assert sum(m.type == 'BOOLEAN' for g in (cut, rxshell) for o in g.objects for m in o.modifiers) == 4
 # Carry the lift and insulation checks alongside the same geometry used by installation.
 fit = json.loads((covers/'fit.json').read_text())

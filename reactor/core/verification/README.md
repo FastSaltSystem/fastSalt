@@ -1,6 +1,6 @@
 # Reactor core verification
 
-Compared 228 seated meshes with the detailed reactor study. The installed plant uses 36 support parts. The independent worksheet check covered 35 numerical results.
+The checks cover 228 sector and support parts including 18 perforated layers, plus six absorber tanks and twelve matching reflector pieces in scenes 02 and 15. The installed plant imports 36 support parts from the core. The independent coolant worksheet check covered 35 numerical results.
 
 From the repository root, check the required sources and rebuild the viewing model.
 

@@ -61,10 +61,11 @@ def palette(b):
         b.material(name,color,metallic=metal,roughness=rough,concrete=name=='concrete')
 
 
-def build_core(b,layout,d, *, include_absorbers=True):
+def build_core(b,layout,d, *, include_absorbers=True, sector_layers=None):
     p=layout.PRESENTATION;l=layout.LAYERS
     gap=p['absorber_tank_width']/2+.008
-    holes=[(x,y,p['tube_pattern_radius']) for x,y in layout.hole_centres()]
+    if sector_layers is None:
+        holes=[(x,y,p['tube_pattern_radius']) for x,y in layout.hole_centres()]
     for i in range(6):
         root=b.assembly(f'reactor.sector_{i+1}','Core sectors',angle=i*60)
         for name,radius,bottom,top,material in (
@@ -72,6 +73,9 @@ def build_core(b,layout,d, *, include_absorbers=True):
             ('bottom_reflector',d['reflector_radius'],d['bottom_reflector_z'],d['core_z'],'reflector'),
             ('top_reflector',d['core_radius'],d['top_reflector_z'],d['hot_plenum_z'],'top_reflector'),
         ):
+            if sector_layers is not None:
+                sector_layers(b, root, name, radius, bottom, top, material)
+                continue
             obj=perforated_prism(b,name,root,sector_outline(p['central_clearance_radius'],radius,gap),
                                 holes,bottom,top,material)
             obj['hole_pattern']='triangular; rows parallel to sector edges'
@@ -84,12 +88,15 @@ def build_core(b,layout,d, *, include_absorbers=True):
             build_absorber_tank(b,layout,d,i)
 
 
-def build_absorber_tank(b,layout,d,i):
+def build_absorber_tank(b,layout,d,i, *, width=None, start=.10):
     p=layout.PRESENTATION
     tank=b.assembly(f'reactor.absorber_{i+1}','Absorber tanks',angle=i*60)
-    start=.10; end=d['reflector_radius']; height=d['hot_plenum_z']-d['core_z']
-    b.box('rectangular_tank',tank,(end-start,p['absorber_tank_width'],height),
+    end=d['reflector_radius']; height=d['hot_plenum_z']-d['core_z']
+    if width is None:  # Historical extraction study
+        width = p['absorber_tank_width']
+    obj = b.box('rectangular_tank',tank,(end-start,width,height),
           ((start+end)/2,0,(d['hot_plenum_z']+d['core_z'])/2),'absorber')
+    obj['envelope_width_m'] = width
 
 
 def build_supports(b,layout,d, *, vessel_only=False, core_only=False):

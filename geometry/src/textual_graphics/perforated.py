@@ -23,11 +23,19 @@ def perforated_profile(outline,holes,segments):
         edges.extend((start+i,start+(i+1)%segments) for i in range(segments))
     points,_,triangles,*_=delaunay_2d_cdt([Vector(v) for v in vertices],edges,[],0,1e-8,False)
     kept=[];step=math.tau/segments
+    # A triangle centroid can only be inside bores whose bounding boxes
+    # touch its cell. Avoid a full scan per triangle for dense tube banks.
+    cell = 2*max((h[2] for h in holes), default=1)
+    buckets = {}
+    for x,y,r in holes:
+        for i in range(math.floor((x-r)/cell), math.floor((x+r)/cell)+1):
+            for j in range(math.floor((y-r)/cell), math.floor((y+r)/cell)+1):
+                buckets.setdefault((i,j), []).append((x,y,r))
     for triangle in triangles:
         cx=sum(points[i].x for i in triangle)/3;cy=sum(points[i].y for i in triangle)/3
         if not inside_polygon((cx,cy),outline):continue
         in_hole=False
-        for x,y,r in holes:
+        for x,y,r in buckets.get((math.floor(cx/cell),math.floor(cy/cell)),()):
             dx=cx-x;dy=cy-y;distance2=dx*dx+dy*dy
             if distance2>=r*r:continue
             angle=math.atan2(dy,dx)%step-step/2

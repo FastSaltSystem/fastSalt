@@ -3,7 +3,7 @@
 
 [Policy](../decisions/index.md#d-101--resolving-design-inconsistencies) · [Subsystems](README.md) · [Change tracker](tracking.md) · [v0.2 review log](../collaboration/review-log-v0.2.md) · [How to update this register](#maintenance)
 
-**15 open** · [Owner decisions (1)](#owner-decisions-1) · [Corrections to make (0)](#corrections-to-make-0) · [Evidence and checks needed (14)](#evidence-and-checks-needed-14) · [Closed findings (9)](#closed-findings-9)
+**16 open** · [Owner decisions (1)](#owner-decisions-1) · [Corrections to make (1)](#corrections-to-make-1) · [Evidence and checks needed (14)](#evidence-and-checks-needed-14) · [Closed findings (10)](#closed-findings-10)
 
 The initial review covers the D-096 installation and related engineering records as of 1 January 2027. The first subsystem listed leads the follow-up. Verification items identify uncertain assumptions or missing evidence. They do not establish a design defect.
 
@@ -19,7 +19,17 @@ Deferred by the owner. When revisiting the control room, confirm whether the ear
 
 [reactor-site.md](../site/reactor-building/geometry/docs/reactor-site.md#assembly-boundary) · [control-annex.md](../site/service-buildings/geometry/docs/control-annex.md) · [index.md](../decisions/index.md#d-069--attached-control-annex-at-the-turbine-halls-reactor-facing-end)
 
-## Corrections to make (0)
+## Corrections to make (1)
+
+### INC-025
+
+**WISTR tube pattern and installed hardware** · [Reactor core](README.md#reactor-core) · [Absorber system](README.md#absorber) · [Reactor vessel](README.md#reactor-vessel) · [Fuel maintenance](README.md#fuel-maintenance)
+
+The 61.15 mm tank now clears each sector by 3 mm. The 62 mm lower collars extend 0.425 mm beyond each tank face. The standalone model moves two Figure 81 tube positions per sector within R6 to clear the outer wall at the assumed grid origin. The current service tubes, lifting hardware and frame also intersect coolant tubes in the seated core.
+
+Confirm the outer rows and grid origin. Check the lower collar fit and reconcile service routes and pickups with the working array. Recheck the static geometry and the extraction study before using this layout for a fit review.
+
+[reactor-core.md](../reactor/core/geometry/docs/reactor-core.md#interfaces) · [build_reactor_core.py](../reactor/core/geometry/build_reactor_core.py) · [build_absorber_system.py](../reactor/absorber/geometry/build_absorber_system.py) · [index.md](../decisions/index.md#d-117--wistr-core-tube-layout)
 
 ## Evidence and checks needed (14)
 
@@ -67,7 +77,7 @@ Verify runway supports, actual lift loads, pickup positions and travel to the re
 
 **Core flow area in the Michigan report** · [Reactor core](README.md#reactor-core) · [Coolant circuit](README.md#coolant) · [Coolant pumps](README.md#coolant-pump)
 
-The reported 3.86 m² differs from 3.783 m² using the selected count and bore. The engineering study uses the latter. The illustrative Blender passage count is a separate simplification.
+The reported 3.86 m² differs from 3.783 m² using the selected count and bore. The engineering study uses the latter. The standalone Blender core now reads the same tube count and bore as the loss study. The area discrepancy remains open.
 
 Obtain the applicable source dimensions or area definition. Document the reason for the difference and verify which basis feeds the core loss, inventory and pressure studies.
 
@@ -163,7 +173,7 @@ Link the reviewed shutdown-margin assessment for the stored configuration and th
 
 [index.md](../decisions/index.md#d-105--fuel-storage-elevation-and-sector-removal) · [pid](../reactor/fuel-maintenance/design/pid/README.md#operating-modes-and-protection-review) · [geometry-reconciliation.md](../calculations/geometry-reconciliation.md#fuel-maintenance)
 
-## Closed findings (9)
+## Closed findings (10)
 
 ### INC-001
 
@@ -272,6 +282,18 @@ The design basis, storage guide and parameter comparison showed the earlier surp
 Labeled the historical case and linked the current comparison under D-101. The saved input audit still checks D-092. INC-001 records the capacity decision.
 
 [design-basis.md](../design/design-basis.md) · [coolant-storage-fit.md](../heat-transport/coolant-storage/geometry/docs/coolant-storage-fit.md) · [coolant_audit.py](../systems/coolant_audit.py)
+
+### INC-026
+
+**Secondary absorber chamber beyond the active core radius** · [Absorber system](README.md#absorber) · [Reactor core](README.md#reactor-core)
+
+The previous 2,200 mm outer face left 57.87 L of secondary capacity outside the active radius. The previous roof also extended into the top reflector layer.
+
+**Closed 2027-01-02** · [Evidence](../reactor/absorber/calculations/absorber-tanks-audit.json)
+
+D-121 replaces both extensions with reflectors. The measured cavities are 158.66 L and 197.48 L per tank. Both standalone models agree with the revised dimensions. Keep the injection study charges separate from the geometric and Michigan comparisons.
+
+[index.md](../decisions/index.md#d-121--absorber-tanks-and-reflectors) · [calculations](../reactor/absorber/calculations/README.md#chamber-volume-comparison) · [absorber-capacity-results.json](../reactor/absorber/calculations/absorber-capacity-results.json) · [parameters.toml](../reactor/absorber/parameters.toml) · [absorber-system.md](../reactor/absorber/geometry/docs/absorber-system.md)
 
 ## Maintenance
 

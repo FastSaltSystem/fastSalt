@@ -21,10 +21,10 @@ def absorber_units(text):
     """Replace the old scalar-only notation without changing its balances."""
     if not re.search(r'¢`\s*Gravity = 9\.81\s*`', text):
         return text
-    inputs = {'Gravity': 'm/s2', 'SourcePressure': 'Pa', 'SurgeInitial': 'Pa',
+    inputs = {'MichiganPrimary': 'L', 'MichiganSecondary': 'L', 'Gravity': 'm/s2', 'SourcePressure': 'Pa', 'SurgeInitial': 'Pa',
               'PrimaryCharge': 'm3', 'SecondaryCharge': 'm3'}
     inputs.update(dict.fromkeys(['SourceHead','ActiveHeight','AbsorberTankLength',
-        'AbsorberTankWidth','AbsorberTankHeight','WallTrial','TankDiameter','TankHeight',
+        'AbsorberTankWidth','AbsorberTankHeight','WallTrial','TankWall','Partition','TankStart','TankEnd','CoreRadius','StudySpan','StudyWidth','StudyHeight','DividerRadius','TankDiameter','TankHeight',
         'ReservoirBottom','CoreBottom','CoreTop','AbsorberTankBottom','AbsorberTankTop','UpperGasHeight'], 'm'))
     def cell(m):
         sel, body = m.groups()
@@ -46,7 +46,7 @@ def absorber_units(text):
         elif name == 'Gradient': unit = 'kPa/m'; value = scaled(value, 1000)
         elif name == 'TankArea': unit = 'm2'
         elif name.endswith(('Volume', 'Surge')): unit = 'm3'
-        elif name.endswith(('Depth', 'Hp', 'Hf')): unit = 'm'
+        elif name == 'AbsorberTankLength' or name.endswith(('Depth', 'Hp', 'Hf')): unit = 'm'
         elif name.endswith(('P0', 'Final')):
             unit = 'kPa'; value = scaled(value, 1000)
         if not unit: raise ValueError('Unmapped absorber result: '+name)

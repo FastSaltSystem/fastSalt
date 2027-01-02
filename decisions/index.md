@@ -1426,3 +1426,25 @@ Retain the earlier site builder for the historical build chain. The shared plant
 Keep the [site builders, interfaces and checks](../site/README.md) alongside their guides. The empty building belongs under the reactor building. Keep the shared layout, plant assembly and build runner in [geometry](../geometry/README.md). Give [conversion and recycling](../fuel-cycle/README.md) separate guides and a single source review. Both use the service buildings view until they have independent models.
 
 All subsystem register paths now start at the repository root. The integrated plant owns the root overview. The [migration checks](../site/verification/README.md) preserve the D-096 baseline.
+
+## D-117 — WISTR core tube layout
+
+Use the [W11](../publications/index.md#w11) sector geometry in the standalone core. Use [W10](../publications/index.md#w10) Figure 81 to reconstruct the rows and the [D-060 inputs](../reactor/core/calculations/core-coolant-loss-results.json) for tube count and bore. Move two conflicting outer sites per sector to vacant positions in R6 and mark both versions in Scene 11. Retain the installed hardware for comparison and track the [fit conflicts](../systems/inconsistencies.md#inc-025). Keep the earlier lifting study as a historical reference. See the [model guide](../reactor/core/geometry/docs/reactor-core.md) for assumptions.
+
+## D-118 — Absorber tank width
+
+Use the [W11](../publications/index.md#w11) inside width of 57.15 mm and two 2 mm walls for all six [absorber tanks](../reactor/absorber/geometry/docs/absorber-system.md). Center each tank between sectors with 3 mm clearance on either side. Keep the existing radial length, height, connections and supports. The [capacity worksheet](../reactor/absorber/calculations/README.md) uses a 1 mm internal partition. See [INC-025](../systems/inconsistencies.md#inc-025) for the collar and hardware review.
+
+## D-119 — Single absorber tank divider
+
+[W11](../publications/index.md#w11) specifies a single 1 mm steel separator between the inner primary and outer secondary chambers. Use approximately 880 mm from the core axis, read from the horizontal scale of [W10 Figure 81](../publications/index.md#w10). Retain the existing 100 mm inner and 2200 mm outer radii. Center the inner gas and salt connections in the primary chamber with the existing spacing. Keep the outer connections fixed. The [chamber volume comparison](../reactor/absorber/design/pid/README.md#capacity-findings) is open under [INC-026](../systems/inconsistencies.md#inc-026).
+
+## D-120 — Absorber tank inner radius
+
+Adopt the 60 mm inner end radius for all six tanks. Keep the 880 mm divider radius, 2,200 mm outer radius, 61.15 mm width and sector locations. The primary connection pair remains centered in its chamber and moves 20 mm inward. The outer pair stays in place. See [core scene 14](../reactor/core/README.md) and the [chamber volume comparison](../reactor/absorber/calculations/README.md#chamber-volume-comparison). [INC-026](../systems/inconsistencies.md#inc-026) remains open for the intended secondary extent. Keep the injection study charges unchanged.
+
+## D-121 — Absorber tanks and reflectors
+
+Adopt the reviewed [absorber assembly](../reactor/absorber/geometry/docs/absorber-system.md) for all six stations. Retain the 60 mm inner end, 880 mm divider center and 61.15 mm width. End the tank at the 1,900 mm active core radius and at the 3,400 mm active height. Replace the former outer and upper spaces with 300 mm radial and 250 mm top reflector pieces. The secondary pair moves inward 300 mm. Both gas lines pass through the top reflector. The braces support the tubes.
+
+This supersedes the outer extent and upper gas allowance in the earlier layouts. [INC-026](../systems/inconsistencies.md#inc-026) closes the geometry question. Keep the historical injection charges separate from the [Michigan volume comparison](../reactor/absorber/calculations/README.md#chamber-volume-comparison). The decision does not set operating charges or establish shutdown performance.

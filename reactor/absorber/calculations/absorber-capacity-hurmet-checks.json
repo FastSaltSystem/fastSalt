@@ -1,10 +1,13 @@
 {
   "passed": true,
-  "equations": 60,
+  "equations": 45,
   "checks": [
     "Python numerical comparison",
     "save and reopen",
     "absorber tank-wall sensitivity",
+    "divider sensitivity",
+    "inner end sensitivity",
+    "Michigan totals",
     "reservoir elevation sensitivity",
     "historical drawing and Michigan record retained"
   ],
