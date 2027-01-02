@@ -30,7 +30,7 @@ The [v0.1 review](../results/2026-12-30/README.md) preserves D-093. Check the re
 - **Fuel maintenance example.** Run `python3 scripts/rebuild_plant.py fuel-maintenance --run` to build the [fuel maintenance system](#fuel-maintenance) in one stage. Scene 02 shows all services and scene 04 shows a tank cutaway.
 - **Gas services example.** Run `python3 scripts/rebuild_plant.py gas-services --run` to build [shared gas services](#gas-services). Scene 03 identifies the pump connections. Scene 04 shows all three installed room feeds.
 - **Build map.** The build map covers 29 current plant stages and 49 earlier stages. Historical targets include `cover`, `cassette`, `reactor`, `installation`, `turbine`, `tank-bay`, `services`, `compact-services`, `coolant-layout`, `site`, `absorber-layout`, `absorbers`, `coolant-gas`, `fuel`, `storage`, `well`, `pressure`, `catwalk`, `absorber-gas`, `fuel-pairs`, `tanks`, `baffle`, `air-path`, `collector`, `compact-well`, `passages`, `fins`, `covers`, `clearances`, `gallery`, `routes`, `air`, `fans`, `branches`, `counterflow`, `casing`, `inlet`, `exhaust`, `base`, `seats`, `panels`, `ten`, `tees`, `upper-tees`, `banks`, `plenum`, `bracing`, `cross-bracing`, `frame`.
-- **Open access issue.** The [gallery check](../geometry/docs/sg-gallery-d096.md#scope-of-checks) found clear plug travel but frame interference on eight of 80 straight tool approaches in the repeated bank. Review the module and support frame together.
+- **Inspection access.** The [D-108 gallery check](../geometry/docs/sg-gallery-d096.md#maintenance-access) clears all 80 tool positions per bank with the existing frame. Eight end positions use a 2.5° tilt toward the center. Handling and reach depend on the selected tool.
 - **Shared information.** Keep values in the linked engineering sources. Follow [D-097](../calculations/README.md#new-engineering-studies) for new studies. See the [interface record](../design/interfaces.md) for responsibilities across systems.
 
 <a id="reactor-core"></a>
@@ -157,7 +157,7 @@ Tube bundles, five-section modules, manifolds and ten-module bank. The preferred
 | Geometry | [Dimensions](../geometry/scripts/sg_dimensions.py) · [Components](../geometry/scripts/sg_components.py) · [Headers](../geometry/scripts/sg_headers.py) · [Current module](../geometry/docs/sg-secondary-access.md) · [Preferred bank](../geometry/docs/sg-bank-d096.md) · [Bank comparison](../geometry/scripts/check_sg_bank.py) · [Earlier frame study](../geometry/docs/sg-ten.md) |
 | Build stages | `tube-layout`, `tube-bends`, `top-headers`, `bundles`, `counterflow`, `casing`, `inlet`, `base`, `seats`, `panels`, `five`, `ten`, `tees`, `upper-tees`, `upper`, `lower`, `module`, `bank` |
 | Review after a change | [Coolant circuit](#coolant), [Coolant preparation and storage](#coolant-storage), [Coolant pumps](#coolant-pump), [Steam generator gallery](#steam-generator-gallery), [Gas services](#gas-services), [Steam power plant](#power-plant) |
-| Open findings | [INC-002](inconsistencies.md#inc-002) · [INC-003](inconsistencies.md#inc-003) · [INC-004](inconsistencies.md#inc-004) · [INC-015](inconsistencies.md#inc-015) · [INC-016](inconsistencies.md#inc-016) · [INC-019](inconsistencies.md#inc-019) |
+| Open findings | [INC-002](inconsistencies.md#inc-002) · [INC-003](inconsistencies.md#inc-003) · [INC-015](inconsistencies.md#inc-015) · [INC-016](inconsistencies.md#inc-016) · [INC-019](inconsistencies.md#inc-019) |
 
 <a id="steam-generator-gallery"></a>
 
@@ -171,7 +171,7 @@ The gallery-d096 target builds six preferred generators with frames, insulation,
 | Geometry | [Build instructions](../geometry/docs/plant-rebuild.md) · [Standalone gallery](../geometry/scripts/build_sg_gallery_standalone.py) · [Frame and panels](../geometry/scripts/sg_gallery_frame.py) · [Air and enclosure](../geometry/scripts/sg_gallery_air.py) · [Piping](../geometry/scripts/sg_gallery_services.py) · [Site interfaces](../geometry/scripts/install_sg_gallery.py) · [Gallery comparison](../geometry/scripts/check_sg_gallery.py) · [Installed gallery](../geometry/docs/sg-gallery-d096.md) · [Final assembly](../geometry/scripts/build_sg_gallery_d096.py) · [Earlier bracing](../geometry/docs/sg-transverse-plenum.md) |
 | Build stages | `gallery-d096`, `install-gallery`, `gallery`, `air`, `fans`, `exhaust`, `banks`, `plenum`, `bracing`, `cross-bracing`, `frame` |
 | Review after a change | [Steam generator](#steam-generator), [Coolant circuit](#coolant), [Coolant pumps](#coolant-pump), [Reactor building](#reactor-building), [Steam power plant](#power-plant), [Site and service buildings](#site) |
-| Open findings | [INC-003](inconsistencies.md#inc-003) · [INC-004](inconsistencies.md#inc-004) · [INC-015](inconsistencies.md#inc-015) |
+| Open findings | [INC-003](inconsistencies.md#inc-003) · [INC-015](inconsistencies.md#inc-015) |
 
 <a id="gas-services"></a>
 
@@ -217,7 +217,7 @@ Refining and return interfaces. Site buildings supply the shared room. The site 
 
 ### Reactor building
 
-The reactor-building target builds the shell, circular crane, floor, stair, catwalk, laydown area and wall openings in one stage. The reactor-site target combines these 546 objects with site-buildings, vessel-well, vessel-cooling, sector-caps, reactor-core, insulated-covers, absorber-system, fuel-maintenance and 19 shared parts generated directly from Python. The site builds in ten stages without the historical fin study. Scene 05 in the building and scene 20 in the plant show the installed crane.
+The reactor-building target builds the shell, circular crane, floor, stair, catwalk, laydown area and wall openings in one stage. The reactor-site target combines these 544 objects with site-buildings, vessel-well, vessel-cooling, sector-caps, reactor-core, insulated-covers, absorber-system, fuel-maintenance and 19 shared parts generated directly from Python. The site builds in ten stages without the historical fin study. Scene 05 in the building and scene 20 in the plant show the installed crane.
 
 | Record | Where to look |
 | --- | --- |
@@ -225,7 +225,7 @@ The reactor-building target builds the shell, circular crane, floor, stair, catw
 | Geometry | [Structure guide](../geometry/docs/reactor-building.md) · [Building layout](../geometry/models/reactor_building_layout.py) · [Structure](../geometry/scripts/build_reactor_building.py) · [Building interfaces](../geometry/scripts/building_interface.py) · [Structure comparison](../geometry/scripts/check_reactor_building.py) · [Site guide](../geometry/docs/reactor-site.md) · [Site assembly](../geometry/scripts/build_reactor_site.py) · [Shared services](../geometry/scripts/site_services.py) · [Site comparison](../geometry/scripts/check_reactor_site.py) · [Installation](../geometry/docs/installation.md) · [Layout](../geometry/models/wistr_installation.py) · [Clearances](../geometry/scripts/build_support_clearances.py) |
 | Build stages | `installation`, `clearances`, `reactor-building`, `reactor-site` |
 | Review after a change | [Reactor vessel](#reactor-vessel), [Vessel cooling](#vessel-cooling), [Gas services](#gas-services), [Coolant preparation and storage](#coolant-storage), [Steam generator gallery](#steam-generator-gallery), [Site and service buildings](#site) |
-| Open findings | [INC-008](inconsistencies.md#inc-008) · [INC-009](inconsistencies.md#inc-009) · [INC-010](inconsistencies.md#inc-010) · [INC-011](inconsistencies.md#inc-011) · [INC-012](inconsistencies.md#inc-012) |
+| Open findings | [INC-008](inconsistencies.md#inc-008) · [INC-011](inconsistencies.md#inc-011) · [INC-012](inconsistencies.md#inc-012) |
 
 <a id="power-plant"></a>
 
@@ -253,13 +253,13 @@ The site-buildings target builds the shared gas treatment and fuel recycling roo
 | Geometry | [Building guide](../geometry/docs/site-buildings.md) · [Builder](../geometry/scripts/build_site_buildings.py) · [Collections](../geometry/scripts/site_buildings_interface.py) · [Comparison](../geometry/scripts/check_site_buildings.py) · [Layout](../geometry/models/wistr_site.py) · [Earlier services](../geometry/docs/compact-services-draft.md) · [Control annex](../geometry/docs/control-annex.md) |
 | Build stages | `site-buildings`, `services`, `compact-services`, `site` |
 | Review after a change | [Reactor building](#reactor-building), [Vessel cooling](#vessel-cooling), [Steam generator gallery](#steam-generator-gallery), [Steam power plant](#power-plant), [Gas services](#gas-services), [Coolant preparation and storage](#coolant-storage), [Fuel conversion](#fuel-conversion), [Fuel refining and recycling](#fuel-recycling) |
-| Open findings | [INC-008](inconsistencies.md#inc-008) · [INC-009](inconsistencies.md#inc-009) · [INC-011](inconsistencies.md#inc-011) · [INC-012](inconsistencies.md#inc-012) |
+| Open findings | [INC-008](inconsistencies.md#inc-008) · [INC-011](inconsistencies.md#inc-011) · [INC-012](inconsistencies.md#inc-012) |
 
 <a id="plant"></a>
 
 ### Integrated plant
 
-Cross-system fit, shared insulation and final D-096 assembly. Inspect scene 11 for the complete installation and scene 20 for the open reactor building. All 3,387 site objects match in Compact and Full, including 174 internal absorber meshes and 17 crane objects. The plant contains 37 scenes and 60 installed generator modules.
+Cross-system fit, shared insulation and final D-096 assembly. Inspect scene 11 for the complete installation and scene 20 for the open reactor building. All 3,385 site objects match in Compact and Full, including 174 internal absorber meshes and 17 crane objects. The plant contains 37 scenes and 60 installed generator modules.
 
 | Record | Where to look |
 | --- | --- |

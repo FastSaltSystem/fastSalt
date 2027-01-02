@@ -94,5 +94,29 @@
     "objects": 9412,
     "scenes": 37,
     "vertices": 4842099
+  },
+  "building-access-compact": {
+    "scenes": 37,
+    "objects": 9433,
+    "meshes": 7659,
+    "vertices": 1984268,
+    "modules": {
+      "10 | Installed gallery": 60,
+      "11 | Full installation": 60
+    },
+    "mesh_sha256": "9ee8f5f15bba680559a32cd2dedadb0e67ffc599ea7e7c2cf58cdef47b24bc5c",
+    "object_sha256": "2c7934bb74204d3303e4a3d289dab0e17563731eaacfc2b9816473c647683f95"
+  },
+  "building-access-full": {
+    "scenes": 37,
+    "objects": 9433,
+    "meshes": 7659,
+    "vertices": 4843132,
+    "modules": {
+      "10 | Installed gallery": 60,
+      "11 | Full installation": 60
+    },
+    "mesh_sha256": "ddc8de3168b04dabf15bb95282deff4c11812776785a528a0047855b8a1470b3",
+    "object_sha256": "2c7934bb74204d3303e4a3d289dab0e17563731eaacfc2b9816473c647683f95"
   }
 }

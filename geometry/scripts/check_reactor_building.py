@@ -8,7 +8,9 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from building_interface import ACCESS, STRUCTURE
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'models'))
+import reactor_building_layout as layout
+from building_interface import ACCESS, STRUCTURE, verify_access
 from check_reactor_site import SHELL_OPENINGS, SITE, compare, record
 
 
@@ -72,7 +74,10 @@ def inspect(path, installed):
     openings = set()
     parts = {}
     shell = (SITE[0], SITE[1], SITE[3], SITE[4], SITE[-1], SITE[-2])
-    for i, name in enumerate(shell if installed else STRUCTURE):
+    names = shell if installed else STRUCTURE
+    print('ACCESS', verify_access(d.collections[names[0]], d.collections[names[1]],
+                                  d.collections[names[4]], layout))
+    for i, name in enumerate(names):
         group = d.collections[name]
         assert not group.children
         for ob in group.objects:

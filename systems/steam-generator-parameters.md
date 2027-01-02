@@ -16,7 +16,7 @@ This audit compares the [design record][decisions], [installed geometry][install
 | How much salt is in one bank? | **78.039 m³** with 30 curved upper crossovers, 20 lower elbows and 40 cover openings. The plant holds 1,060.58 m³. D-102 gives TK-401 a 102.75 m³ surplus above the target. | The [D-092 inventory][invresults] and [support loads][loads] use 75.407 m³ per bank. |
 | What resistance and inertance do the fittings contribute? | With full chamber flow the generator loses 109.65 kPa. Half flow follows a trip at 2.549 s. Confirm effective flow area and local coefficients. | The [pressure allocation][pressure] uses the installed losses. The original [pump duty][pump], [gallery circulation][gallery] and [coastdown][coast] scripts supply historical comparisons. |
 | What load reaches the supports? | The [installed takeoff](../calculations/steam-generator/installed-mass/README.md) gives 1,034.4 t flooded and 2.00 t per hot upper assembly. | The [weight export][massgeo] and [earlier calculation][gallery] retain the [1,023.7 t reference][review]. |
-| Can inspection tools reach the plugs? | [Installed frame check][installed] finds **8 of 80** straight approaches obstructed per bank, four at each end. The minimum projected gap is −5 mm for a 160 mm tool. | The [earlier 35 mm clearance][access] used different bracing. The 180 mm downward plug stroke cleared the installed frame at 30 mm sample increments. Plug travel and tool access are separate checks. |
+| Does the frame leave room for an inspection tool? | The [D-108 check](../geometry/docs/sg-gallery-d096.md#maintenance-access) clears all 80 positions per bank for a 160 mm tool body with a 2.5° tilt at the eight outer end ports. The minimum modeled gap is 25.1 mm at a floor shoe. | A vertical approach overlaps the end braces by 5 mm. The [earlier 35 mm clearance][access] used different bracing. The 180 mm downward plug stroke cleared at 30 mm increments. |
 
 ### Why apparently matching calculations can disagree with Blender
 
@@ -83,9 +83,9 @@ The shared record supplies the tube field, generator assembly, gallery and therm
 
 The gallery rebuild matched all 39 compared D-096 collections. The saved inventory and pressure data reproduced with updated source hashes. The older tee case remains in `[reference]`. Agreement with the saved case establishes reproducibility only.
 
-**Next review.** Confirm chamber participation and local losses, and verify the pressure reference for D-103. Confirm brace sections and load paths against the revised gravity case. Keep the eight obstructed tool approaches open for review.
+**Next review.** Confirm chamber participation and local losses, and verify the pressure reference for D-103. Confirm brace sections and load paths against the revised gravity case. Confirm handling and reach inside the manifold when the inspection tool is selected.
 
-For a repeat check, compare the bank and gallery `checks.json` files after the [standalone rebuild][rebuild]. Check `frame-checks.json` separately for tool interference. In the Full scene, measure the top of `Crossover 13.001` in module coordinates and subtract half the OD. Compare the result with the [saved pressure elevations][presresults] using the same grade datum.
+For a repeat check, compare the bank and gallery `checks.json` files after the [standalone rebuild][rebuild]. In `frame-checks.json`, compare the straight approach with `maintenance_access`, which includes the floor shoes. In the Full scene, measure the top of `Crossover 13.001` in module coordinates and subtract half the OD. Compare the result with the [saved pressure elevations][presresults] using the same grade datum.
 
 The [current impact report][impact] lists review steps. Passing the register checks confirms consistency of the tracked records only. The original audit preceded the rebuild and calculation comparisons above.
 

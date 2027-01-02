@@ -3,21 +3,11 @@
 
 [Policy](../decisions/index.md#d-101--resolving-design-inconsistencies) · [Subsystems](README.md) · [Change tracker](tracking.md) · [v0.1 review log](../collaboration/review-log-v0.1.md) · [How to update this register](#maintenance)
 
-**18 open** · [Owner decisions (2)](#owner-decisions-2) · [Corrections to make (2)](#corrections-to-make-2) · [Evidence and checks needed (14)](#evidence-and-checks-needed-14) · [Closed findings (6)](#closed-findings-6)
+**15 open** · [Owner decisions (1)](#owner-decisions-1) · [Corrections to make (0)](#corrections-to-make-0) · [Evidence and checks needed (14)](#evidence-and-checks-needed-14) · [Closed findings (9)](#closed-findings-9)
 
 The initial review covers the D-096 installation and related engineering records as of 1 January 2027. The first subsystem listed leads the follow-up. Verification items identify uncertain assumptions or missing evidence. They do not establish a design defect.
 
-## Owner decisions (2)
-
-### INC-004
-
-**Inspection tools at the end modules** · [Steam generator gallery](README.md#steam-generator-gallery) · [Steam generator](README.md#steam-generator)
-
-The earlier frame cleared the 160 mm tool by at least 35 mm. The installed diagonals obstruct 8 of 80 straight approaches per bank at modules 01 and 10. The worst projected gap is −5 mm. The plugs themselves cleared the sampled stroke.
-
-Agree on the access path or a frame revision. Check all 80 approaches and plug travel against the installed frame, including the approach past the floor shoes. Record clearance and any structural recheck.
-
-[sg-gallery-d096.md](../geometry/docs/sg-gallery-d096.md#scope-of-checks) · [secondary-access](../calculations/steam-generator/secondary-access/README.md)
+## Owner decisions (1)
 
 ### INC-008
 
@@ -25,31 +15,11 @@ Agree on the access path or a frame revision. Check all 80 approaches and plug t
 
 D-069 reserves a control annex at the turbine hall. The installed site omits it although a collection name still mentions the annex.
 
-Confirm whether the earlier reservation still applies after the gallery move. Reconcile the site plan, turbine interface, collection names and installed views with the recorded decision.
+Deferred by the owner. When revisiting the control room, confirm whether the earlier reservation still applies after the gallery move. Reconcile the site plan, turbine interface, collection names and installed views with the recorded decision.
 
 [reactor-site.md](../geometry/docs/reactor-site.md#assembly-boundary) · [control-annex.md](../geometry/docs/control-annex.md) · [index.md](../decisions/index.md#d-069--attached-control-annex-at-the-turbine-halls-reactor-facing-end)
 
-## Corrections to make (2)
-
-### INC-009
-
-**Equipment doorway in the exterior drum** · [Reactor building](README.md#reactor-building) · [Site and service buildings](README.md#site)
-
-The open building view shows an equipment entrance. The exterior drum has no active opening there.
-
-The retained reference includes this difference. Compare the exterior and open views using the same doorway datum. Correct the model or mark an intentional view simplification before using it for access checks. Verify the assembled building and record the comparison.
-
-[reactor-building.md](../geometry/docs/reactor-building.md#items-preserved-for-review) · [build_reactor_building.py](../geometry/scripts/build_reactor_building.py)
-
-### INC-010
-
-**Coincident laydown jambs** · [Reactor building](README.md#reactor-building)
-
-Each of the two jamb positions occurs twice in the retained model. Counting objects overstates the quantity.
-
-The D-096 object count includes both copies. Count each position once in the meantime. Remove duplicate generation in the building source and check that only two jambs remain, with unchanged opening and fit, before updating the geometry reference.
-
-[reactor-building.md](../geometry/docs/reactor-building.md#items-preserved-for-review) · [build_reactor_building.py](../geometry/scripts/build_reactor_building.py)
+## Corrections to make (0)
 
 ## Evidence and checks needed (14)
 
@@ -193,7 +163,7 @@ Link the reviewed shutdown-margin assessment for the stored configuration and th
 
 [index.md](../decisions/index.md#d-105--fuel-storage-elevation-and-sector-removal) · [fuel-maintenance](../design/pids/fuel-maintenance/README.md#operating-modes-and-protection-review) · [geometry-reconciliation.md](../calculations/geometry-reconciliation.md#fuel-maintenance)
 
-## Closed findings (6)
+## Closed findings (9)
 
 ### INC-001
 
@@ -206,6 +176,18 @@ With the earlier 11.5 m tank, the installed D-096 charge left a 6.83 m³ shortfa
 D-102 adopts 12 m bare diameter at 16 m height. Working capacity is 1,337.47 m³ against a 1,234.72 m³ target, leaving 102.75 m³. The Blender section uses the installed inventory. Both plant exports match the storage assembly and P&ID Sheet 2 uses the same tank record. INC-023 covers local access.
 
 [installed-hydraulics](../calculations/steam-generator/installed-hydraulics/README.md) · [coolant-storage.toml](../design/engineering/coolant-storage.toml) · [coolant-storage-fit.md](../geometry/docs/coolant-storage-fit.md) · [coolant-system](../design/pids/coolant-system/README.md) · [index.md](../decisions/index.md#d-102--tk-401-storage-diameter)
+
+### INC-004
+
+**Inspection tools at the end modules** · [Steam generator gallery](README.md#steam-generator-gallery) · [Steam generator](README.md#steam-generator)
+
+The earlier frame cleared the 160 mm tool by at least 35 mm. The installed diagonals obstruct 8 of 80 straight approaches per bank at modules 01 and 10. The worst projected gap is −5 mm. The plugs themselves cleared the sampled stroke.
+
+**Closed 2027-01-01** · [Evidence](../geometry/docs/sg-gallery-d096.md#maintenance-access)
+
+D-108 retains the frame. Tilting the external 160 mm tool envelope 2.5° toward the bank center at the eight end ports clears all 80 positions including the shoes, with about 25 mm minimum clearance. The 560 sampled plug positions also cleared. Actual handling and reach require the selected tool.
+
+[sg-gallery-d096.md](../geometry/docs/sg-gallery-d096.md#scope-of-checks) · [secondary-access](../calculations/steam-generator/secondary-access/README.md) · [index.md](../decisions/index.md#d-108--inspection-access-at-the-end-modules)
 
 ### INC-005
 
@@ -242,6 +224,30 @@ The original D-096 installation included N-603 to coolant preparation. The N-601
 D-106 restores N-601 to B-602 in gas treatment and N-602 to B-603 in fuel recycling. Both routes, room interfaces and north wall openings passed the installed model checks.
 
 [gas-services.md](../geometry/docs/gas-services.md#where-to-look) · [coolant-gallery.toml](../design/pids/coolant-system/coolant-gallery.toml) · [index.md](../decisions/index.md#d-068--exterior-clean-nitrogen-header-and-separate-service-room-branches) · [index.md](../decisions/index.md#d-106--installed-nitrogen-branches)
+
+### INC-009
+
+**Equipment doorway in the exterior drum** · [Reactor building](README.md#reactor-building) · [Site and service buildings](README.md#site)
+
+The cutaway showed the equipment entrance while the exterior wall blocked it.
+
+**Closed 2027-01-01** · [Evidence](../geometry/docs/reactor-building.md#equipment-entrance-and-laydown-jambs)
+
+The exterior wall now uses the equipment frame opening at 18°. The 4.50 m by 6.50 m entrance passed the sampled opening and surrounding wall checks in the standalone and installed Compact and Full models.
+
+[build_reactor_building.py](../geometry/scripts/build_reactor_building.py) · [building_interface.py](../geometry/scripts/building_interface.py) · [check_reactor_building.py](../geometry/scripts/check_reactor_building.py)
+
+### INC-010
+
+**Coincident laydown jambs** · [Reactor building](README.md#reactor-building)
+
+Each laydown entry jamb had a coincident duplicate in the installed model.
+
+**Closed 2027-01-01** · [Evidence](../geometry/docs/reactor-building.md#equipment-entrance-and-laydown-jambs)
+
+Removed the two extra copies. The original jambs retain their meshes and positions on 1.30 m centers. All 544 building objects and 3,385 site objects match both installations.
+
+[build_reactor_building.py](../geometry/scripts/build_reactor_building.py) · [building_interface.py](../geometry/scripts/building_interface.py) · [check_reactor_building.py](../geometry/scripts/check_reactor_building.py)
 
 ### INC-021
 

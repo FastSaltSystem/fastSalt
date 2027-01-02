@@ -33,7 +33,7 @@ def assign_access_ids(parts):
         if stair and '.brace_' in n and n.endswith('-9.1'):
             suffix = 3
         if '.laydown_entry_jamb_' in n:
-            suffix = 5 if n.endswith('.001') else 4
+            suffix = 4
         if stair and n.endswith(('0.55','1.1','0.9')):
             suffix = 4 if n.endswith('0.9') else 3
         o.name = f'{base}.{suffix:03}'
@@ -52,7 +52,7 @@ def assign_access_ids(parts):
             elif '.stair_entry_jamb_' in n:
                 idx = 1266 if '_200.' in n else 1267
             else:
-                idx = 1268 + int('_20.' in n) + 2*int(n.endswith('.001'))
+                idx = 1268 + int('_20.' in n)
             mesh = f'Cylinder.{idx:03}'
         elif '.expanded_panel_' in n:
             mesh = o.name
@@ -68,3 +68,46 @@ def assign_access_ids(parts):
                 mesh = base+'.001'
         del o['beam']
         o.data.name = mesh
+
+
+def verify_access(access, cut, shell, layout):
+    """Sample the baked doorway in both wall representations and check laydown posts."""
+    from math import radians, cos, sin
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+
+    posts = [ob for ob in access.objects if '.laydown_entry_jamb_' in ob.name]
+    assert len(posts) == 2, [ob.name for ob in posts]
+    centres = [sum((ob.matrix_world @ Vector(c) for c in ob.bound_box), Vector()) / 8 for ob in posts]
+    spacing = (centres[0] - centres[1]).length
+    assert abs(spacing - 1.30) < 1e-4, spacing
+
+    def surface(ob):
+        return BVHTree.FromPolygons([ob.matrix_world @ v.co for v in ob.data.vertices],
+                                    [p.vertices[:] for p in ob.data.polygons])
+
+    spec = layout.ACCESS
+    angle = radians(spec['angle'])
+    radial = Vector((cos(angle), sin(angle), 0))
+    tangent = Vector((-sin(angle), cos(angle), 0))
+    start = radial * (layout.BUILDING['diameter']/2 - 2)
+    half, height = spec['width']/2, spec['height']
+
+    def hit(tree, offset, z):
+        origin = start + tangent*offset + Vector((0, 0, layout.FLOOR_Z+z))
+        return tree.ray_cast(origin, radial, 3.5)[0] is not None
+
+    walls = [ob for ob in shell.objects if ob.name.startswith('Lower drum')]
+    drums = {ob.name: surface(ob) for ob in walls}
+    for side in (-1, 1):
+        assert any(hit(tree, side*(half+.3), .60) for tree in drums.values()), 'Missing side wall'
+    assert any(hit(tree, 0, height+.1) for tree in drums.values()), 'Missing wall above entrance'
+    frame = [ob for ob in access.objects if ob.name.startswith('building.equipment_access.')]
+    trees = {ob.name: surface(ob) for ob in [*frame, *cut.objects]}
+    trees.update(drums)
+    for name, tree in trees.items():
+        for y in (-half+.01, 0, half-.01):
+            for z in (.01, .60, 1.15, height/2, height-.01):
+                assert not hit(tree, y, z), ('Blocked equipment entrance', name, y, z)
+    return dict(width_m=spec['width'], height_m=height, angle_deg=spec['angle'],
+                laydown_jambs=len(posts), jamb_spacing_m=round(spacing, 4))

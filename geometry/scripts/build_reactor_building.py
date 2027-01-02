@@ -24,7 +24,7 @@ from textual_graphics.installation_catwalk import build_walk_frame, add_seat, xy
 from textual_graphics.installation_stairs import build_stairs
 from textual_graphics.installation_maintenance import build_laydown
 from support_geometry import axis, refit_knee
-from building_interface import EXHAUST, INLET, STRUCTURE, assign_access_ids
+from building_interface import EXHAUST, INLET, STRUCTURE, assign_access_ids, verify_access
 from plant_geometry import group, geom, mat, sweep, fitted_view
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -107,10 +107,6 @@ def access_frame(b):
     platform = SimpleNamespace(CATWALK=deck, CATWALK_STAIRS=layout.CATWALK_STAIRS,
         MAINTENANCE={**layout.MAINTENANCE, **LAYDOWN}, FLOOR_Z=floor)
     build_laydown(b,platform)
-    # D-096 retains both pairs of jambs from the two laydown layouts.
-    for o in list(walk.children):
-        if '.laydown_entry_jamb_' in o.name:
-            b.collection('Reactor catwalk').objects.link(o.copy())
     for o in list(b.collection('Maintenance laydown').objects):
         if '.cap_bearing_' in o.name:
             D.objects.remove(o,do_unlink=True)
@@ -150,6 +146,12 @@ for c in groups:
 builder = SiteBuilder()
 palette(builder)
 parts = access_frame(builder)
+# Keep the frame's cutter in world coordinates when discarding the source assemblies.
+door = D.objects['building.equipment_access.opening_tool']
+transform = door.matrix_world.copy()
+door.parent = None
+door.matrix_world = transform
+air.objects.link(door)
 crane(builder, layout, runway_inset=layout.RUNWAY_INSET)
 for ob in builder.collection('Crane').objects:
     lifting.objects.link(ob)
@@ -178,12 +180,27 @@ trim = mat('Roof joint', '94a7b5')
 outer = p['diameter']/2
 inner = outer - p['wall_thickness']
 ang = math.degrees(math.asin(11 / outer))
-for a,b in [(25,180-ang),(180+ang,371)]:
+# Leave the frame visible in the low cutaway.
+door_angle = layout.ACCESS['angle']
+for a,b in [(door_angle+7,180-ang),(180+ang,360+door_angle-7)]:
     arc(cut,'Concrete section',inner,outer,floor,floor+1.12,concrete,a,b)
     arc(cut,'Cut edge',inner-.01,outer+.01,floor+1.12,floor+1.17,steel,a,b)
 arc(rxshell,'Upper drum',inner,outer,floor+17.4,top,concrete)
 for a,b in [(0,180-ang),(180+ang,360)]:
     arc(rxshell,'Lower drum',inner,outer,floor, floor+17.4,concrete,a,b)
+# Bake the opening before adding the separate service penetrations.
+wall = rxshell.objects['Lower drum']
+# Use the same concrete on the reveals as on the rest of the wall.
+door.data.materials.clear()
+door.data.materials.append(concrete)
+opening = wall.modifiers.new('Equipment doorway','BOOLEAN')
+opening.operation, opening.solver, opening.object = 'DIFFERENCE', 'EXACT', door
+bpy.context.view_layer.update()
+with bpy.context.temp_override(object=wall, active_object=wall):
+    result = bpy.ops.object.modifier_apply(modifier=opening.name)
+    assert result == {'FINISHED'}, result
+D.objects.remove(door, do_unlink=True)
+assert list(wall.data.materials) == [concrete]
 for z in (7,12,17.5,23.9):
     for a,b in ([(0,180-ang),(180+ang,360)] if z<17.4 else [(0,360)]):
         arc(rxshell,'Drum joint',outer,outer+.04,floor+z,floor+z+.06,trim,a,b)
@@ -257,7 +274,7 @@ outermost = max(math.hypot(point.x, point.y) for ob in lifting.objects if ob.typ
                 for point in (ob.matrix_world @ v.co for v in ob.data.vertices))
 gap = inner*math.cos(pi/280) - outermost
 assert gap > 0, f'Crane overlaps the concrete wall by {-gap:.3f} m'
-report = dict(collections=counts, objects=sum(counts.values()),
+report = dict(access=verify_access(react, cut, rxshell, layout), collections=counts, objects=sum(counts.values()),
               runway_radius_m=outer-layout.RUNWAY_INSET, runway_z_m=layout.CRANE['runway_height'],
               crane_wall_clearance_lower_bound_m=gap,
               scope="Building and parked crane geometry. Lifting capacity and transfer paths unverified.")

@@ -30,7 +30,15 @@ The builder checks continuity of all six gas lines between the blind end and the
 
 The eight additional plugs at each of ten positions were checked against the installed frame and branches at 30 mm increments through 180 mm of downward travel. No intersections were found in these checks. This covers cold geometry only. Tool reach, working space, cover lifting paths, pressure integrity and hot clearances remain separate questions.
 
-**Open inspection access issue.** The [tool approach report](../outputs/sg-gallery-d096/frame-checks.json) checks a straight 160 mm diameter cylinder from 300 mm above the plenum floor to the start of the local module check. Eight of 80 approaches in the repeated bank intersect the current transverse diagonals, four at the outer end of module 01 and four at the outer end of module 10. The smallest projected gap is −5 mm. The earlier 35 mm clearance used the previous bracing. The plug stroke remains clear. This check excludes the floor shoes below the starting plane and does not evaluate angled tool paths.
+## Maintenance access
+
+[D-108](../../decisions/index.md#d-108--inspection-access-at-the-end-modules) retains the existing end supports, X-braces and floor shoes. The [tool report](../outputs/sg-gallery-d096/frame-checks.json) keeps the straight approach as a reference. A vertical 160 mm cylinder starting 300 mm above the floor overlaps a diagonal by 5 mm at four ports on module 01 and four on module 10.
+
+The [gallery check](../scripts/sg_gallery_checks.py) centers the external tool at each saddle face. At the eight outer end ports the lower end tilts 2.5° toward the middle of the bank. The other 72 positions stay vertical. The tilt is an example for checking space. The tool body need not enter the bore.
+
+Both the standalone gallery and installed model cleared all 80 positions in the repeated bank from the saddle faces down to the floor. The closest part was the outer feedwater floor shoe at module 01, with about 25 mm to spare. The check bounds each frame part by its coordinate limits and the inclined tool section by a circle around its ellipse. No support moved, so the girder spans are unchanged.
+
+This checks static placement. Actual tool handling, alignment at the port, the turn inside the manifold and reach to the tubes still depend on the selected equipment.
 
 ## Rebuild
 

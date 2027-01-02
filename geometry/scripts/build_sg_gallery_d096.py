@@ -232,6 +232,7 @@ report = dict(banks=tags, modules=n, welded_manifolds=4*n, new_plugs=8*n, tee_pl
               lower_intersections=sides, upper_intersections=crowns,
               scope='Cold geometry, common frame and piping, six installed gas runs. No tool or pressure qualification.')
 (out/'checks.json').write_text(json.dumps(report, indent=2)+'\n')
+access = json.loads((out/'frame-checks.json').read_text())['maintenance_access']
 captions = [
     ('Six generators in three pairs', 'The lower side panels and exhaust hoods are hidden. Each generator has ten five-section modules. The orange and blue headers connect each pair to its coolant loop.'),
     ('Three access points per welded manifold', 'View from below a single module with supports hidden. Each red steam or blue feedwater manifold has a turquoise tee plug between two new gold inspection plugs.'),
@@ -240,7 +241,7 @@ captions = [
     ('Removable upper salt covers', 'The orange crossovers join the two covers on each module. Three gas branches connect through detachable sleeves to the green line along the side.'),
     ('Gas collection at the salt end', 'The side line rises into the receiver. The outlet continues through the isolation valve to the common H-401 header. The insulation is hidden.'),
     ('Insulated banks and exhaust ducts', 'The six sets of covers fit within the existing generator spacing. The exhaust hoods and ducts are shown in place.'),
-    ('Oblique view from the air plenum', 'The posts, ties and beams are included. The floor and surrounding walls are hidden to show the relationship between the inspection points and the supports.')
+    ('Oblique view from the air plenum', f"The frame clears all {access['stations']} modeled tool positions per bank. At the {len(access['inclined'])} end ports, the lower end of the tool tilts {access['tilt_toward_bank_center_deg']}° toward the bank center. The smallest modeled gap is {access['minimum_frame_gap_bound_mm']} mm.")
 ]
 html="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Steam generator gallery | D-096</title>

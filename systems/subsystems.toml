@@ -108,7 +108,7 @@ review = ["fuel-conversion", "fuel-maintenance", "gas-services", "site"]
 
 [reactor-building]
 name = "Reactor building"
-scope = "The reactor-building target builds the shell, circular crane, floor, stair, catwalk, laydown area and wall openings in one stage. The reactor-site target combines these 546 objects with site-buildings, vessel-well, vessel-cooling, sector-caps, reactor-core, insulated-covers, absorber-system, fuel-maintenance and 19 shared parts generated directly from Python. The site builds in ten stages without the historical fin study. Scene 05 in the building and scene 20 in the plant show the installed crane."
+scope = "The reactor-building target builds the shell, circular crane, floor, stair, catwalk, laydown area and wall openings in one stage. The reactor-site target combines these 544 objects with site-buildings, vessel-well, vessel-cooling, sector-caps, reactor-core, insulated-covers, absorber-system, fuel-maintenance and 19 shared parts generated directly from Python. The site builds in ten stages without the historical fin study. Scene 05 in the building and scene 20 in the plant show the installed crane."
 hub = {"Interfaces"="design/interfaces.md", "Maintenance envelope"="calculations/geometry-reconciliation.md#removable-vessel-covers"}
 models = {"Structure guide"="docs/reactor-building.md", "Building layout"="models/reactor_building_layout.py", "Structure"="scripts/build_reactor_building.py", "Building interfaces"="scripts/building_interface.py", "Structure comparison"="scripts/check_reactor_building.py", "Site guide"="docs/reactor-site.md", "Site assembly"="scripts/build_reactor_site.py", "Shared services"="scripts/site_services.py", "Site comparison"="scripts/check_reactor_site.py", "Installation"="docs/installation.md", "Layout"="models/wistr_installation.py", "Clearances"="scripts/build_support_clearances.py"}
 stages = ["installation", "clearances", "reactor-building", "reactor-site"]
@@ -132,7 +132,7 @@ review = ["reactor-building", "vessel-cooling", "steam-generator-gallery", "powe
 
 [plant]
 name = "Integrated plant"
-scope = "Cross-system fit, shared insulation and final D-096 assembly. Inspect scene 11 for the complete installation and scene 20 for the open reactor building. All 3,387 site objects match in Compact and Full, including 174 internal absorber meshes and 17 crane objects. The plant contains 37 scenes and 60 installed generator modules."
+scope = "Cross-system fit, shared insulation and final D-096 assembly. Inspect scene 11 for the complete installation and scene 20 for the open reactor building. All 3,385 site objects match in Compact and Full, including 174 internal absorber meshes and 17 crane objects. The plant contains 37 scenes and 60 installed generator modules."
 hub = {"Design basis"="design/design-basis.md", "Decisions"="decisions/index.md", "Reconciliation"="calculations/geometry-reconciliation.md", "Review log"="collaboration/review-log-v0.1.md"}
 models = {"Build map"="models/plant_build.py", "Rebuild guide"="docs/plant-rebuild.md", "Geometry fingerprints"="models/plant-d096-geometry.json", "Reference check"="scripts/check_plant_geometry.py"}
 stages = ["insulation", "plant"]

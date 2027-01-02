@@ -138,9 +138,9 @@ def render(data, count, earlier, records):
         "[shared gas services](#gas-services). Scene 03 identifies the pump connections. Scene 04 shows all three installed room feeds.",
         f"- **Build map.** The build map covers {count} current plant stages and {len(earlier)} earlier stages. "
         + "Historical targets include " + ", ".join(f"`{name}`" for name in earlier) + ".",
-        "- **Open access issue.** The [gallery check](" + GEOMETRY_LINK +
-        "/docs/sg-gallery-d096.md#scope-of-checks) found clear plug travel but frame interference "
-        "on eight of 80 straight tool approaches in the repeated bank. Review the module and support frame together.",
+        "- **Inspection access.** The [D-108 gallery check](" + GEOMETRY_LINK +
+        "/docs/sg-gallery-d096.md#maintenance-access) clears all 80 tool positions per bank with the existing frame. "
+        "Eight end positions use a 2.5° tilt toward the center. Handling and reach depend on the selected tool.",
         "- **Shared information.** Keep values in the linked engineering sources. "
         "Follow [D-097](../calculations/README.md#new-engineering-studies) for new studies. "
         "See the [interface record](../design/interfaces.md) for responsibilities across systems.",
@@ -333,9 +333,9 @@ aside{padding:12px 16px;background:#fff1d6;color:#674413;margin-bottom:4px}
 <main><nav aria-label="Subsystems">@NAV@</nav><div>
 <p><strong><a href="inconsistencies.html">Inconsistency register · Decisions, corrections and evidence gaps →</a></strong></p>
 <p><strong><a href="impact.html">Change report · Working files, pump and generator examples, parameter checks →</a></strong></p>
-<aside><strong>Open gallery issue</strong> · Eight of 80 straight tool approaches intersect the end bracing.
-The plugs clear their travel checks. See the <a href="#steam-generator-gallery">gallery</a> and
-<a href="#steam-generator">module</a> together.</aside>@ROWS@</div></main></html>"""
+<aside><strong>Inspection access · D-108</strong> · The <a href="#steam-generator-gallery">gallery</a>
+frame clears all 80 modeled tool positions per bank. The eight end positions use a 2.5° tilt toward
+the center. Handling and reach depend on the selected tool.</aside>@ROWS@</div></main></html>"""
     out.write_text(text.replace("@NAV@", "".join(map(jump, data)))
                    .replace("@ROWS@", "\n".join(rows)))
     print(out)

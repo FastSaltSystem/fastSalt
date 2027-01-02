@@ -31,7 +31,7 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 
 The [layout](../models/reactor_building_layout.py) specifies the shell and access dimensions. Six laydown pads use the tray contact points recorded from the earlier equipment study. The [builder](../scripts/build_reactor_building.py) creates the deck openings, module seats and knee braces without loading any equipment. Recheck the pads and deck openings if their mating parts move. The [building interface](../scripts/building_interface.py) defines the collection names and wall crossing coordinates used by the site ducts.
 
-The site imports six collections from the Full model. They contain 273 access and floor objects, 238 stair objects, 12 exterior shell objects, four cutaway wall objects, two hidden air opening tools and 17 crane objects. The [site buildings](site-buildings.md) supply the 28 north service objects separately. The pump installation adds two openings in the drum and four in the service building. To rebuild the six affected stages with the other inputs already current, run
+The site imports six collections from the Full model. They contain 271 access and floor objects, 238 stair objects, 12 exterior shell objects, four cutaway wall objects, two hidden air opening tools and 17 crane objects. The [site buildings](site-buildings.md) supply the 28 north service objects separately. The pump installation adds two openings in the drum and four in the service building. To rebuild the six affected stages with the other inputs already current, run
 
 ```sh
 python3 scripts/rebuild_plant.py plant --from reactor-building --run
@@ -47,7 +47,13 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
   outputs/sg-gallery-d096/WISTR-gallery-D096-full.blend
 ```
 
-The [checker](../scripts/check_reactor_building.py) checks scene membership, geometry, object and mesh names, transforms, finishes, visibility, modifiers and the two installation cuts in the drum. Both detail levels matched all 546 reactor building objects in the installation.
+The [checker](../scripts/check_reactor_building.py) checks scene membership, geometry, object and mesh names, transforms, finishes, visibility, modifiers and the two installation cuts in the drum. Both detail levels matched all 544 reactor building objects in the installation.
+
+## Equipment entrance and laydown jambs
+
+The equipment entrance is 4.50 m wide and 6.50 m high at 18°. The exterior wall now uses the same opening tool as the frame. The cutaway leaves the jambs visible. In both views the checker samples three positions across the opening at five heights, including the cutaway trim and points 10 mm inside the edges. It also checks for exterior wall material above and on both sides. Vehicle turning and equipment travel inside the building remain separate checks.
+
+The laydown entry has two jambs on 1.30 m centers. Removing a coincident copy at each position left both original posts in place. The Compact and Full comparisons found only the two deletions and the change to the lower wall mesh. The [access checks](../scripts/building_interface.py) run in the standalone build and during the installed comparison.
 
 ## Circular crane
 
@@ -65,5 +71,3 @@ Before separating the service building, the six-stage installation test used unc
 
 - [INC-012](../../systems/inconsistencies.md#inc-012) covers runway support, lift loads and travel to the laydown area. The runway is shown schematically without its wall supports.
 - The earlier control annex remains outside the installation.
-- The two laydown entrance jambs each occur twice at coincident positions. Count each position once when estimating quantities.
-- The exterior drum has no active cut for the equipment doorway shown in the open view. Check that opening before using the model for access studies.

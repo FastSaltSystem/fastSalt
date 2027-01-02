@@ -1372,3 +1372,9 @@ The [model checks](../geometry/docs/gas-services.md#verification) cover the room
 1 January 2027. Restore the circular crane to the reactor building and installed plant. The [model](../geometry/docs/reactor-building.md#circular-crane) uses a 19.35 m runway radius to clear the concrete wall. The bridge span follows the new radius. The original runway elevation and parked trolley position are unchanged.
 
 The installation check covers the parked geometry. [INC-012](../systems/inconsistencies.md#inc-012) remains open for support, load and travel verification.
+
+## D-108 — Inspection access at the end modules
+
+1 January 2027. Retain the end support rows, transverse X-braces, floor shoes and inspection ports. Maintenance can approach the end ports at a slight angle and work around the shoes. A straight path from the floor is unnecessary.
+
+The [installed geometry check](../geometry/docs/sg-gallery-d096.md#maintenance-access) uses a 2.5° tilt as an example. It closes the frame layout question in [INC-004](../systems/inconsistencies.md#inc-004). Tool selection, handling and reach inside the manifold remain part of maintenance planning.

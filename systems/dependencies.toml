@@ -309,7 +309,7 @@ title = "Inspection access and frame clearance"
 record = "calculations/steam-generator/secondary-access/README.md"
 stages = ["module", "bank", "gallery-d096"]
 after = ["profiles"]
-why = "Recheck plug travel and tool approach against the frame. D-096 recorded eight conflicts in 80 straight approaches per bank."
+why = "Recheck plug travel and the D-108 tool envelope against the braces and floor shoes. Compare the eight angled end positions with the straight approach."
 
 [work.pid]
 owner = "coolant"

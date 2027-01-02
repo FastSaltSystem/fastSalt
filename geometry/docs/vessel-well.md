@@ -47,4 +47,4 @@ python3 scripts/rebuild_plant.py plant --from vessel-well --check
 python3 scripts/rebuild_plant.py plant --from vessel-well --run
 ```
 
-With Blender 5.2.2 both standalone files matched all 61 structural objects in five collections. The seven stages from `vessel-well` reused unchanged upstream inputs. All 3,370 site objects matched the reference, and both installed plant files reproduced the tracked [D-096 geometry records](../models/plant-d096-geometry.json). This checks geometry only. The existing [gallery inspection access conflicts](sg-gallery-d096.md#scope-of-checks) remain open.
+With Blender 5.2.2 both standalone files matched all 61 structural objects in five collections. The seven stages from `vessel-well` reused unchanged upstream inputs. All 3,370 site objects matched the reference, and both installed plant files reproduced the tracked [D-096 geometry records](../models/plant-d096-geometry.json). This checks geometry only. See the [subsequent angled tool check](sg-gallery-d096.md#maintenance-access).

@@ -151,14 +151,51 @@ def check_gallery(out,bank_geometry):
         assert count == 80 and gaps
         gap, nearest = min(gaps)
         if hits:
-            print("WARNING: inspection tool approach intersects installed frame", hits, flush=True)
+            print("Straight approach reference, obstructed positions:", len(hits), flush=True)
         return dict(stations=count, minimum_projected_gap_mm=round(1000*gap, 1),
                     nearest=nearest, approach_diameter_mm=160, mesh_intersections=hits,
                     lower_limit_z_mm=-3190, upper_limit_z_mm=-1400, floor_clearance_mm=300,
                     floor_shoes_excluded=True, scope="One repeated bank, nominal mesh surfaces")
 
 
-    (out/'frame-checks.json').write_text(json.dumps(check_frame(plugs), indent=2)+'\n')
+    def check_inclined_access():
+        """D-108 static envelope, including the base plates. No handling trajectory."""
+        frame = list(members(C['Frame | all six banks']))
+        saddles = lower.children['Access | Eight hollow saddles'].objects
+        floor = min(b[2][0] for ob, _, b in frame if ob.name.endswith(' | shoe'))
+        radius, degrees = .080, 2.5
+        end_stations = sorted(repeats.objects, key=lambda m: m.location.y)
+        gaps, inclined = [], []
+        for station in end_stations:
+            for plug in plugs.objects:
+                collar = saddles[plug.name.removesuffix(' plug')+' saddle']
+                (u,v), (w,q), (face,_) = mesh_box(collar, station.matrix_basis @ collar.matrix_basis)
+                x, y = (u+v)/2, (w+q)/2
+                outward = abs(y) > abs(station.location.y)
+                slope = 0.
+                if station in (end_stations[0], end_stations[-1]) and outward:
+                    slope = -math.copysign(math.tan(math.radians(degrees)), y)
+                    inclined.append((station.name, plug.name))
+                # Project the axis over each part's height. A circumscribed
+                # circle bounds the elliptical section of an inclined tool.
+                reach = radius*math.hypot(1, slope)
+                for ob, _, ((a,b),(c,d),(lo,hi)) in frame:
+                    if lo >= face or hi <= floor:
+                        continue
+                    start, stop = sorted(y+slope*(face-z) for z in (max(lo,floor), min(hi,face)))
+                    gap = math.hypot(max(0,x-b,a-x), max(0,start-d,c-stop)) - reach
+                    gaps.append((gap, station.name, plug.name, ob.name))
+        assert len(inclined) == 8 and len(end_stations)*len(plugs.objects) == 80
+        gap, station, plug, part = min(gaps)
+        assert gap > 0, ('Review inclined tool envelope against frame bounds', station, plug, part, gap)
+        return dict(stations=80, inclined=inclined, tilt_toward_bank_center_deg=degrees,
+                    diameter_mm=radius*2000, floor_z_mm=round(floor*1000),
+                    minimum_frame_gap_bound_mm=round(gap*1000, 1), nearest=[station, plug, part],
+                    scope='External tool from floor to saddle face. Static frame bounds only.')
+
+    frame_report = check_frame(plugs)
+    frame_report['maintenance_access'] = check_inclined_access()
+    (out/'frame-checks.json').write_text(json.dumps(frame_report, indent=2)+'\n')
     travel = []
     for m in repeats.objects:
         for step in range(7):
