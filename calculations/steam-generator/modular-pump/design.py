@@ -1,12 +1,16 @@
 """Rebuild all seven provisional pump sheets, including the hydraulic duty."""
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'design/engineering'))
+from fast_salt_engineering.circulation import load as load_circulation
+CIRC = load_circulation()
+
 import json
 import math
 from math import pi, sqrt
-from pathlib import Path
 import argparse
 import shutil
 import subprocess
-import sys
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / 'outputs' / 'modular-pump'
@@ -21,9 +25,9 @@ import support as s  # runs the two archived pedestal studies into OUT
 data = json.loads((OUT/'results.json').read_text())
 case = data['cases']['Nominal']
 Q, head = data['volume_m3s'], case['head']
-pressure, rho, g = case['mean'], 1656.245, 9.80665
+pressure, rho, g = case['mean'], CIRC.density(CIRC.cold), CIRC.gravity
 power = sum(x['shaft'] for x in case['loops'].values()) / 3
-assert math.isclose(power, pressure*Q/.80)
+assert math.isclose(power, pressure*Q/CIRC.pump_efficiency)
 assert math.isclose(head*rho*g, pressure*1000)
 assert abs(case['total']-3117.70677) < .001
 assert abs(s.results['96 added fins'][5]-66.12556) < .001
@@ -93,13 +97,13 @@ def impellers():
             e('Eye', 'EyeReference * ScaleMixed', 'mm', 278*size)
         assert math.isclose(q*(rpm/1450)*size**3, Q)
         assert math.isclose(h*((rpm/1450)*size)**2, head)
-    w.text('The layout uses a 1,175 mm mixed-flow exit, 778 mm eye and 460 rpm. Hurmet treats rpm as angular speed. Both torque estimates use the same assumed efficiency. Actual performance, suction margin and rotor loads require pump curves.')
+    w.text(f'The layout uses a 1,175 mm mixed-flow exit, 778 mm eye and {CIRC.speed_rpm:g} rpm. Hurmet treats rpm as angular speed. Both torque estimates use the same assumed efficiency. Actual performance, suction margin and rotor loads require pump curves.')
     w.text('## Flow through a stopped pump')
-    w.text('Illustrate the earlier circulation study coefficients at an assumed tenth of running flow. Both use the 1.425 m line bore. Neither value belongs to a particular rotor. A locked rotor and a freely turning rotor need separate loss data.')
+    w.text(f'Illustrate the earlier circulation study coefficients at an assumed tenth of running flow. Both use the {CIRC.main:g} m line bore. Neither value belongs to a particular rotor. A locked rotor and a freely turning rotor need separate loss data.')
     v('FlowFraction', .1)
-    v('Bore', 1425, 'mm')
+    v('Bore', CIRC.main*1000, 'mm')
     v('Density', rho, 'kg/m3')
-    speed = .1*Q/(pi*1.425**2/4)
+    speed = .1*Q/(pi*CIRC.main**2/4)
     e('Velocity', '4 * VolumeRate * FlowFraction / (pi * Bore^2)', 'm/s', speed)
     for key, k in [('Reference', 5), ('Higher', 100)]:
         v(key+'K', k)
@@ -112,17 +116,17 @@ def shaft():
     v, e = w.val, w.eq
     w.text('Reconstructed static comparison of the original solid section and the hollow Blender shaft. The trial 50 kN transverse force at the discharge datum uses the scale of the support study. It is independent of the bearing friction inputs. Actual impeller force and its center are unknown.')
     v('ShaftPower', power, 'kW')
-    v('Speed', 460, 'rpm')
-    v('Outside', 250, 'mm')
-    v('Bore', 150, 'mm')
+    v('Speed', CIRC.speed_rpm, 'rpm')
+    v('Outside', CIRC.shaft_od_mm, 'mm')
+    v('Bore', CIRC.shaft_id_mm, 'mm')
     v('Overhang', 1.2, 'm')
     v('Span', .60, 'm')
     v('SideForce', 50, 'kN')
     v('Modulus', 175, 'GPa')
-    torque = power*1000*30/(460*pi)
+    torque = power*1000*30/(CIRC.speed_rpm*pi)
     moment = 50000*1.2
-    solid = pi*.25**4/64
-    inertia = solid*(1-.6**4)
+    solid = pi*(2*CIRC.shaft_ro)**4/64
+    inertia = solid*(1-(CIRC.shaft_ri/CIRC.shaft_ro)**4)
     e('Torque', 'ShaftPower / Speed', 'kN.m', torque/1000)
     e('Moment', 'SideForce * Overhang', 'kN.m', moment/1000)
     e('SolidInertia', 'pi * Outside^4 / 64', 'cm4', solid*1e8)
@@ -137,8 +141,8 @@ def shaft():
     e('FixedTip', 'SideForce * Overhang^3 / (3 * Modulus * Inertia)', 'mm', fixed)
     e('HollowTip', 'FixedTip * (1 + Span / Overhang)', 'mm', fixed*1.5)
     e('SolidTip', 'HollowTip * StiffnessRatio', 'mm', fixed*1.5*inertia/solid)
-    normal = moment*.125/inertia/1e6
-    shear = torque*.125/(2*inertia)/1e6
+    normal = moment*CIRC.shaft_ro/inertia/1e6
+    shear = torque*CIRC.shaft_ro/(2*inertia)/1e6
     e('Bending', 'Moment * Outside / (2 * Inertia)', 'MPa', normal)
     e('Torsion', 'Torque * Outside / (4 * Inertia)', 'MPa', shear)
     e('Equivalent', 'sqrt(Bending^2 + 3 * Torsion^2)', 'MPa', math.hypot(normal, sqrt(3)*shear))
@@ -150,13 +154,13 @@ def gas():
     w.text('Static sensitivity for each graphite seal. Reconstructed from the pump model, with elevations relative to the discharge axis. The narrow annulus ends at the supply chamber, below the 938 mm supply axis and 962 mm bushing face. The whole straight interval is a geometric ceiling on travel.')
     v('Bottom', 146, 'mm')
     v('Top', 909, 'mm')
-    v('Shaft', 250, 'mm')
+    v('Shaft', CIRC.shaft_od_mm, 'mm')
     v('Passage', 280, 'mm')
     v('Density', rho, 'kg/m3')
     v('Gravity', g, 'm/s2')
     gradient = rho*g/1000
     e('Travel', 'Top - Bottom', 'mm', 763)
-    e('SweptVolume', 'pi * (Passage^2 - Shaft^2) * Travel / 4', 'L', pi/4*(.28**2-.25**2)*763)
+    e('SweptVolume', 'pi * (Passage^2 - Shaft^2) * Travel / 4', 'L', pi/4*(.28**2-(2*CIRC.shaft_ro)**2)*763)
     e('Gradient', 'Density * Gravity', 'kPa/m', gradient)
     e('FullSpan', 'Gradient * Travel', 'kPa', .763*gradient)
     e('HalfSpan', 'FullSpan / 2', 'kPa', .763*gradient/2)
@@ -179,16 +183,16 @@ def gas():
 def cooling():
     w = Sheet('cooling', 'Coolant pump bearing cooling')
     v, e = w.val, w.eq
-    a = s.solve(flow=1.5, base=1/sum(s.nom), speed=30., lift=.11, extra=96)
+    a = s.solve(flow=1.5, base=1/sum(s.nom), speed=30., lift=s.length, extra=96)
     assert math.isclose(a['heat_kW'], s.results['96 added fins'][4])
-    w.text('One pump with a 962 mm shell, 12 ribs, 96 added fins and a 110 mm spacer stack. The 40 °C inlet, exterior shroud and separate air passages through both seats are assumptions. The Blender model includes fins and spacers but omits the shroud and seat air paths. The temperature comparison is at the outer-ring interface.')
+    w.text(f'One pump with a 962 mm shell, 12 ribs, 96 added fins and a {CIRC.spacer_height_mm:g} mm spacer stack. The 40 °C inlet, exterior shroud and separate air passages through both seats are assumptions. The Blender model includes fins and spacers but omits the shroud and seat air paths. The temperature comparison is at the outer-ring interface.')
     w.text('## Heat entering the pedestal')
     v('HotEnd', 537, '°C')
-    v('ShaftOD', 250, 'mm')
-    v('ShaftID', 150, 'mm')
+    v('ShaftOD', CIRC.shaft_od_mm, 'mm')
+    v('ShaftID', CIRC.shaft_id_mm, 'mm')
     v('Path', .30, 'm')
     v('Metal', 20, 'W/m/K')
-    v('Speed', 460, 'rpm')
+    v('Speed', CIRC.speed_rpm, 'rpm')
     v('LowerLoad', 50, 'kN')
     v('UpperLoad', 100, 'kN')
     v('LowerFriction', .001)
@@ -199,15 +203,15 @@ def cooling():
     v('CoolFace', s.results['96 added fins'][3], '°C')
     v('Resistance', 1/sum(s.nom), 'K/W')
     e('FootHeat', '(HotEnd - CoolFace) / Resistance', 'kW', a['foot_kW'])
-    e('ShaftArea', 'pi * (ShaftOD^2 - ShaftID^2) / 4', 'cm2', pi*(.125**2-.075**2)*1e4)
+    e('ShaftArea', 'pi * (ShaftOD^2 - ShaftID^2) / 4', 'cm2', pi*(CIRC.shaft_ro**2-CIRC.shaft_ri**2)*1e4)
     e('ShaftHeat', 'Metal * ShaftArea * (HotEnd - LowerSeat) / Path', 'kW', a['shaft_kW'])
     for tag, force in [('Lower', 50), ('Upper', 200)]:
-        e(tag+'Loss', f'{tag}Friction * {tag}Load * ShaftOD * Speed / 2', 'W', force*.125*460*pi/30)
+        e(tag+'Loss', f'{tag}Friction * {tag}Load * ShaftOD * Speed / 2', 'W', force*CIRC.shaft_ro*CIRC.speed_rpm*pi/30)
     e('Heat', 'FootHeat + ShaftHeat + LowerLoss + UpperLoss', 'kW', a['heat_kW'])
     w.text('## Motor losses are separate')
     w.text('The motor efficiency comes from the duty worksheet. Motor loss is excluded from the pedestal balance. No motor ventilation or heat split is specified.')
     v('ShaftPower', power, 'kW')
-    v('MotorEfficiency', .96)
+    v('MotorEfficiency', CIRC.motor_efficiency)
     e('MotorLoss', 'ShaftPower * (1 / MotorEfficiency - 1)', 'kW', case['total']/3-power)
     w.text('## Parallel air paths')
     w.text('The exterior and seat pressure losses are from cooling.py. Use the higher pressure drop across all three branches with ideal balancing and 60% total blower efficiency. Motor cooling and external duct losses are excluded.')
@@ -238,11 +242,11 @@ def pedestal():
     w = Sheet('pedestal', 'Coolant pump pedestal')
     v, e = w.val, w.eq
     w.text('Provisional thermal break and static load cases per pump. Sixteen zirconia spacers carry the raised foot. Studs and hollow guides conduct in parallel. No credit is taken for contact resistance. Insulating fill carries no load.')
-    v('Count', 16)
-    v('Height', 110, 'mm')
-    v('PadOD', 80, 'mm')
-    v('PadID', 42, 'mm')
-    v('Stud', 24, 'mm')
+    v('Count', CIRC.spacer_count)
+    v('Height', CIRC.spacer_height_mm, 'mm')
+    v('PadOD', CIRC.spacer_od_mm, 'mm')
+    v('PadID', CIRC.spacer_id_mm, 'mm')
+    v('Stud', CIRC.stud_mm, 'mm')
     v('Width', 60, 'mm')
     v('Depth', 120, 'mm')
     v('Wall', 12, 'mm')
@@ -266,7 +270,7 @@ def pedestal():
     w.text('## Extreme reactions around a rigid foot')
     w.text('Independent load envelopes for either thrust direction. Retained clamp is an assumption after thermal cycling. The support load and horizontal acceleration are illustrative.')
     v('Mass', 25000, 'kg')
-    v('Gravity', 9.81, 'm/s2')
+    v('Gravity', CIRC.rounded_gravity, 'm/s2')
     v('LateralRatio', .30)
     v('Lever', 2.3, 'm')
     v('SideForce', 50, 'kN')
@@ -347,9 +351,9 @@ def coastdown_sheet():
         v(name, t, 's')
     e('FlowDelay', 'HalfFlowTime - HalfSpeedTime', 's', times[1]-times[0])
     w.text('Total mass flow five seconds after the trip.')
-    v('InitialFlow', 18500, 'kg/s')
+    v('InitialFlow', CIRC.total_flow, 'kg/s')
     v('FractionAtFive', c.f(5)[1])
-    e('FlowAtFive', 'InitialFlow * FractionAtFive', 'kg/s', 18500*c.f(5)[1])
+    e('FlowAtFive', 'InitialFlow * FractionAtFive', 'kg/s', CIRC.total_flow*c.f(5)[1])
     w.text('The assumed motor inertia and off-design pump curves need confirmation before safety analysis. The report compares eight changes to the reference case.')
     w.save()
 

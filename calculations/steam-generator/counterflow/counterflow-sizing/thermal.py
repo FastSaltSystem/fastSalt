@@ -4,21 +4,23 @@ from math import pi
 from pathlib import Path
 from scipy.optimize import brentq
 from scipy.integrate import cumulative_trapezoid
+from fast_salt_engineering.circulation import load as load_circulation
+CIRC = load_circulation()
 root=Path(__file__).resolve().parent
 T,H,R,C,M,K=np.loadtxt(root/'water.csv',delimiter=',').T
 def w(t,x):return np.interp(t,T,x)
-def density(t):return 2112.68-.5635*t
+density=CIRC.density
 def cp(t):return 1437.88-.5*t
 def mu(t):return .00070645*np.exp(1204.1/t)
 I=cumulative_trapezoid(R,T,initial=0.)
 def integral(t):
  j=np.searchsorted(T,t)-1
  return I[j]+.5*(t-T[j])*(R[j]+w(t,R))
-g=9.81; D=.020; A=pi*D**2/4; Duty=250e6
+g=CIRC.rounded_gravity; D=.020; A=pi*D**2/4; Duty=250e6
 mw=Duty/(1000*(w(830,H)-w(560,H)))
-ms=18500/6
+ms=CIRC.flow/2
 def sout(q,flow):
- return 890-2*q/flow/(cp(890)+np.sqrt(cp(890)**2+q/flow))
+ return CIRC.hot-2*q/flow/(cp(CIRC.hot)+np.sqrt(cp(CIRC.hot)**2+q/flow))
 data=json.load(open(root/'inputs.json'))
 geom=json.load(open(root/'model.json'))
 def profile():

@@ -1,11 +1,15 @@
 """Check the installed modular geometry against the earlier studies, SI units."""
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'design/engineering'))
+from fast_salt_engineering.circulation import load as load_circulation
+CIRC = load_circulation()
+
 import contextlib
 import json
 import math
 import runpy
 import shutil
-import sys
 import subprocess
 import tomllib
 
@@ -63,22 +67,22 @@ class Gallery:
         m = loop/2
         tm = (hot+cold)/2
         headers = np.zeros(3)
-        mains = dp(loop, tm, 1.33, nozzles, 1.5) + dp(loop, tm, 1.425, 0, 3.1)
+        mains = dp(loop, tm, 1.33, nozzles, 1.5) + dp(loop, tm, CIRC.main, 0, CIRC.main_k)
         for side, t in [('hot', hot), ('cold', cold)]:
             for i,k in enumerate('ABC'):
                 temp = hot if side=='hot' else cold[i]
                 main = routes[k+(' hot supply' if side=='hot' else ' suction')]
                 length = main['length'] + (routes[k+' cold']['length'] if side=='cold' else 0.)
-                mains[i] += dp(loop[i], temp, 1.425, length, 0.)
+                mains[i] += dp(loop[i], temp, CIRC.main, length, 0.)
                 datum = main['ends'][1 if side=='hot' else 0][1]
                 ties = [routes[k+j+' '+side+' tie'] for j in '12']
                 ports = [tie['ends'][1][1] for tie in ties]
                 span = sorted([datum]+ports)
                 for a,b in zip(span,span[1:]):
                     n = sum(min(y,datum)<(a+b)/2<max(y,datum) for y in ports)
-                    mains[i] += n/2 * dp(n*m[i],temp,1.425,b-a,0.)
+                    mains[i] += n/2 * dp(n*m[i],temp,CIRC.main,b-a,0.)
                 for tie in ties:
-                    mains[i] += dp(m[i],temp,1.,tie['length'],1.5)/2
+                    mains[i] += dp(m[i],temp,CIRC.branch,tie['length'],CIRC.branch_k)/2
             sizes = [1.,.90,.80,.65,.45]
             for j in range(10):
                 d = sizes[j//2]
@@ -242,11 +246,11 @@ Gross opening before posts and ties. The circulation study lumps entrance losses
     lines.append('## Six generators with pumps and fans off\n\nAir enters at 25 °C. The salt heat capacity below is evaluated at the mean temperature of the mixed stream.')
     inp('AirFlow',q['air'],'kg/s')
     inp('SaltFlow',q['salt'],'kg/s')
-    inp('Supply',890,'K')
+    inp('Supply',CIRC.hot,'K')
     inp('ReturnTemp',q['cold'],'K')
     inp('Intercept',1437.88,'J/kg/K')
     inp('Slope',.5,'J/kg/K2')
-    eq('SpecificHeat','Intercept - Slope * (Supply + ReturnTemp) / 2',1437.88-.25*(890+q['cold']),'J/kg/K')
+    eq('SpecificHeat','Intercept - Slope * (Supply + ReturnTemp) / 2',1437.88-.25*(CIRC.hot+q['cold']),'J/kg/K')
     eq('Heat','SaltFlow * SpecificHeat * (Supply - ReturnTemp)',q['heat'],'MW')
     lines.append('## Gravity case per generator\n\nCold flooded mass before girders. The point-load sensitivity assigns 60% to the center girder and adds 10%. The web is 20 mm thick.')
     g=data['gravity']

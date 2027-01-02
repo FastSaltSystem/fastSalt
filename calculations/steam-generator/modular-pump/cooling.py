@@ -1,4 +1,10 @@
 """Pump pedestal screening model. Python + NumPy + SciPy. SI with temperatures in deg C."""
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'design/engineering'))
+from fast_salt_engineering.circulation import load as load_circulation
+CIRC = load_circulation()
+
 from math import exp,pi, log, tanh, sqrt
 
 import numpy as np
@@ -52,9 +58,9 @@ def solve(flow=2.,extra=0,base=0.,shaft=.30,load=1.,Tin=40.,hfactor=1.,speed=0.,
         loss=(2.5+fp*.18/Dp)*rho*speed**2/2
     Gair=1/(N/UA+log(r/((r+ri)/2))/(2*pi*k*dz))
     Gbase=1/(base+dz/(2*k*As))
-    Gshaft=pi*(.125**2-.075**2)*k/shaft
+    Gshaft=pi*(CIRC.shaft_ro**2-CIRC.shaft_ri**2)*k/shaft
     # Friction scenarios, 250 mm bore, 460 rpm, equivalent loads 50 and 100 kN.
-    friction=load*np.array([.001*50000,.002*100000])*.125*460*pi/30
+    friction=load*np.array([.001*50000,.002*100000])*CIRC.shaft_ro*CIRC.speed_rpm*pi/30
     G=k*As/dz
     M=np.full((3,N),-G)
     M[1]=2*G+Gair

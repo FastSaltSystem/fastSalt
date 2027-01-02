@@ -1,10 +1,14 @@
 """Modular gallery, normal steam operation. Internal units m, kg, s, K, kPa, kW."""
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'design/engineering'))
+from fast_salt_engineering.circulation import load as load_circulation
+CIRC = load_circulation()
+
 import json
 import math
 import shutil
 import subprocess
-import sys
-from pathlib import Path
 import numpy as np
 
 HERE=Path(__file__).resolve().parent
@@ -30,13 +34,15 @@ assert abs(dims['NozzleBore']['value']-1.33)<1e-8
 assert inventory['hurmet_checks']['CrossCount']==30
 for key,route in routes.items():
     assert inventory['routes'][key]['length_m']==route['length']
-old=prev.normal(prev.SNAPSHOT[0],1.,*prev.SNAPSHOT[1:])
-assert abs(old['pumpMW']-2.324454)<1e-5
+# Preserve the historical comparison when current inputs change. Reproduce with
+# gallery_reflow.normal(SNAPSHOT[0], 1., *SNAPSHOT[1:]) at fastSalt d5777c9.
+previous_mw = 2.3244537154069507
+previous_tube_loss_kpa = 59.28622265104846
 assert abs(s.losses[1]-87.37)<.01 and s.ns==3600
-g=9.80665
-flow=prev.FLOW/3
+g=CIRC.gravity
+flow=CIRC.flow
 m=flow/2
-hot,cold=890.,810.
+hot,cold=CIRC.hot,CIRC.cold
 cross=s.t
 rho=prev.c.density
 Q=flow/rho(cold)
@@ -55,9 +61,9 @@ def loss(q,t,d,L=0,K=0,area=None):
 
 def external(k):
     def route(n):return routes[k+n]
-    result=loss(flow,hot,1.425,route(' hot supply')['length'])
-    result+=loss(flow,cold,1.425,route(' suction')['length']+route(' cold')['length'])
-    result+=loss(flow,850,1.425,K=3.1)
+    result=loss(flow,hot,CIRC.main,route(' hot supply')['length'])
+    result+=loss(flow,cold,CIRC.main,route(' suction')['length']+route(' cold')['length'])
+    result+=loss(flow,CIRC.mean,CIRC.main,K=CIRC.main_k)
     # Collector portions carrying both branches are charged once at pump flow.
     # Individual branches contribute in proportion to their share of pump flow.
     for side,t,datum in [('hot',hot,route(' hot supply')['ends'][1][1]),
@@ -67,11 +73,11 @@ def external(k):
         assert abs(span[-1]-span[0]+.30-route(' '+side+' collector')['length'])<1e-4
         for a,b in zip(span,span[1:]):
             n=sum(min(x,datum)<(a+b)/2<max(x,datum) for x in branch)
-            result+=n/2*loss(m*n,t,1.425,b-a)
+            result+=n/2*loss(m*n,t,CIRC.main,b-a)
     return result
 
 def tie(k,scale):
-    return sum(loss(m,t,1.,routes[k+j+' '+side+' tie']['length'],1.5*scale)/2
+    return sum(loss(m,t,CIRC.branch,routes[k+j+' '+side+' tie']['length'],CIRC.branch_k*scale)/2
                for side,t in [('hot',hot),('cold',cold)] for j in '12')
 
 def header(t,scale):
@@ -95,8 +101,8 @@ def chamber(d,n,t,scale):
     return loss(m/(2*n),t,dh,22.14/(6*n),scale,s.circle(d)/2)
 
 def study(scale=1.,branch=1.,upper=3.,lower=2.,count=30):
-    common=dict(core=loss(flow*3,850,.014,3.95,1.5,prev.c.Acore),
-                nozzles=loss(flow,850,1.33,nozzle_length,1.5))
+    common=dict(core=loss(flow*3,CIRC.mean,.014,3.95,1.5,prev.c.Acore),
+                nozzles=loss(flow,CIRC.mean,1.33,nozzle_length,1.5))
     bank=dict(formed=s.formed,ends=s.fr.mean(),fittings=s.kends*scale,
               crossover=loss(m/count,cross,.2,.5398+2*(14.006-13.580-.181),upper*scale),
               headers=sum(header(t,scale) for t in (hot,cold)),
@@ -126,7 +132,7 @@ print('Flow (m3/s), center (m), buoyancy (kPa)', Q, zmean, lift)
 for name, row in cases.items():
     print(f"{name}: {row['mean']:.3f} kPa, {row['head']:.3f} m, {row['total']:.3f} kW")
 (OUT/'results.json').write_text(json.dumps(dict(cases=cases,buoyancy_kPa=lift,
-    cooling_m=zmean,volume_m3s=Q,previous_kW=1000*old['pumpMW']),indent=2)+'\n')
+    cooling_m=zmean,volume_m3s=Q,previous_kW=1000*previous_mw),indent=2)+'\n')
 
 # Reproduce the pressure and power balance independently in Hurmet.
 sheet=['''---------------
@@ -146,7 +152,7 @@ def eq(name,expr,unit,ref):
 add=sheet.append
 add('Preliminary estimate for normal steam production with three circulation pumps, two parallel generators per pump and ten parallel modules per generator. The indicated pressures are differences. The Python model supplies fixed losses at this flow. Rerun it for a change in flow or geometry.')
 add('## Flow and pump inlet')
-val('PlantFlow',3*flow,'kg/s')
+val('PlantFlow',CIRC.total_flow,'kg/s')
 val('HotTemp',hot,'K')
 val('ColdTemp',cold,'K')
 val('ColdDensity',rho(cold),'kg/m3')
@@ -208,8 +214,8 @@ eq('MeanRise','(RiseA + RiseB + RiseC) / 3','kPa',a['mean'])
 eq('MeanHead','MeanRise / (Gravity * ColdDensity)','m',a['head'])
 eq('TotalShaft','ShaftA + ShaftB + ShaftC','MW',a['total']*em/1000)
 eq('TotalInput','InputA + InputB + InputC','MW',a['total']/1000)
-val('Previous',old['pumpMW'],'MW')
-eq('Added','TotalInput - Previous','MW',a['total']/1000-old['pumpMW'])
+val('Previous',previous_mw,'MW')
+eq('Added','TotalInput - Previous','MW',a['total']/1000-previous_mw)
 add('## Sensitivity to local losses')
 add('Half and double cases scale the local coefficients in the generators and their 1 m branches, keeping the core and common mains fixed. The values below describe scenarios at the same flow and efficiencies. They are not motor ratings or statistical bounds.')
 for k in ('Half','Double'):
@@ -227,8 +233,7 @@ if '--refresh' in sys.argv:
     shutil.copyfile(OUT/title,SG/title)
 
 # Short review page. All numerical values come from this run.
-prior=old['pumpMW']*1000
-old_sg=sum(old['loops'][0]['loss'][k] for k in ('straight','ends'))/1000
+prior=previous_mw*1000
 labels=['Formed legs','Nonheated tube runs','Tube fittings','Upper crossover','Stepped headers',
         'Lower connections','Chambers']
 bankrows=''.join(f'<tr><td>{name}</td><td>{val:.2f}</td></tr>' for name,val in zip(labels,a['bank'].values()))
@@ -254,10 +259,10 @@ div{{overflow-x:auto}}.grid{{display:grid;grid-template-columns:1fr 1fr;gap:2em}
 <nav><a href="worksheet.html">Hurmet calculations</a><a href="results.json">Numerical results</a>
 <a href="../gallery-reflow/index.html">Earlier estimate</a></nav>
 <h1>Salt circulation with six modular generators</h1>
-<p>Normal steam production · 18,500 kg/s total · 890 K supply · 810 K return</p>
+<p>Normal steam production · {CIRC.total_flow:,} kg/s total · {hot:g} K supply · {cold:g} K return</p>
 <p><strong>Each pump delivers {Q:.2f} m³/s at about {a['head']:.1f} m of salt head.</strong>
 Together they draw {a['total']/1000:.2f} MW, up {a['total']/prior*100-100:.1f}% from {prior/1000:.2f} MW.
-Each serves two generators in parallel. The calculation assumes equal flow at each split, 80% pump efficiency and 96% motor efficiency.</p>
+Each serves two generators in parallel. The calculation assumes equal flow at each split, {ep:.0%} pump efficiency and {em:.0%} motor efficiency.</p>
 <div><table><thead><tr><th>Loop</th><th>Rise (kPa)</th><th>Head (m)</th><th>Hydraulic (kW)</th><th>Shaft (kW)</th><th>Input (kW)</th></tr></thead>
 <tbody>{rows}</tbody></table></div>
 <p>The circuits differ by less than 1 kPa. The figures describe running duty. Selection still requires pump and motor curves, suction conditions and off-design checks.</p>
@@ -268,10 +273,10 @@ Each serves two generators in parallel. The calculation assumes equal flow at ea
 <tr><td>Vessel nozzles</td><td>{a['common']['nozzles']:.2f}</td></tr><tr><td>Branch pair</td><td>{o['branches']:.2f}</td></tr>
 <tr><td>Mains and collectors</td><td>{avgmains:.2f}</td></tr><tr><td>Buoyancy credit</td><td>−{lift:.2f}</td></tr>
 <tfoot><tr><td>Pump rise</td><td>{a['mean']:.2f}</td></tr></tfoot></table></article></section>
-<h2>Why the estimate increased</h2><p>The former estimate assigned {old_sg:.1f} kPa to the tube legs and ends. The new tubes, fittings and crossover account for {sum(list(a['bank'].values())[:4]):.1f} kPa.
+<h2>Why the estimate increased</h2><p>The former estimate assigned {previous_tube_loss_kpa:.1f} kPa to the tube legs and ends. The new tubes, fittings and crossover account for {sum(list(a['bank'].values())[:4]):.1f} kPa.
 The stepped headers, lower connections and chambers add {sum(list(a['bank'].values())[4:]):.1f} kPa. The change includes more detailed accounting as well as new geometry.</p>
 <h2>How much the fittings matter</h2><div><table><tr><th>Assumption</th><th>Mean kPa</th><th>Head (m)</th><th>Total MW</th></tr>{sensrows}</table></div>
-<p>Local coefficients in the generators and 1 m branches vary together in the outer cases. The tee cases vary only the combined crossover and lower connection coefficients. They are sensitivity checks, not confidence limits. Module flow sharing and actual tee losses remain unresolved.</p>
+<p>Local coefficients in the generators and {CIRC.branch:g} m branches vary together in the outer cases. The tee cases vary only the combined crossover and lower connection coefficients. They are sensitivity checks, not confidence limits. Module flow sharing and actual tee losses remain unresolved.</p>
 <p>Model 64fcd9f · 10 m legs · ten modules per generator · 30 crossovers · 20 lower connections.
 <a href="https://datatool.pumps.org/fluid-flow-iii/fr-loss-water">Fitting loss method</a> ·
 <a href="https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf">Pump power method</a></p></html>"""

@@ -1,14 +1,19 @@
 """Check the paired steam-generator coolant connections. SI inputs."""
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'design/engineering'))
+from fast_salt_engineering.circulation import load as load_circulation
+CIRC = load_circulation()
+
 import json
 from math import pi, sqrt, ceil
-from pathlib import Path
 from gallery_pumped import FLOW
 from gallery_coupled import density
 
 OUT=Path(__file__).resolve().parent/'outputs/gallery-branches'
-BRANCH, MAIN, WALL = 1., 1.425, .025
+BRANCH, MAIN, WALL = CIRC.branch, CIRC.main, CIRC.wall
 LIMIT, SHARE = 3., .60
-specs={'Hot':(890,.40),'Cold':(810,.35)}
+specs={'Hot':(CIRC.hot,CIRC.hot_cover),'Cold':(CIRC.cold,CIRC.cold_cover)}
 def velocity(q,d):
     return 4*q/(pi*d*d)
 
@@ -16,11 +21,11 @@ def study():
     OUT.mkdir(parents=True,exist_ok=True)
     rows={}
     for name,(temp,ins) in specs.items():
-        flow=FLOW/3/density(temp)
+        flow=CIRC.flow/density(temp)
         for kind,d,fraction in [('Old',.62,.5),('Branch',BRANCH,.5),('High',BRANCH,SHARE),('Main',MAIN,1.)]:
             q=flow*fraction
             v=velocity(q,d)
-            rows[name+kind]=dict(mass=FLOW/3*fraction,d=d*1000,minimum=sqrt(4*q/(pi*LIMIT))*1000,
+            rows[name+kind]=dict(mass=CIRC.flow*fraction,d=d*1000,minimum=sqrt(4*q/(pi*LIMIT))*1000,
                                  speed=v,od=1000*(d+2*(WALL+ins)))
             if kind!='Old':assert v<LIMIT
     assert ceil(max(r['minimum'] for n,r in rows.items() if n.endswith('High'))/25)*25==1000
@@ -45,7 +50,7 @@ dateFormat: yyyy-mm-dd
         refs[name]=ref
     add('Preliminary dimensions for the raised annex. Nominal full load is divided between three circuits and two generators per circuit. The high branch case assigns 60% of one circuit to a single generator as a sensitivity.')
     val('Plant',FLOW,'kg/s')
-    val('Circuits',3)
+    val('Circuits',CIRC.loops)
     val('UnitsPerLoop',2)
     val('Limit',LIMIT,'m/s')
     val('HighShare',SHARE)
@@ -53,17 +58,17 @@ dateFormat: yyyy-mm-dd
     val('Previous',620,'mm')
     val('Main',MAIN*1000,'mm')
     val('Wall',WALL*1000,'mm')
-    calc('LoopMass','Plant / Circuits','kg/s',FLOW/3)
-    calc('UnitMass','LoopMass / UnitsPerLoop','kg/s',FLOW/6)
-    val('Intercept',2112.68,'kg/m3')
-    val('Slope',.5635,'kg/m3/K')
+    calc('LoopMass','Plant / Circuits','kg/s',CIRC.flow)
+    calc('UnitMass','LoopMass / UnitsPerLoop','kg/s',(CIRC.flow/2))
+    val('Intercept',CIRC.density_intercept,'kg/m3')
+    val('Slope',CIRC.density_slope,'kg/m3/K')
     for tag,(t,ins) in specs.items():
         add('## '+tag+' salt')
         def eq(name,expr,u,ref):calc(tag+name,expr.replace('@',tag),u,ref)
         val(tag+'Temp',t,'K')
         val(tag+'Cover',ins*1000,'mm')
         eq('Density','Intercept - Slope * @Temp','kg/m3',density(t))
-        eq('Flow','UnitMass / @Density','m3/s',FLOW/6/density(t))
+        eq('Flow','UnitMass / @Density','m3/s',(CIRC.flow/2)/density(t))
         eq('Minimum','sqrt(4 * @Flow / (pi * Limit))','mm',rows[tag+'Branch']['minimum'])
         eq('HighMinimum','sqrt(4 * HighShare * LoopMass / (pi * @Density * Limit))','mm',rows[tag+'High']['minimum'])
         eq('MainMinimum','sqrt(4 * LoopMass / (pi * @Density * Limit))','mm',rows[tag+'Main']['minimum'])

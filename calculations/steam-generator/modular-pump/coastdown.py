@@ -1,5 +1,10 @@
 """Screening calculation for simultaneous loss of torque. Run from fastSalt with Python, numpy and scipy."""
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / 'design/engineering'))
+from fast_salt_engineering.circulation import load as load_circulation, hub, tip
+CIRC = load_circulation()
+
 import csv
 import json
 from math import pi
@@ -12,10 +17,12 @@ root=Path(__file__).resolve().parents[3]
 sg=root/'calculations/steam-generator'
 r=json.loads((sg/'modular-pump/routes.json').read_text())
 p=json.loads((root/'calculations/reactor/coolant-pressure-results.json').read_text())
+if p['circulation_inputs_sha256'] != CIRC.fingerprint():
+    raise ValueError('Review and refresh the pressure results before running coastdown')
 nom=p['cases']['Nominal']
 assert p['revision']=='D-091' and set(nom['circuits'])==set('ABC')
 circuits={k:nom['circuits'][k] for k in 'ABC'}
-w=460*2*pi/60
+w=CIRC.speed_rpm*2*pi/60
 rho=p['cold_density_kg_m3']
 Q=p['flow_m3_s']
 dp=np.mean([o['rise_kPa'] for o in circuits.values()])*1000
@@ -25,8 +32,6 @@ assert abs(P-997666)<1
 # Source: fastSaltModels c2833be scripts/build_salt_pump.py. Dimensions in m.
 # Exact solids of revolution by horizontal section. Neglect bevels, blade root overlap and rolling elements.
 steel=7850.
-def hub(t):return .161+.04*t+.194*t*t,-.215+.318*t
-def tip(t):return .389+.1985*t**1.65,-.25+.128*t
 def annulus(a,b,dz):
     return steel*pi*dz*np.array([b*b-a*a,(b**4-a**4)/2])
 def turn(path):
@@ -35,7 +40,7 @@ def turn(path):
     return sum(annulus(0,ri+(ro-ri)*(1+t)/2,(zo-zi)*weight/2)
            for (ri,zi),(ro,zo) in zip(path,path[1:]+path[:1]) for t,weight in zip(x,g))
 h=turn([(.0001,-.37),(.08,-.352),(.136,-.285)]+[hub(t) for t in np.linspace(0,1,33)]+
-       [(.395,.13),(.125,.13),(.125,-.2),(.0001,-.2)])
+       [(.395,.13),(CIRC.shaft_ro,.13),(CIRC.shaft_ro,-.2),(.0001,-.2)])
 def blade(div=32):
     # Integrate thickness times meridional area with polar weight r^2, all five blades
     t,u=np.meshgrid((np.arange(div)+.5)/div,(np.arange(div)+.5)/div)
@@ -49,9 +54,9 @@ def blade(div=32):
     return np.array([m.mean(),(m*radius**2).mean()])
 bl=blade(256)
 assert np.allclose(bl,blade(128),rtol=.001)
-shaft=annulus(.075,.125,2.125)+annulus(.0001,.075,.028)+annulus(.125,.182,.011)
-collars=2*annulus(.125,.164,.168)+annulus(.125,.244,.058)
-coupling=annulus(.125,.218,.123)+annulus(.125,.191,.042)+annulus(.001,.125,.13)+annulus(.075,.125,.045)
+shaft=annulus(CIRC.shaft_ri,CIRC.shaft_ro,2.125)+annulus(.0001,CIRC.shaft_ri,.028)+annulus(CIRC.shaft_ro,.182,.011)
+collars=2*annulus(CIRC.shaft_ro,.164,.168)+annulus(CIRC.shaft_ro,.244,.058)
+coupling=annulus(CIRC.shaft_ro,.218,.123)+annulus(CIRC.shaft_ro,.191,.042)+annulus(.001,CIRC.shaft_ro,.13)+annulus(CIRC.shaft_ri,CIRC.shaft_ro,.045)
 dry=h+bl+shaft+collars+coupling
 print("mass (kg), polar J (kg m²)",dict(hub=h,blades=bl,shaft=shaft,collars=collars,coupling=coupling,dry=dry))
 # Annular salt inside runner passages. Full entrainment at shaft speed gives a scale, not a prediction.
@@ -84,15 +89,15 @@ def header():
     return total # two headers per unit, two units in parallel
 def loop(k):
     def route(name):return r[k+name]
-    mains=sum(route(x)['length'] for x in (' hot supply',' cold',' suction'))/A(1.425)
+    mains=sum(route(x)['length'] for x in (' hot supply',' cold',' suction'))/A(CIRC.main)
     ties=0.
     for side,datum in [('hot',route(' hot supply')['ends'][1][1]),('cold',route(' suction')['ends'][0][1])]:
         branch=[route(j+' '+side+' tie')['ends'][1][1] for j in '12']
-        ties+=sum(route(j+' '+side+' tie')['length']*.25/A(1.) for j in '12')
+        ties+=sum(route(j+' '+side+' tie')['length']*.25/A(CIRC.branch) for j in '12')
         span=sorted([datum]+branch)
         for a,b in zip(span,span[1:]):
             f=sum(min(x,datum)<(a+b)/2<max(x,datum) for x in branch)/2
-            mains+=f*f*(b-a)/A(1.425)
+            mains+=f*f*(b-a)/A(CIRC.main)
     return dict(mains=mains,ties=ties,nozzles=p['nozzle_length_m']/A(1.33),core=3*3.95/(24576*A(.014)),tubes=tubes,
                 headers=header(),drops=2*group(10,.325,2.204),crossover=group(30,.2,1.0298),
                 chambers=sum(2*group(2*n,d,22.14/(6*n))*2 for d,n in [(.358,10),(.362,30)]))
@@ -173,7 +178,7 @@ with (out/'coastdown.csv').open('w') as g:
     a.writerow(['time_s','mean_speed_rpm','total_flow_kg_s','mean_speed_fraction','total_flow_fraction','speed_A_rpm','speed_B_rpm','speed_C_rpm','flow_A_kg_s','flow_B_kg_s','flow_C_kg_s'])
     for t in np.arange(301)/20:
         z=f(t)
-        row=np.r_[t,z[0]*460,z[1]*18500,z[:2],460*z[2:5],18500*z[5:]/3]
+        row=np.r_[t,z[0]*CIRC.speed_rpm,z[1]*CIRC.total_flow,z[:2],CIRC.speed_rpm*z[2:5],CIRC.flow*z[5:]]
         a.writerow(np.round(row,7))
         if t in (0,.5,1,2,2.5,3,5,7.5,10,15):print(np.round(row[:5],4))
 

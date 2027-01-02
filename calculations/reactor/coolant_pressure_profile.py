@@ -1,10 +1,14 @@
 """Normal modular-gallery pressures. Use the reviewed pump study at the same flow."""
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'design/engineering'))
+from fast_salt_engineering.circulation import load as load_circulation
+CIRC = load_circulation()
+
 import hashlib
 import json
 import math
-from pathlib import Path
 import runpy
-import sys
 import tomllib
 from types import SimpleNamespace
 
@@ -51,7 +55,8 @@ def geometry(p):
             height = round(p.routes[k+path]['ends'][end][2]-floor, 6)
             check(z.setdefault(key, height), height)
     check(z['SGInZ'], z['SGOutZ'])
-    check(z['DischargeZ']-z['SuctionZ'], .90)
+    check(z['DischargeZ'], CIRC.discharge_z)
+    check(z['SuctionZ'], CIRC.suction_z)
     return z
 
 
@@ -94,13 +99,13 @@ def pipes(p, k, scale, loop):
     def route(name):
         return p.routes[k+name]
     def main(name, temp):
-        return p.loss(p.flow,temp,1.425,route(name)['length'])
+        return p.loss(p.flow,temp,CIRC.main,route(name)['length'])
     def branch(side, temp):
-        return sum(p.loss(p.m,temp,1.,route(j+' '+side+' tie')['length'],1.5*scale)
+        return sum(p.loss(p.m,temp,CIRC.branch,route(j+' '+side+' tie')['length'],CIRC.branch_k*scale)
                    for j in '12')/2
     # Provisional split of the combined main K. The straight losses retain
     # the exact lengths, diameters, flow weights and temperatures in study.py.
-    local = p.loss(p.flow,850,1.425,K=3.1)
+    local = p.loss(p.flow,CIRC.mean,CIRC.main,K=CIRC.main_k)
     discharge = main(' cold',p.cold) + local/4
     suction = main(' suction',p.cold) + local/4
     datum = route(' suction')['ends'][0][1]
@@ -108,7 +113,7 @@ def pipes(p, k, scale, loop):
     span = sorted(ys+[datum])
     for a,b in zip(span,span[1:]):
         n = sum(min(y,datum)<(a+b)/2<max(y,datum) for y in ys)
-        suction += n/2*p.loss(p.m*n,p.cold,1.425,b-a)
+        suction += n/2*p.loss(p.m*n,p.cold,CIRC.main,b-a)
     hot = loop['mains']-suction-discharge
     assert hot >= main(' hot supply',p.hot)+local/2-1e-9
     check(branch('hot',p.hot)+branch('cold',p.cold),loop['branches'])
@@ -258,7 +263,9 @@ if __name__ == '__main__':
              SG/'gallery_coupled.py', SG/'counterflow/counterflow-sizing/study.py',
              SG/'counterflow/counterflow-sizing/thermal.py', SG/'counterflow/counterflow-sizing/water.csv',
              SG/'counterflow/straight-support-stability/inputs.json', SG/'gallery_pumped.py',
-             SG/'gallery_reflow.py', Path(__file__)]
+             SG/'gallery_reflow.py', SG/'gallery_branches.py', SG/'gallery_air.py', Path(__file__),
+             ROOT/'design/engineering/fast_salt_engineering/circulation.py']
+    data['circulation_inputs_sha256'] = CIRC.fingerprint()
     data['sources'] = {str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
     OUT.mkdir(parents=True,exist_ok=True)
     (OUT/NAME).write_text(worksheet(data))

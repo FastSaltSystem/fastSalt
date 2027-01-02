@@ -1,6 +1,6 @@
-# What changes when a steam generator changes?
+# Tracking changes to steam generators, coolant pumps and circulation
 
-[Worked example](steam-generator-impact.md) · [Subsystem register](README.md) · [Rules](dependencies.toml)
+[Steam generator](steam-generator-impact.md) · [Pump](pump-impact.md) · [Circulation](circulation-impact.md) · [Coolant parameters](coolant-parameters.md) · [Subsystem register](README.md) · [Rules](dependencies.toml)
 
 Run these commands from fastSalt with Python 3.11 or later and fastSaltModels alongside it. The tracker reads files and Git history. It needs neither Blender nor a calculation environment.
 
@@ -17,16 +17,28 @@ Open `systems/outputs/impact.html`. Choose a worked example or **Working changes
 | `steam-generator` | Tube dimensions | `tube-layout` | Which saved profiles, sizing, inventory and pressure results need another look? |
 | `access` | Secondary inspection ports | `module` | Can the tools still reach the ports past the support frame? |
 | `inventory` | Revised inventory results | `coolant-storage` | Does the storage allowance still hold, and do the studies using that inventory agree? |
+| `pump` | Standalone pump geometry | `pump` | Do the cavity, rotor, shaft, pedestal and seal records still describe the installed pump? |
+| `circulation` | Coolant pipe route | `circulation` | Which saved lengths, losses, pressures and interfaces need checking? |
+| `seals` | Installed pump seal connections | `pumps` | Do the seal headers, regulator connections and P&ID agree? |
 
 The [model build map](README.md#maintaining-the-register) gives the actual order. For a change confined to tube dimensions, 14 of 29 stages need rebuilding. The pump **installation** stage reruns to reconnect the gallery. The standalone pump model stays unchanged. Check the effect on pump duty separately.
 
 The inventory is a useful example of the engineering handoff. Changing Blender geometry does not rewrite the stored profiles or routes. Check them first, then rerun the inventory study. If you adopt new inventory results, run the tracker again. The new results trigger the storage build. Shared pressure inputs also carry source hashes that require review before adopting new values.
+
+## Coolant checks
+
+The [parameter register](coolant-parameters.md) identifies the shared inputs, derived quantities and retained snapshots. The **Parameter checks** tab compares working files, independently of the selected Git comparison. The optional local Blender export adds a separate check. Use `--check` to flag differences in the tracked sources. Use `--local` to inspect them. Neither command updates the engineering values.
+
+A pump-row spacing change affects both `circulation` and `gas-services`. A shared header change affects both `gallery-d096` and `circulation`. A change to a saved duty worksheet requires checking its source hash and adopted values. The geometry changes only when you change the model inputs. A change to a study or its published result can trigger downstream checks without a Blender rebuild.
 
 ## Check actual edits or a proposed change
 
 ```sh
 python3 systems/register.py impact changes
 python3 systems/register.py impact steam-generator
+python3 systems/register.py impact pump
+python3 systems/register.py impact circulation
+python3 systems/register.py impact seals
 python3 systems/register.py impact --file models:scripts/build_sg_secondary_access.py
 python3 systems/register.py impact --file models:scripts/sg_dimensions.py --file hub:calculations/reactor/coolant-inventory-results.json --json
 ```
@@ -42,12 +54,12 @@ For a proposal, prefix each repository-relative path with `models:` for fastSalt
 * **Recalculate** identifies studies to rerun if the edit changes their assumptions. **Review** identifies decisions, drawings, reports and interfaces that need judgment. Review source revisions before publishing. In particular, the earlier counterflow studies and installed gallery use different crossover counts.
 * **No rule** or **only build dependencies** means the tracker cannot establish the full effect. Check those files manually. If a registered input is removed, validation can stop with a missing-source error. Update the reference and its rules together.
 
-Coverage is file based. A comment can trigger a review. A port edit that also changes fluid volume requires checking the inventory even if the access example omits it. The tool does not assess numerical changes, certify current results, rewrite drawings or execute the proposed work. The existing `affected SUBSYSTEM` command still lists direct neighboring systems without a model checkout.
+Coverage is file based. A comment can trigger a review. A port edit that also changes fluid volume requires checking the inventory even if the access example omits it. The plan records potential effects by path. The separate parameter comparison checks selected values. Neither step certifies results, rewrites drawings or runs the proposed work. The existing `affected SUBSYSTEM` command still lists direct neighboring systems without a model checkout.
 
 ## Extend the rules
 
 1. Assign stages to subsystems in [subsystems.toml](subsystems.toml). Every current stage builder is identified from the pinned Python build map. Add shared helpers and cross-repository files under `[build]` in [dependencies.toml](dependencies.toml) at their first affected stages.
-2. Add a work record with an owner, action, title, linked record and reason. Use `stages` for direct geometry edits, `inputs` for individual source files and `after` for upstream engineering actions. The linked script of each recalculation is itself a trigger. Review links between subsystems can be reciprocal. Work dependencies must be acyclic.
+2. Add a work record with an owner, action, title, linked record and reason. Use `stages` for direct geometry edits, `inputs` for individual source files and `after` for upstream engineering actions. The linked script of each recalculation is itself a trigger. The shared coolant record supplies the adoption review with its current list of pinned sources. Review links between subsystems can be reciprocal. Work dependencies must be acyclic.
 3. Add examples and tests for both expected and unexpected effects. Refresh the generated guide and example, then run the checks.
 
 ```sh

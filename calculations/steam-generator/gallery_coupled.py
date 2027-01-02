@@ -1,8 +1,13 @@
 """Coupled SG screening calculation. Run alongside gallery_air.py with NumPy and SciPy.
 SI units. A representative symmetric loop, forward single-phase flow only.
 """
-from math import pi, log, sqrt
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'design/engineering'))
+from fast_salt_engineering.circulation import load as load_circulation
+CIRC = load_circulation()
+
+from math import pi, log, sqrt
 from dataclasses import dataclass
 import json
 import numpy as np
@@ -22,8 +27,8 @@ class Layout:
 core_z=.78+.75+.30+3.40/2
 Acore=24576*pi*.014**2/4
 ambient=298.15
-slope=.5635
-def density(t): return 2112.68-slope*t
+slope=CIRC.density_slope
+density=CIRC.density
 def viscosity(t): return .00070645*np.exp(1204.1/t)
 def saltcp(t): return 1437.88-.5*t
 
@@ -45,7 +50,7 @@ def film(t,m,shape,transition,N=3*a.rows):
     nt=(ft/8)*(re-1000)*a.Pr/(1+12.7*np.sqrt(ft/8)*(a.Pr**(2/3)-1))
     return (3.66+w*(nt-3.66))*mu*a.cp(t)/(a.Pr*d),64/re+w*(ft-64/re)
 
-def solve(hot=890.,shape=a.formed,contact=2000.,flat=100.,bridge=True,
+def solve(hot=CIRC.hot,shape=a.formed,contact=2000.,flat=100.,bridge=True,
           pump=5.,crown=2.,n=128,source_z=core_z,main=1.,branch_id=.62,
           salt_shape=None,fixed=120.,film_area=1.,salt_nu=3.66,transition=(2300.,4000.),
           layout=Layout(),duct_length=14.35,air_in=ambient,
@@ -135,10 +140,10 @@ def solve(hot=890.,shape=a.formed,contact=2000.,flat=100.,bridge=True,
         losses=dict(core=tube(total,.014,3.95,1.5,tm,Acore),
                     straight=straight,
                     ends=tube(m/Ns,.020,3.73,3.,tm)+tube(m/Ns,oval_d,1.,2.,tm,oval),
-                    mains=main*(tube(flow,1.425,main_length,3.1,tm)+tube(flow,1.33,4.53,1.5,tm)
+                    mains=main*(tube(flow,CIRC.main,main_length,CIRC.main_k,tm)+tube(flow,1.33,4.53,1.5,tm)
                                 +tube(m,branch_id,branch_length,branch_k,tm)
-                                +tube(m,1.425,split_length,0.,tm)),
-                    pump=tube(flow,1.425,0,pump,cold))
+                                +tube(m,CIRC.main,split_length,0.,tm)),
+                    pump=tube(flow,CIRC.main,0,pump,cold))
         if core_loss is not None:losses["core"]=core_loss
         salt_net=head-sum(losses.values())
         # Air discharge temperatures and pressure balances for the two legs.

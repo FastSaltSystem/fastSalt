@@ -1,5 +1,5 @@
 # Shared engineering inputs. Edit these adopted values, not generated view outputs.
-schema_version = 2
+schema_version = 3
 
 [system]
 id = "CS"
@@ -39,13 +39,6 @@ unit = "kg/s"
 source = "pump"
 status = "adopted_preliminary"
 locator = "PlantFlow"
-
-[cases.normal.mass_flow]
-value = 6166.666666666667
-unit = "kg/s"
-source = "pump"
-status = "adopted_preliminary"
-locator = "LoopMass per circuit"
 
 [cases.normal.cold_density]
 value = 1656.245
@@ -138,14 +131,14 @@ source = "wall"
 status = "screening_assumption"
 locator = "DesignPressure"
 
-[specifications.hot.bore]
+[specifications.common.bore]
 value = 1.425
 unit = "m"
 source = "wall"
 status = "conditional_dimension"
 locator = "Bore"
 
-[specifications.hot.wall]
+[specifications.common.wall]
 value = 0.025
 unit = "m"
 source = "wall"
@@ -158,20 +151,6 @@ unit = "m"
 source = "insulation"
 status = "conditional_dimension"
 locator = "hot insulation allowance"
-
-[specifications.cold.bore]
-value = 1.425
-unit = "m"
-source = "wall"
-status = "conditional_dimension"
-locator = "Bore"
-
-[specifications.cold.wall]
-value = 0.025
-unit = "m"
-source = "wall"
-status = "conditional_dimension"
-locator = "nominal wall"
 
 [specifications.cold.insulation]
 value = 0.35
@@ -288,10 +267,31 @@ role = "D-091 modular gallery only. Normal operation, 30 December 2026."
 
 [sources.gallery_results]
 path = "calculations/reactor/coolant-pressure-results.json"
-sha256 = "da592d516a20ebb44aac4db6cb244ca0275b6faf602a2fb0ad88db9c961afca2"
+sha256 = "e77582de656c5077bc0dbdb7472e516e2a5c2486797610883a3529cbd371abd5"
 role = "D-091 modular gallery only. Normal operation, 30 December 2026."
 
 # Gallery variant. Each existing 500 MW circuit now serves two equal target loads.
+# D-091 nominal loss coefficients and linear density in kg/m³ for T in K.
+[hydraulics]
+main_k = 3.1
+branch_k = 1.5
+density_intercept = 2112.68
+density_slope = 0.5635
+
+# D-096 installed geometry. The rounded rotor speed is distinct from the sizing estimate.
+[pump_geometry]
+outlet_reach_m = 1.18
+inlet_length_m = 0.120
+speed_rpm = 460
+shaft_od_mm = 250
+shaft_id_mm = 150
+spacer_count = 16
+spacer_height_mm = 110
+spacer_od_mm = 80
+spacer_id_mm = 42
+spacer_pitch_radius_mm = 512
+stud_mm = 24
+
 [gallery]
 # D-091. Locations above the reactor building floor. Pressure values are gauge.
 gravity_m_s2 = 9.80665

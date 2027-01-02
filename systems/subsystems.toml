@@ -1,7 +1,7 @@
 # Physical responsibilities in the paired repositories. Paths are repository-relative.
 # "review" names direct review recipients after a change. These links may be reciprocal.
 # "stages" partitions the Blender build map. Shared geometry is linked in "models".
-model_revision = "4fa23aa03a81a505a6604f0e12768f8dc19a322f"
+model_revision = "33c0391f6c5c0a8967b4a03ec2ecf3886482042d"
 
 [reactor-core]
 name = "Reactor core"
@@ -46,7 +46,7 @@ review = ["reactor-vessel", "fuel-maintenance", "reactor-building", "site"]
 [coolant]
 name = "Coolant circuit"
 scope = "The circulation target builds three loops and the pump row from source in two stages. Each loop serves two generators. The gallery and circulation builders share collector and branch geometry."
-hub = {"Shared inputs"="design/engineering/coolant-system.toml", "P&ID"="design/pids/coolant-system/README.md", "Pressure"="calculations/reactor/coolant-pressure-check.md"}
+hub = {"Parameter register"="systems/coolant-parameters.md", "Shared inputs"="design/engineering/coolant-system.toml", "P&ID"="design/pids/coolant-system/README.md", "Pressure"="calculations/reactor/coolant-pressure-check.md"}
 models = {"Build guide"="docs/coolant-circulation.md", "Assembly"="scripts/build_coolant_circulation.py", "Routes"="scripts/coolant_routes.py", "Headers and branches"="scripts/coolant_headers.py", "Connections"="scripts/coolant_interface.py", "D-096 comparison"="scripts/check_coolant_circulation.py", "Earlier assembly"="models/coolant_assembly.py", "Earlier routes"="scripts/build_gallery_routes.py", "Earlier branches"="scripts/build_gallery_branches.py"}
 stages = ["circulation", "coolant-layout", "routes", "branches"]
 review = ["reactor-core", "reactor-vessel", "coolant-pump", "coolant-storage", "steam-generator", "steam-generator-gallery", "gas-services"]
@@ -62,7 +62,7 @@ review = ["coolant", "gas-services", "reactor-building", "site"]
 [coolant-pump]
 name = "Coolant pumps"
 scope = "Pump, drive, seal and pedestal. The pump target builds a single pump. The circulation target places three pumps on their frames. The pumps stage joins the installed pumps to the shared Gas Services headers. It owns the local seal connections, three regulators and sensing hardware."
-hub = {"Studies"="calculations/steam-generator/modular-pump/README.md", "Julia example"="calculations/steam-generator/modular-pump/julia-trial/README.md", "Seal P&ID"="design/pids/coolant-system/README.md#coolant-pump-seal-gas"}
+hub = {"Parameter register"="systems/coolant-parameters.md", "Studies"="calculations/steam-generator/modular-pump/README.md", "Julia example"="calculations/steam-generator/modular-pump/julia-trial/README.md", "Seal P&ID"="design/pids/coolant-system/README.md#coolant-pump-seal-gas"}
 models = {"Pump"="docs/salt-pump.md", "Frames and nozzle fit"="scripts/coolant_pump_fit.py", "Installation"="docs/gallery-pumps.md"}
 stages = ["pump", "pumps"]
 review = ["coolant", "steam-generator-gallery", "gas-services", "power-plant"]

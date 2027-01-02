@@ -1,5 +1,6 @@
 """Compute review plans without executing model or calculation code."""
 from pathlib import PurePosixPath
+from urllib.parse import quote
 import os
 import subprocess
 
@@ -97,7 +98,8 @@ def plan(files, current, dependencies, builders, rules):
         hits = sorted(files & sources)
         mapped.update(hits)
         engineering_inputs.update(hits)
-        triggers = [s for s in row.get("stages", []) if s in direct]
+        # The pump builder and hydraulic calculation both have the key "pump".
+        triggers = ["stage " + s if s in work else s for s in row.get("stages", []) if s in direct]
         parents = [dep for dep in graph[key] if dep in tasks]
         if hits or triggers or parents:
             tasks[key] = dict(row, via=hits + triggers + parents)
@@ -145,10 +147,10 @@ def report(plan, data, revision, title):
                   f"`python3 scripts/rebuild_plant.py plant{suffix} --check`", ""]
         if not suffix:
             lines += ["Several branches changed. The command checks the whole plant.", ""]
-    lines += ["", "## Engineering work in dependency order", ""]
+    lines += ["## Engineering work in dependency order", ""]
     if plan["tasks"]:
         lines += ["| Action | Study or record | Trigger | Reason |", "|---|---|---|---|"]
-        lines += [f"| {action} | [{name}](../{path}) | {via} | {why} |"
+        lines += [f"| {action} | [{name}](../{quote(path)}) | {via} | {why} |"
                   for action, name, _, path, via, why in work_rows(plan, data)]
     else:
         lines += ["No engineering actions mapped for this selection. Check the subsystem register."]
@@ -157,11 +159,10 @@ def report(plan, data, revision, title):
     return "\n".join(lines)
 
 
-def browser(out, plans, data, revision, models, hub, hub_base, models_base):
+def browser(out, plans, data, revision, models, hub, hub_base, models_base, audit):
     """Self-contained local report. Paths are relative to the report, never remote."""
     from datetime import datetime
     from html import escape
-    from urllib.parse import quote
 
     def link(path, label):
         return f'<a href="{quote(os.path.relpath(path, out.parent))}">{escape(label)}</a>'
@@ -220,6 +221,21 @@ def browser(out, plans, data, revision, models, hub, hub_base, models_base):
             else:
                 lines.append('<p>No engineering actions mapped for this selection. Check the subsystem register.</p>')
         sections.append("".join(lines) + '</section>')
+    failed = sum(bool(errors) for _, _, errors in audit)
+    label = f"Parameter checks ({failed} to review)" if failed else "Parameter checks"
+    tabs.append(f'<button type="button" data-panel="parameters">{label}</button>')
+    lines = ['<section id="parameters"><h2>Coolant parameter checks</h2>',
+             '<p>Current files in both checkouts. These comparisons check shared inputs and saved records. '
+             'They do not evaluate the engineering studies. See ' +
+             link(hub / "systems/coolant-parameters.md", "the coolant parameter register") + '.</p>']
+    for label, detail, issues in audit:
+        style = ' class="caution"' if issues else ''
+        status = 'Review' if issues else 'Agrees'
+        lines.append(f'<article{style}><strong>{status}</strong><div><b>{escape(label)}</b><br>{escape(detail)}')
+        for issue in issues:
+            lines.append(f'<p>{escape(issue)}</p>')
+        lines.append('</div></article>')
+    sections.append("".join(lines) + '</section>')
     template = (hub / "systems/impact.html").read_text()
     out.write_text(template.replace("@REV@", revision[:7]).replace("@WHEN@", datetime.now().astimezone().strftime("%Y-%m-%d %H:%M %Z"))
                    .replace("@TABS@", "".join(tabs)).replace("@SECTIONS@", "\n".join(sections)))

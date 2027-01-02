@@ -13,7 +13,7 @@ def write(file,head,values):
  with (root/file).open('w',newline='') as f:
   a=csv.writer(f);a.writerow(head.split('|'));a.writerows(values)
 def sheet(m,bore):return m/circle(bore)
-vol=ms/density(890);high=maxmass/density(890)
+vol=ms/density(CIRC.hot);high=maxmass/density(CIRC.hot)
 Vc=ms/density(v['Ts'])
 def atfixed(leg=7.,**kw):
  x=brentq(lambda y:evaluate(load=y,**kw)['leg']-leg,.4,1.02)
@@ -22,7 +22,7 @@ def atfixed(leg=7.,**kw):
 # Axial speeds immediately either side of centered connections for a uniform feed.
 # Take 890 K for the bounding high-share velocity in every salt section.
 oval=min(min(z[3] for z in a) for a in data['salt'].values())*1e-6
-rhoh=density(890)
+rhoh=density(CIRC.hot)
 salt=[
  ('Formed tube',ns,sa,vol),
  ('Lower oval',ns,oval,vol),
@@ -31,7 +31,7 @@ salt=[
  ('Upper chamber half bay',50,circle(.362)/2,Vc),
  ('Lower connection',10,circle(.325),vol),
  ('Lower chamber half bay',20,circle(.358)/2,vol),
- ('Plant branch',1,circle(1.),vol)]
+ ('Plant branch',1,circle(CIRC.branch),vol)]
 flows=[(name,k,a*1e6,q/(k*a),high/(k*a)) for name,k,a,q in salt]
 sizes=[1,.900,.800,.650,.450]
 stepped=[(x,1-i*.2,vol*(1-i*.2)/circle(x),high*(1-i*.2)/circle(x)) for i,x in enumerate(sizes)]
@@ -68,13 +68,13 @@ def ends(flow,t):
   out.append(sum(resist(flow,density(t),t,u,dh,dl)*(dl<6.9)))
  return np.array(out)
 t=v['Ts']; cold=v['cold']
-fr=ends(ms/ns,890)+ends(ms/ns,cold)
+fr=ends(ms/ns,CIRC.hot)+ends(ms/ns,cold)
 # Upper and lower headers redistribute, so each end has equal assumed tube flow.
 dev=geom['crossover_study']
 crossLen=.144+pi*.165+.2098
 def bridge(count,bore,k):
  return resist(ms/count,density(t),t,circle(bore),bore,crossLen,k)
-kends=sum(resist(ms/ns,density(temp),temp,A,D,k=1.5)+resist(ms/ns,density(temp),temp,oval,.016,k=1) for temp in [890,cold])
+kends=sum(resist(ms/ns,density(temp),temp,A,D,k=1.5)+resist(ms/ns,density(temp),temp,oval,.016,k=1) for temp in [CIRC.hot,cold])
 formed=v['dp']*target/v['leg']
 fixed=formed+fr.mean()+bridge(25,.2,0)
 losses=[fixed+f*(kends+bridge(25,.2,3)-bridge(25,.2,0)) for f in [.5,1,2]]
