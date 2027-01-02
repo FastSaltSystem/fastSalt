@@ -1,10 +1,12 @@
 # Modular steam generator studies
 
+Use the [D-096 salt inventory and hydraulic study](../installed-hydraulics/README.md) for the installed covers and elbows. It includes natural circulation and TK-401. The support and weight estimates below retain the earlier hardware.
+
 **Preferred five-section module.** D-096 retains [welded water and steam manifolds with two extra inspection ports each](../secondary-access/README.md). D-095 adds [removable lower covers with integral elbows and bolts](../../../decisions/index.md#d-095--removable-lower-salt-manifold-covers). D-094 retains [upper covers with studs](upper-covers/README.md). The installed bank calculations below still describe the earlier connections and access provisions.
 
 D-093 uses the [shared insulation inputs](../../../design/engineering/insulation.toml) for both end panels, their additional gravity load and the six removable reactor covers.
 
-**Current calculation.** The [installed geometry review](../../geometry-reconciliation.md) and [Hurmet worksheet](Modular%20gallery%20review%20-%20Hurmet.md) cover the ten-module bank, seven-band tube supports, open slots, stepped headers, shipping estimate and insulation. Run `python3 -B calculations/steam-generator/modular-generator/gallery_check.py` from fastSalt to verify this revision. The rebuild below reproduces the three earlier studies.
+**Earlier gallery calculation.** The [installed geometry review](../../geometry-reconciliation.md) and [Hurmet worksheet](Modular%20gallery%20review%20-%20Hurmet.md) cover the ten-module bank, seven-band tube supports, open slots, stepped headers, shipping estimate and insulation. Run `python3 -B calculations/steam-generator/modular-generator/gallery_check.py` from fastSalt to verify this revision. The rebuild below reproduces the three earlier studies.
 
 30 December 2026 · [Local reports and worksheet previews](../outputs/modular-generator/index.html) · [Earlier counterflow studies](../counterflow/README.md) · [Gallery layout](https://github.com/FastSaltSystem/fastSaltModels/blob/46fccf9/docs/sg-modular-gallery.md)
 

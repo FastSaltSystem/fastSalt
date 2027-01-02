@@ -1,5 +1,9 @@
 # Normal coolant pressure profile for the modular gallery
 
+**[D-096 with curved crossovers](../steam-generator/installed-hydraulics/README.md)** places the 1 bar gauge reference at 17.016 m above grade and gives 209.47 kPa mean pump rise with full chamber flow. The adopted pressure schedule below remains in effect pending review.
+
+## D-091 reference with inspection tees
+
 30 December 2026 · [Hurmet worksheet](Normal%20coolant%20pressure%20profile%20-%20Hurmet.md) · [Local preview](outputs/coolant-pressure/coolant-pressure.html) · [Pump study](../steam-generator/modular-pump/README.md) · [P&ID](../../design/pids/coolant-system/README.md#normal-pump-duty) · [D-091](../../decisions/index.md#d-091--modular-gallery-pump-duty-and-pressures)
 
 At 18,500 kg/s and 810–890 K, the three drives draw **3.118 MW electrical** at 80% pump efficiency and 96% motor efficiency. Mean pump rise is **214.36 kPa** or **13.20 m** of return salt. The previous paired-gallery estimate was 159.82 kPa and 2.324 MW.

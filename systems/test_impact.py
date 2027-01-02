@@ -34,7 +34,7 @@ class ImpactTests(unittest.TestCase):
             self.assertIn("tank", p["tasks"])
         p = self.plan("models:scripts/build_coolant_storage.py")
         self.assertEqual(p["roots"], ["coolant-storage"])
-        self.assertEqual(set(p["tasks"]), {"storage_fit", "tank", "summary"})
+        self.assertEqual(set(p["tasks"]), {"storage_fit", "tank", "passages", "summary"})
         self.assertIn("storage_fit", self.plan("models:scripts/storage_installation.py")["tasks"])
 
     def test_parameter_examples(self):
@@ -48,7 +48,7 @@ class ImpactTests(unittest.TestCase):
         self.assertTrue({"inventory", "pump", "pressure", "tank"} <= bore["tasks"].keys())
         allowance = self.plan(example("allowance"))
         self.assertFalse(allowance["build"])
-        self.assertEqual(set(allowance["tasks"]), {"tank", "summary"})
+        self.assertEqual(set(allowance["tasks"]), {"tank", "passages", "summary"})
         tank = self.plan(example("storage"))
         self.assertEqual(tank["roots"], ["coolant-storage"])
         self.assertIn("storage_fit", tank["tasks"])
@@ -119,6 +119,13 @@ class ImpactTests(unittest.TestCase):
         self.assertEqual(p["tasks"]["coastdown"]["via"], ["pressure"])
         self.assertEqual(p["tasks"]["pid"]["action"], "Review")
         self.assertEqual(p["tasks"]["gallery"]["action"], "Recalculate")
+
+    def test_installed_salt_passages(self):
+        for key in ("cover.rim_mm", "header.elbow_radius_mm", "crossover.bend_radius_mm"):
+            p = self.plan("hub:design/engineering/steam-generator.toml#" + key)
+            self.assertTrue({"inventory", "passages", "summary"} <= set(p["tasks"]))
+        study = self.plan("hub:calculations/steam-generator/installed-hydraulics/Study.jl")
+        self.assertEqual(set(study["tasks"]), {"passages", "summary"})
 
     def test_module_access_does_not_trigger_hydraulics(self):
         p = self.plan("models:scripts/build_sg_secondary_access.py")
@@ -219,7 +226,7 @@ class ImpactTests(unittest.TestCase):
         base = "hub:calculations/steam-generator/modular-pump/"
         for source, expected in (("cooling.py", {"pedestal", "pump_sheets", "summary"}),
                                  ("julia-trial/report.qmd", {"balance", "summary"}),
-                                 ("coastdown.py", {"coastdown", "pump_sheets", "summary"})):
+                                 ("coastdown.py", {"coastdown", "pump_sheets", "passages", "summary"})):
             p = self.plan(base + source)
             self.assertFalse(p["build"])
             self.assertEqual(set(p["tasks"]), expected)

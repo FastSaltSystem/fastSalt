@@ -2,7 +2,7 @@
 
 [Subsystem register](README.md) · [Change impact](steam-generator-impact.md) · [Coolant parameters](coolant-parameters.md) · [Installed gallery][installed]
 
-**The installed model has six 50-section generators with 10 m contact legs.** The main discrepancy is at the salt manifolds. The hydraulic and inventory studies count the right number of crossovers but still represent the earlier inspection tees. D-096 uses curved upper crossovers, removable salt covers and integral lower elbows. Those changes affect several calculations that share the same older assumptions.
+**The six 50-section generators have 10 m contact legs.** The [D-096 calculation](../calculations/steam-generator/installed-hydraulics/README.md) now includes the four cover openings per module, curved upper crossovers and integral lower elbows. The earlier pump, inventory and support worksheets retain the tee case.
 
 This audit compares the [design record][decisions], [installed geometry][installed], shared inputs and calculation sources at [9c9ed25](https://github.com/FastSaltSystem/fastSalt/tree/9c9ed2559375477f639c35d36309fcbcdbf48619). It leaves the design and saved results unchanged. In this document **bank** means one complete steam generator. Dimensions are in millimetres unless shown otherwise.
 
@@ -13,15 +13,15 @@ This audit compares the [design record][decisions], [installed geometry][install
 | Question | Current evidence | Where the earlier assumption survives |
 |---|---|---|
 | Where is the upper pressure reference? | The curved crossover centerline is 14.126 m above the module datum, or **17.016 m above grade**. | [Pressure profile][pressure] uses 16.896 m, the old tee axis. Confirm what point the pressure represents before changing the 120 mm offset. |
-| How much salt is in one bank? | There are 30 curved upper crossovers and 20 lower elbows, with **no salt inspection plugs**. The new cover rims also change the cavities. | [Inventory][inventory] and [support loads][loads] include old tee volumes. The [saved 75.407 m³ per bank][invresults], 1,044.8 m³ plant total and 11.6 m³ TK-401 margin belong to that estimate. |
-| What resistance and inertance do the fittings contribute? | Count, bore and centerline geometry are available. The model alone does not give the new loss coefficients. | [Pump duty][pump], [gallery circulation][gallery], [coastdown][coast] and [pressure allocation][pressure] share parts of the old flow path. The [earlier comparison][review] reports 3.118 MW for three drives, 2.514 s to half flow and 20.57 MW to air under natural circulation. |
+| How much salt is in one bank? | **78.039 m³** with 30 curved upper crossovers, 20 lower elbows and 40 cover openings. The plant holds 1,060.58 m³. TK-401 misses the target by 6.83 m³. | The [D-092 inventory][invresults] and [support loads][loads] use 75.407 m³ per bank. |
+| What resistance and inertance do the fittings contribute? | With full chamber flow the generator loses 109.65 kPa. Half flow follows a trip at 2.549 s. Confirm effective flow area and local coefficients. | [Pump duty][pump], [gallery circulation][gallery], [coastdown][coast] and [pressure allocation][pressure] retain their original defaults. |
 | What load reaches the supports? | Salt covers, fastening hardware, elbows and the added water and steam inspection fittings belong in the current mass model. | [Weight export][massgeo] and [gallery load calculation][gallery] predate the covers. The [saved 1,023.7 t][review] flooded bank before girders is an earlier estimate. |
 | Can inspection tools reach the plugs? | [Installed frame check][installed] finds **8 of 80** straight approaches obstructed per bank, four at each end. The minimum projected gap is −5 mm for a 160 mm tool. | The [earlier 35 mm clearance][access] used different bracing. The 180 mm downward plug stroke cleared the installed frame at 30 mm sample increments. Plug travel and tool access are separate checks. |
 
 ### Why apparently matching calculations can disagree with Blender
 
 - **Elevation.** The [original crown][components] gives 13.580 + 0.189 + 0.072 + 0.165 = 14.006 m. The [upper cover][upper] adds 0.120 m. In the Full D-096 Blender scene, the sampled crossover has an outer top at 14.233 m and a 0.107 m outside radius. Its axis is therefore 14.126 m. The [installed bank][installation] sits at site Z = −6.210 m and grade is −9.100 m. The gas header axis is a different point at 14.493 m locally. Neither axis establishes the operating liquid level.
-- **Volume versus flow length.** The old 1.5998 m volume equivalent includes two 104 mm blind pockets. The old 1.0298 m through path excludes the pockets and uses a different length convention. The studies also retain a 2.204 m lower flow path and assumed loss coefficients of 3 for the upper connection and 2 for the lower. Reconstruct the wetted cavities and through paths separately, including overlap at joints. Subtracting the plugs alone would miss the raised covers.
+- **Volume versus flow length.** The old 1.5998 m volume equivalent includes two 104 mm blind pockets. The old 1.0298 m through path excludes the pockets and uses a different length convention. The studies also retain a 2.204 m lower flow path and assumed loss coefficients of 3 for the upper connection and 2 for the lower. D-096 uses wall-to-wall lengths of 0.888 m and 1.616 m respectively, with separate intersection integrals for the salt volumes.
 - **Weight.** The [secondary comparison][secondarymass] gives about 9,128 kg per module for the welded water and steam assembly with its sheets, versus 9,006 kg previously. This is a component comparison. Adding 122 kg per module to the old bank total would omit the salt-side changes.
 
 ## Which record takes precedence?
@@ -83,7 +83,7 @@ The shared record supplies the tube field, generator assembly, gallery and therm
 
 The gallery rebuild matched all 39 compared D-096 collections. The saved inventory and pressure data reproduced with updated source hashes. The older tee case remains in `[reference]`. Agreement with the saved case establishes reproducibility only.
 
-**Next review.** Check the pressure datum, wet volumes, flow lengths, loss assumptions and mass against the installed geometry. Compare inventory and TK-401 margin, pump duty, coastdown, pressure profile, circulation and support loads with the saved cases before adopting revised results. Keep the eight obstructed tool approaches open for review.
+**Next review.** Resolve the storage allowance, confirm chamber participation and local losses, and establish the pressure reference before revising the adopted duty. Recalculate dry mass and support loads with the added 4.49 t of salt per bank at fill. Keep the eight obstructed tool approaches open for review.
 
 For a repeat check, compare the bank and gallery `checks.json` files after the [standalone rebuild][rebuild]. Check `frame-checks.json` separately for tool interference. In the Full scene, measure the top of `Crossover 13.001` in module coordinates and subtract half the OD. Compare the result with the [saved pressure elevations][presresults] using the same grade datum.
 

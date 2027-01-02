@@ -1,10 +1,16 @@
 # WISTR geometry and calculation review
 
+## D-096 salt passages
+
+The [installed salt calculation](steam-generator/installed-hydraulics/README.md) replaces the tee assumptions for current comparisons. Each generator holds 78.039 m³. The full circuit holds 1,060.58 m³. TK-401 has a **6.83 m³ shortfall after the 10% allowance**. The earlier 11.6 m³ surplus below applies only to the December geometry. The 1 bar gauge reference moves up 120 mm to 17.016 m above grade. Mean pump rise is 209.47 kPa and electrical demand is 3.047 MW if the full chamber area carries flow. Updated hardware loads and the actual pressure reference remain open.
+
+## D-092 comparison with inspection tees
+
 30 December 2026 · [Base model 5bd4b5b](https://github.com/FastSaltSystem/fastSaltModels/tree/5bd4b5b92e5f39a9117207b0d898a23ed434f711) · [Calculation baseline 13f804d](https://github.com/FastSaltSystem/fastSalt/tree/13f804d) · [Decision D-092](../decisions/index.md#d-092--installed-geometry-and-calculation-basis)
 
-**TK-401 still fits the calculated charge, with 11.6 m³ left.** [D-093](../decisions/index.md#d-093--generator-ends-and-reactor-covers) revises the insulation over the installed geometry. The tube restraints, local heat paths and lifting loads still need review. The [December review package](../results/2026-12-30/README.md) summarizes this revision. Earlier studies retain their original assumptions.
+The D-092 estimate left 11.6 m³ of working volume. [D-093](../decisions/index.md#d-093--generator-ends-and-reactor-covers) revises the insulation over this geometry. The tube restraints, local heat paths and lifting loads still need review. The [December review package](../results/2026-12-30/README.md) summarizes this revision.
 
-| Quantity | Previous calculation | Installed basis |
+| Quantity | Previous calculation | D-092 basis |
 |---|---:|---:|
 | Upper crossovers per generator | 25 | 30 |
 | Salt per generator | 72.11 m³ | 75.41 m³ |

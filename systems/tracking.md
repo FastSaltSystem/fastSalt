@@ -31,6 +31,8 @@ The inventory is a useful example of the engineering handoff. Changing Blender g
 
 ## Steam generator inputs
 
+The `passages` action reruns the [installed salt study](../calculations/steam-generator/installed-hydraulics/README.md) for cover, elbow, hydraulic or storage changes. Reconcile its source hashes and input studies first. Check the storage margin before adopting a new tank or pressure schedule. An edit to a water-side inspection opening alone does not change this calculation.
+
 The [generator record](../design/engineering/steam-generator.toml) drives the [tube example](steam-generator-impact.md). Try these individual changes from the repository root.
 
 ```sh

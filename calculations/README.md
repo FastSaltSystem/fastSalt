@@ -4,7 +4,7 @@
 
 Extract the ZIP and open **index.html** for searchable, static previews. The register includes earlier studies and four archived versions. Check the applicable geometry before comparing results.
 
-[Current geometry, calculations and outstanding differences](geometry-reconciliation.md)
+[Current geometry, calculations and outstanding differences](geometry-reconciliation.md) · [D-096 salt inventory, storage and hydraulic results](steam-generator/installed-hydraulics/README.md)
 
 ## New engineering studies
 
