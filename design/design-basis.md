@@ -1,6 +1,8 @@
 # Design basis and current assumptions
 
-**D-096 · [Water and steam manifold access](../calculations/steam-generator/secondary-access/README.md).** Keep the four welded manifolds per standalone module. Each retains its original plugged tee and adds two downward inspection ports at ±615 mm from the module midplane. The feedwater bores are 63 mm and the steam bores are 73 mm. Tool reach and closure design remain open.
+**[D-096 installed salt study](../calculations/steam-generator/installed-hydraulics/README.md)** · The installed comparison gives 78.039 m³ per generator and 1,060.58 m³ for the full circuit. TK-401 holds the hot charge but falls 6.83 m³ short of the target with 10% allowance. Keep the adopted tank dimensions and D-091 pump schedule pending decisions on [storage](../systems/inconsistencies.md#inc-001) and [pump duty](../systems/inconsistencies.md#inc-002).
+
+**D-096 · [Water and steam manifold access](../calculations/steam-generator/secondary-access/README.md).** The [installed gallery](../geometry/docs/sg-gallery-d096.md) uses the selected D-094 through D-096 hardware. Keep the four welded manifolds per module. Each retains its original plugged tee and adds two downward inspection ports at ±615 mm from the module midplane. The feedwater bores are 63 mm and the steam bores are 73 mm. Tool reach and closure design remain open.
 
 **D-095 · [Lower salt covers](../decisions/index.md#d-095--removable-lower-salt-manifold-covers).** Use a removable cover with an integral elbow on each lower salt manifold of the standalone five-section module. Bolt the elbow flange directly to the header drop. Each cover uses 64 removable M18 bolts installed from the aisle after alignment. Retain the fixed tube-sheet support.
 
@@ -8,7 +10,7 @@
 
 **D-093 · [Insulation](engineering/insulation.toml).** Use 450 mm of wool at generator ends, 400 mm on the sides and 500 mm of calcium silicate above vessel service channels. See the [surface temperature comparison](../calculations/geometry-reconciliation.md#generator-end-insulation).
 
-**D-092 · [Installed geometry review](../calculations/geometry-reconciliation.md).** Use 75.407 m³ per modular generator and 1,044.8 m³ total coolant space. The revised working requirement is 1,216.3 m³. The running duty uses 5.448 m of vessel nozzles per circuit.
+**D-092 · [Earlier tee geometry](../calculations/geometry-reconciliation.md).** The earlier case used 75.407 m³ per modular generator, 1,044.8 m³ total coolant space and a 1,216.3 m³ working requirement. Retain the 5.448 m of vessel nozzles per circuit in the running duty.
 
 **D-088 · Gallery storage.** The [six-generator balance](../calculations/reactor/coolant-inventory-check.md) supersedes the compact inventory and tank sizes below. TK-401 is 11.5 m in diameter and 16 m high with 1,227.9 m³ of working capacity.
 
@@ -482,7 +484,7 @@ Three horizontally centered generator-side butterfly-valve boxes have their cent
 
 ## Core hydraulic basis — D-060, 14 October 2026
 
-Owner confirms active height 3.4 m; the UM appendix's 3.8 m height is a typo. Current diameter remains 3.8 m. Use UM's 18,500 kg/s total flow and 810–890 K for the core loss estimate, with 24,576 tubes of 14 mm clear bore. Exact area 3.783 m² differs from the report's 3.86 m²; retain the discrepancy for reconciliation. Earlier SG/pump/profile results use a different flow/temperature case and are not yet harmonized. See [D-060](../decisions/index.md#d-060--um-coolant-flow-and-corrected-core-height).
+Owner confirms active height 3.4 m; the UM appendix's 3.8 m height is a typo. Current diameter remains 3.8 m. Use UM's 18,500 kg/s total flow and 810–890 K for the core loss estimate, with 24,576 tubes of 14 mm clear bore. Exact area 3.783 m² differs from the report's 3.86 m²; see [INC-013](../systems/inconsistencies.md#inc-013) for reconciliation. Earlier generator, pump and pressure worksheets using other flows or temperatures are historical comparisons. See [D-060](../decisions/index.md#d-060--um-coolant-flow-and-corrected-core-height).
 
 ## D-061 — Current normal coolant hydraulic basis
 

@@ -1321,3 +1321,14 @@ Use [parameter rules](../systems/tracking.md#check-a-single-parameter) for recog
 Maintain the Python builders, model guides, reference inputs and tests in [geometry](../geometry/README.md). Review related geometry and engineering changes in one pull request. The subsystem register reads the build map from the same revision. Use the [D-096 rebuild checks](../geometry/docs/consolidation.md) to verify the transition.
 
 Keep the earlier model history, review releases and Blender checkpoints in fastSaltModels. Routine working scenes remain local. D-100 changes the repository layout and leaves the D-096 geometry unchanged.
+
+## D-101 — Resolving design inconsistencies
+
+1 January 2027. The project owner adopted a common policy for discrepancies between calculations, geometry, drawings and documentation.
+
+1. **Correct clear errors as they are found.** When the accepted intent is unambiguous, fix the source, update affected representations and run the relevant checks in the same change. If a correction cannot be completed, record the reason and next step.
+2. **Discuss changes to the adopted design with the project owner first.** Show the evidence and consequences. Preserve the existing design until the owner decides. Record the decision and update affected systems together.
+3. **Preserve earlier studies.** Identify their revision, assumptions and scope. Mark superseded results at their points of use and link to the replacement. Retain releases, source data and attribution.
+4. **Maintain the [inconsistency register](../systems/inconsistencies.md).** Track outstanding differences and missing evidence by permanent ID, affected subsystems, status, source and closure check. Link related review comments. Keep closed findings with the resolution, date and verification evidence.
+
+Use the [change tracker](../systems/tracking.md) to identify related work. A reproduced baseline can still contain an open discrepancy. This policy leaves the adopted plant design unchanged.

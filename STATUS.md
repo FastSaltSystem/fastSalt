@@ -1,5 +1,9 @@
 # Project status and next work
 
+**[Outstanding inconsistencies](systems/inconsistencies.md)** · [D-101 policy](decisions/index.md#d-101--resolving-design-inconsistencies)
+
+Start with [TK-401 capacity](systems/inconsistencies.md#inc-001), [pump duty and pressure reference](systems/inconsistencies.md#inc-002) and [generator mass and supports](systems/inconsistencies.md#inc-003). The register separates corrections, owner decisions and evidence gaps. Keep the [v0.1 review log](collaboration/review-log-v0.1.md) for external comments.
+
 ## Subsystem register and D-096 rebuild
 
 The [D-096 salt balance](calculations/steam-generator/installed-hydraulics/README.md) uses [the shared dimensions](design/engineering/steam-generator.toml) for the removable covers and curved elbows. TK-401 holds the hot charge but falls **6.83 m³ short** of the 10% allowance. The three pumps draw an estimated **3.047 MW** with full chamber flow or **3.114 MW** with the old effective flow area. Review actual displacements, local losses and the pressure datum before changing the adopted values. [Hardware weights and support loads](systems/steam-generator-parameters.md) remain open.
@@ -8,7 +12,7 @@ The [register](systems/README.md) maps the engineering sources and model build s
 
 The [change tracker](systems/tracking.md) reads engineering and geometry changes in the same Git checkout. The [tube dimensions example](systems/steam-generator-impact.md) follows 14 build stages and separates input checks, recalculations and reviews. The [pump](systems/pump-impact.md) and [circulation](systems/circulation-impact.md) examples trace changes through the pump studies, seal gas, pressure results and P&ID. The [parameter register](systems/coolant-parameters.md) lists the consolidated pump and circulation inputs in [coolant-system.toml](design/engineering/coolant-system.toml) and the saved results used to check them. The tracker compares selected values and source hashes. Run `python3 systems/register.py --local` to refresh the browser report.
 
-The tracker distinguishes [shaft](systems/shaft-impact.md), [main bore](systems/bore-impact.md) and [TK-401](systems/storage-impact.md) edits. It follows reactor dimensions and core channel data into the inventory and checks TK-401 against the saved balance and optional local Blender layout. The inventory results are unchanged. The standalone rebuild matched 119 objects across 10 collections.
+The tracker distinguishes [shaft](systems/shaft-impact.md), [main bore](systems/bore-impact.md) and [TK-401](systems/storage-impact.md) edits. It follows reactor dimensions and core channel data into the inventory and checks TK-401 against the saved balance and optional local Blender layout. These checks reproduce the D-092 tee inventory. The D-096 comparison above uses the installed covers and bends. The standalone rebuild matched 119 objects across 10 collections.
 
 The [reactor core](systems/README.md#reactor-core) builds independently from Python. All 228 meshes matched the historical reactor study. D-096 includes only the six tubing support frames from this assembly. All 36 frame parts matched, and the 36 service tube ends aligned with the plug axes within 0.002 mm in plan.
 
@@ -22,7 +26,7 @@ The [reactor building](systems/README.md#reactor-building) and [site and service
 
 The [clean rebuild](systems/README.md#plant) at `eafa77a` completed all 58 stages from empty outputs, resuming after fixes. The TK-401 tank-bay stage took 23 seconds. Compact and Full retained the same 37 scenes and both installation reports matched.
 
-The [coolant preparation and storage](systems/README.md#coolant-storage) revision builds TK-401, the silo and the attached room in one stage. Run `python3 scripts/rebuild_plant.py coolant-storage --run` in the updated fastSaltModels checkout. Six former gallery stages remain available for historical comparisons. Rebuilding the five affected stages reproduced both clean-build geometry fingerprints.
+The [coolant preparation and storage](systems/README.md#coolant-storage) revision builds TK-401, the silo and the attached room in one stage. Run `python3 scripts/rebuild_plant.py coolant-storage --run` from `geometry/` in fastSalt. Six former gallery stages remain available for historical comparisons. Rebuilding the five affected stages reproduced both clean-build geometry fingerprints.
 
 The [turbine plant](systems/README.md#power-plant) builds in one stage with `turbine-d096`. All 863 objects and both gallery connections matched D-096. The five affected stages reproduced the Compact and Full plant geometry fingerprints.
 
@@ -38,7 +42,7 @@ D-096 retains [welded water and steam manifolds](decisions/index.md#d-096--welde
 
 D-095 selects [removable lower salt manifold covers](decisions/index.md#d-095--removable-lower-salt-manifold-covers) with integral elbows and 64 removable M18 bolts per cover. The [saved model and assembly movie](https://github.com/FastSaltSystem/fastSaltModels/tree/90db52498aded8e79af6af9212cc1f122d20e68b/baselines/sg-lower-covers-2026-12-31) show how the covers clear the fixed supports.
 
-D-094 selects [paired removable upper salt covers](calculations/steam-generator/modular-generator/upper-covers/README.md) with retained M18 studs for the five-section module. The long-term tapped joint check remains open. The installed gallery and v0.1 package remain unchanged.
+D-094 selects [paired removable upper salt covers](calculations/steam-generator/modular-generator/upper-covers/README.md) with retained M18 studs for the five-section module. The long-term tapped joint check remains open. The [installed D-096 gallery](geometry/docs/sg-gallery-d096.md) now includes the covers. The v0.1 package preserves D-093.
 
 ## Outside review v0.1 — 30 December 2026
 

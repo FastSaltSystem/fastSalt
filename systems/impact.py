@@ -296,8 +296,9 @@ def browser(out, plans, data, models, hub, base, audit):
     label = f"Parameter checks ({failed} to review)" if failed else "Parameter checks"
     tabs.append(f'<button type="button" data-panel="parameters">{label}</button>')
     lines = ['<section id="parameters"><h2>Coolant parameter checks</h2>',
-             '<p>Current files in this checkout. These comparisons check shared inputs and saved records. '
-             'They do not evaluate the engineering studies. See ' +
+             '<p>The inventory check uses D-092 and pump pressures use D-091. '
+             'Agreement checks the saved reference cases. For outstanding differences, see '
+             '<a href="inconsistencies.html">the inconsistency register</a> and ' +
              link(hub / "systems/coolant-parameters.md", "the coolant parameter register") + '.</p>']
     for label, detail, issues in audit:
         style = ' class="caution"' if issues else ''

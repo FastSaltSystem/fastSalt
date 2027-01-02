@@ -10,7 +10,7 @@ Run these commands from fastSalt with Python 3.11 or later. The tracker reads fi
 python3 systems/register.py --local
 ```
 
-Open `systems/outputs/impact.html`. Choose a worked example or **Working changes**. Expand the build order for each stage and its trigger. Follow the engineering records in order. Rerun the command to refresh the snapshot after editing either checkout.
+Open `systems/outputs/impact.html`. Choose a worked example or **Working changes**. Expand the build order for each stage and its trigger. Follow the engineering records in order. Rerun the command to refresh the snapshot after editing the repository.
 
 | Example | Input | First Blender stage | Engineering question |
 | --- | --- | --- | --- |
@@ -28,6 +28,10 @@ Open `systems/outputs/impact.html`. Choose a worked example or **Working changes
 The [model build map](README.md#maintaining-the-register) gives the actual order. For a change confined to tube dimensions, 14 of 29 stages need rebuilding. The pump **installation** stage reruns to reconnect the gallery. The standalone pump model stays unchanged. Check the effect on pump duty separately.
 
 The inventory is a useful example of the engineering handoff. Changing Blender geometry does not rewrite the stored profiles or routes. Check them first, then rerun the inventory study. If you adopt new inventory results, run the tracker again. The new results trigger the storage build. Shared pressure inputs also carry source hashes that require review before adopting new values.
+
+## Unresolved findings
+
+[The inconsistency register](inconsistencies.md) tracks differences found while reviewing the design. Use `python3 systems/register.py affected coolant-storage` to see associated open IDs, or open `systems/outputs/inconsistencies.html` after a local refresh. Parameter checks only establish agreement with the indicated reference. [D-101](../decisions/index.md#d-101--resolving-design-inconsistencies) governs corrections and design changes.
 
 ## Steam generator inputs
 

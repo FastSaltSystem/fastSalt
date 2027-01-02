@@ -1,0 +1,206 @@
+# One entry per discrepancy. The first subsystem leads the follow-up.
+# Edit here, then run python3 systems/register.py --write and --local.
+# Never reuse an ID. Closed entries require a closure date and evidence.
+# The Markdown and local browser views group records by status.
+
+[[item]]
+id = "INC-001"
+title = "TK-401 storage allowance"
+status = "Decision"
+systems = ["coolant-storage", "steam-generator", "coolant"]
+finding = "The 1,122.47 m³ hot charge fits. With 10% allowance the target is 1,234.72 m³ against 1,227.89 m³ working capacity. The 6.83 m³ shortfall replaces the earlier 11.56 m³ surplus for geometry comparisons. The tank section still depicts the D-092 case."
+next = "Confirm the fill inventory and displacements. Obtain the owner’s decision on capacity or allowance. Close when the adopted balance, tank section, silo fit and P&ID agree with that decision."
+sources = ["calculations/steam-generator/installed-hydraulics/README.md", "design/engineering/coolant-storage.toml", "geometry/docs/coolant-storage-fit.md"]
+
+[[item]]
+id = "INC-002"
+title = "Pump duty and crossover pressure reference"
+status = "Decision"
+systems = ["coolant-pump", "coolant", "steam-generator", "power-plant"]
+finding = "D-091 supplies 214.36 kPa mean rise and 3.118 MW to the working P&ID. D-096 raises the crossover axis from 16.896 to 17.016 m above grade. Demand is 3.047 MW with full chamber flow or 3.114 MW with the earlier effective area. The actual liquid reference and local losses remain uncertain."
+next = "Confirm the pressure datum, effective area and loss assumptions. Record which duty the owner adopts. Check the pressure record, pump schedule, P&ID, run-down and station load balance together."
+sources = ["calculations/steam-generator/installed-hydraulics/README.md", "design/pids/coolant-system/README.md#normal-pump-duty", "design/engineering/coolant-system.toml"]
+
+[[item]]
+id = "INC-003"
+title = "Generator mass, shipping and support loads"
+status = "Correction"
+systems = ["steam-generator", "steam-generator-gallery"]
+finding = "The 1,023.7 t flooded bank estimate predates the covers, elbows and additional inspection hardware. Salt alone adds 4.49 t per generator at fill. The secondary hardware comparison covers only part of the metal change."
+next = "The partial metal comparison cannot establish total mass. Before revising support loads, recalculate D-096 dry, shipping and flooded masses with consistent boundaries and temperatures. Reconcile module and bank totals and rerun the bundle, girder, post and brace load checks. Preserve the earlier takeoff."
+sources = ["systems/steam-generator-parameters.md#what-needs-attention-first", "calculations/steam-generator/secondary-access/README.md#dry-mass-comparison", "calculations/geometry-reconciliation.md#tube-supports-and-gravity-loads"]
+
+[[item]]
+id = "INC-004"
+title = "Inspection tools at the end modules"
+status = "Decision"
+systems = ["steam-generator-gallery", "steam-generator"]
+finding = "The earlier frame cleared the 160 mm tool by at least 35 mm. The installed diagonals obstruct 8 of 80 straight approaches per bank at modules 01 and 10. The worst projected gap is −5 mm. The plugs themselves cleared the sampled stroke."
+next = "Agree on the access path or a frame revision. Check all 80 approaches and plug travel against the installed frame, including the approach past the floor shoes. Record clearance and any structural recheck."
+sources = ["geometry/docs/sg-gallery-d096.md#scope-of-checks", "calculations/steam-generator/secondary-access/README.md"]
+
+[[item]]
+id = "INC-005"
+title = "Generator side insulation versus surface target"
+status = "Decision"
+systems = ["steam-generator-gallery", "steam-generator"]
+finding = "The 450 mm ends give 58.0 °C in the comparison. The retained 400 mm sides and shoulders give 60.12 °C against a 60 °C target under the same assumptions."
+next = "Review the surface criterion and uncertainty with the owner. Record the disposition and verify the selected case against the enclosure dimensions, heat-loss estimate and weight."
+sources = ["calculations/geometry-reconciliation.md#generator-end-insulation", "design/engineering/insulation.toml"]
+
+[[item]]
+id = "INC-006"
+title = "Maintenance tank level versus the earlier elevation objective"
+status = "Decision"
+systems = ["fuel-maintenance", "reactor-core", "reactor-vessel"]
+finding = "The curved tanks meet the assigned volume allowance. The calculated stored surface is 2.08 m above the active core base, while the earlier objective put it below the core."
+next = "Have the owner disposition the elevation objective separately from capacity. Record the applicable storage state and check the tank model, analysis and operating-mode documentation against that decision."
+sources = ["calculations/geometry-reconciliation.md#fuel-maintenance", "design/pids/fuel-maintenance/README.md"]
+
+[[item]]
+id = "INC-007"
+title = "Nitrogen branches missing from the installed site"
+status = "Decision"
+systems = ["gas-services", "site", "fuel-recycling", "coolant"]
+finding = "Sheet 6 includes N-601 for gas treatment and N-602 for fuel recycling. Both appear only in Gas Services scene 04. The installed model includes N-603 to coolant preparation."
+next = "Confirm the installation scope and room interfaces. Verify the selected branches, endpoints and wall openings against the P&ID and the assembled site. Document any intentional omission."
+sources = ["geometry/docs/gas-services.md#where-to-look", "design/pids/coolant-system/coolant-gallery.toml", "decisions/index.md#d-068--exterior-clean-nitrogen-header-and-separate-service-room-branches"]
+
+[[item]]
+id = "INC-008"
+title = "Control annex omitted from D-096"
+status = "Decision"
+systems = ["site", "reactor-building", "power-plant"]
+finding = "D-069 reserves a control annex at the turbine hall. The installed site omits it although a collection name still mentions the annex."
+next = "Confirm whether the earlier reservation still applies after the gallery move. Reconcile the site plan, turbine interface, collection names and installed views with the recorded decision."
+sources = ["geometry/docs/reactor-site.md#assembly-boundary", "geometry/docs/control-annex.md", "decisions/index.md#d-069--attached-control-annex-at-the-turbine-halls-reactor-facing-end"]
+
+[[item]]
+id = "INC-009"
+title = "Equipment doorway in the exterior drum"
+status = "Correction"
+systems = ["reactor-building", "site"]
+finding = "The open building view shows an equipment entrance. The exterior drum has no active opening there."
+next = "The retained reference includes this difference. Compare the exterior and open views using the same doorway datum. Correct the model or mark an intentional view simplification before using it for access checks. Verify the assembled building and record the comparison."
+sources = ["geometry/docs/reactor-building.md#items-preserved-for-review", "geometry/scripts/build_reactor_building.py"]
+
+[[item]]
+id = "INC-010"
+title = "Coincident laydown jambs"
+status = "Correction"
+systems = ["reactor-building"]
+finding = "Each of the two jamb positions occurs twice in the retained model. Counting objects overstates the quantity."
+next = "The D-096 object count includes both copies. Count each position once in the meantime. Remove duplicate generation in the building source and check that only two jambs remain, with unchanged opening and fit, before updating the geometry reference."
+sources = ["geometry/docs/reactor-building.md#items-preserved-for-review", "geometry/scripts/build_reactor_building.py"]
+
+[[item]]
+id = "INC-011"
+title = "Inactive service-building openings"
+status = "Verification"
+systems = ["site", "gas-services", "reactor-building"]
+finding = "The original building contains 14 inactive Boolean modifiers with no cutters. Their labels cannot establish which penetrations exist. The assembled pump service cuts are checked separately."
+next = "Compare the required openings with actual cuts in the installed walls. Identify obsolete labels and document each required penetration or approved exclusion, including the disposition of INC-007."
+sources = ["geometry/docs/site-buildings.md#verification", "geometry/docs/reactor-building.md#assembly-boundary"]
+
+[[item]]
+id = "INC-012"
+title = "Crane and lifting assumptions"
+status = "Decision"
+systems = ["reactor-building", "reactor-vessel", "site"]
+finding = "The circular crane appears only in the earlier crane scene. D-096 cover checks establish sampled vertical clearance and use envelope volume for the pickup position. They do not establish actual lift mass or the full transfer route."
+next = "Confirm the handling arrangement. Check pickup loads and the complete transfer to the receiving and laydown positions using the selected equipment and installed clearances."
+sources = ["geometry/docs/reactor-building.md#items-preserved-for-review", "geometry/docs/insulation-fit.md#standalone-covers", "calculations/geometry-reconciliation.md#removable-vessel-covers"]
+
+[[item]]
+id = "INC-013"
+title = "Core flow area in the Michigan report"
+status = "Verification"
+systems = ["reactor-core", "coolant", "coolant-pump"]
+finding = "The reported 3.86 m² differs from 3.783 m² using the selected count and bore. The engineering study uses the latter. The illustrative Blender passage count is a separate simplification."
+next = "Obtain the applicable source dimensions or area definition. Document the reason for the difference and verify which basis feeds the core loss, inventory and pressure studies."
+sources = ["calculations/reactor/core-coolant-loss-check.md#results", "geometry/docs/reactor-core.md", "design/design-basis.md#core-hydraulic-basis--d-060-14-october-2026"]
+
+[[item]]
+id = "INC-014"
+title = "Meaning of the coolant velocity criterion"
+status = "Verification"
+systems = ["coolant", "reactor-core"]
+finding = "The design basis specifies a 3 m/s average pipe criterion. The core study reports 2.993 m/s at mean temperature and 3.035 m/s at the hot outlet. A local criterion would give a different answer."
+next = "Confirm the scope and averaging convention for the tubes. Identify the applicable locations explicitly in the design basis and study. Refer any change to the criterion to the owner."
+sources = ["design/design-basis.md#initial-register", "calculations/reactor/core-coolant-loss-check.md#results"]
+
+[[item]]
+id = "INC-015"
+title = "Tube restraint and thermal contact assumptions"
+status = "Verification"
+systems = ["steam-generator", "steam-generator-gallery"]
+finding = "The installed 10 m legs have seven bands. The gravity result changes with post engagement. The thermal study gives 9.61 m or 11.30 m at different contact conductances. Neither the fitted bands nor the earlier 7 m bend study establishes the assumed contact."
+next = "Document the mechanical restraint and thermal conductance bases separately. Check the installed length, hot movement and updated loads from INC-003 against the applicable studies."
+sources = ["calculations/geometry-reconciliation.md#tube-supports-and-gravity-loads", "systems/steam-generator-parameters.md#repeated-fluid-properties"]
+
+[[item]]
+id = "INC-016"
+title = "Nominal stud insertion versus effective engagement"
+status = "Verification"
+systems = ["steam-generator"]
+finding = "The upper cover model shows 36 mm nominal insertion. The retained high-load sensitivity requires 42.4 mm of effective thread in a 43 mm blind envelope. This comparison depends on retained load and temperature."
+next = "Confirm actual effective engagement and the applicable hot-load and seal-retention case. Record the engineering disposition before treating the fit check as evidence of joint adequacy."
+sources = ["calculations/steam-generator/modular-generator/upper-covers/README.md", "design/design-basis.md"]
+
+[[item]]
+id = "INC-017"
+title = "Stored fuel and the vessel air study"
+status = "Verification"
+systems = ["fuel-maintenance", "vessel-cooling"]
+finding = "The steady vessel air calculation assumes empty maintenance tanks. The storage case has loaded tanks and separate air passages. The published vessel result cannot establish cooling in that state."
+next = "Identify the analysis applicable to loaded storage or document the missing evidence. Close after reviewing the actual tank geometry and storage conditions against that analysis."
+sources = ["calculations/reactor/vessel-air-check.md", "calculations/geometry-reconciliation.md#fuel-maintenance", "geometry/docs/fuel-maintenance.md"]
+
+[[item]]
+id = "INC-018"
+title = "University of Michigan wall temperature cases"
+status = "Verification"
+systems = ["reactor-core", "coolant", "absorber"]
+finding = "RS-006 lists the workshop results. The corrected peak and average wall temperatures and the model revision applicable to the current layout still need attribution."
+next = "Obtain the citable revision, distinguish peak and average quantities and record which cases apply. Keep the dated slides intact and link the comparison to the review log if feedback arrives."
+sources = ["research/studies.md", "calculations/geometry-reconciliation.md#power-and-external-evidence"]
+
+[[item]]
+id = "INC-019"
+title = "MSU thermal study versus the installed generator"
+status = "Verification"
+systems = ["steam-generator"]
+finding = "RS-007 lists the student deliverables as outstanding. The earlier component work and the installed modular counterflow study have different design histories."
+next = "Identify the final MSU files and revision, compare their scope and assumptions with D-096, and record which results apply or why they remain historical."
+sources = ["research/studies.md", "collaboration/steam-generator-project.md", "design/interfaces.md#if-001-reactor-and-steam-generator"]
+
+[[item]]
+id = "INC-020"
+title = "Absorber controls and evidence of independence"
+status = "Verification"
+systems = ["absorber", "reactor-core"]
+finding = "The P&ID depicts twelve separately tagged circuits. The review asks about response and independence. The drawing alone does not resolve that question."
+next = "Link the applicable analysis and its reviewed scope to the control-function description. Record the evidence for any independence or response claims, with explicit exclusions where evidence is absent."
+sources = ["design/pids/absorber-system/README.md#control-and-protection-functions", "collaboration/review-log-v0.1.md#questions-sent-for-review"]
+
+[[item]]
+id = "INC-021"
+title = "Generator passage geometry in the calculation"
+status = "Closed"
+systems = ["steam-generator", "coolant-storage", "coolant-pump", "steam-generator-gallery"]
+finding = "Earlier studies counted inspection tees and missed the cavities behind the removable covers."
+next = "Reconciled in fastSalt PR 44. The installed study checks passage volumes independently and verifies all three pressure loops. INC-001 and INC-002 track the outstanding design decisions."
+sources = ["calculations/steam-generator/installed-hydraulics/README.md", "calculations/steam-generator/installed-hydraulics/results.json"]
+closed = 2027-01-01
+evidence = "calculations/steam-generator/installed-hydraulics/test.jl"
+
+[[item]]
+id = "INC-022"
+title = "Earlier tee inventory presented as the current estimate"
+status = "Closed"
+systems = ["coolant-storage", "steam-generator", "plant"]
+finding = "The design basis, storage guide and parameter comparison showed the earlier surplus without distinguishing the installed manifold geometry."
+next = "Labeled the historical case and linked the current comparison under D-101. The saved input audit still checks D-092. INC-001 tracks the capacity decision."
+sources = ["design/design-basis.md", "geometry/docs/coolant-storage-fit.md", "systems/coolant_audit.py"]
+closed = 2027-01-01
+evidence = "systems/test_inconsistencies.py"
