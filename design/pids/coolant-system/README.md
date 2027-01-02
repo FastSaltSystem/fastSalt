@@ -8,11 +8,11 @@ Sheet 1 uses the full chamber area and curved elbows from the [installed study](
 
 **Revision I-working, 1 January 2027.** [Sheet 1](outputs/current/FS-CS-001.svg) · [Seven-sheet PDF](outputs/current/WISTR-coolant-PID.pdf) · [Equipment register](outputs/current/equipment.csv) · [D-103](../../../decisions/index.md#d-103--nominal-coolant-pump-power)
 
-The [installed study](../../../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) gives a mean 209.5 kPa rise, 12.90 m head and **3.05 MW nominal electrical input** across the three drives. Sheet 1 gives each circuit's head, differential and electrical input. Values beside the pressure transmitters are normal gauge estimates from the [pressure balance](../../../calculations/reactor/coolant-pressure-check.md). The 0.90 m lift consumes 14.62 kPa of the rise. The bottom-plenum label is the mean of the three paths. The model assumes equal flows and 1 bar(g) at the crossover axis 17.016 m above the building floor. Operating states, protection settings and the 2 MW motor space allowance remain unchanged.
+The [installed study](../../../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) gives a mean 209.5 kPa rise, 12.90 m head and **3.05 MW nominal electrical input** across the three drives. Sheet 1 gives each circuit's head, differential and electrical input. Values beside the pressure transmitters are normal gauge estimates from the [pressure balance](../../../heat-transport/coolant-circuit/calculations/coolant-pressure-check.md). The 0.90 m lift consumes 14.62 kPa of the rise. The bottom-plenum label is the mean of the three paths. The model assumes equal flows and 1 bar(g) at the crossover axis 17.016 m above the building floor. Operating states, protection settings and the 2 MW motor space allowance remain unchanged.
 
 ## Coolant pump seal gas
 
-**Revision G-working, 30 December 2026.** [Sheet 1](outputs/current/FS-CS-001.svg) identifies both ports at each circulation pump. [Sheet 6](outputs/current/FS-CS-006.svg) traces the paths from the nitrogen vaporizer to the [three installed pumps](../../../geometry/docs/gallery-pumps.md) and back to gas treatment. [Seven-sheet PDF](outputs/current/WISTR-coolant-PID.pdf) · [Line register](outputs/current/lines.csv) · [D-089](../../../decisions/index.md#d-089--coolant-pump-seal-gas)
+**Revision G-working, 30 December 2026.** [Sheet 1](outputs/current/FS-CS-001.svg) identifies both ports at each circulation pump. [Sheet 6](outputs/current/FS-CS-006.svg) traces the paths from the nitrogen vaporizer to the [three installed pumps](../../../heat-transport/coolant-pump/geometry/docs/gallery-pumps.md) and back to gas treatment. [Seven-sheet PDF](outputs/current/WISTR-coolant-PID.pdf) · [Line register](outputs/current/lines.csv) · [D-089](../../../decisions/index.md#d-089--coolant-pump-seal-gas)
 
 J-600 tees off N-600 downstream of the vaporizer. N-600A continues to the existing room header H-601. N-604 feeds the pump header H-604.
 
@@ -28,7 +28,7 @@ The seven operating states are unchanged. The regulators control makeup only. No
 
 ## Six steam generators in three circuits
 
-**Revision E-working, 28 December 2026.** Open the [seven-sheet PDF](outputs/current/WISTR-coolant-PID.pdf) or [circulation sheet](outputs/current/FS-CS-001.svg). The [gallery study](../../../calculations/steam-generator/gallery-reflow.md) supplied the earlier pump estimates, superseded by H-working. See [D-087](../../../decisions/index.md#d-087--paired-steam-generator-gallery).
+**Revision E-working, 28 December 2026.** Open the [seven-sheet PDF](outputs/current/WISTR-coolant-PID.pdf) or [circulation sheet](outputs/current/FS-CS-001.svg). The [gallery study](../../../heat-transport/steam-generator-gallery/calculations/gallery-reflow.md) supplied the earlier pump estimates, superseded by H-working. See [D-087](../../../decisions/index.md#d-087--paired-steam-generator-gallery).
 
 | Blender units | Reactor ports | Pump | Hot / cold headers | Generators |
 | --- | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ The seven operating states are unchanged. The regulators control makeup only. No
 
 Each pair shares a 1,425 mm hot header and a 1,425 mm cold header. The twelve 1,000 mm branches carry suffixes A and B. Both cold branches join before the pump suction. The 250 MWth per generator is an equal allocation of the 500 MWth circuit target. Pump loads use the normal steam case. H-working adds the normal gauge estimates.
 
-**D-102 · Gallery storage.** TK-401 has a bare diameter of 12 m, a height of 16 m and a working capacity of 1,337.47 m³. The [installed inventory](../../../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) and [storage record](../../../design/engineering/coolant-storage.toml) supersede the D-088 tank dimensions. Sheet 2 reads the bare dimensions, insulation and working volume inputs from the storage record. The build manifest records its hash.
+**D-102 · Gallery storage.** TK-401 has a bare diameter of 12 m, a height of 16 m and a working capacity of 1,337.47 m³. The [installed inventory](../../../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) and [storage record](../../../heat-transport/coolant-storage/parameters.toml) supersede the D-088 tank dimensions. Sheet 2 reads the bare dimensions, insulation and working volume inputs from the storage record. The build manifest records its hash.
 
 Each generator retains its own top gas vessel, isolation valve, level and pressure indication on Sheet 3 and dedicated relief path on Sheet 5. The six gas valves follow the same position in each existing mode on Sheet 4. Sheet 7 lists both vessels per pump. FT-101 through FT-103 measure total flow per pair. The six cold salt outlet transmitters (TT-101AC, TT-101BC and their counterparts for circuits 102 and 103) measure temperature upstream of the return headers. TT-101C through TT-103C still measure mixed return temperatures at pump discharge. Sheet 7 groups the two outlet measurements by pump. A temperature difference alone does not quantify flow sharing. Individual branch balancing, isolation and relief destinations remain open. Steam and feedwater arrows mark the boundary with the power cycle.
 
@@ -90,7 +90,7 @@ The gallery P&ID view source is [coolant-gallery.toml](coolant-gallery.toml). It
 
 | Edit | File |
 | --- | --- |
-| Main circulation equipment, ports, connections, case inputs and dimensions | `../../engineering/coolant-system.toml` |
+| Main circulation equipment, ports, connections, case inputs and dimensions | [Circuit parameters](../../../heat-transport/coolant-circuit/parameters.toml) |
 | Storage/transfer, measurement intent, proposal status and shared item sheet assignments | `coolant-gallery.toml` |
 | Symbol locations, route points, drawing captions and label placement | `gallery-layout.toml` |
 | Reasons, assumptions, open decisions and reviewer notes | `README.md` |
@@ -197,9 +197,9 @@ For the next discussion, walk through normal circulation, filling, draining, los
 
 ## Sources
 
-- [Coolant pump estimate](../../../calculations/steam-generator/Coolant%20pump%20estimate%20-%20Hurmet.md).
-- [Coolant pipe-wall estimate](../../../calculations/steam-generator/Molten-salt%20coolant%20pipe%20wall%20-%20Hurmet.md).
-- [Coolant insulation estimate](../../../calculations/steam-generator/Molten-salt%20coolant%20insulation%20-%20Hurmet.md).
+- [Coolant pump estimate](../../../heat-transport/coolant-pump/calculations/Coolant%20pump%20estimate%20-%20Hurmet.md).
+- [Coolant pipe-wall estimate](../../../heat-transport/coolant-circuit/calculations/Molten-salt%20coolant%20pipe%20wall%20-%20Hurmet.md).
+- [Coolant insulation estimate](../../../heat-transport/coolant-circuit/calculations/Molten-salt%20coolant%20insulation%20-%20Hurmet.md).
 - [Current interface history](../../interfaces.md), including D-014 main piping, D-041 transfer/storage and D-046 preparation supply.
 - [Model configuration](../../../geometry/models/wistr_installation.py), [utility piping](../../../geometry/src/textual_graphics/installation_utilities.py), and [preparation supply](../../../geometry/src/textual_graphics/site_salt_distribution.py).
 
@@ -223,7 +223,7 @@ Draft workflow: collect changes and consolidate affected sources/views together.
 
 ### Storage-capacity screening — 14 October 2026
 
-The [inventory worksheet](../../../calculations/reactor/Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md) indicates that the currently modeled TK-401 can accept estimated thermal expansion if initially near its reserved heel, but cannot receive the complete circuit inventory. Approximately 509 m³ circuit volume compares with 73 m³ provisional tank working acceptance. The existing drain path/state expresses intended routing, not established receiver capacity. D-058 subsequently selects a provisional 8.2 m diameter × 16 m bare tank; placement is deferred and Blender still shows the earlier tank. The worksheet retains its original geometry baseline.
+The [inventory worksheet](../../../heat-transport/coolant-storage/calculations/Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md) indicates that the currently modeled TK-401 can accept estimated thermal expansion if initially near its reserved heel, but cannot receive the complete circuit inventory. Approximately 509 m³ circuit volume compares with 73 m³ provisional tank working acceptance. The existing drain path/state expresses intended routing, not established receiver capacity. D-058 subsequently selects a provisional 8.2 m diameter × 16 m bare tank; placement is deferred and Blender still shows the earlier tank. The worksheet retains its original geometry baseline.
 
 ## D-061 normal-duty adoption — 14 October 2026
 

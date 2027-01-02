@@ -2,7 +2,7 @@
 
 [View all 19 scenes](../../../../geometry/outputs/sg-gallery-counterflow/index.html) · [Open Blender](../../../../geometry/outputs/sg-gallery-counterflow/WISTR-gallery-counterflow.blend) · [Geometry checks](../../../../geometry/outputs/sg-gallery-counterflow/checks.json)
 
-This fit study combines the [split-header tube study](sg-repeat.md) with the [six-unit gallery](../../../../geometry/docs/sg-gallery-detail.md). The sizing basis is the local fastSalt calculation in `heat-transport/steam-generator/calculations/outputs/counterflow-sizing/index.html`. It retains the three pump locations and port axes at the reactor end. The source models are unchanged.
+This fit study combines the [split-header tube study](sg-repeat.md) with the [six-unit gallery](../../../steam-generator-gallery/geometry/docs/sg-gallery-detail.md). The sizing basis is the local fastSalt calculation in `heat-transport/steam-generator/calculations/outputs/counterflow-sizing/index.html`. It retains the three pump locations and port axes at the reactor end. The source models are unchanged.
 
 ## Views to inspect
 

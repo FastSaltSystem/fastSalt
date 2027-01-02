@@ -1,6 +1,6 @@
 # Project guidance
 
-This repository owns documentation, calculation results, publications, interfaces, and shared decisions. The [steam generator](heat-transport/steam-generator/README.md) owns its engineering inputs, studies and geometry. Shared geometry tools, build guides and other model sources live under `geometry/`. Read `geometry/AGENTS.md` before changing models.
+The five [Heat transport subsystems](heat-transport/README.md) own their studies and geometry. Keep shared circuit, storage and generator parameters in their respective subsystem folders. The coolant P&ID stays in `design/pids/coolant-system/`. Shared geometry tools and build guides live under `geometry/`. Read `geometry/AGENTS.md` before changing models.
 
 Start with [README.md](README.md) and [STATUS.md](STATUS.md). Consult the relevant design, interface, calculation, and decision records before changing shared assumptions.
 

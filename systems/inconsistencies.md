@@ -31,7 +31,7 @@ D-103 adopts 3.05 MW for three drives at 209.47 kPa mean rise. The pressure prof
 
 Verify the actual liquid level, effective chamber area and local losses. Recheck the pressure profile, pump schedule, P&ID, run-down and station load balance if those inputs change.
 
-[installed-hydraulics](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) · [coolant-system](../design/pids/coolant-system/README.md#normal-pump-duty) · [coolant-system.toml](../design/engineering/coolant-system.toml)
+[installed-hydraulics](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) · [coolant-system](../design/pids/coolant-system/README.md#normal-pump-duty) · [parameters.toml](../heat-transport/coolant-circuit/parameters.toml)
 
 ### INC-003
 
@@ -151,7 +151,7 @@ The 12 m tank leaves 56 mm between the illustrated V-402 actuator and the jacket
 
 Compare the actual actuator envelope, tool clearance and removal direction with the insulated tank. Verify access in the assembled layout before fixing the valve location.
 
-[coolant-storage-fit.md](../geometry/docs/coolant-storage-fit.md) · [build_coolant_storage.py](../geometry/scripts/build_coolant_storage.py) · [coolant-gallery.toml](../design/pids/coolant-system/coolant-gallery.toml)
+[coolant-storage-fit.md](../heat-transport/coolant-storage/geometry/docs/coolant-storage-fit.md) · [build_coolant_storage.py](../heat-transport/coolant-storage/geometry/build_coolant_storage.py) · [coolant-gallery.toml](../design/pids/coolant-system/coolant-gallery.toml)
 
 ### INC-024
 
@@ -175,7 +175,7 @@ With the earlier 11.5 m tank, the installed D-096 charge left a 6.83 m³ shortfa
 
 D-102 adopts 12 m bare diameter at 16 m height. Working capacity is 1,337.47 m³ against a 1,234.72 m³ target, leaving 102.75 m³. The Blender section uses the installed inventory. Both plant exports match the storage assembly and P&ID Sheet 2 uses the same tank record. INC-023 covers local access.
 
-[installed-hydraulics](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) · [coolant-storage.toml](../design/engineering/coolant-storage.toml) · [coolant-storage-fit.md](../geometry/docs/coolant-storage-fit.md) · [coolant-system](../design/pids/coolant-system/README.md) · [index.md](../decisions/index.md#d-102--tk-401-storage-diameter)
+[installed-hydraulics](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) · [parameters.toml](../heat-transport/coolant-storage/parameters.toml) · [coolant-storage-fit.md](../heat-transport/coolant-storage/geometry/docs/coolant-storage-fit.md) · [coolant-system](../design/pids/coolant-system/README.md) · [index.md](../decisions/index.md#d-102--tk-401-storage-diameter)
 
 ### INC-004
 
@@ -183,11 +183,11 @@ D-102 adopts 12 m bare diameter at 16 m height. Working capacity is 1,337.47 m³
 
 The earlier frame cleared the 160 mm tool by at least 35 mm. The installed diagonals obstruct 8 of 80 straight approaches per bank at modules 01 and 10. The worst projected gap is −5 mm. The plugs themselves cleared the sampled stroke.
 
-**Closed 2027-01-01** · [Evidence](../geometry/docs/sg-gallery-d096.md#maintenance-access)
+**Closed 2027-01-01** · [Evidence](../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md#maintenance-access)
 
 D-108 retains the frame. Tilting the external 160 mm tool envelope 2.5° toward the bank center at the eight end ports clears all 80 positions including the shoes, with about 25 mm minimum clearance. The 560 sampled plug positions also cleared. Actual handling and reach require the selected tool.
 
-[sg-gallery-d096.md](../geometry/docs/sg-gallery-d096.md#scope-of-checks) · [secondary-access](../heat-transport/steam-generator/calculations/secondary-access/README.md) · [index.md](../decisions/index.md#d-108--inspection-access-at-the-end-modules)
+[sg-gallery-d096.md](../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md#scope-of-checks) · [secondary-access](../heat-transport/steam-generator/calculations/secondary-access/README.md) · [index.md](../decisions/index.md#d-108--inspection-access-at-the-end-modules)
 
 ### INC-005
 
@@ -271,7 +271,7 @@ The design basis, storage guide and parameter comparison showed the earlier surp
 
 Labeled the historical case and linked the current comparison under D-101. The saved input audit still checks D-092. INC-001 records the capacity decision.
 
-[design-basis.md](../design/design-basis.md) · [coolant-storage-fit.md](../geometry/docs/coolant-storage-fit.md) · [coolant_audit.py](../systems/coolant_audit.py)
+[design-basis.md](../design/design-basis.md) · [coolant-storage-fit.md](../heat-transport/coolant-storage/geometry/docs/coolant-storage-fit.md) · [coolant_audit.py](../systems/coolant_audit.py)
 
 ## Maintenance
 

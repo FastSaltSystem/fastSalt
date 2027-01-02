@@ -9,7 +9,7 @@
 | Compact | [WISTR-gallery-D096.blend](../outputs/sg-gallery-d096/WISTR-gallery-D096.blend) | 29.6 MiB, 1,936,075 vertices |
 | Full | [WISTR-gallery-D096-full.blend](../outputs/sg-gallery-d096/WISTR-gallery-D096-full.blend) | 89.8 MiB, 4,516,299 vertices |
 
-The [original checkpoint](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-gallery-d096-2026-12-31/README.md) remains at full resolution. With the [gallery prerequisites](sg-gallery-d096.md#rebuild) in place, run either command from `geometry/`.
+The [original checkpoint](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-gallery-d096-2026-12-31/README.md) remains at full resolution. With the [gallery prerequisites](../../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md#rebuild) in place, run either command from `geometry/`.
 
 ```sh
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/build_sg_gallery_d096.py

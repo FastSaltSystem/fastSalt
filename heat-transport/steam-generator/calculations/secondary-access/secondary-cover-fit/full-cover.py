@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 from math import pi
 here=Path(__file__).resolve().parent
-geometry=next(a for a in here.parents if (a/'modular-generator/installed-geometry.json').is_file())/'modular-generator/installed-geometry.json'
+geometry=next(a for a in here.parents if (a/'heat-transport').is_dir())/'heat-transport/steam-generator-gallery/calculations/modular-generator/installed-geometry.json'
 clear=json.loads(geometry.read_text())['frame']['slot_widths_m']
 assert [round(w*1000,1) for w in clear]==[740.9,770.2]
 p=30

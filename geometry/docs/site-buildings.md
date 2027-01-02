@@ -28,7 +28,7 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 
 The builder reads the [room footprint and stack position](../models/wistr_attached_services_draft.py), [release stack dimensions](../models/wistr_site.py) and [building and air stack layout](../models/reactor_building_layout.py). It compares the shared radius with the reactor drum before generating the floor, partition and roof. The historic draft scene is unnecessary.
 
-The [site assembly](reactor-site.md) imports the four [Full collections](../scripts/site_buildings_interface.py) into the existing north services collection. After a change confined to this model, run `python3 scripts/rebuild_plant.py plant --from site-buildings --run` with the other inputs current. Rebuild the full plant for shared layout changes. The [storage silo and preparation room](coolant-storage-fit.md), [gas equipment](gas-services.md) and service pipe connections remain separate.
+The [site assembly](reactor-site.md) imports the four [Full collections](../scripts/site_buildings_interface.py) into the existing north services collection. After a change confined to this model, run `python3 scripts/rebuild_plant.py plant --from site-buildings --run` with the other inputs current. Rebuild the full plant for shared layout changes. The [storage silo and preparation room](../../heat-transport/coolant-storage/geometry/docs/coolant-storage-fit.md), [gas equipment](gas-services.md) and service pipe connections remain separate.
 
 ## Verification
 
@@ -44,4 +44,4 @@ The [checker](../scripts/check_site_buildings.py) matched 28 objects in both Com
 
 The original model has 14 inactive Boolean modifiers without cutting objects. These labels do not represent open penetrations. The earlier control annex is absent from D-096. The two active nitrogen cuts are checked against the [installed branches](gas-services.md#verification). This comparison covers model geometry only.
 
-The isolated build used only the model source tree with no existing outputs or sibling checkout. The ten-stage site comparison matched 3,370 objects. Rebuilding from `site-buildings` through `plant` with the other components unchanged reproduced both tracked D-096 geometry records. The site, pump, insulation, gallery and frame reports remained byte-identical. See the [subsequent angled tool check](sg-gallery-d096.md#maintenance-access).
+The isolated build used only the model source tree with no existing outputs or sibling checkout. The ten-stage site comparison matched 3,370 objects. Rebuilding from `site-buildings` through `plant` with the other components unchanged reproduced both tracked D-096 geometry records. The site, pump, insulation, gallery and frame reports remained byte-identical. See the [subsequent angled tool check](../../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md#maintenance-access).

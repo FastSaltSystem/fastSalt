@@ -29,7 +29,11 @@ class SharedTests(unittest.TestCase):
                 shutil.copyfile(HUB/source['path'],target)
             view=hub/'design/pids/coolant-system/coolant-gallery.toml'
             view.parent.mkdir(parents=True);shutil.copyfile(pid.ROOT/'coolant-gallery.toml',view)
-            source=eng/'coolant-system.toml';text=source.read_text()
+            for folder in ("coolant-circuit", "coolant-storage"):
+                target = hub / "heat-transport" / folder / "parameters.toml"
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(HUB / target.relative_to(hub), target)
+            source=hub/'heat-transport/coolant-circuit/parameters.toml';text=source.read_text()
             self.assertIn('value = 0.025',text)
             source.write_text(text.replace('value = 0.025','value = 0.03'))
             model=pid.load(view);pid.validate(model,pid.load(pid.ROOT/'gallery-layout.toml'))
@@ -47,7 +51,7 @@ class SharedTests(unittest.TestCase):
 
     def test_adopted_duty_matches_checked_results_and_both_views(self):
         import json
-        results=json.loads((HUB/'calculations/reactor/coolant-pressure-results.json').read_text())
+        results=json.loads((HUB/'heat-transport/coolant-circuit/calculations/coolant-pressure-results.json').read_text())
         view=pid.load(pid.ROOT/'coolant-gallery.toml')
         doc=document(build_model(layout,reactor_interface(layout,ROOT)))
         for i,letter in enumerate('ABC',1):
@@ -139,7 +143,7 @@ class SharedTests(unittest.TestCase):
 
     def test_changed_worksheet_is_not_silently_adopted(self):
         with tempfile.TemporaryDirectory() as tmp:
-            hub=Path(tmp);dest=hub/'design/engineering/coolant-system.toml'
+            hub=Path(tmp);dest=hub/'heat-transport/coolant-circuit/parameters.toml'
             dest.parent.mkdir(parents=True);shutil.copyfile(coolant.DEFAULT_MODEL,dest)
             for source in layout.ENGINEERING['sources'].values():
                 p=hub/source['path'];p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(HUB/source['path'],p)

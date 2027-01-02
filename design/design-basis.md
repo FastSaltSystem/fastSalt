@@ -2,7 +2,7 @@
 
 **[D-096 installed salt study](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md)** · Each generator holds 78.039 m³ and the full circuit holds 1,060.58 m³ at fill. The [D-102 tank](../decisions/index.md#d-102--tk-401-storage-diameter) leaves 102.75 m³ beyond the 1,234.72 m³ target including the 10% allowance. See [INC-001](../systems/inconsistencies.md#inc-001). [D-103](../decisions/index.md#d-103--nominal-coolant-pump-power) adopts 3.05 MW for the three drives combined.
 
-**D-096 · [Water and steam manifold access](../heat-transport/steam-generator/calculations/secondary-access/README.md).** The [installed gallery](../geometry/docs/sg-gallery-d096.md) uses the selected D-094 through D-096 hardware. Keep the four welded manifolds per module. Each retains its original plugged tee and adds two downward inspection ports at ±615 mm from the module midplane. The feedwater bores are 63 mm and the steam bores are 73 mm. The [D-108 check](../geometry/docs/sg-gallery-d096.md#maintenance-access) retains the end braces and floor shoes with an angled approach at eight end ports per bank. Tool handling, internal reach and closure design remain open.
+**D-096 · [Water and steam manifold access](../heat-transport/steam-generator/calculations/secondary-access/README.md).** The [installed gallery](../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md) uses the selected D-094 through D-096 hardware. Keep the four welded manifolds per module. Each retains its original plugged tee and adds two downward inspection ports at ±615 mm from the module midplane. The feedwater bores are 63 mm and the steam bores are 73 mm. The [D-108 check](../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md#maintenance-access) retains the end braces and floor shoes with an angled approach at eight end ports per bank. Tool handling, internal reach and closure design remain open.
 
 **D-095 · [Lower salt covers](../decisions/index.md#d-095--removable-lower-salt-manifold-covers).** Use a removable cover with an integral elbow on each lower salt manifold of the standalone five-section module. Bolt the elbow flange directly to the header drop. Each cover uses 64 removable M18 bolts installed from the aisle after alignment. Retain the fixed tube-sheet support.
 
@@ -14,9 +14,9 @@
 
 **[D-105 · Fuel maintenance](../decisions/index.md#d-105--fuel-storage-elevation-and-sector-removal).** The stored fuel level may be above the active core base. The design assumes withdrawal leaves the core subcritical and specifies temporary fuel-line plugs when a sector tank is removed. See [INC-024](../systems/inconsistencies.md#inc-024) for verification.
 
-**D-102 · Gallery storage.** TK-401 has a bare diameter of 12 m, a height of 16 m and a working capacity of 1,337.47 m³. The [installed inventory](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) and [storage record](../design/engineering/coolant-storage.toml) supersede the D-088 tank dimensions.
+**D-102 · Gallery storage.** TK-401 has a bare diameter of 12 m, a height of 16 m and a working capacity of 1,337.47 m³. The [installed inventory](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) and [storage record](../heat-transport/coolant-storage/parameters.toml) supersede the D-088 tank dimensions.
 
-**D-103 · Steam generator pump duty.** The [modular gallery](pids/coolant-system/README.md#normal-pump-duty) is the sole current design. Each of three coolant circuits serves two 250 MWth generators. Each generator comprises ten five-section modules. Use the [modular pressure profile](../calculations/reactor/coolant-pressure-check.md) for normal operation.
+**D-103 · Steam generator pump duty.** The [modular gallery](pids/coolant-system/README.md#normal-pump-duty) is the sole current design. Each of three coolant circuits serves two 250 MWth generators. Each generator comprises ten five-section modules. Use the [modular pressure profile](../heat-transport/coolant-circuit/calculations/coolant-pressure-check.md) for normal operation.
 
 Initial register: 10 October 2026. This is a sourced starting point, not a harmonized or approved engineering specification.
 
@@ -72,7 +72,7 @@ height to 41.2 m; the later floor-mounted-generator revision below supersedes
 that height. These are installation parameters,
 not replacements for historical research inputs.
 
-The [pump worksheet](../calculations/steam-generator/Coolant%20pump%20estimate%20-%20Hurmet.md)
+The [pump worksheet](../heat-transport/coolant-pump/calculations/Coolant%20pump%20estimate%20-%20Hurmet.md)
 uses 4.619533 m³/s per leg and the source generator pressure drop plus 50%.
 Provisional assumptions of 80% pump and 96% motor efficiency lead to 1.653 MW
 shaft demand per leg and a 2 MW motor envelope. Physical equipment dimensions,
@@ -158,7 +158,7 @@ preliminary thermal estimates, not adopted specifications; hotter surroundings
 or weaker surface cooling can exceed the target. No graphics change. See the
 [checks and sensitivity cases](../calculations/steam-generator/steam-water-insulation-check.md).
 
-11 October coolant-insulation estimate: the [Hurmet worksheet](../calculations/steam-generator/Molten-salt%20coolant%20insulation%20-%20Hurmet.md)
+11 October coolant-insulation estimate: the [Hurmet worksheet](../heat-transport/coolant-circuit/calculations/Molten-salt%20coolant%20insulation%20-%20Hurmet.md)
 provides conditional radial allowances of 400 mm hot coolant (875 K) and 350 mm
 return coolant (810 K), optionally 400 mm on both. At a provisional 1.5 m bare OD,
 insulated diameters are 2.3 / 2.2 m, before jacketing/tracing/installation clearance.
@@ -167,9 +167,9 @@ requirement. Assumptions match the secondary-pipe thermal estimate: 40°C room
 and radiant surroundings, convection 4 W/(m² K), emissivity 0.20 and 60°C target,
 with calcium-silicate effective conductivity 0.090 W/(m K). These remain estimates,
 not adopted specifications or freeze-protection provisions. No graphics change.
-[Checks and limitations](../calculations/steam-generator/molten-salt-insulation-check.md).
+[Checks and limitations](../heat-transport/coolant-circuit/calculations/molten-salt-insulation-check.md).
 
-11 October coolant pipe-wall worksheet: the [Hurmet pressure estimate](../calculations/steam-generator/Molten-salt%20coolant%20pipe%20wall%20-%20Hurmet.md)
+11 October coolant pipe-wall worksheet: the [Hurmet pressure estimate](../heat-transport/coolant-circuit/calculations/Molten-salt%20coolant%20pipe%20wall%20-%20Hurmet.md)
 records a conditional 25 mm nominal wall on a 1.425 m bore, giving 1.475 m bare OD
 and 2.8965 m/s at the inherited flow. Screening assumptions are 1 MPa gauge,
 50 MPa effective stress including weld factors, y = 0.40, 3 mm allowance and
@@ -177,7 +177,7 @@ and 2.8965 m/s at the inherited flow. Screening assumptions are 1 MPa gauge,
 rating. Cover-gas/static/pump-shutoff/tube-failure conditions and structural checks
 remain unresolved. Insulated ODs are 2.275 / 2.175 m for 400 / 350 mm insulation;
 the existing 1.5 m bare OD thermal/layout allowance is retained. No graphics change.
-[Verification](../calculations/steam-generator/molten-salt-wall-check.md).
+[Verification](../heat-transport/coolant-circuit/calculations/molten-salt-wall-check.md).
 
 11 October installation update: [D-014](../decisions/index.md#d-014--apply-calculated-pipe-and-insulation-envelopes-to-the-installation)
 applies the conditional worksheet dimensions to the graphics. The shell expands

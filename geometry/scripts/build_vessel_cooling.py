@@ -21,7 +21,7 @@ from textual_graphics.reactor_air import build_air_system
 from textual_graphics.installation_utilities import cut, polar
 from plant_geometry import group, geom, mat, smooth, sweep, fitted_view
 from building_interface import INLET, EXHAUST
-from storage_installation import append_groups
+from site_collections import append_groups
 from cooling_interface import GROUPS, DUCTS, SLEEVE, category
 from vessel_interface import INPUT, GROUPS as STRUCTURE
 from cover_envelopes import make, mat as finish

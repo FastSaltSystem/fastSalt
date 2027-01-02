@@ -16,7 +16,7 @@ This audit compares the [design record][decisions], [installed geometry][install
 | How much salt is in one bank? | **78.039 m³** with 30 curved upper crossovers, 20 lower elbows and 40 cover openings. The plant holds 1,060.58 m³. D-102 gives TK-401 a 102.75 m³ surplus above the target. | The [D-092 inventory][invresults] and [support loads][loads] use 75.407 m³ per bank. |
 | What resistance and inertance do the fittings contribute? | With full chamber flow the generator loses 109.65 kPa. Half flow follows a trip at 2.549 s. Confirm effective flow area and local coefficients. | The [pressure allocation][pressure] uses the installed losses. The original [pump duty][pump], [gallery circulation][gallery] and [coastdown][coast] scripts supply historical comparisons. |
 | What load reaches the supports? | The [installed takeoff](../calculations/installed-mass/README.md) gives 1,034.4 t flooded and 2.00 t per hot upper assembly. | The [weight export][massgeo] and [earlier calculation][gallery] retain the [1,023.7 t reference][review]. |
-| Does the frame leave room for an inspection tool? | The [D-108 check](../../../geometry/docs/sg-gallery-d096.md#maintenance-access) clears all 80 positions per bank for a 160 mm tool body with a 2.5° tilt at the eight outer end ports. The minimum modeled gap is 25.1 mm at a floor shoe. | A vertical approach overlaps the end braces by 5 mm. The [earlier 35 mm clearance][access] used different bracing. The 180 mm downward plug stroke cleared at 30 mm increments. |
+| Does the frame leave room for an inspection tool? | The [D-108 check](../../steam-generator-gallery/geometry/docs/sg-gallery-d096.md#maintenance-access) clears all 80 positions per bank for a 160 mm tool body with a 2.5° tilt at the eight outer end ports. The minimum modeled gap is 25.1 mm at a floor shoe. | A vertical approach overlaps the end braces by 5 mm. The [earlier 35 mm clearance][access] used different bracing. The 180 mm downward plug stroke cleared at 30 mm increments. |
 
 ### Why apparently matching calculations can disagree with Blender
 
@@ -89,24 +89,24 @@ For a repeat check, compare the bank and gallery `checks.json` files after the [
 
 The [current impact report][impact] lists review steps. Passing the register checks confirms consistency of the tracked records only. The original audit preceded the rebuild and calculation comparisons above.
 
-[installed]: ../../../geometry/docs/sg-gallery-d096.md
+[installed]: ../../steam-generator-gallery/geometry/docs/sg-gallery-d096.md
 [decisions]: ../../../decisions/index.md
-[pressure]: ../../../calculations/reactor/coolant_pressure_profile.py
-[inventory]: ../../../calculations/reactor/coolant_inventory.py
-[loads]: ../calculations/modular-generator/sg-open-plenum/study.py
-[pump]: ../../../calculations/steam-generator/modular-pump/study.py
-[gallery]: ../calculations/modular-generator/gallery_check.py
-[coast]: ../../../calculations/steam-generator/modular-pump/coastdown.py
-[massgeo]: ../calculations/modular-generator/sg-open-plenum/geometry.json
+[pressure]: ../../coolant-circuit/calculations/coolant_pressure_profile.py
+[inventory]: ../../coolant-storage/calculations/coolant_inventory.py
+[loads]: ../../steam-generator-gallery/calculations/modular-generator/sg-open-plenum/study.py
+[pump]: ../../coolant-pump/calculations/modular-pump/study.py
+[gallery]: ../../steam-generator-gallery/calculations/modular-generator/gallery_check.py
+[coast]: ../../coolant-pump/calculations/modular-pump/coastdown.py
+[massgeo]: ../../steam-generator-gallery/calculations/modular-generator/sg-open-plenum/geometry.json
 [access]: ../calculations/secondary-access/access-checks.json
 [components]: ../geometry/sg_components.py
 [upper]: ../geometry/build_sg_removable.py
-[installation]: ../../../geometry/scripts/build_sg_gallery_standalone.py
+[installation]: ../../steam-generator-gallery/geometry/build_sg_gallery_standalone.py
 [secondarymass]: ../calculations/secondary-access/skirtless-mass/results.json
-[normal]: ../../../design/engineering/coolant-system.toml
+[normal]: ../../coolant-circuit/parameters.toml
 [pid]: ../../../design/pids/coolant-system/coolant-gallery.toml
 [ins]: ../../../design/engineering/insulation.toml
-[snapshot]: ../calculations/modular-generator/installed-geometry.json
+[snapshot]: ../../steam-generator-gallery/calculations/modular-generator/installed-geometry.json
 [review]: ../../../calculations/geometry-reconciliation.md#steam-generator-gallery
 [thermal]: ../calculations/counterflow/counterflow-sizing/thermal.py
 [worksheet]: ../calculations/counterflow/Counterflow%20sizing%20-%20Hurmet.md
@@ -127,20 +127,20 @@ The [current impact report][impact] lists review steps. Passing the register che
 [coverstudy]: ../calculations/modular-generator/upper-covers/geometry.json
 [threads]: ../calculations/modular-generator/upper-covers/engagement.py
 [oldnatural]: ../calculations/counterflow/counterflow-natural/circulation.py
-[services]: ../../../geometry/scripts/sg_gallery_services.py
+[services]: ../../steam-generator-gallery/geometry/sg_gallery_services.py
 [accessbuild]: ../geometry/build_sg_secondary_access.py
 [compare]: ../calculations/secondary-access/skirtless-mass/compare.py
 [reinforce]: ../calculations/modular-generator/sg-five-reinforcement/estimate.py
-[bundle]: ../calculations/modular-generator/bundle_check.py
-[frame]: ../../../geometry/scripts/sg_gallery_frame.py
-[coolheaders]: ../../../geometry/scripts/coolant_headers.py
-[air]: ../../../geometry/scripts/sg_gallery_air.py
+[bundle]: ../../steam-generator-gallery/calculations/modular-generator/bundle_check.py
+[frame]: ../../steam-generator-gallery/geometry/sg_gallery_frame.py
+[coolheaders]: ../../coolant-circuit/geometry/coolant_headers.py
+[air]: ../../steam-generator-gallery/geometry/sg_gallery_air.py
 [turbine]: ../../../geometry/scripts/turbine_interface.py
 [tracking]: ../../../systems/tracking.md
 [impact]: ../../../systems/steam-generator-impact.md
 [prop]: ../calculations/counterflow/counterflow-natural/circulation.py
-[gallerycp]: ../calculations/modular-generator/gallery_check.py
-[density]: ../../../design/engineering/coolant-system.toml
-[invresults]: ../../../calculations/reactor/coolant-inventory-results.json
-[presresults]: ../../../calculations/reactor/coolant-pressure-results.json
+[gallerycp]: ../../steam-generator-gallery/calculations/modular-generator/gallery_check.py
+[density]: ../../coolant-circuit/parameters.toml
+[invresults]: ../../coolant-storage/calculations/coolant-inventory-results.json
+[presresults]: ../../coolant-circuit/calculations/coolant-pressure-results.json
 [rebuild]: ../../../geometry/docs/plant-rebuild.md

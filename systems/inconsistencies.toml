@@ -10,7 +10,7 @@ status = "Closed"
 systems = ["coolant-storage", "steam-generator", "coolant"]
 finding = "With the earlier 11.5 m tank, the installed D-096 charge left a 6.83 m³ shortfall against the target with 10% allowance. The former tee inventory showed an 11.56 m³ surplus."
 next = "D-102 adopts 12 m bare diameter at 16 m height. Working capacity is 1,337.47 m³ against a 1,234.72 m³ target, leaving 102.75 m³. The Blender section uses the installed inventory. Both plant exports match the storage assembly and P&ID Sheet 2 uses the same tank record. INC-023 covers local access."
-sources = ["heat-transport/steam-generator/calculations/installed-hydraulics/README.md", "design/engineering/coolant-storage.toml", "geometry/docs/coolant-storage-fit.md", "design/pids/coolant-system/README.md", "decisions/index.md#d-102--tk-401-storage-diameter"]
+sources = ["heat-transport/steam-generator/calculations/installed-hydraulics/README.md", "heat-transport/coolant-storage/parameters.toml", "heat-transport/coolant-storage/geometry/docs/coolant-storage-fit.md", "design/pids/coolant-system/README.md", "decisions/index.md#d-102--tk-401-storage-diameter"]
 closed = 2027-01-01
 evidence = "heat-transport/steam-generator/calculations/installed-hydraulics/test.jl"
 
@@ -21,7 +21,7 @@ status = "Verification"
 systems = ["coolant-pump", "coolant", "steam-generator", "power-plant"]
 finding = "D-103 adopts 3.05 MW for three drives at 209.47 kPa mean rise. The pressure profile and P&ID use the full chamber area and 1 bar(g) at the 17.016 m crossover axis. Retaining the earlier effective area gives 3.114 MW."
 next = "Verify the actual liquid level, effective chamber area and local losses. Recheck the pressure profile, pump schedule, P&ID, run-down and station load balance if those inputs change."
-sources = ["heat-transport/steam-generator/calculations/installed-hydraulics/README.md", "design/pids/coolant-system/README.md#normal-pump-duty", "design/engineering/coolant-system.toml"]
+sources = ["heat-transport/steam-generator/calculations/installed-hydraulics/README.md", "design/pids/coolant-system/README.md#normal-pump-duty", "heat-transport/coolant-circuit/parameters.toml"]
 
 [[item]]
 id = "INC-003"
@@ -39,9 +39,9 @@ status = "Closed"
 systems = ["steam-generator-gallery", "steam-generator"]
 finding = "The earlier frame cleared the 160 mm tool by at least 35 mm. The installed diagonals obstruct 8 of 80 straight approaches per bank at modules 01 and 10. The worst projected gap is −5 mm. The plugs themselves cleared the sampled stroke."
 next = "D-108 retains the frame. Tilting the external 160 mm tool envelope 2.5° toward the bank center at the eight end ports clears all 80 positions including the shoes, with about 25 mm minimum clearance. The 560 sampled plug positions also cleared. Actual handling and reach require the selected tool."
-sources = ["geometry/docs/sg-gallery-d096.md#scope-of-checks", "heat-transport/steam-generator/calculations/secondary-access/README.md", "decisions/index.md#d-108--inspection-access-at-the-end-modules"]
+sources = ["heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md#scope-of-checks", "heat-transport/steam-generator/calculations/secondary-access/README.md", "decisions/index.md#d-108--inspection-access-at-the-end-modules"]
 closed = 2027-01-01
-evidence = "geometry/docs/sg-gallery-d096.md#maintenance-access"
+evidence = "heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md#maintenance-access"
 
 [[item]]
 id = "INC-005"
@@ -215,7 +215,7 @@ status = "Closed"
 systems = ["coolant-storage", "steam-generator", "plant"]
 finding = "The design basis, storage guide and parameter comparison showed the earlier surplus without distinguishing the installed manifold geometry."
 next = "Labeled the historical case and linked the current comparison under D-101. The saved input audit still checks D-092. INC-001 records the capacity decision."
-sources = ["design/design-basis.md", "geometry/docs/coolant-storage-fit.md", "systems/coolant_audit.py"]
+sources = ["design/design-basis.md", "heat-transport/coolant-storage/geometry/docs/coolant-storage-fit.md", "systems/coolant_audit.py"]
 closed = 2027-01-01
 evidence = "systems/test_inconsistencies.py"
 
@@ -226,7 +226,7 @@ status = "Verification"
 systems = ["coolant-storage", "coolant"]
 finding = "The 12 m tank leaves 56 mm between the illustrated V-402 actuator and the jacket below the lowest band. Geometric separation alone does not establish removal access."
 next = "Compare the actual actuator envelope, tool clearance and removal direction with the insulated tank. Verify access in the assembled layout before fixing the valve location."
-sources = ["geometry/docs/coolant-storage-fit.md", "geometry/scripts/build_coolant_storage.py", "design/pids/coolant-system/coolant-gallery.toml"]
+sources = ["heat-transport/coolant-storage/geometry/docs/coolant-storage-fit.md", "heat-transport/coolant-storage/geometry/build_coolant_storage.py", "design/pids/coolant-system/coolant-gallery.toml"]
 
 [[item]]
 id = "INC-024"

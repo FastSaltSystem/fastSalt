@@ -42,7 +42,7 @@ If the build cannot find Blender, append `--blender "/full/path/to/blender"` to 
 
 [Reactor](reactor/README.md) · [Heat transport](heat-transport/README.md) · [Steam power plant](power-plant/README.md) · [Buildings and services](site/README.md) · [Build the local Blender files](geometry/docs/plant-rebuild.md#first-look)
 
-Open the [steam generator](heat-transport/steam-generator/README.md) to see the first subsystem organized by subject. Its design record, studies, Blender sources and checks live together. Use the register below for other systems.
+Start with [Heat transport](heat-transport/README.md) for the five subsystem guides and the commands that build their Blender overviews. The [coolant circuit](heat-transport/coolant-circuit/README.md) shows how the equipment connects. The [storage guide](heat-transport/coolant-storage/README.md) shows the tank, transfer connections and capacity.
 
 | I want to… | Start with |
 | --- | --- |
@@ -84,7 +84,7 @@ University solver and student projects remain separate. PMS remains a separate m
 
 ## Formats and contributions
 
-Project prose lives in Markdown. For [new engineering studies](calculations/README.md), use **Julia with Unitful** for calculations and **Quarto** for reports that open offline in a browser. Add **Pluto** for interactive studies like the [coolant pump power example](calculations/steam-generator/modular-pump/julia-trial/README.md). Existing Hurmet worksheets remain available.
+Project prose lives in Markdown. For [new engineering studies](calculations/README.md), use **Julia with Unitful** for calculations and **Quarto** for reports that open offline in a browser. Add **Pluto** for interactive studies like the [coolant pump power example](heat-transport/coolant-pump/calculations/modular-pump/julia-trial/README.md). Existing Hurmet worksheets remain available.
 
 P&IDs use TOML definitions and Python builders. The [shared coolant model](design/engineering/README.md) supplies selected identities and inputs to the P&ID and 3D views. Export to university solvers remains separate.
 

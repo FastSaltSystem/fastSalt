@@ -34,7 +34,7 @@ Parameters are in [wistr_tank_bay_draft.py](../models/wistr_tank_bay_draft.py). 
 ```sh
 /Applications/Blender.app/Contents/MacOS/Blender \
   --background --python-exit-code 1 \
-  --python scripts/build_tank_bay_draft.py
+  --python ../heat-transport/coolant-storage/geometry/build_tank_bay_draft.py
 ```
 
 `-- --build-only` skips rendering. `-- --resume` reuses the generated geometry checkpoint for check/presentation edits only; rebuild without it after changing geometric parameters. `--source` can select the preserved 12 October turbine-equipment site snapshot when the working source is unavailable. Source-scene and parameter hashes are written to the report. Outputs are ignored by Git.

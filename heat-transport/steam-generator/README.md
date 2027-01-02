@@ -1,6 +1,6 @@
 # Steam generator
 
-**D-096** · [Engineering inputs](parameters.toml) · [Parameter audit](design/parameter-audit.md) · [Verification](verification/README.md) · [Subsystem register](../../systems/README.md#steam-generator)
+**D-096** · [Design](design/README.md) · [Engineering inputs](parameters.toml) · [Parameter audit](design/parameter-audit.md) · [Verification](verification/README.md) · [Subsystem register](../../systems/README.md#steam-generator)
 
 One generator consists of ten identical five-section modules. Each module has removable salt covers and welded water and steam manifolds with two additional inspection ports per manifold. The plant uses six generators in three pairs.
 
@@ -43,6 +43,8 @@ The build runner copies the Compact model to `FirstLook.blend` in this folder. D
 
 ## Interfaces
 
-This folder owns the generator through its local headers, fittings and module supports. The [gallery](../../geometry/docs/sg-gallery-d096.md) places the six banks, connects the common services and supplies the building supports and air ducts. The [coolant circuit](../../design/engineering/coolant-system.toml) owns duty, flow, salt temperatures and branch bore. The [insulation record](../../design/engineering/insulation.toml) owns jacket data. The [coolant P&ID](../../design/pids/coolant-system/README.md) covers all three pairs.
+This folder owns the generator through its local headers, fittings and module supports. The [gallery](../steam-generator-gallery/README.md) places the six banks, connects the common services and supplies the building supports and air ducts. The [coolant circuit](../coolant-circuit/parameters.toml) owns duty, flow, salt temperatures and branch bore. The [insulation record](../../design/engineering/insulation.toml) owns jacket data. The [coolant P&ID](../../design/pids/coolant-system/README.md) covers all three pairs.
 
 Use the [installed studies](calculations/installed-hydraulics/README.md) for the current design. Earlier worksheets preserve the assumptions used to compare options. Keep new source files and tests with the corresponding study. The shared build tools and project register remain at the repository level.
+
+[All Heat transport subsystems](../README.md)

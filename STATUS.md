@@ -8,13 +8,13 @@
 
 ## Subsystem register and D-096 rebuild
 
-The [steam generator](heat-transport/steam-generator/README.md) is the first subsystem with its own working folder under `heat-transport/`. Its 18 build stages include the earlier studies. The current generator requires nine stages through `bank`. The [Compact build](geometry/docs/plant-rebuild.md#first-look) creates 18 local `FirstLook.blend` files, including the integrated plant. The [subsystem register](systems/README.md) links to their guides. The gallery and shared plant tooling stay in their existing locations. See [D-109](decisions/index.md#d-109--steam-generator-subsystem-folder) and the [migration checks](heat-transport/steam-generator/verification/README.md).
+All five [Heat transport subsystems](heat-transport/README.md) own their working files. The [circuit](heat-transport/coolant-circuit/verification/README.md) and [storage](heat-transport/coolant-storage/verification/README.md) checks compare their standalone models with the installed plant. The [Compact build](geometry/docs/plant-rebuild.md#first-look) creates 18 local `FirstLook.blend` files. See the [subsystem register](systems/README.md).
 
 The [D-096 salt balance](heat-transport/steam-generator/calculations/installed-hydraulics/README.md) uses [the shared dimensions](heat-transport/steam-generator/parameters.toml) for the removable covers and curved elbows. The [D-102 tank](decisions/index.md#d-102--tk-401-storage-diameter) measures **12 m × 16 m** and provides 1,337.47 m³ of working capacity, leaving **102.75 m³** beyond the target including the 10% allowance. It fits the existing silo. [V-402 access](systems/inconsistencies.md#inc-023) remains to be checked. The [D-103 pump schedule](decisions/index.md#d-103--nominal-coolant-pump-power) uses **3.05 MW electrical** across three pumps. [INC-002](systems/inconsistencies.md#inc-002) tracks the liquid level, local losses and effective flow area. The [D-096 mass comparison](heat-transport/steam-generator/calculations/installed-mass/README.md) gives 844.3 t dry and 1,034.4 t flooded per generator, up 1.05% flooded. Brace sections and actual post engagement remain open.
 
-The [register](systems/README.md) maps the engineering sources and model build stages in this repository. Follow the [steam generator](systems/README.md#steam-generator) and [gallery](systems/README.md#steam-generator-gallery) entries together for D-096. The independent ten-module bank matches D-096 in both installation views. The register covers 29 current plant stages and 49 earlier stages in [geometry](geometry/README.md). A [clean rebuild](geometry/docs/consolidation.md) reproduced the Compact and Full D-096 geometry records. The `gallery-d096` target builds all six generators independently in ten stages. Its 39 gallery collections agree with D-096 within 0.008 mm. The `install-gallery` stage connects the result to the site. The [inclined inspection check](geometry/docs/sg-gallery-d096.md#maintenance-access) clears all 80 positions per bank with the original end supports and floor shoes.
+The [register](systems/README.md) maps the engineering sources and model build stages in this repository. Follow the [steam generator](systems/README.md#steam-generator) and [gallery](systems/README.md#steam-generator-gallery) entries together for D-096. The independent ten-module bank matches D-096 in both installation views. The register covers 29 current plant stages and 49 earlier stages in [geometry](geometry/README.md). A [clean rebuild](geometry/docs/consolidation.md) reproduced the Compact and Full D-096 geometry records. The `gallery-d096` target builds all six generators independently in ten stages. Its 39 gallery collections agree with D-096 within 0.008 mm. The `install-gallery` stage connects the result to the site. The [inclined inspection check](heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md#maintenance-access) clears all 80 positions per bank with the original end supports and floor shoes.
 
-The [change tracker](systems/tracking.md) reads engineering and geometry changes in the same Git checkout. The [tube dimensions example](systems/steam-generator-impact.md) follows 14 build stages and separates input checks, recalculations and reviews. The [pump](systems/pump-impact.md) and [circulation](systems/circulation-impact.md) examples trace changes through the pump studies, seal gas, pressure results and P&ID. The [parameter register](systems/coolant-parameters.md) lists the consolidated pump and circulation inputs in [coolant-system.toml](design/engineering/coolant-system.toml) and the saved results used to check them. The tracker compares selected values and source hashes. Run `python3 systems/register.py --local` to refresh the browser report.
+The [change tracker](systems/tracking.md) reads engineering and geometry changes in the same Git checkout. The [tube dimensions example](systems/steam-generator-impact.md) follows 14 build stages and separates input checks, recalculations and reviews. The [pump](systems/pump-impact.md) and [circulation](systems/circulation-impact.md) examples trace changes through the pump studies, seal gas, pressure results and P&ID. The [parameter register](systems/coolant-parameters.md) lists the consolidated pump and circulation inputs in [coolant circuit parameters](heat-transport/coolant-circuit/parameters.toml) and the saved results used to check them. The tracker compares selected values and source hashes. Run `python3 systems/register.py --local` to refresh the browser report.
 
 The tracker distinguishes [shaft](systems/shaft-impact.md), [main bore](systems/bore-impact.md) and [TK-401](systems/storage-impact.md) edits. It follows reactor dimensions and core channel data into the inventory and checks TK-401 against the saved balance and optional local Blender layout. The checks distinguish the D-092 tee reference from the D-096 installed inventory used for the section drawing. All 111 installed storage objects matched the standalone model in Compact and Full.
 
@@ -38,7 +38,7 @@ The [coolant circulation system](systems/README.md#coolant) builds from empty ou
 
 ## Engineering calculations and reports — 1 January 2027
 
-[D-097](decisions/index.md#d-097--engineering-calculations-and-reports) adopts Julia with Unitful and Quarto for new engineering studies. The [pump power example](calculations/steam-generator/modular-pump/julia-trial/README.md) shows how an optional Pluto notebook shares the calculation with the report. The original D-091 comparison and v0.1 review remain available.
+[D-097](decisions/index.md#d-097--engineering-calculations-and-reports) adopts Julia with Unitful and Quarto for new engineering studies. The [pump power example](heat-transport/coolant-pump/calculations/modular-pump/julia-trial/README.md) shows how an optional Pluto notebook shares the calculation with the report. The original D-091 comparison and v0.1 review remain available.
 
 ## Preferred steam generator module — 31 December 2026
 
@@ -46,7 +46,7 @@ D-096 retains [welded water and steam manifolds](decisions/index.md#d-096--welde
 
 D-095 selects [removable lower salt manifold covers](decisions/index.md#d-095--removable-lower-salt-manifold-covers) with integral elbows and 64 removable M18 bolts per cover. The [saved model and assembly movie](https://github.com/FastSaltSystem/fastSaltModels/tree/90db52498aded8e79af6af9212cc1f122d20e68b/baselines/sg-lower-covers-2026-12-31) show how the covers clear the fixed supports.
 
-D-094 selects [paired removable upper salt covers](heat-transport/steam-generator/calculations/modular-generator/upper-covers/README.md) with retained M18 studs for the five-section module. The long-term tapped joint check remains open. The [installed D-096 gallery](geometry/docs/sg-gallery-d096.md) now includes the covers. The v0.1 package preserves D-093.
+D-094 selects [paired removable upper salt covers](heat-transport/steam-generator/calculations/modular-generator/upper-covers/README.md) with retained M18 studs for the five-section module. The long-term tapped joint check remains open. The [installed D-096 gallery](heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md) now includes the covers. The v0.1 package preserves D-093.
 
 ## Outside review v0.1 — 30 December 2026
 
@@ -68,9 +68,9 @@ The package follows the D-093 geometry, with six model views, 16 drawing sheets 
 
 ## Coolant pump studies — 30 December 2026
 
-The [normal pressure profile](calculations/reactor/coolant-pressure-check.md) and [coolant P&ID I-working](design/pids/coolant-system/README.md#normal-pump-duty) use 209.5 kPa mean pump rise and 3.05 MW total electrical input under D-103. At the assumed 1 bar(g) crossover reference, suction and discharge average 2.28 and 4.23 bar(g). Review branch flow sharing and adverse bearing cooling.
+The [normal pressure profile](heat-transport/coolant-circuit/calculations/coolant-pressure-check.md) and [coolant P&ID I-working](design/pids/coolant-system/README.md#normal-pump-duty) use 209.5 kPa mean pump rise and 3.05 MW total electrical input under D-103. At the assumed 1 bar(g) crossover reference, suction and discharge average 2.28 and 4.23 bar(g). Review branch flow sharing and adverse bearing cooling.
 
-The [pump coastdown study](calculations/steam-generator/modular-pump/README.md#pump-coastdown-after-loss-of-power) estimates 0.90 s to half mean shaft speed and 2.51 s to half total flow after simultaneous loss of drive torque. Motor inertia and pump curves remain provisional.
+The [pump coastdown study](heat-transport/coolant-pump/calculations/modular-pump/README.md#pump-coastdown-after-loss-of-power) estimates 0.90 s to half mean shaft speed and 2.51 s to half total flow after simultaneous loss of drive torque. Motor inertia and pump curves remain provisional.
 
 ## Coolant pump seal gas — 30 December 2026
 
@@ -78,7 +78,7 @@ The [pump coastdown study](calculations/steam-generator/modular-pump/README.md#p
 
 ## Coolant storage for the six-generator gallery
 
-The earlier [D-092 inventory check](calculations/reactor/coolant-inventory-check.md) gave 1,044.8 m³ and 1,216.3 m³ required working capacity. The former 11.5 m × 16 m TK-401 provided 1,227.9 m³ before D-102. The widened silo retains its original roof elevation.
+The earlier [D-092 inventory check](heat-transport/coolant-storage/calculations/coolant-inventory-check.md) gave 1,044.8 m³ and 1,216.3 m³ required working capacity. The former 11.5 m × 16 m TK-401 provided 1,227.9 m³ before D-102. The widened silo retains its original roof elevation.
 
 ## Counterflow steam generator studies — 29 December 2026
 
@@ -86,7 +86,7 @@ The earlier [D-092 inventory check](calculations/reactor/coolant-inventory-check
 
 ## Six-generator coolant P&ID — 28 December 2026
 
-[Revision E-working](design/pids/coolant-system/README.md#six-steam-generators-in-three-circuits) maps the three pairs to the [gallery pump study](calculations/steam-generator/gallery-reflow.md). D-091 updates the normal gauge pressures. Per-branch flow distribution remains open.
+[Revision E-working](design/pids/coolant-system/README.md#six-steam-generators-in-three-circuits) maps the three pairs to the [gallery pump study](heat-transport/steam-generator-gallery/calculations/gallery-reflow.md). D-091 updates the normal gauge pressures. Per-branch flow distribution remains open.
 
 ## Vessel-mounted tank air connections — 27 December 2026
 
@@ -239,11 +239,11 @@ The **2 MW motor reservations**, casing dimensions, pipe dimensions/insulation a
 
 ## Updated normal coolant pressure profile — 14 October 2026
 
-The [active Hurmet pressure worksheet](calculations/reactor/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md) now uses the UM flow and allocated itemized losses: at 1 bar(g) SG-top reference, base suction/discharge are 1.66/3.82 bar(g), reactor cold inlet 3.78, bottom-plenum midpoint 4.25 and hot outlet 2.77. Base pump head remains equivalent to 230.7 kPa; the 0.90 m rise between pump ports explains its smaller static-pressure difference. Fifty-three Hurmet outputs, all three case loop closures and datum/hydrostatic sensitivities pass. Mean-density screening only; no relief/SG-failure work. [Checks and preserved earlier revision](calculations/reactor/coolant-pressure-check.md). Shared P&ID/graphics duty is now adopted under D-061 above.
+The [active Hurmet pressure worksheet](heat-transport/coolant-circuit/calculations/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md) now uses the UM flow and allocated itemized losses: at 1 bar(g) SG-top reference, base suction/discharge are 1.66/3.82 bar(g), reactor cold inlet 3.78, bottom-plenum midpoint 4.25 and hot outlet 2.77. Base pump head remains equivalent to 230.7 kPa; the 0.90 m rise between pump ports explains its smaller static-pressure difference. Fifty-three Hurmet outputs, all three case loop closures and datum/hydrostatic sensitivities pass. Mean-density screening only; no relief/SG-failure work. [Checks and preserved earlier revision](heat-transport/coolant-circuit/calculations/coolant-pressure-check.md). Shared P&ID/graphics duty is now adopted under D-061 above.
 
 ## Itemized coolant pump power — 14 October 2026
 
-The [new Hurmet pump estimate](calculations/steam-generator/Itemized%20coolant%20pump%20estimate%20-%20Hurmet.md) combines the UM flow/temperature case, recalculated SG friction, checked core loss and modeled piping with explicit provisional fitting terms. Working duty is 230.7 kPa / 14.2 m cold-salt head, 1.074 MW shaft and 1.118 MW electrical per pump: **3.355 MW electrical for three pumps**. Fitting-only sensitivity is 3.10–3.91 MW; not a certified operating envelope. Sixty-two Hurmet comparisons and sensitivities pass. D-061 now adopts the shared graphics/P&ID duty while retaining 2 MW motor reservations; no failure/relief work. [Checks and itemization](calculations/steam-generator/coolant-pump-itemized-check.md).
+The [new Hurmet pump estimate](heat-transport/coolant-pump/calculations/Itemized%20coolant%20pump%20estimate%20-%20Hurmet.md) combines the UM flow/temperature case, recalculated SG friction, checked core loss and modeled piping with explicit provisional fitting terms. Working duty is 230.7 kPa / 14.2 m cold-salt head, 1.074 MW shaft and 1.118 MW electrical per pump: **3.355 MW electrical for three pumps**. Fitting-only sensitivity is 3.10–3.91 MW; not a certified operating envelope. Sixty-two Hurmet comparisons and sensitivities pass. D-061 now adopts the shared graphics/P&ID duty while retaining 2 MW motor reservations; no failure/relief work. [Checks and itemization](heat-transport/coolant-pump/calculations/coolant-pump-itemized-check.md).
 
 ## Core coolant pressure loss — 14 October 2026
 
@@ -259,11 +259,11 @@ D-059 records approximately 1 bar(g) at the SG tops, TK-401 normally nearly empt
 
 ## Coolant storage size selected; placement pending — 14 October 2026
 
-D-058 adopts an 8.2 m diameter × 16 m high bare tank as a provisional planning envelope (8.902 m insulated diameter; approximately 622 m³ working capacity with current allowances). The saved 42 m building has sufficient gross height/diameter, but the existing bay conflicts with the laydown platform, internal fresh-air duct/branch and hot coolant pipe. The [fit study](geometry/docs/coolant-storage-fit.md) records the conflicts. The saved 3D tank remains 4 × 8 m pending coordinated relocation/rerouting; no building enlargement is selected.
+D-058 adopts an 8.2 m diameter × 16 m high bare tank as a provisional planning envelope (8.902 m insulated diameter; approximately 622 m³ working capacity with current allowances). The saved 42 m building has sufficient gross height/diameter, but the existing bay conflicts with the laydown platform, internal fresh-air duct/branch and hot coolant pipe. The [fit study](heat-transport/coolant-storage/geometry/docs/coolant-storage-fit.md) records the conflicts. The saved 3D tank remains 4 × 8 m pending coordinated relocation/rerouting; no building enlargement is selected.
 
 ## Coolant inventory and storage capacity — 14 October 2026
 
-The [new Hurmet inventory worksheet](calculations/reactor/Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md) estimates 508.5 m³ in the current reactor/SG/piping circuit, versus 72.6 m³ provisional working acceptance in the modeled 4 × 8 m TK-401. A 450°C cold-fill case yields 19.6–25.5 m³ expansion: expansion-only storage appears feasible with an initially low tank level, but full drainage does not fit. Hot full-drain inventory is about 535 m³; a 10% inventory allowance plus 20% freeboard/5% heel gives approximately 785 m³ internal geometric storage. The equivalent 11.3 m diameter × 8 m external-height cylinder is a space comparison, not a selected replacement. Gross reactor spaces, SG tube length, collector/pump cavities and storage internals remain provisional. Sixty-four Hurmet comparisons and temperature/diameter sensitivities pass. No Blender or P&ID changes. Next: choose the storage arrangement and reconcile the detailed inventory before transfer controls. [Calculation notes](calculations/reactor/coolant-inventory-check.md).
+The [new Hurmet inventory worksheet](heat-transport/coolant-storage/calculations/Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md) estimates 508.5 m³ in the current reactor/SG/piping circuit, versus 72.6 m³ provisional working acceptance in the modeled 4 × 8 m TK-401. A 450°C cold-fill case yields 19.6–25.5 m³ expansion: expansion-only storage appears feasible with an initially low tank level, but full drainage does not fit. Hot full-drain inventory is about 535 m³; a 10% inventory allowance plus 20% freeboard/5% heel gives approximately 785 m³ internal geometric storage. The equivalent 11.3 m diameter × 8 m external-height cylinder is a space comparison, not a selected replacement. Gross reactor spaces, SG tube length, collector/pump cavities and storage internals remain provisional. Sixty-four Hurmet comparisons and temperature/diameter sensitivities pass. No Blender or P&ID changes. Next: choose the storage arrangement and reconcile the detailed inventory before transfer controls. [Calculation notes](heat-transport/coolant-storage/calculations/coolant-inventory-check.md).
 
 ## Consolidated coolant-gas draft — 14 October 2026
 
@@ -339,7 +339,7 @@ An exploratory [steam Brayton cooler calculation](calculations/power-cycle/Steam
 
 The earlier handling and access checks also remain open. Confirm platform and receiving-frame loads, canister and cart dimensions, crane transfer paths and access around equipment against the current layout.
 
-The [coolant pipe-wall worksheet](calculations/steam-generator/Molten-salt%20coolant%20pipe%20wall%20-%20Hurmet.md)
+The [coolant pipe-wall worksheet](heat-transport/coolant-circuit/calculations/Molten-salt%20coolant%20pipe%20wall%20-%20Hurmet.md)
 now records the conditional 25 mm nominal wall case (1.425 m bore, 1.475 m bare OD).
 Pressure, alloy, effective allowable stress and structural checks remain provisional.
 

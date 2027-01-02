@@ -12,11 +12,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "design/engineering
 from fast_salt_engineering.circulation import from_record
 from fast_salt_engineering import steam_generator
 
-BASIS = "design/engineering/coolant-system.toml"
-STORAGE = "design/engineering/coolant-storage.toml"
+BASIS = "heat-transport/coolant-circuit/parameters.toml"
+STORAGE = "heat-transport/coolant-storage/parameters.toml"
 INSTALLED = "heat-transport/steam-generator/calculations/installed-hydraulics/results.json"
 CORE = "calculations/reactor/core-coolant-loss-results.json"
-PUMP = "calculations/steam-generator/modular-pump"
+PUMP = "heat-transport/coolant-pump/calculations/modular-pump"
 
 
 def constants(path):
@@ -54,22 +54,22 @@ def compare(hub, models, local=False):
 def compare_files(hub, models, local):
     """Return (group, description, differences) for the current working files."""
     results = []
-    sg = hub / "calculations/steam-generator"
     folder = hub / PUMP
-    reactor = hub / "calculations/reactor"
-    model = models / "scripts"
+    circuit = hub / "heat-transport/coolant-circuit/calculations"
+    storage_dir = hub / "heat-transport/coolant-storage/calculations"
+    model = hub / "heat-transport/coolant-pump/geometry"
     basis = tomllib.loads((hub / BASIS).read_text())
     gallery = basis["gallery"]
     normal = basis["cases"]["normal"]
-    pressure = json.loads((reactor / "coolant-pressure-results.json").read_text())
+    pressure = json.loads((circuit / "coolant-pressure-results.json").read_text())
     nominal = pressure["cases"]["Nominal"]
     passages = json.loads((hub / INSTALLED).read_text())
-    inventory = json.loads((reactor / "coolant-inventory-results.json").read_text())
+    inventory = json.loads((storage_dir / "coolant-inventory-results.json").read_text())
     dims = inventory["inputs"]
     routes = json.loads((folder / "routes.json").read_text())
-    duty = worksheet(sg / "Modular coolant pumps - Hurmet.md")
-    profile = worksheet(reactor / "Normal coolant pressure profile - Hurmet.md")
-    branches = worksheet(sg / "Gallery branches - Hurmet.md")
+    duty = worksheet(folder.parent / "Modular coolant pumps - Hurmet.md")
+    profile = worksheet(circuit / "Normal coolant pressure profile - Hurmet.md")
+    branches = worksheet(hub / "heat-transport/steam-generator-gallery/calculations/Gallery branches - Hurmet.md")
     inputs = from_record(basis)
 
     def group(title, description):

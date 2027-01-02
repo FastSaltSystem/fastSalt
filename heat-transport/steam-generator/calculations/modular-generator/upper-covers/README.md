@@ -14,7 +14,7 @@ The two covers lift together with three curved crossovers. Disconnect the three 
 | Fixed rim | 55 mm thick with 43 mm blind holes and 12 mm nominal floor |
 | Stud insertion | 36 mm nominal with 7 mm tip space |
 
-The [geometry snapshot](geometry.json) reproduces the checks from fastSaltModels ed8ed3d. The [D-096 gallery](../../../../../geometry/docs/sg-gallery-d096.md) now includes these covers. The [installed inventory](../../installed-hydraulics/README.md) accounts for the added cavities. [Mass and loads](../../../../../systems/inconsistencies.md#inc-003) remain open. The v0.1 review retains the earlier configuration.
+The [geometry snapshot](geometry.json) reproduces the checks from fastSaltModels ed8ed3d. The [D-096 gallery](../../../../steam-generator-gallery/geometry/docs/sg-gallery-d096.md) now includes these covers. The [installed inventory](../../installed-hydraulics/README.md) accounts for the added cavities. [Mass and loads](../../../../../systems/inconsistencies.md#inc-003) remain open. The v0.1 review retains the earlier configuration.
 
 ## What the thread check establishes
 

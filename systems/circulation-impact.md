@@ -5,13 +5,13 @@ Local geometry · D-096 · Review plan only
 
 ## Inputs covered by rules
 
-- `models:scripts/coolant_routes.py`
+- `hub:heat-transport/coolant-circuit/geometry/coolant_routes.py`
 
 ## Rebuild · 5 stages
 
 | Stage | Subsystem | Trigger |
 |---|---|---|
-| `circulation` | Coolant circuit | models:scripts/coolant_routes.py |
+| `circulation` | Coolant circuit | hub:heat-transport/coolant-circuit/geometry/coolant_routes.py |
 | `install-gallery` | Steam generator gallery | circulation |
 | `pumps` | Coolant pumps | install-gallery |
 | `insulation` | Integrated plant | pumps |
@@ -25,17 +25,17 @@ Preview in `geometry/` after checking reused inputs.
 
 | Action | Study or record | Trigger | Reason |
 |---|---|---|---|
-| Check inputs | [Pump dimensions and circulation routes](../calculations/steam-generator/modular-pump/routes.json) | circulation | Compare pump volume assumptions, port offsets and the 27 saved route lengths and endpoints with the installed model. Check bore and jacket separately. Use extract.py with --verify for a compatible Blender file. |
+| Check inputs | [Pump dimensions and circulation routes](../heat-transport/coolant-pump/calculations/modular-pump/routes.json) | circulation | Compare pump volume assumptions, port offsets and the 27 saved route lengths and endpoints with the installed model. Check bore and jacket separately. Use extract.py with --verify for a compatible Blender file. |
 | Review | [Pump fit and vessel connections](../systems/coolant-parameters.md) | Pump dimensions and circulation routes | Check the cartridge, frame, jacket and nozzle clearances on all three loops. Compare the standalone and installed connections, including the six vessel ends. |
-| Recalculate | [Coolant inventory and storage allowance](../calculations/reactor/coolant_inventory.py) | Pump dimensions and circulation routes | Check the reactor plenums, core tube count and bore, pump cavities, routes and six generators against the inventory inputs. Recalculate the charge if the wetted geometry changes. |
-| Review | [TK-401 capacity](../calculations/reactor/coolant-inventory-check.md) | Coolant inventory and storage allowance | Rerun the storage section of coolant_inventory.py for revised inputs. Compare required and working volumes, then refresh the tank model if its dimensions or displayed volumes change. |
-| Recalculate | [Pump head and electrical power](../calculations/steam-generator/modular-pump/study.py) | Coolant inventory and storage allowance | The pump study combines the counterflow model with the routes and inventory. Reconcile its saved pump worksheet before calculating station pressures. |
-| Recalculate | [Coolant pressure profile](../calculations/reactor/coolant_pressure_profile.py) | Pump head and electrical power | Check the tee reference first. Use the published installed losses for D-103 and verify all three circuits against the installed study. |
-| Recalculate | [Pump coastdown](../calculations/steam-generator/modular-pump/coastdown.py) | Coolant pressure profile | Compare the rotor profile, shaft, speed and path inertance with the pump and routes before using the nominal pressure and flow results. |
-| Recalculate | [Impeller, shaft, gas cushion and pump worksheets](../calculations/steam-generator/modular-pump/design.py) | Pump head and electrical power, Pump coastdown | Compare the calculated duty and rotor assumptions with the standalone pump. The worksheet generator runs the underlying studies together. Review the generated copies before refreshing the seven published sheets. |
+| Recalculate | [Coolant inventory and storage allowance](../heat-transport/coolant-storage/calculations/coolant_inventory.py) | Pump dimensions and circulation routes | Check the reactor plenums, core tube count and bore, pump cavities, routes and six generators against the inventory inputs. Recalculate the charge if the wetted geometry changes. |
+| Review | [TK-401 capacity](../heat-transport/coolant-storage/calculations/coolant-inventory-check.md) | Coolant inventory and storage allowance | Rerun the storage section of coolant_inventory.py for revised inputs. Compare required and working volumes, then refresh the tank model if its dimensions or displayed volumes change. |
+| Recalculate | [Pump head and electrical power](../heat-transport/coolant-pump/calculations/modular-pump/study.py) | Coolant inventory and storage allowance | The pump study combines the counterflow model with the routes and inventory. Reconcile its saved pump worksheet before calculating station pressures. |
+| Recalculate | [Coolant pressure profile](../heat-transport/coolant-circuit/calculations/coolant_pressure_profile.py) | Pump head and electrical power | Check the tee reference first. Use the published installed losses for D-103 and verify all three circuits against the installed study. |
+| Recalculate | [Pump coastdown](../heat-transport/coolant-pump/calculations/modular-pump/coastdown.py) | Coolant pressure profile | Compare the rotor profile, shaft, speed and path inertance with the pump and routes before using the nominal pressure and flow results. |
+| Recalculate | [Impeller, shaft, gas cushion and pump worksheets](../heat-transport/coolant-pump/calculations/modular-pump/design.py) | Pump head and electrical power, Pump coastdown | Compare the calculated duty and rotor assumptions with the standalone pump. The worksheet generator runs the underlying studies together. Review the generated copies before refreshing the seven published sheets. |
 | Review | [Pump seal supply, return and regulators](../design/pids/coolant-system/README.md) | Coolant pressure profile | Trace the seal supply, return and sensing connections at P-101 through P-103 to the shared headers. Compare PDCV-604A through C and the gas cushion assumptions with the P&ID. |
-| Review | [Shared coolant inputs and Julia pump report](../calculations/steam-generator/modular-pump/julia-trial/README.md) | Coolant pressure profile | Check the adopted values and source hashes in coolant-system.toml before refreshing the Unitful, Quarto and Pluto comparison. |
-| Recalculate | [Natural circulation, heat removal and support loads](../heat-transport/steam-generator/calculations/modular-generator/gallery_check.py) | Coolant pressure profile | Use the installed gallery review for the air and salt paths, flooded weight and supports. Keep the earlier studies as historical comparisons. |
+| Review | [Shared coolant inputs and Julia pump report](../heat-transport/coolant-pump/calculations/modular-pump/julia-trial/README.md) | Coolant pressure profile | Check the adopted values and source hashes in heat-transport/coolant-circuit/parameters.toml before refreshing the Unitful, Quarto and Pluto comparison. |
+| Recalculate | [Natural circulation, heat removal and support loads](../heat-transport/steam-generator-gallery/calculations/modular-generator/gallery_check.py) | Coolant pressure profile | Use the installed gallery review for the air and salt paths, flooded weight and supports. Keep the earlier studies as historical comparisons. |
 | Review | [Coolant P&ID](../design/pids/coolant-system/README.md) | Coolant pressure profile, Pump seal supply, return and regulators | Check the affected tags, pump duty, branches, TK-401 insulation and sensing points against the drawing. |
 | Recalculate | [D-096 salt covers, inventory and hydraulic duty](../heat-transport/steam-generator/calculations/installed-hydraulics/Study.jl) | Natural circulation, heat removal and support loads, Pump coastdown, TK-401 capacity | Recalculate the installed cavities and flow paths. Compare TK-401 margin, pressure profile, pump duty, coastdown and natural circulation with the earlier tee case. |
 | Review | [Design basis and published results](../calculations/geometry-reconciliation.md) | D-096 salt covers, inventory and hydraulic duty, Pump fit and vessel connections, Impeller, shaft, gas cushion and pump worksheets, Natural circulation, heat removal and support loads, Shared coolant inputs and Julia pump report, TK-401 capacity, Pump coastdown, Coolant P&ID | Compare the current summary with the reviewed results. Preserve dated releases and record any new design decision separately. |

@@ -53,19 +53,19 @@ The helpers also need Python 3 from `PATH` (or the `PYTHON` environment variable
 | Worksheet | Saved results compared |
 | --- | ---: |
 | [Absorber capacity and gas modules - Hurmet.md](reactor/Absorber%20capacity%20and%20gas%20modules%20-%20Hurmet.md) | 60 |
-| [Coolant inventory and storage capacity - Hurmet.md](reactor/Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md) | 67 |
+| [Coolant inventory and storage capacity - Hurmet.md](../heat-transport/coolant-storage/calculations/Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md) | 67 |
 | [Core coolant pressure loss - Hurmet.md](reactor/Core%20coolant%20pressure%20loss%20-%20Hurmet.md) | 35 |
 | [Maintenance fuel tank capacity - Hurmet.md](reactor/Maintenance%20fuel%20tank%20capacity%20-%20Hurmet.md) | 6 |
-| [Normal coolant pressure profile - Hurmet.md](reactor/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md) | 53 |
+| [Normal coolant pressure profile - Hurmet.md](../heat-transport/coolant-circuit/calculations/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md) | 53 |
 | [Reactor top insulation - Hurmet.md](reactor/Reactor%20top%20insulation%20-%20Hurmet.md) | 32 |
 | [Rigid cover cassette - Hurmet.md](reactor/Rigid%20cover%20cassette%20-%20Hurmet.md) | 18 |
 | [T-grid cover - Hurmet.md](reactor/T-grid%20cover%20-%20Hurmet.md) | 17 |
 | [Zirconia cover supports - Hurmet.md](reactor/Zirconia%20cover%20supports%20-%20Hurmet.md) | 8 |
-| [Coolant pump estimate - Hurmet.md](steam-generator/Coolant%20pump%20estimate%20-%20Hurmet.md) | 11 |
+| [Coolant pump estimate - Hurmet.md](../heat-transport/coolant-pump/calculations/Coolant%20pump%20estimate%20-%20Hurmet.md) | 11 |
 | [Generator sizing - Hurmet.md](../heat-transport/steam-generator/calculations/Generator%20sizing%20-%20Hurmet.md) | 79 |
-| [Itemized coolant pump estimate - Hurmet.md](steam-generator/Itemized%20coolant%20pump%20estimate%20-%20Hurmet.md) | 62 |
-| [Molten-salt coolant insulation - Hurmet.md](steam-generator/Molten-salt%20coolant%20insulation%20-%20Hurmet.md) | 30 |
-| [Molten-salt coolant pipe wall - Hurmet.md](steam-generator/Molten-salt%20coolant%20pipe%20wall%20-%20Hurmet.md) | 22 |
+| [Itemized coolant pump estimate - Hurmet.md](../heat-transport/coolant-pump/calculations/Itemized%20coolant%20pump%20estimate%20-%20Hurmet.md) | 62 |
+| [Molten-salt coolant insulation - Hurmet.md](../heat-transport/coolant-circuit/calculations/Molten-salt%20coolant%20insulation%20-%20Hurmet.md) | 30 |
+| [Molten-salt coolant pipe wall - Hurmet.md](../heat-transport/coolant-circuit/calculations/Molten-salt%20coolant%20pipe%20wall%20-%20Hurmet.md) | 22 |
 | [Steam and feedwater insulation - Hurmet.md](steam-generator/Steam%20and%20feedwater%20insulation%20-%20Hurmet.md) | 41 |
 | [Steam and feedwater pipe sizing - Hurmet.md](steam-generator/Steam%20and%20feedwater%20pipe%20sizing%20-%20Hurmet.md) | 80 |
 | [BFP drive comparison - Hurmet.md](power-cycle/BFP%20drive%20comparison%20-%20Hurmet.md) | 12 |

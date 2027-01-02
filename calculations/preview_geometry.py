@@ -11,12 +11,12 @@ out.mkdir(exist_ok=True,parents=True)
 page=subprocess.check_output(['pandoc','-f','gfm','-t','html5','geometry-reconciliation.md'],
                              cwd=here,text=True)
 targets={
-    '../heat-transport/steam-generator/calculations/modular-generator/Modular gallery review - Hurmet.md':
-        '../heat-transport/steam-generator/calculations/outputs/geometry-review/worksheet.html',
+    '../heat-transport/steam-generator-gallery/calculations/modular-generator/Modular gallery review - Hurmet.md':
+        '../heat-transport/steam-generator-gallery/calculations/outputs/geometry-review/worksheet.html',
     'reactor/Curved maintenance tank capacity - Hurmet.md':'reactor/outputs/curved-tanks/worksheet.html',
-    'reactor/coolant-inventory-check.md':'reactor/outputs/coolant-inventory/coolant-inventory.html',
-    'reactor/coolant-pressure-check.md':'reactor/outputs/coolant-pressure/coolant-pressure.html',
-    'steam-generator/modular-pump/README.md':'steam-generator/outputs/modular-pump/index.html',
+    '../heat-transport/coolant-storage/calculations/coolant-inventory-check.md':'../heat-transport/coolant-storage/calculations/outputs/coolant-inventory/coolant-inventory.html',
+    '../heat-transport/coolant-circuit/calculations/coolant-pressure-check.md':'../heat-transport/coolant-circuit/calculations/outputs/coolant-pressure/coolant-pressure.html',
+    '../heat-transport/coolant-pump/calculations/modular-pump/README.md':'../heat-transport/coolant-pump/calculations/outputs/modular-pump/index.html',
     '../design/pids/coolant-system/README.md#normal-pump-duty':
         '../design/pids/coolant-system/outputs/current/WISTR-coolant-PID.pdf',
 }

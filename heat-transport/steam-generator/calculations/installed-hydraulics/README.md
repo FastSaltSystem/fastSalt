@@ -2,7 +2,7 @@
 
 [D-096 inputs](../../parameters.toml) · [Results](results.json) · [Local Quarto report](outputs/index.html) · [Parameter audit](../../design/parameter-audit.md)
 
-Use this study for the removable salt covers, upper crossovers and lower integral elbows in the six-generator gallery. It supersedes the old tee geometry for engineering comparisons. Both inventory columns use the [D-102 tank](../../../../decisions/index.md#d-102--tk-401-storage-diameter) to isolate the effect of the generator changes. D-103 adopts the [full-area pressure schedule](../../../../calculations/reactor/coolant-pressure-check.md).
+Use this study for the removable salt covers, upper crossovers and lower integral elbows in the six-generator gallery. It supersedes the old tee geometry for engineering comparisons. Both inventory columns use the [D-102 tank](../../../../decisions/index.md#d-102--tk-401-storage-diameter) to isolate the effect of the generator changes. D-103 adopts the [full-area pressure schedule](../../../coolant-circuit/calculations/coolant-pressure-check.md).
 
 **TK-401 provides 1,337.47 m³ working capacity, leaving 102.75 m³ above the target including the 10% allowance.** The 12 m × 16 m tank has 19.15% capacity above the full hot charge. For the colder 698.15 K fill, the margin after the allowance is 92.55 m³. Final fill inventory and internal displacements still need confirmation. The full-area hydraulic case gives **3.047 MW** for the three drives. The P&ID shows 3.05 MW. Local losses and effective chamber area still need confirmation.
 
@@ -28,17 +28,17 @@ Use this study for the removable salt covers, upper crossovers and lower integra
 ## Basis
 
 - [Upper rims](../../geometry/build_sg_removable.py) add 5 + 55 + 60 mm between the sheet and the shell. The [lower covers](../../geometry/build_sg_lower_covers.py) reuse the 362 mm opening above a 358 mm bore. Forty openings add 3.847 m³ per generator. The [crossovers](../../geometry/sg_components.py) and [lower connections to the headers](../../geometry/sg_headers.py) remove 0.657 and 0.558 m³ respectively, including corrections for intersections. Net salt mass at fill rises by 4.49 t per generator. Updated metal weights and support loads remain open.
-- Use the nominal fluid boundary. Count neither blind pockets nor a second bore through the flange. Integrate the radial intersections of the passages with both cylinders. The original tube profiles include the tube sheets. The sealed rim outside the opening and the gas service are excluded. Retain the [D-092 balance](../../../../calculations/reactor/coolant-inventory-results.json) for the rest of the circuit and the [TK-401 deductions](../../../../design/engineering/coolant-storage.toml) for walls, freeboard and heel.
+- Use the nominal fluid boundary. Count neither blind pockets nor a second bore through the flange. Integrate the radial intersections of the passages with both cylinders. The original tube profiles include the tube sheets. The sealed rim outside the opening and the gas service are excluded. Retain the [D-092 balance](../../../coolant-storage/calculations/coolant-inventory-results.json) for the rest of the circuit and the [TK-401 deductions](../../../coolant-storage/parameters.toml) for walls, freeboard and heel.
 - For friction use 0.888 m per bridge and 1.616 m mean per lower passage, measured between inside walls. The earlier lower length ended on the header axis. Charge each junction once through the local coefficient. Apply the 120 mm elevation increase to the existing crossover pressure convention. The gas header and actual liquid level are separate elevations.
 - Keep combined K = 3 for a complete upper bridge and K = 2 for each lower connection pending measurements. Halving and doubling only these coefficients gives 2.852 and 3.436 MW. With the old effective chamber area and the new bends the result is 3.114 MW. The 3.047 MW estimate assumes the whole enlarged cross section participates in distributed flow. The chamber area assumption accounts for 4.64 kPa of the 4.89 kPa change. These are sensitivity cases.
-- The [D-091 pressure balance](../../../../calculations/reactor/coolant-pressure-tee-reference.json) supplies unaffected terms. The [gallery](../modular-generator/gallery_check.py) and [coastdown](../../../../calculations/steam-generator/modular-pump/coastdown.py) solvers preserve their historical defaults. The new calculation supplies revised passages, inertance and duty. The circulation result assumes a prescribed hot inlet. The transient screen retains the original pump curves and inertia.
+- The [D-091 pressure balance](../../../coolant-circuit/calculations/coolant-pressure-tee-reference.json) supplies unaffected terms. The [gallery](../../../steam-generator-gallery/calculations/modular-generator/gallery_check.py) and [coastdown](../../../coolant-pump/calculations/modular-pump/coastdown.py) solvers preserve their historical defaults. The new calculation supplies revised passages, inertance and duty. The circulation result assumes a prescribed hot inlet. The transient screen retains the original pump curves and inertia.
 
 ## Reproduce
 
-Run from fastSalt with [the shared Julia environment](../../../../calculations/steam-generator/modular-pump/julia-trial/Project.toml). Tested with Julia 1.12.6, Quarto 1.11.10, Python 3.13.15, NumPy 2.5.4 and SciPy 1.18.1. Set QUARTO to the executable if it is outside PATH and the repository's local tools.
+Run from fastSalt with [the shared Julia environment](../../../coolant-pump/calculations/modular-pump/julia-trial/Project.toml). Tested with Julia 1.12.6, Quarto 1.11.10, Python 3.13.15, NumPy 2.5.4 and SciPy 1.18.1. Set QUARTO to the executable if it is outside PATH and the repository's local tools.
 
 ```sh
-envdir=calculations/steam-generator/modular-pump/julia-trial
+envdir=heat-transport/coolant-pump/calculations/modular-pump/julia-trial
 study=heat-transport/steam-generator/calculations/installed-hydraulics
 julia --project="$envdir" -e 'using Pkg; Pkg.instantiate()'
 julia --project="$envdir" "$study/test.jl"

@@ -49,29 +49,32 @@ stages = ["vessel-cooling", "well", "baffle", "air-path", "collector", "compact-
 review = ["reactor-vessel", "fuel-maintenance", "reactor-building", "site"]
 
 [coolant]
+folder = "heat-transport/coolant-circuit"
 first_look = { circulation = "heat-transport/coolant-circuit" }
 name = "Coolant circuit"
 scope = "The circulation target builds three loops and the pump row from source in two stages. Each loop serves two generators. The gallery and circulation builders share collector and branch geometry."
-hub = {"Parameter register"="systems/coolant-parameters.md", "Shared inputs"="design/engineering/coolant-system.toml", "P&ID"="design/pids/coolant-system/README.md", "Pressure"="calculations/reactor/coolant-pressure-check.md"}
-models = {"Build guide"="docs/coolant-circulation.md", "Assembly"="scripts/build_coolant_circulation.py", "Routes"="scripts/coolant_routes.py", "Headers and branches"="scripts/coolant_headers.py", "Connections"="scripts/coolant_interface.py", "D-096 comparison"="scripts/check_coolant_circulation.py", "Earlier assembly"="models/coolant_assembly.py", "Earlier routes"="scripts/build_gallery_routes.py", "Earlier branches"="scripts/build_gallery_branches.py"}
+hub = {"Subsystem"="heat-transport/coolant-circuit/README.md", "Verification"="heat-transport/coolant-circuit/verification/README.md", "Parameter register"="systems/coolant-parameters.md", "Shared inputs"="heat-transport/coolant-circuit/parameters.toml", "P&ID"="design/pids/coolant-system/README.md", "Pressure"="heat-transport/coolant-circuit/calculations/coolant-pressure-check.md"}
+models = {"Build guide"="heat-transport/coolant-circuit/geometry/docs/coolant-circulation.md", "Assembly"="heat-transport/coolant-circuit/geometry/build_coolant_circulation.py", "Routes"="heat-transport/coolant-circuit/geometry/coolant_routes.py", "Headers and branches"="heat-transport/coolant-circuit/geometry/coolant_headers.py", "Connections"="heat-transport/coolant-circuit/geometry/coolant_interface.py", "D-096 comparison"="heat-transport/coolant-circuit/geometry/check_coolant_circulation.py", "Earlier assembly"="geometry/models/coolant_assembly.py", "Earlier routes"="heat-transport/coolant-circuit/geometry/build_gallery_routes.py", "Earlier branches"="heat-transport/coolant-circuit/geometry/build_gallery_branches.py"}
 stages = ["circulation", "coolant-layout", "routes", "branches"]
 review = ["reactor-core", "reactor-vessel", "coolant-pump", "coolant-storage", "steam-generator", "steam-generator-gallery", "gas-services"]
 
 [coolant-storage]
+folder = "heat-transport/coolant-storage"
 first_look = { coolant-storage = "heat-transport/coolant-storage" }
 name = "Coolant preparation and storage"
 scope = "TK-401, transfer connections, preparation space and inventory. The tank-bay stage models an earlier enclosure. Use coolant-storage for the current tank and silo. This target builds in one step from the tank inputs and inventory results. Site piping and adjacent buildings join at install-gallery."
-hub = {"Parameter register"="systems/coolant-parameters.md", "Inventory source"="calculations/reactor/coolant_inventory.py", "Core channels"="calculations/reactor/core-coolant-loss-results.json", "Tank inputs"="design/engineering/coolant-storage.toml", "Installed inventory"="heat-transport/steam-generator/calculations/installed-hydraulics/README.md", "Inventory"="calculations/reactor/coolant-inventory-check.md", "P&ID"="design/pids/coolant-system/README.md"}
-models = {"Tank and silo"="docs/coolant-storage-fit.md", "Builder"="scripts/build_coolant_storage.py", "Installation"="scripts/storage_installation.py", "Storage comparison"="scripts/check_coolant_storage.py"}
+hub = {"Subsystem"="heat-transport/coolant-storage/README.md", "Verification"="heat-transport/coolant-storage/verification/README.md", "Parameter register"="systems/coolant-parameters.md", "Inventory source"="heat-transport/coolant-storage/calculations/coolant_inventory.py", "Core channels"="calculations/reactor/core-coolant-loss-results.json", "Tank inputs"="heat-transport/coolant-storage/parameters.toml", "Installed inventory"="heat-transport/steam-generator/calculations/installed-hydraulics/README.md", "Inventory"="heat-transport/coolant-storage/calculations/coolant-inventory-check.md", "P&ID"="design/pids/coolant-system/README.md"}
+models = {"Tank and silo"="heat-transport/coolant-storage/geometry/docs/coolant-storage-fit.md", "Builder"="heat-transport/coolant-storage/geometry/build_coolant_storage.py", "Installation"="heat-transport/coolant-storage/geometry/storage_installation.py", "Storage comparison"="heat-transport/coolant-storage/geometry/check_coolant_storage.py"}
 stages = ["tank-bay", "coolant-storage"]
 review = ["coolant", "gas-services", "reactor-building", "site"]
 
 [coolant-pump]
+folder = "heat-transport/coolant-pump"
 first_look = { pump = "heat-transport/coolant-pump" }
 name = "Coolant pumps"
 scope = "Pump, drive, seal and pedestal. The pump target builds a single pump. The circulation target places three pumps on their frames. The pumps stage joins the installed pumps to the shared Gas Services headers. It owns the local seal connections, three regulators and sensing hardware."
-hub = {"Parameter register"="systems/coolant-parameters.md", "Studies"="calculations/steam-generator/modular-pump/README.md", "Julia example"="calculations/steam-generator/modular-pump/julia-trial/README.md", "Seal P&ID"="design/pids/coolant-system/README.md#coolant-pump-seal-gas"}
-models = {"Pump"="docs/salt-pump.md", "Frames and nozzle fit"="scripts/coolant_pump_fit.py", "Installation"="docs/gallery-pumps.md"}
+hub = {"Subsystem"="heat-transport/coolant-pump/README.md", "Verification"="heat-transport/coolant-pump/verification/README.md", "Parameter register"="systems/coolant-parameters.md", "Studies"="heat-transport/coolant-pump/calculations/modular-pump/README.md", "Julia example"="heat-transport/coolant-pump/calculations/modular-pump/julia-trial/README.md", "Seal P&ID"="design/pids/coolant-system/README.md#coolant-pump-seal-gas"}
+models = {"Pump"="heat-transport/coolant-pump/geometry/docs/salt-pump.md", "Frames and nozzle fit"="heat-transport/coolant-pump/geometry/coolant_pump_fit.py", "Installation"="heat-transport/coolant-pump/geometry/docs/gallery-pumps.md"}
 stages = ["pump", "pumps"]
 review = ["coolant", "steam-generator-gallery", "gas-services", "power-plant"]
 
@@ -86,11 +89,12 @@ stages = ["tube-layout", "tube-bends", "top-headers", "bundles", "counterflow", 
 review = ["coolant", "coolant-storage", "coolant-pump", "steam-generator-gallery", "gas-services", "power-plant"]
 
 [steam-generator-gallery]
+folder = "heat-transport/steam-generator-gallery"
 first_look = { gallery-d096 = "heat-transport/steam-generator-gallery" }
 name = "Steam generator gallery"
 scope = "The gallery-d096 target builds six preferred generators with frames, insulation, piping, fans, plenums and exhaust. The install-gallery stage joins the gallery to the turbine, storage, circulation and reactor-site models. The gallery owns the steam and feedwater cross headers. The earlier banks and plenum studies remain available for comparison."
-hub = {"Generator inputs"="heat-transport/steam-generator/parameters.toml", "Parameter audit"="heat-transport/steam-generator/design/parameter-audit.md", "Installed review"="calculations/geometry-reconciliation.md#steam-generator-gallery", "Supports"="heat-transport/steam-generator/calculations/modular-generator/Open plenum supports - Hurmet.md", "Insulation"="design/engineering/insulation.toml"}
-models = {"Build instructions"="docs/plant-rebuild.md", "Standalone gallery"="scripts/build_sg_gallery_standalone.py", "Frame and panels"="scripts/sg_gallery_frame.py", "Air and enclosure"="scripts/sg_gallery_air.py", "Piping"="scripts/sg_gallery_services.py", "Site interfaces"="scripts/install_sg_gallery.py", "Gallery comparison"="scripts/check_sg_gallery.py", "Installed gallery"="docs/sg-gallery-d096.md", "Final assembly"="scripts/build_sg_gallery_d096.py", "Earlier bracing"="docs/sg-transverse-plenum.md"}
+hub = {"Subsystem"="heat-transport/steam-generator-gallery/README.md", "Studies"="heat-transport/steam-generator-gallery/calculations/README.md", "Verification"="heat-transport/steam-generator-gallery/verification/README.md", "Generator inputs"="heat-transport/steam-generator/parameters.toml", "Parameter audit"="heat-transport/steam-generator/design/parameter-audit.md", "Installed review"="calculations/geometry-reconciliation.md#steam-generator-gallery", "Supports"="heat-transport/steam-generator-gallery/calculations/modular-generator/Open plenum supports - Hurmet.md", "Insulation"="design/engineering/insulation.toml"}
+models = {"Build instructions"="geometry/docs/plant-rebuild.md", "Standalone gallery"="heat-transport/steam-generator-gallery/geometry/build_sg_gallery_standalone.py", "Frame and panels"="heat-transport/steam-generator-gallery/geometry/sg_gallery_frame.py", "Air and enclosure"="heat-transport/steam-generator-gallery/geometry/sg_gallery_air.py", "Piping"="heat-transport/steam-generator-gallery/geometry/sg_gallery_services.py", "Site interfaces"="heat-transport/steam-generator-gallery/geometry/install_sg_gallery.py", "Gallery comparison"="heat-transport/steam-generator-gallery/geometry/check_sg_gallery.py", "Installed gallery"="heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md", "Final assembly"="geometry/scripts/build_sg_gallery_d096.py", "Earlier bracing"="heat-transport/steam-generator-gallery/geometry/docs/sg-transverse-plenum.md"}
 stages = ["gallery-d096", "install-gallery", "gallery", "air", "fans", "exhaust", "banks", "plenum", "bracing", "cross-bracing", "frame"]
 review = ["steam-generator", "coolant", "coolant-pump", "reactor-building", "power-plant", "site"]
 
@@ -98,8 +102,8 @@ review = ["steam-generator", "coolant", "coolant-pump", "reactor-building", "pow
 first_look = { gas-services = "site/gas-services" }
 name = "Gas services"
 scope = "The gas-services target builds the nitrogen tank, vaporizer, distribution to gas treatment, fuel recycling and coolant preparation, coolant return and pump headers in one stage. All 73 shared parts match the installed plant. Equipment subsystems own local controls."
-hub = {"Interfaces"="design/interfaces.md", "Coolant"="design/pids/coolant-system/README.md", "Absorber"="design/pids/absorber-system/README.md", "Fuel"="design/pids/fuel-maintenance/README.md"}
-models = {"Gas Services"="docs/gas-services.md", "Builder"="scripts/build_gas_services.py", "Interfaces"="scripts/gas_interface.py", "Comparison"="scripts/check_gas_services.py", "Installed branches"="docs/gallery-pumps.md", "Earlier channel"="docs/catwalk-gas.md", "Earlier coolant return"="scripts/build_coolant_gas_return.py", "Absorber services"="docs/absorber-gas.md"}
+hub = {"Installed branches"="heat-transport/coolant-pump/geometry/docs/gallery-pumps.md", "Interfaces"="design/interfaces.md", "Coolant"="design/pids/coolant-system/README.md", "Absorber"="design/pids/absorber-system/README.md", "Fuel"="design/pids/fuel-maintenance/README.md"}
+models = {"Gas Services"="docs/gas-services.md", "Builder"="scripts/build_gas_services.py", "Interfaces"="scripts/gas_interface.py", "Comparison"="scripts/check_gas_services.py", "Earlier channel"="docs/catwalk-gas.md", "Earlier coolant return"="scripts/build_coolant_gas_return.py", "Absorber services"="docs/absorber-gas.md"}
 stages = ["gas-services", "coolant-gas", "catwalk"]
 review = ["absorber", "fuel-maintenance", "coolant", "coolant-storage", "coolant-pump", "reactor-building", "site"]
 

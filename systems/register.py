@@ -182,8 +182,8 @@ def render(data, count, earlier, records):
         "[shared gas services](#gas-services). Scene 03 identifies the pump connections. Scene 04 shows all three installed room feeds.",
         f"- **Build map.** The build map covers {count} current plant stages and {len(earlier)} earlier stages. "
         + "Historical targets include " + ", ".join(f"`{name}`" for name in earlier) + ".",
-        "- **Inspection access.** The [D-108 gallery check](" + GEOMETRY_LINK +
-        "/docs/sg-gallery-d096.md#maintenance-access) clears all 80 tool positions per bank with the existing frame. "
+        "- **Inspection access.** The [D-108 gallery check]("
+        "../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md#maintenance-access) clears all 80 tool positions per bank with the existing frame. "
         "Eight end positions use a 2.5° tilt toward the center. Handling and reach depend on the selected tool.",
         "- **Shared information.** Keep values in the linked engineering sources. "
         "Follow [D-097](../calculations/README.md#new-engineering-studies) for new studies. "
@@ -256,7 +256,7 @@ def local_view(data, models, records):
         label = "Shared site view" if "shared_view" in item else "FirstLook.blend"
         overview = f"<dt>{label}</dt><dd>{links(HUB, available)}</dd>" if available else ""
         working = ""
-        if key in {"steam-generator", "steam-generator-gallery", "site", "reactor-core", "gas-services", "coolant", "reactor-building", "reactor-vessel", "absorber", "fuel-maintenance", "vessel-cooling", "coolant-storage"}:
+        if key in {"steam-generator", "steam-generator-gallery", "coolant-pump", "site", "reactor-core", "gas-services", "coolant", "reactor-building", "reactor-vessel", "absorber", "fuel-maintenance", "vessel-cooling", "coolant-storage"}:
             candidates = {
                 "Five-section module": "outputs/sg-secondary-access/WISTR-secondary-access.blend",
                 "Ten-module bank": "outputs/sg-bank-d096/WISTR-bank-D096.blend",
@@ -264,6 +264,12 @@ def local_view(data, models, records):
                 "Standalone gallery": "outputs/sg-gallery-standalone/WISTR-standalone-gallery.blend",
                 "Installed plant": "outputs/sg-gallery-d096/WISTR-gallery-D096.blend",
             } if key == "steam-generator-gallery" else {
+                "Standalone pump": "outputs/salt-pump/WISTR-mixed-flow-pump.blend",
+                "Pump views": "outputs/salt-pump/index.html",
+                "Installed pumps": "outputs/gallery-pumps/WISTR-gallery-pumps.blend",
+                "Installed views": "outputs/gallery-pumps/index.html",
+                "Connection checks": "outputs/gallery-pumps/checks.json",
+            } if key == "coolant-pump" else {
                 "Site buildings": "outputs/site-buildings/WISTR-site-buildings.blend",
                 "Exterior": "outputs/site-buildings/site.png",
                 "Rooms and partition": "outputs/site-buildings/rooms.png",
@@ -347,12 +353,12 @@ def local_view(data, models, records):
                 "Standalone model": "outputs/coolant-storage-standalone/WISTR-coolant-storage.blend",
                 "Plan": "outputs/coolant-storage-standalone/plan.png",
                 "Layout checks": "outputs/coolant-storage-standalone/layout.json",
-                "Build guide": "docs/coolant-storage-fit.md",
+                "Build guide": "../heat-transport/coolant-storage/geometry/docs/coolant-storage-fit.md",
             } if key == "coolant-storage" else {
                 "Standalone model": "outputs/coolant-circulation/WISTR-coolant-circulation.blend",
                 "Plan": "outputs/coolant-circulation/plan.png",
                 "Interface checks": "outputs/coolant-circulation/checks.json",
-                "Build guide": "docs/coolant-circulation.md",
+                "Build guide": "../heat-transport/coolant-circuit/geometry/docs/coolant-circulation.md",
             }
             present = {label: path for label, path in candidates.items() if (models / path).is_file()}
             if present:

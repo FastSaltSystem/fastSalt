@@ -9,6 +9,7 @@ sys.path[:0]=[str(ROOT/p) for p in ('src','models','scripts')]
 import wistr_attached_services_draft as cfg
 import wistr_installation as layout
 import wistr_site as site
+sys.path.insert(0, str(ROOT.parent / "heat-transport/coolant-storage/geometry"))
 from build_tank_bay_draft import builder,remove_prefix
 from build_wistr import camera
 from textual_graphics.building_annex import arced_footprint, curved_slab, wall_y, building

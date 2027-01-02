@@ -240,7 +240,7 @@ and HTML preview.
 
 [1]: ../geometry/docs/sg-detail.md
 
-[2]: ../../../calculations/steam-generator/Gallery%20branches%20-%20Hurmet.md
+[2]: ../../steam-generator-gallery/calculations/Gallery%20branches%20-%20Hurmet.md
 
 [3]: Salt%20manifold%20check%20-%20Hurmet.md
 

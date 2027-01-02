@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 import tomllib
 
-DEFAULT_MODEL = Path(__file__).resolve().parents[1] / 'coolant-system.toml'
+DEFAULT_MODEL = Path(__file__).resolve().parents[3] / 'heat-transport/coolant-circuit/parameters.toml'
 
 
 @dataclass(frozen=True)

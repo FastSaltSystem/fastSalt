@@ -4,7 +4,7 @@ schema_version = 1
 
 [shared_engineering]
 variant = "gallery"
-model = "../../engineering/coolant-system.toml"
+model = "../../../heat-transport/coolant-circuit/parameters.toml"
 
 [document]
 id = "FS-CS"

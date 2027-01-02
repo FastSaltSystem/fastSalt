@@ -6,7 +6,7 @@
 
 [D-096 checkpoint](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-secondary-access-2026-12-31/README.md) · [Blender file](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-secondary-access-2026-12-31/WISTR-secondary-access.blend) · [Checks](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-secondary-access-2026-12-31/checks.json) · [Six local views after rebuilding](../../../../geometry/outputs/sg-secondary-access/index.html)
 
-The preferred D-096 five-section module starts from [D-095](sg-lower-covers.md). Both salt covers retain their removable joints. The two water manifolds and two steam manifolds retain their welded shells, solid ends and [vertical tees](sg-five.md). A gold plug marks each additional downward opening. Turquoise marks the existing plugs. Open scene 02 for the approach past the supports, scenes 03–05 to see the bores and scene 06 for the lower assembly. The [six-generator gallery](../../../../geometry/docs/sg-gallery-d096.md) now uses this module in a separate installation model. The saved D-095 baseline is unchanged.
+The preferred D-096 five-section module starts from [D-095](sg-lower-covers.md). Both salt covers retain their removable joints. The two water manifolds and two steam manifolds retain their welded shells, solid ends and [vertical tees](sg-five.md). A gold plug marks each additional downward opening. Turquoise marks the existing plugs. Open scene 02 for the approach past the supports, scenes 03–05 to see the bores and scene 06 for the lower assembly. The [six-generator gallery](../../../steam-generator-gallery/geometry/docs/sg-gallery-d096.md) now uses this module in a separate installation model. The saved D-095 baseline is unchanged.
 
 | Dimension | Feedwater | Steam |
 | --- | ---: | ---: |
@@ -22,7 +22,7 @@ The added ports use short hollow collars. The plugs and saddle envelopes borrow 
 
 The builder bores each half shell and checks the shell and collar meshes for open edges. It probes the eight new bores and checks the 315 nominal hole positions and adjacent sheet material on each of the four drilled fields. The greatest horizontal distance from a tube center to its nearest entry falls from 1,309.9 to 484.1 mm. This distance excludes insertion depth, obstacles and tool articulation.
 
-The standalone checks include 180 mm of downward plug travel and a 160 mm diameter approach from 1.4 m below the top of the tube sheet. The earlier 35 mm approach clearance used the [prior frame](../../../../geometry/docs/sg-cross-braced-plenum.md). The installed end braces obstruct a straight approach. The [angled approach](../../../../geometry/docs/sg-gallery-d096.md#maintenance-access) clears them and the floor shoes.
+The standalone checks include 180 mm of downward plug travel and a 160 mm diameter approach from 1.4 m below the top of the tube sheet. The earlier 35 mm approach clearance used the [prior frame](../../../steam-generator-gallery/geometry/docs/sg-cross-braced-plenum.md). The installed end braces obstruct a straight approach. The [angled approach](../../../steam-generator-gallery/geometry/docs/sg-gallery-d096.md#maintenance-access) clears them and the floor shoes.
 
 For plugging, a separate tool study should check entry through the smaller 63 mm bore, a turn inside the half shell, alignment with the outermost tube holes and reaction support. The present study does not demonstrate plugging reach.
 

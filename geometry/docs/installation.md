@@ -1,6 +1,6 @@
 # Fast Salt System installation
 
-**Gallery storage update.** See the [updated TK-401 layout](coolant-storage-fit.md) for the 12 m × 16 m tank in the existing silo. The smaller tanks below belong to earlier installations.
+**Gallery storage update.** See the [updated TK-401 layout](../../heat-transport/coolant-storage/geometry/docs/coolant-storage-fit.md) for the 12 m × 16 m tank in the existing silo. The smaller tanks below belong to earlier installations.
 
 Latest D-069 draft: [attached control annex, complete site and checks](control-annex.md).
 
@@ -547,7 +547,7 @@ provisional geometry. The absorber instruction is interpreted as **support
 platform** elevation matching the vessel top, rather than tank-top elevation.
 
 Each pump retains the provisional 2 MW motor and 2.8 m diameter × 1.8 m casing
-from the [Hurmet pump allowance](../../calculations/steam-generator/Coolant%20pump%20estimate%20-%20Hurmet.md).
+from the [Hurmet pump allowance](../../heat-transport/coolant-pump/calculations/Coolant%20pump%20estimate%20-%20Hurmet.md).
 The previous hydraulic power estimate is unchanged; this layout does not
 recalculate piping losses or select supports, bearings, motors or salt-service
 materials.
@@ -824,7 +824,7 @@ P-401 is a reversible positive-displacement pump, per the owner. The source reco
 
 ## Proposed full-inventory coolant tank — 14 October 2026
 
-D-058 selects an 8.2 m diameter × 16 m bare tank for planning. It does not fit the existing bay without rearrangement; the saved scene still uses the earlier tank. See [capacity and fit study](coolant-storage-fit.md).
+D-058 selects an 8.2 m diameter × 16 m bare tank for planning. It does not fit the existing bay without rearrangement; the saved scene still uses the earlier tank. See [capacity and fit study](../../heat-transport/coolant-storage/geometry/docs/coolant-storage-fit.md).
 
 ### Historical coolant duty — D-061, superseded by D-063
 

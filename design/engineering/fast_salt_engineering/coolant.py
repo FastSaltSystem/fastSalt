@@ -10,7 +10,8 @@ import math
 from pathlib import Path
 import tomllib
 
-DEFAULT_MODEL = Path(__file__).resolve().parents[1] / 'coolant-system.toml'
+DEFAULT_STORE = Path(__file__).resolve().parents[3] / "heat-transport/coolant-storage/parameters.toml"
+DEFAULT_MODEL = Path(__file__).resolve().parents[3] / 'heat-transport/coolant-circuit/parameters.toml'
 CASE_UNITS = {'total_mass_flow': 'kg/s',
  'mass_flow': 'kg/s',
  'cold_density': 'kg/m3',
@@ -237,7 +238,7 @@ def pid_projection(model):
     return shared
 
 
-def merge_pid(view, model, storage_path=DEFAULT_MODEL.with_name("coolant-storage.toml")):
+def merge_pid(view, model, storage_path=DEFAULT_STORE):
     result=deepcopy(view);shared=pid_projection(model)
     if view.get('shared_engineering',{}).get('variant') != 'gallery':
         raise ValueError('Use the six-generator modular gallery P&ID')

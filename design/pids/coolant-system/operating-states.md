@@ -50,7 +50,7 @@ J-401 is the intended physical low point at the tank bottom, joining L-402, L-40
 
 ## Normal pressure follow-up — 14 October 2026
 
-The earlier three-generator [normal pressure worksheet](../../../calculations/reactor/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md) provides a preliminary elevation/pump/loss envelope. It does not select relief settings or alter the state table. The owner explicitly defers SG failure assessment; retain it as unresolved work for later. Tank relocation also remains deferred.
+The earlier three-generator [normal pressure worksheet](../../../heat-transport/coolant-circuit/calculations/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md) provides a preliminary elevation/pump/loss envelope. It does not select relief settings or alter the state table. The owner explicitly defers SG failure assessment; retain it as unresolved work for later. Tank relocation also remains deferred.
 
 ## Remaining work
 

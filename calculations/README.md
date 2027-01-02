@@ -1,6 +1,6 @@
 # Calculations
 
-Start with the [steam generator subsystem](../heat-transport/steam-generator/README.md) for the generator studies. The [pump studies](steam-generator/modular-pump/README.md), circuit calculations and shared worksheet tools remain in this tree.
+The [Heat transport index](../heat-transport/README.md) links the five subsystems to their studies. See [circuit pressure and piping](../heat-transport/coolant-circuit/calculations/README.md), [TK-401 capacity](../heat-transport/coolant-storage/calculations/README.md) and [pump power](../heat-transport/coolant-pump/calculations/README.md). Shared worksheet tools remain here.
 
 [WISTR v0.1 worksheet register](../results/2026-12-30/worksheets.md) · [Offline review ZIP](../results/WISTR-review-v0.1.zip)
 
@@ -10,7 +10,7 @@ Extract the ZIP and open **index.html** for searchable, static previews. The reg
 
 ## New engineering studies
 
-Use **Julia with Unitful** for the calculation and **Quarto** for a self-contained HTML report. Add **Pluto** when interactive comparisons help the reader. [D-097](../decisions/index.md#d-097--engineering-calculations-and-reports) records this choice. The [coolant pump power example](steam-generator/modular-pump/julia-trial/README.md) includes the source, tests, report template, notebook and commands to reproduce them.
+Use **Julia with Unitful** for the calculation and **Quarto** for a self-contained HTML report. Add **Pluto** when interactive comparisons help the reader. [D-097](../decisions/index.md#d-097--engineering-calculations-and-reports) records this choice. The [coolant pump power example](../heat-transport/coolant-pump/calculations/modular-pump/julia-trial/README.md) includes the source, tests, report template, notebook and commands to reproduce them.
 
 ### Write and check the calculation
 
@@ -63,9 +63,9 @@ read the current results; these outputs are not committed to Git.
 
 ## Coolant pumps for the modular gallery
 
-[Seven Hurmet worksheets and calculation sources](steam-generator/modular-pump/README.md) · [Local review page](steam-generator/outputs/modular-pump/index.html)
+[Seven Hurmet worksheets and calculation sources](../heat-transport/coolant-pump/calculations/modular-pump/README.md) · [Local review page](../heat-transport/coolant-pump/calculations/outputs/modular-pump/index.html)
 
-The 30 December 2026 studies cover duty, impeller comparison, shaft bending, the seal gas cushion, bearing cooling, the pedestal thermal break and [pump coastdown](steam-generator/modular-pump/README.md#pump-coastdown-after-loss-of-power). D-103 adopts **3.05 MW** across the three pump drives. The 96-fin lower bearing seat reaches 66.1 °C nominally and 98.0 °C in the combined adverse case. D-103 applies the installed hydraulic duty to the gallery pressure profile and P&ID.
+The 30 December 2026 studies cover duty, impeller comparison, shaft bending, the seal gas cushion, bearing cooling, the pedestal thermal break and [pump coastdown](../heat-transport/coolant-pump/calculations/modular-pump/README.md#pump-coastdown-after-loss-of-power). D-103 adopts **3.05 MW** across the three pump drives. The 96-fin lower bearing seat reaches 66.1 °C nominally and 98.0 °C in the combined adverse case. D-103 applies the installed hydraulic duty to the gallery pressure profile and P&ID.
 
 ## Modular steam generator studies
 
@@ -73,7 +73,7 @@ The 30 December 2026 studies cover duty, impeller comparison, shaft bending, the
 
 [Study guide and source files](../heat-transport/steam-generator/calculations/modular-generator/README.md) · [Local report index](../heat-transport/steam-generator/calculations/outputs/modular-generator/index.html)
 
-The 30 December 2026 studies compare [shipping five or ten sections](../heat-transport/steam-generator/calculations/modular-generator/Steam%20generator%20shipping%20modules%20-%20Hurmet.md), [reinforcing side openings](../heat-transport/steam-generator/calculations/modular-generator/Side%20opening%20reinforcement%20-%20Hurmet.md) and [supporting a generator over the air plenum](../heat-transport/steam-generator/calculations/modular-generator/Open%20plenum%20supports%20-%20Hurmet.md). The guide distinguishes each historical calculation from subsequent changes to the manifold ends, inspection tees and frame bracing.
+The 30 December 2026 studies compare [shipping five or ten sections](../heat-transport/steam-generator/calculations/modular-generator/Steam%20generator%20shipping%20modules%20-%20Hurmet.md), [reinforcing side openings](../heat-transport/steam-generator/calculations/modular-generator/Side%20opening%20reinforcement%20-%20Hurmet.md) and [supporting a generator over the air plenum](../heat-transport/steam-generator-gallery/calculations/modular-generator/Open%20plenum%20supports%20-%20Hurmet.md). The guide distinguishes each historical calculation from subsequent changes to the manifold ends, inspection tees and frame bracing.
 
 ## Counterflow steam generators
 
@@ -92,10 +92,10 @@ The source Calca file remains in the project owner's original calculation collec
 
 ## Installation pump allowance
 
-The [coolant pump estimate](steam-generator/Coolant%20pump%20estimate%20-%20Hurmet.md)
+The [coolant pump estimate](../heat-transport/coolant-pump/calculations/Coolant%20pump%20estimate%20-%20Hurmet.md)
 uses the generator worksheet's three-leg case plus the owner's 50% allowance.
 It reserves three 2 MW motors and provisional centrifugal-pump envelopes.
-[Verification and assumptions](steam-generator/pump-estimate-check.md).
+[Verification and assumptions](../heat-transport/coolant-pump/calculations/pump-estimate-check.md).
 
 ## Steam and feedwater piping
 
@@ -114,19 +114,19 @@ assumptions and sensitivity cases. [Verification and reproduction](steam-generat
 
 ## Molten-salt coolant insulation
 
-[Molten-salt coolant insulation — Hurmet](steam-generator/Molten-salt%20coolant%20insulation%20-%20Hurmet.md)
+[Molten-salt coolant insulation — Hurmet](../heat-transport/coolant-circuit/calculations/Molten-salt%20coolant%20insulation%20-%20Hurmet.md)
 extends the thermal estimate to the three coolant loops: provisional 400 mm hot
 and 350 mm return insulation, with 400 mm on both as a common-thickness option.
 The 1.5 m bare OD remains a thermal envelope pending wall sizing.
-[Verification and sensitivities](steam-generator/molten-salt-insulation-check.md).
+[Verification and sensitivities](../heat-transport/coolant-circuit/calculations/molten-salt-insulation-check.md).
 
 ## Molten-salt coolant pipe wall
 
-[Molten-salt coolant pipe wall — Hurmet](steam-generator/Molten-salt%20coolant%20pipe%20wall%20-%20Hurmet.md)
+[Molten-salt coolant pipe wall — Hurmet](../heat-transport/coolant-circuit/calculations/Molten-salt%20coolant%20pipe%20wall%20-%20Hurmet.md)
 records the conditional 25 mm wall estimate at 1 MPa gauge and 50 MPa effective
 stress, including allowances, pressure/stress sensitivities and unresolved design
 checks. The calculated 1.475 m bare OD fits inside the earlier 1.5 m thermal envelope.
-[Verification and reproduction](steam-generator/molten-salt-wall-check.md).
+[Verification and reproduction](../heat-transport/coolant-circuit/calculations/molten-salt-wall-check.md).
 
 ## Reactor top insulation without hood cooling
 
@@ -213,10 +213,10 @@ comparisons, two sensitivities and four-case pipe-velocity checks passed.
 
 [Simple CO₂ Brayton cooler — Hurmet](power-cycle/Simple%20CO2%20Brayton%20cooler%20-%20Hurmet.md) screens a compact, unrecuperated high-pressure working loop and its separate dry cooler. It includes same-pressure nitrogen and compressor-temperature comparisons. Twelve Hurmet checks pass. Student emergency-air-passage calculations are excluded.
 
-[Coolant inventory and storage capacity — Hurmet](reactor/Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md) records the earlier D-092 tee case of 1,044.8 m³. For the installed covers use the [D-096 inventory and hydraulics](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md). The 12 m × 16 m TK-401 provides 1,337.47 m³ working capacity. [Volume breakdown and checks](reactor/coolant-inventory-check.md).
+[Coolant inventory and storage capacity — Hurmet](../heat-transport/coolant-storage/calculations/Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md) records the earlier D-092 tee case of 1,044.8 m³. For the installed covers use the [D-096 inventory and hydraulics](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md). The 12 m × 16 m TK-401 provides 1,337.47 m³ working capacity. [Volume breakdown and checks](../heat-transport/coolant-storage/calculations/coolant-inventory-check.md).
 
 
-[Normal coolant pressure profile — Hurmet](reactor/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md) follows the three modular gallery circuits from the 1 bar(g) crossover reference. Estimated mean pressures are 2.28 bar(g) suction, 4.23 bar(g) discharge and 4.90 bar(g) at the bottom-plenum midpoint. [Results, assumptions and 47 Hurmet checks](reactor/coolant-pressure-check.md).
+[Normal coolant pressure profile — Hurmet](../heat-transport/coolant-circuit/calculations/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md) follows the three modular gallery circuits from the 1 bar(g) crossover reference. Estimated mean pressures are 2.28 bar(g) suction, 4.23 bar(g) discharge and 4.90 bar(g) at the bottom-plenum midpoint. [Results, assumptions and 47 Hurmet checks](../heat-transport/coolant-circuit/calculations/coolant-pressure-check.md).
 
 
 [Core coolant pressure loss — Hurmet](reactor/Core%20coolant%20pressure%20loss%20-%20Hurmet.md) uses owner-selected UM flow and corrected 3.4 m height: approximately 44.5 kPa active-core friction or 62.7 kPa including reflector extensions and provisional end losses. It distinguishes 2.993 m/s mean velocity from 3.035 m/s hot-outlet velocity and documents the report's count/area mismatch. [Checks](reactor/core-coolant-loss-check.md).
@@ -224,7 +224,7 @@ comparisons, two sensitivities and four-case pipe-velocity checks passed.
 
 ## Modular coolant pumps
 
-Use the [modular pump studies](steam-generator/modular-pump/README.md) for all three circuits. The modular pressure balance supersedes the [October pump estimate](steam-generator/coolant-pump-itemized-check.md). The 2 MW motor reservation per pump remains unchanged.
+Use the [modular pump studies](../heat-transport/coolant-pump/calculations/modular-pump/README.md) for all three circuits. The modular pressure balance supersedes the [October pump estimate](../heat-transport/coolant-pump/calculations/coolant-pump-itemized-check.md). The 2 MW motor reservation per pump remains unchanged.
 
 ## Historical SG workbook — D-063
 

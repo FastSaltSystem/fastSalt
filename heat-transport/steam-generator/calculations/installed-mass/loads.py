@@ -2,7 +2,7 @@
 import json,sys
 from pathlib import Path
 here=Path(__file__).resolve().parent
-sys.path.insert(0,str(here.parent/'modular-generator'))
+sys.path.insert(0,str(here.parents[2]/'steam-generator-gallery/calculations/modular-generator'))
 import gallery_check as gallery
 old=gallery.load(gallery.HERE/'gallery-check.json')
 def run(**kw):

@@ -8,6 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT/p) for p in ('src','models','scripts')]
 import wistr_control_annex as cfg
 import turbine_layout
+sys.path.insert(0, str(ROOT.parent / "heat-transport/coolant-storage/geometry"))
 from build_tank_bay_draft import builder
 from build_attached_services_draft import fingerprint
 from build_compact_services_draft import view as site_view

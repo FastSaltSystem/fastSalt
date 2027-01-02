@@ -20,7 +20,7 @@ class ModelWorkflowTests(unittest.TestCase):
         source = build.shared_coolant.read()
         with tempfile.TemporaryDirectory() as tmp:
             storage = Path(tmp)/"coolant-storage.toml"
-            basis = build.ROOT.parents[1]/"engineering/coolant-storage.toml"
+            basis = build.ROOT.parents[2]/"heat-transport/coolant-storage/parameters.toml"
             storage.write_text(basis.read_text().replace("0.350", "0.360").replace("12.0", "12.5"))
             model = build.shared_coolant.merge_pid(view, source, storage)
             self.assertEqual(model["equipment"]["TK-401"]["radial_insulation_mm"], 360)
@@ -156,7 +156,7 @@ class GalleryTests(unittest.TestCase):
         counts=build.validate(m,self.layout)
         self.assertEqual(counts,dict(equipment=30,lines=56,instruments=38,valves=22,
                                      relief_devices=6,route_segments=59))
-        profile = json.loads((build.ROOT.parents[2]/'calculations/reactor/coolant-pressure-results.json').read_text())
+        profile = json.loads((build.ROOT.parents[2]/'heat-transport/coolant-circuit/calculations/coolant-pressure-results.json').read_text())
         self.assertEqual(profile['revision'], 'D-103')
         nominal = profile['cases']['Nominal']
         self.assertAlmostEqual(m['basis']['total_electric_MW'],nominal['total_electrical_MW'])

@@ -288,24 +288,24 @@ available.
 
 [1]: ../geometry/docs/sg-detail.md
 
-[2]: ../../../calculations/steam-generator/Gallery%20branches%20-%20Hurmet.md
+[2]: ../../steam-generator-gallery/calculations/Gallery%20branches%20-%20Hurmet.md
 
-[3]: ../../../calculations/steam-generator/gallery_coupled.py
+[3]: ../../steam-generator-gallery/calculations/gallery_coupled.py
 
-[4]: ../../../calculations/steam-generator/Molten-salt%20coolant%20pipe%20wall%20-%20Hurmet.md
+[4]: ../../coolant-circuit/calculations/Molten-salt%20coolant%20pipe%20wall%20-%20Hurmet.md
 
 [5]: Twin%20semicircular%20manifolds%20-%20Hurmet.md
 
 [6]: https://engineeringlibrary.org/reference/beam-forces-moments-air-force-stress-manual
 
-[7]: ../../../calculations/steam-generator/gallery_coupled.py
+[7]: ../../steam-generator-gallery/calculations/gallery_coupled.py
 
-[8]: ../../../calculations/steam-generator/gallery_coupled.py
+[8]: ../../steam-generator-gallery/calculations/gallery_coupled.py
 
-[9]: ../../../calculations/steam-generator/gallery_coupled.py
+[9]: ../../steam-generator-gallery/calculations/gallery_coupled.py
 
-[10]: ../../../calculations/steam-generator/gallery_coupled.py
+[10]: ../../steam-generator-gallery/calculations/gallery_coupled.py
 
-[11]: ../../../calculations/steam-generator/gallery_coupled.py
+[11]: ../../steam-generator-gallery/calculations/gallery_coupled.py
 
-[12]: ../../../calculations/steam-generator/gallery_coupled.py
+[12]: ../../steam-generator-gallery/calculations/gallery_coupled.py

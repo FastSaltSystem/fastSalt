@@ -322,7 +322,8 @@ class PlantBuildTests(unittest.TestCase):
         self.assertNotIn("coolant-circulation/WISTR-coolant-circulation.blend", inputs)
         self.assertNotIn("pump", build.STEPS["pumps"].needs)
         for file in ("build_coolant_circulation", "coolant_routes", "coolant_pump_fit", "coolant_headers", "coolant_interface"):
-            script = (ROOT / "scripts" / (file+".py")).read_text()
+            folder = ROOT.parent / "heat-transport/coolant-pump/geometry" if file == "coolant_pump_fit" else ROOT.parent / "heat-transport/coolant-circuit/geometry"
+            script = (folder / (file+".py")).read_text()
             for old in ("sg-gallery-counterflow/", "sg-gallery-branches/", "sg-installed/", "baselines/"):
                 self.assertNotIn(old, script)
 

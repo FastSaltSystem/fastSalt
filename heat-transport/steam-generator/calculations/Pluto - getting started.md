@@ -1,6 +1,6 @@
 # Generator sizing in Pluto
 
-**Historical comparison.** This generator-sizing notebook records an earlier experiment. See the [current calculation conventions](../../../calculations/README.md) and [pump power example](../../../calculations/steam-generator/modular-pump/julia-trial/README.md) for new studies.
+**Historical comparison.** This generator-sizing notebook records an earlier experiment. See the [current calculation conventions](../../../calculations/README.md) and [pump power example](../../coolant-pump/calculations/modular-pump/julia-trial/README.md) for new studies.
 
 This is the same preliminary generator-sizing calculation as the Calca and Hurmet worksheets, converted to Julia with Unitful quantities.
 

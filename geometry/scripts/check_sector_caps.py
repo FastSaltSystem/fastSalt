@@ -8,7 +8,7 @@ import bpy
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sector_interface import category, GROUPS, support_sector, SUPPORTS
 from check_reactor_site import record, compare
-from storage_installation import SITE
+from site_collections import SITE
 
 
 def read(path, standalone):

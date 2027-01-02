@@ -59,7 +59,7 @@ class RegisterTests(unittest.TestCase):
         record = next(r for r in self.records if r["id"] == "INC-001")
         self.assertEqual(record["status"], "Closed")
         self.assertIn(f"{installed:.2f} m³", record["next"])
-        for path in ("design/design-basis.md", "geometry/docs/coolant-storage-fit.md"):
+        for path in ("design/design-basis.md", "heat-transport/coolant-storage/geometry/docs/coolant-storage-fit.md"):
             text = (ROOT / path).read_text()
             for label in ("D-092", "D-096", "inconsistencies.md#inc-001",
                           "installed-hydraulics/README.md", f"{abs(installed):.2f} m³"):
