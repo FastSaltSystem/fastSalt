@@ -29,8 +29,8 @@ sha256 = "1dc27961b5b3448167f3b2f366fcba2b0cec000f4f23e4c2c195b4f445f166e6"
 role = "Counterflow generator thermal target per unit"
 
 [sources.core]
-path = "calculations/reactor/Core coolant pressure loss - Hurmet.md"
-sha256 = "71cd922cc723113c844c6e31ea4abcc0b2a4b04eea77f9e54b02152935fb4292"
+path = "reactor/core/calculations/Core coolant pressure loss - Hurmet.md"
+sha256 = "60efc91f5e927cc8fd86af8f3a7e2000317c3c6217b006909de5671fdb4e86b7"
 role = "D-061 explicitly adopted preliminary results; no automatic worksheet evaluation"
 
 [cases.normal.total_mass_flow]
@@ -262,7 +262,7 @@ role = "D-091 modular gallery only. Normal operation, 30 December 2026."
 
 [sources.tee_reference]
 path = "heat-transport/coolant-circuit/calculations/coolant-pressure-tee-reference.json"
-sha256 = "9205ecff22dc6200c5a140810fcb6e228cf912d95b32b95f9ea946c42d822ab2"
+sha256 = "25cc17ae6f604004a7e82ec1f0de40bd712447ff9bdc5a147dcb6e7330fbae39"
 role = "D-091 reference for installed passage corrections and historical run-down."
 
 [sources.pressure]
@@ -272,7 +272,7 @@ role = "D-103 full chamber area and curved elbows. Nominal operation, 1 January 
 
 [sources.gallery_results]
 path = "heat-transport/coolant-circuit/calculations/coolant-pressure-results.json"
-sha256 = "23011a43cd7555d752ba49bc5baa2b3a05a872f58d30728653847c7d02e2f981"
+sha256 = "969cfe69fbd4215c7b123f37f02d6ad65d246d018abc7450ea7b46e8f0686981"
 role = "D-103 full chamber area and curved elbows. Nominal operation, 1 January 2027."
 
 # Gallery variant. Each existing 500 MW circuit now serves two equal target loads.

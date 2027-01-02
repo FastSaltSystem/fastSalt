@@ -3,6 +3,9 @@ from pathlib import Path
 import sys,json,hashlib
 import bpy
 ROOT=Path(__file__).resolve().parents[1];sys.path[:0]=[str(ROOT/'src'),str(ROOT/'models'),str(ROOT/'scripts')]
+sys.path[:0] = [str(ROOT.parent / folder) for folder in (
+    "reactor/core/geometry",
+)]
 import wistr_reactor as layout
 from textual_graphics.static_scene import SceneBuilder
 from textual_graphics.reactor_cover import build_cover

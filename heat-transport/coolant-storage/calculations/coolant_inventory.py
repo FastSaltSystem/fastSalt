@@ -74,7 +74,7 @@ def extract(models,hub,*,channels=None):
     storage=tomllib.loads(storagepath.read_text())
     tank=storage['equipment']['TK-401'];cap=storage['capacity_screen']
     fill=storage['temperatures']['fill_and_storage_K']
-    corepath=hub/'calculations/reactor/core-coolant-loss-results.json'
+    corepath=hub/'reactor/core/calculations/core-coolant-loss-results.json'
     count,bore=channels if channels is not None else channel_dimensions(corepath)
     inputs={
       'Legs':(reactor.CONNECTIONS['count_per_level'],''),
@@ -116,7 +116,7 @@ def extract(models,hub,*,channels=None):
 
 
 def publish(models,hub,out):
-    count,bore=channel_dimensions(hub/'calculations/reactor/core-coolant-loss-results.json')
+    count,bore=channel_dimensions(hub/'reactor/core/calculations/core-coolant-loss-results.json')
     inputs,routes,sources,extra=extract(models,hub,channels=(count,bore))
     out.mkdir(parents=True,exist_ok=True);md=[];values={};checks={}
     def text(s):md.append(s.strip())

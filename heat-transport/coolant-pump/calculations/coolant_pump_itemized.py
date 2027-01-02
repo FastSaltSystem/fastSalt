@@ -11,7 +11,7 @@ import argparse,hashlib,json,math,re,sys
 HERE=Path(__file__).resolve().parent
 
 def publish(hub,models,out):
-    sys.path[:0]=[str(hub/'heat-transport/steam-generator/calculations'),str(hub/'calculations/reactor'),str(models/'models'),str(models/'src')]
+    sys.path[:0]=[str(hub/'heat-transport/steam-generator/calculations'),str(hub/'reactor/core/calculations'),str(models/'models'),str(models/'src')]
     from core_coolant_loss import darcy
     # D-063 uses the curved-pipe routine preserved with the October studies.
     from runpy import run_path
@@ -19,7 +19,7 @@ def publish(hub,models,out):
     rounded_length = run_path(str(archived))['rounded_length']
     import wistr_installation as layout,coolant_assembly
     from textual_graphics.assembly_model import document
-    core_path=hub/'calculations/reactor/core-coolant-loss-results.json'
+    core_path=hub/'reactor/core/calculations/core-coolant-loss-results.json'
     core=json.loads(core_path.read_text());ci=core['inputs'];cr=core['hurmet_checks']
     from counter_sg_basis import read_basis, SOURCE as sg_path
     sg=read_basis()
@@ -176,7 +176,7 @@ Use these deliberately broad coefficient cases for uncertainty in unselected fit
 
 ## Sources, checks and remaining work
 
-- Owner-selected UM case and [core loss](../../../calculations/reactor/Core%20coolant%20pressure%20loss%20-%20Hurmet.md), D-060. Core loss is imported explicitly and must be recalculated if flow, tube count/bore or temperature changes.
+- Owner-selected UM case and [core loss](../../../reactor/core/calculations/Core%20coolant%20pressure%20loss%20-%20Hurmet.md), D-060. Core loss is imported explicitly and must be recalculated if flow, tube count/bore or temperature changes.
 - [Adopted counterSG workbook](../../steam-generator/calculations/sources/counterSG.xlsx), sheet counter: AC20 salt-tube count, AC8 bore, Y66 length. The two salt inlet/outlet labels were corrected with no numerical/formula change. `counter_sg_basis.py` independently reproduces all 62 length increments. [Source record](../../steam-generator/calculations/sources/README.md). The original Generator sizing Hurmet sheet remains historical.
 - Current resolved geometry from `geometry/models/coolant_assembly.py` and `wistr_installation.py`; isolated nozzle bore remains a provisional 1.33 m (1.4 m OD less 35 mm walls), differing from the installation's 1.425 m main bore. Transition details are included only in provisional local terms.
 - [NASA KSC-STD-Z-0017 Rev A](https://standards.nasa.gov/sites/default/files/standards/KSC/A/0/KSC-STD-Z-0017_RevA_Final.pdf), §§7.4–8.1: Colebrook/Darcy methods, accounting for fitting losses, and representative clean stainless roughness. Local coefficients chosen here are engineering assumptions, not values certified by that standard for this plant.

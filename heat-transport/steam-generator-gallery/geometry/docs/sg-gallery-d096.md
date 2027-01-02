@@ -2,7 +2,7 @@
 
 [Saved checkpoint](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-gallery-d096-2026-12-31/README.md) · [Blender model](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-gallery-d096-2026-12-31/WISTR-gallery-D096.blend) · [Geometry checks](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-gallery-d096-2026-12-31/checks.json) · [Eight local views after rebuilding](../../../../geometry/outputs/sg-gallery-d096/index.html)
 
-The installed gallery applies the [D-096 module](../../../steam-generator/geometry/docs/sg-secondary-access.md) to the [D-093 installation](../../../../geometry/docs/insulation-fit.md). The six banks keep their 6.4 m spacing and ten modules per bank at 2.36 m pitch. The gallery, pump locations, tube fields, support frames and exhaust ducts retain their earlier dimensions.
+The installed gallery applies the [D-096 module](../../../steam-generator/geometry/docs/sg-secondary-access.md) to the [D-093 installation](../../../../reactor/vessel/insulated-covers/geometry/docs/insulation-fit.md). The six banks keep their 6.4 m spacing and ten modules per bank at 2.36 m pitch. The gallery, pump locations, tube fields, support frames and exhaust ducts retain their earlier dimensions.
 
 ## Viewing the installation
 

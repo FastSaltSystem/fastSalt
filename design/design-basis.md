@@ -430,7 +430,7 @@ and the [site guide](../geometry/docs/site-study.md#attached-off-gas-and-salt-pr
 
 The owner requests a horseshoe fuel-handling area around a central observation
 post, with outer observation/manipulation areas, and adds removal of radioactive
-fuel for recycling. The [floor-plan study](../geometry/docs/fuel-handling-study.md)
+fuel for recycling. The [floor-plan study](../reactor/fuel-maintenance/geometry/docs/fuel-handling-study.md)
 reserves separate fuel-supply and radioactive-return connections in the shared
 service passage. Return-line size, inventory, shielding, containment and remote
 maintenance are unresolved; the prior supply-line allowance must not be treated
@@ -512,16 +512,16 @@ The shared TOML, P&ID and resolved graphics duty metadata use the checked revisi
 
 ## Absorber reservoir location — D-078, 26 December 2026
 
-For the [Revision B absorber review](pids/absorber-system/README.md), the twelve salt reservoirs in the hot plenum replace the earlier external layout. The catwalk still carries the gas modules. Each reservoir body occupies a 0.680 m diameter by 0.890 m high envelope between Z = −3.00 and −2.11 m. Only the two 25 mm OD process gas lines per circuit pass through the spider. Each 50 mm OD salt line stays inside the vessel and turns upward at the chamber underside. These low points are intentional. See [the geometry basis](engineering/absorber-system.toml) and [D-078](../decisions/index.md#d-078--hot-plenum-absorber-reservoirs-and-bottom-connections).
+For the [Revision B absorber review](../reactor/absorber/design/pid/README.md), the twelve salt reservoirs in the hot plenum replace the earlier external layout. The catwalk still carries the gas modules. Each reservoir body occupies a 0.680 m diameter by 0.890 m high envelope between Z = −3.00 and −2.11 m. Only the two 25 mm OD process gas lines per circuit pass through the spider. Each 50 mm OD salt line stays inside the vessel and turns upward at the chamber underside. These low points are intentional. See [the geometry basis](../reactor/absorber/parameters.toml) and [D-078](../decisions/index.md#d-078--hot-plenum-absorber-reservoirs-and-bottom-connections).
 
 ## Individual maintenance connections — D-079, 26 December 2026
 
-Revision C adds one maintenance line per chamber through each spider plug alongside the gas tubes. Each line ends at its own external valve and capped connection. The [Blender model](../geometry/docs/plenum-reservoirs.md#individual-maintenance-ports) uses a 25 mm OD placeholder and provisional inner A and outer B tag locations. The Hurmet capacity screen remains on Revision B.
+Revision C adds one maintenance line per chamber through each spider plug alongside the gas tubes. Each line ends at its own external valve and capped connection. The [Blender model](../reactor/absorber/geometry/docs/plenum-reservoirs.md#individual-maintenance-ports) uses a 25 mm OD placeholder and provisional inner A and outer B tag locations. The Hurmet capacity screen remains on Revision B.
 
 ## Reservoir maintenance connections — D-080, 26 December 2026
 
-[Revision D](pids/absorber-system/README.md) supersedes the maintenance line location in D-079. Each L-M line starts at a dedicated reservoir bottom socket and passes through the spider plug to the same individual valve and capped port. Each 50 mm transfer line retains its own reservoir socket and chamber-bottom connection. The [Blender variant](../geometry/docs/plenum-reservoirs.md#individual-maintenance-ports) retains the provisional 25 mm maintenance tube OD and A/B assignment.
+[Revision D](../reactor/absorber/design/pid/README.md) supersedes the maintenance line location in D-079. Each L-M line starts at a dedicated reservoir bottom socket and passes through the spider plug to the same individual valve and capped port. Each 50 mm transfer line retains its own reservoir socket and chamber-bottom connection. The [Blender variant](../reactor/absorber/geometry/docs/plenum-reservoirs.md#individual-maintenance-ports) retains the provisional 25 mm maintenance tube OD and A/B assignment.
 
 ## Absorber control functions — D-081, 26 December 2026
 
-[Revision E](pids/absorber-system/README.md#control-and-protection-functions) records one proposed high-temperature switch per chamber. Sheet 5 lists which gas-routing valve each switch would de-energize. Inject is the intended position on loss of valve power. The drawing establishes tag assignments only. Sensor locations, setpoints and protection performance remain open.
+[Revision E](../reactor/absorber/design/pid/README.md#control-and-protection-functions) records one proposed high-temperature switch per chamber. Sheet 5 lists which gas-routing valve each switch would de-energize. Inject is the intended position on loss of valve power. The drawing establishes tag assignments only. Sensor locations, setpoints and protection performance remain open.

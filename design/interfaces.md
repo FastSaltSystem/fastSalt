@@ -139,7 +139,7 @@ supports and full lifting/extraction paths require separate design review.
 
 ## Reactor removable insulation-cover interface — 11 October 2026
 
-The [six-sector cover concept](reactor-insulation-cover.md) is a distinct thermal
+The [six-sector cover concept](../reactor/vessel/insulated-covers/design/reactor-insulation-cover.md) is a distinct thermal
 and handling subassembly above the pressure caps. Its straight sliding pickups
 reuse the common head's 750 mm bar pitch and external hook profile. Cassette
 seams align with spider-leg centrelines. The independent model has an 8.24 m
@@ -160,7 +160,7 @@ A separate rigid-block comparison keeps the footprint, 500 mm insulation and
 common lifting interface but raises the enclosure top by 240 mm. Its guide/hook
 heights and support-post positions differ from the wool cassette. This envelope
 has not been installed in the reactor/building model. Retain both candidates
-until a selection is made. [Comparison](../geometry/docs/rigid-insulation-cover.md).
+until a selection is made. [Comparison](../reactor/vessel/insulated-covers/geometry/docs/rigid-insulation-cover.md).
 
 Current cover revision: the recessed T-grid has no tray or floor-standing posts.
 Its 2 mm assumed bonded facing rests directly on the sector cap reference; the
@@ -168,7 +168,7 @@ upper frame bears through shoes on top of the blocks. Ceramic breaks move to the
 hanger attachments. Top enclosure elevation is 0.699 m above the block underside.
 The old point-supported seated calculation is withdrawn for this revision.
 Actual cap hardware and service reliefs remain to integrate.
-[Current draft](../geometry/docs/tgrid-insulation-cover.md).
+[Current draft](../reactor/vessel/insulated-covers/geometry/docs/tgrid-insulation-cover.md).
 
 
 Five-level update (D-019): footprint, upper frame, cap reference and hook interface
@@ -188,7 +188,7 @@ ceramic attachments, shell and hooks rise 12 mm; exterior top is now 0.711 m.
 At rest the flange strips transfer load into blocks below, so local strip-bearing
 compression needs checking. Collar adjustment and cumulative rod loads still
 apply. The previous all-grooved study is preserved; installed reactor geometry
-is unchanged. [Current guide](../geometry/docs/tgrid-insulation-cover.md).
+is unchanged. [Current guide](../reactor/vessel/insulated-covers/geometry/docs/tgrid-insulation-cover.md).
 
 
 ## Reactor hood replaced by fitted insulation covers — D-021
@@ -204,7 +204,7 @@ passage; neither air connection penetrates the reactor pressure vessel.
 The installation uses the revised working reactor and side ducts. Absorber pairs
 move outward while keeping vessel-top platform elevation. Historical baselines
 are preserved. Airflow, well-opening structure, fitted cover strength and thermal
-bridges remain unqualified. [Geometry and checks](../geometry/docs/reactor-study.md#insulation-covers-and-side-air-connections--11-october-2026).
+bridges remain unqualified. [Geometry and checks](../reactor/core/geometry/docs/reactor-study.md#insulation-covers-and-side-air-connections--11-october-2026).
 
 
 The 11 October floor-routing refinement keeps the reactor cold-air interface at
@@ -398,7 +398,7 @@ See the [installation guide](../geometry/docs/installation.md).
 
 ### Removable cover interface with the rim collector
 
-In the [current building model](../geometry/docs/tank-air.md#removable-covers), all six covers lift within a radius of 4.390 m. The outlet insulation stays on the collector. The 750 mm two-bar interface and 40 mm pickup travel remain. [D-093](../calculations/geometry-reconciliation.md#removable-vessel-covers) raises the six moving tops by 260 mm, leaving 514 mm over the highest service recess. The pickup shoulders sit above the skin. The D-038 raised strips and extended guides describe an earlier installation. The standalone T-grid weight and thermal results require reassessment for the installed shapes.
+In the [current building model](../reactor/fuel-maintenance/geometry/docs/tank-air.md#removable-covers), all six covers lift within a radius of 4.390 m. The outlet insulation stays on the collector. The 750 mm two-bar interface and 40 mm pickup travel remain. [D-093](../calculations/geometry-reconciliation.md#removable-vessel-covers) raises the six moving tops by 260 mm, leaving 514 mm over the highest service recess. The pickup shoulders sit above the skin. The D-038 raised strips and extended guides describe an earlier installation. The standalone T-grid weight and thermal results require reassessment for the installed shapes.
 
 ## D-039 — Add stair access to the reactor catwalk
 
@@ -474,7 +474,7 @@ and the [site guide](../geometry/docs/site-study.md#attached-off-gas-and-salt-pr
 
 The owner requests a horseshoe fuel-handling area around a central observation
 post, with outer observation/manipulation areas, and adds removal of radioactive
-fuel for recycling. The [floor-plan study](../geometry/docs/fuel-handling-study.md)
+fuel for recycling. The [floor-plan study](../reactor/fuel-maintenance/geometry/docs/fuel-handling-study.md)
 reserves separate fuel-supply and radioactive-return connections in the shared
 service passage. Return-line size, inventory, shielding, containment and remote
 maintenance are unresolved; the prior supply-line allowance must not be treated
@@ -575,7 +575,7 @@ The [pressure screen](../heat-transport/coolant-circuit/calculations/coolant-pre
 
 ## Core loss and SG flow reconciliation — D-060, 14 October 2026
 
-The owner-selected UM case is 18,500 kg/s total through the core at 810–890 K, with confirmed 3.4 m active height. The [core estimate](../calculations/reactor/core-coolant-loss-check.md) gives approximately 62.7 kPa passage-plus-end loss under its stated assumptions. The previous shared main-coolant case and SG/pump/profile sheets use 22,699 kg/s total at 810–875 K. Reconcile these before inserting core resistance into the loop pressure balance or resizing pumps. Tube count/bore area also differs from the report's stated total area; no geometry change is adopted.
+The owner-selected UM case is 18,500 kg/s total through the core at 810–890 K, with confirmed 3.4 m active height. The [core estimate](../reactor/core/calculations/core-coolant-loss-check.md) gives approximately 62.7 kPa passage-plus-end loss under its stated assumptions. The previous shared main-coolant case and SG/pump/profile sheets use 22,699 kg/s total at 810–875 K. Reconcile these before inserting core resistance into the loop pressure balance or resizing pumps. Tube count/bore area also differs from the report's stated total area; no geometry change is adopted.
 
 
 ## Itemized coolant pump duty — 14 October 2026

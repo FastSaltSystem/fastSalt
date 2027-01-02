@@ -43,7 +43,7 @@ The [earlier comparison](../heat-transport/steam-generator/calculations/counterf
 
 With 890 K entering salt, 25 °C intake air, no steam duty, pumps stopped and fans off, the calculated mixed salt return is 859.6 K. Changing the open-slot loss coefficient from 0.5 to 10 changes heat removal by less than 0.005 MW. Raising the crown coefficient from 2 to 8 reduces it to 17.50 MW. Raising the stopped-pump coefficient from 5 to 100 gives 20.44 MW. These are separate sensitivities. The 128- and 512-cell solutions agree within 0.01% on both flows and heat. Local obstruction and contact conductance still matter.
 
-The [vessel air study](reactor/vessel-air-check.md) gives 2.43 MW for hot walls and empty maintenance tanks. Keep it separate from the generator calculation. A common transient heat balance is needed to combine them.
+The [vessel air study](../reactor/vessel-cooling/calculations/vessel-air-check.md) gives 2.43 MW for hot walls and empty maintenance tanks. Keep it separate from the generator calculation. A common transient heat balance is needed to combine them.
 
 ### Tube supports and gravity loads
 
@@ -76,7 +76,7 @@ With an 890 K hot face, a 40 °C room and surroundings, external convection of 4
 
 ## Fuel maintenance
 
-[Curved tank Hurmet worksheet](reactor/Curved%20maintenance%20tank%20capacity%20-%20Hurmet.md) · [Tank dimensions](reactor/curved-tanks.json) · [Compartment calculation](reactor/curved_tanks.py)
+[Curved tank Hurmet worksheet](../reactor/fuel-maintenance/calculations/Curved%20maintenance%20tank%20capacity%20-%20Hurmet.md) · [Tank dimensions](../reactor/fuel-maintenance/calculations/curved-tanks.json) · [Compartment calculation](../reactor/fuel-maintenance/calculations/curved_tanks.py)
 
 Each of six tanks is 4.05 m tall and 0.498 m thick radially. The 3.958 m clear height excludes the floor and lid. Each bay loses 0.280 m³ to four air tubes and 0.0161 m³ per adjoining divider plate. The 2025 Michigan Table 47 inventories are taken from the model transcription and split equally among six sectors.
 
@@ -91,9 +91,9 @@ The layout was sized for 25% above inventory, equivalent to 20% of net space. Th
 
 ## Removable vessel covers
 
-The [six moving bodies](reactor/cover-envelopes.json) retain their underside channels, 4.390 m radius, 6 mm outlet joint and separate fixed exhaust piece. Raising the top 260 mm to −0.776 m leaves **514 mm** over the highest channel at −1.290 m. Reserve 500 mm for calcium silicate and 14 mm for skins and fit at the narrowest section. All 24 sliding pickups sit above the skin. The fixed piece stays at −1.036 m.
+The [six moving bodies](../reactor/vessel/insulated-covers/calculations/cover-envelopes.json) retain their underside channels, 4.390 m radius, 6 mm outlet joint and separate fixed exhaust piece. Raising the top 260 mm to −0.776 m leaves **514 mm** over the highest channel at −1.290 m. Reserve 500 mm for calcium silicate and 14 mm for skins and fit at the narrowest section. All 24 sliding pickups sit above the skin. The fixed piece stays at −1.036 m.
 
-At the same conditions as the generator comparison, calcium silicate at 0.085 W/(m K) needs 427.8 mm for 60 °C. Crediting only 500 mm gives **57.3 °C** and **5.76 kW** through the 60.55 m² projected disk. The [original flat calculation](reactor/reactor-top-insulation-check.md) used 875 K and a different area. Neither result accounts for heat paths around channel edges, pickup attachments, joints or the separate exhaust piece.
+At the same conditions as the generator comparison, calcium silicate at 0.085 W/(m K) needs 427.8 mm for 60 °C. Crediting only 500 mm gives **57.3 °C** and **5.76 kW** through the 60.55 m² projected disk. The [original flat calculation](../reactor/vessel/insulated-covers/calculations/reactor-top-insulation-check.md) used 875 K and a different area. Neither result accounts for heat paths around channel edges, pickup attachments, joints or the separate exhaust piece.
 
 The six moving envelopes now occupy 49.059 m³, up from 33.307 m³. The fixed piece occupies 0.453 m³. Envelope volume includes space for structure and cannot be used as solid insulation mass. No external intersections appeared at 29 sampled lift heights per sector. The common head fits at both stroke limits. Confirm internal frames, pickup load paths, actual lift mass, tolerances, hot movement and access before relying on the nominal clearances.
 
@@ -113,7 +113,7 @@ node heat-transport/coolant-storage/calculations/check_coolant_inventory.cjs
 python3 -B heat-transport/coolant-pump/calculations/modular-pump/design.py
 python3 -B heat-transport/coolant-circuit/calculations/coolant_pressure_profile.py
 node heat-transport/coolant-circuit/calculations/check_coolant_pressure.cjs
-python3 -B calculations/reactor/curved_tanks.py
+python3 -B reactor/fuel-maintenance/calculations/curved_tanks.py
 python3 -B heat-transport/steam-generator-gallery/calculations/modular-generator/gallery_check.py
 python3 -B -m unittest discover -s design/pids/coolant-system -p test_build.py
 ```
@@ -125,5 +125,5 @@ After [building the D-093 models](https://github.com/FastSaltSystem/fastSaltMode
 ```sh
 python3 -B calculations/check_geometry.py
 blender --background --factory-startup --disable-autoexec geometry/outputs/insulation-fit/WISTR-insulation-fit.blend --python-exit-code 1 -P heat-transport/coolant-pump/calculations/modular-pump/extract.py -- --verify
-blender --background --factory-startup --disable-autoexec geometry/outputs/insulated-covers/WISTR-removable-covers.blend --python-exit-code 1 -P calculations/reactor/cover_geometry.py
+blender --background --factory-startup --disable-autoexec geometry/outputs/insulated-covers/WISTR-removable-covers.blend --python-exit-code 1 -P reactor/vessel/insulated-covers/calculations/cover_geometry.py
 ```

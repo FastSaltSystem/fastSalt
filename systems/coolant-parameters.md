@@ -26,7 +26,7 @@ Edit the three D-096 circulation pumps P-101 through P-103 and their common pipe
 
 | Input | Owner | Checks |
 |---|---|---|
-| Channel count and bore | [Core loss results](../calculations/reactor/core-coolant-loss-results.json) from the [core study](../calculations/reactor/core_coolant_loss.py) | Compare the calculated flow area with the saved inventory. |
+| Channel count and bore | [Core loss results](../reactor/core/calculations/core-coolant-loss-results.json) from the [core study](../reactor/core/calculations/core_coolant_loss.py) | Compare the calculated flow area with the saved inventory. |
 | Core and reflector heights, plenums, downcomer and nozzle diameter | `geometry/models/wistr_reactor.py` | The [inventory script](../heat-transport/coolant-storage/calculations/coolant_inventory.py) reads the layout. Check the core and reflector heights against the core study. |
 | Bare dimensions, radial insulation and cladding | [Storage record](../heat-transport/coolant-storage/parameters.toml), `equipment.TK-401` | Check the inventory envelope and silo fit. Sheet 2 reads bare dimensions and radial insulation and reports the working capacity. |
 | Wall, ends, heel, freeboard and uncertainty | Storage record, `capacity_screen` | Compare the working volume with the hot drain including its allowance. Blender divides the total end allowance equally between the ends. |

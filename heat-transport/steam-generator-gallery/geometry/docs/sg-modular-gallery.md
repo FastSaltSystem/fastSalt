@@ -1,6 +1,6 @@
 # Six modular steam generators in the gallery
 
-The [installed geometry comparison](https://github.com/FastSaltSystem/fastSalt/blob/main/calculations/geometry-reconciliation.md) follows the later open slots and braced frame. The [insulation revision](../../../../geometry/docs/insulation-fit.md) supersedes this stage’s 130 mm end envelopes with 456 mm panels. Use the [transverse plenum](sg-transverse-plenum.md) for the current supports.
+The [installed geometry comparison](https://github.com/FastSaltSystem/fastSalt/blob/main/calculations/geometry-reconciliation.md) follows the later open slots and braced frame. The [insulation revision](../../../../reactor/vessel/insulated-covers/geometry/docs/insulation-fit.md) supersedes this stage’s 130 mm end envelopes with 456 mm panels. Use the [transverse plenum](sg-transverse-plenum.md) for the current supports.
 
 [Open the model](../../../../geometry/outputs/sg-modular-gallery/WISTR-modular-gallery.blend) · [Twelve views](../../../../geometry/outputs/sg-modular-gallery/index.html) · [Interface measurements](../../../../geometry/outputs/sg-modular-gallery/checks.json)
 

@@ -61,7 +61,7 @@ B-404 marks the end of the modeled return. Treatment equipment, recovery, line s
 
 **Revision C, 26 December 2026.** [Sheet 7](outputs/current/FS-CS-007.svg) groups the 26 instruments by coolant leg, gas collection vessel, storage tank and transfer line. It ties each of the seven operating states on [Sheet 4](outputs/current/FS-CS-004.svg) to its purpose. Revision C retained the existing piping and registers.
 
-Gas pressure control at B-401 and salt inventory adjustment by P-401 serve different purposes. Expansion and draining use the same equipment positions. Their objectives differ. Sheet 7 distinguishes the relief connections on coolant Sheet 5 from the proposed [absorber trip functions](../absorber-system/README.md#control-and-protection-functions). Transfer triggers, trip inputs, setpoints and interlocks remain open.
+Gas pressure control at B-401 and salt inventory adjustment by P-401 serve different purposes. Expansion and draining use the same equipment positions. Their objectives differ. Sheet 7 distinguishes the relief connections on coolant Sheet 5 from the proposed [absorber trip functions](../../../reactor/absorber/design/pid/README.md#control-and-protection-functions). Transfer triggers, trip inputs, setpoints and interlocks remain open.
 
 The `[control_review]` table stores the purpose of each state and the protection references. The renderer reads the names and P-401 entries from `[operating_states]` and checks the instrument and relief tags against the same model used by Sheets 1–6. See [D-082](../../../decisions/index.md#d-082--coolant-control-and-protection-sheet).
 

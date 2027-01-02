@@ -1,5 +1,7 @@
 # Sector caps and plugs
 
+[Design](design/README.md) · [Calculations](calculations/README.md) · [Geometry](geometry/README.md) · [Verification](verification/README.md)
+
 Open **`FirstLook.blend`** in this folder. Use the **Scene** selector at the top right of Blender to switch views.
 
 | Scene | View |
@@ -10,7 +12,7 @@ Open **`FirstLook.blend`** in this folder. Use the **Scene** selector at the top
 | 04 | Sector 1 plug detail |
 | 06 | Six fuel tank sector supports |
 
-[Model details](../../../geometry/docs/sector-caps.md) · [Subsystem register](../../../systems/README.md#reactor-vessel) · [Blender guide](../../../geometry/docs/plant-rebuild.md#first-look)
+[Model details](geometry/docs/sector-caps.md) · [Subsystem register](../../../systems/README.md#reactor-vessel) · [Blender guide](../../../geometry/docs/plant-rebuild.md#first-look)
 
 To create or refresh the local file, run this command from the repository root. Use **Save As** for any edits you want to keep.
 

@@ -44,8 +44,8 @@ The reactor-core target builds six seated fuel sectors, reflectors, service tube
 | Record | Where to look |
 | --- | --- |
 | FirstLook guides | [reactor-core](../reactor/core/README.md) |
-| Engineering | [Design basis](../design/design-basis.md) · [Core loss](../calculations/reactor/core-coolant-loss-check.md) · [University studies](../research/studies.md) |
-| Geometry | [Core guide](../geometry/docs/reactor-core.md) · [Builder](../geometry/scripts/build_reactor_core.py) · [Interfaces](../geometry/scripts/core_interface.py) · [Comparison](../geometry/scripts/check_reactor_core.py) · [Sector caps](../geometry/docs/sector-caps.md) · [Layout](../geometry/models/wistr_reactor.py) · [Tubes](../geometry/src/textual_graphics/reactor_tubing.py) |
+| Engineering | [Subsystem](../reactor/core/README.md) · [Verification](../reactor/core/verification/README.md) · [Design basis](../design/design-basis.md) · [Core loss](../reactor/core/calculations/core-coolant-loss-check.md) · [University studies](../research/studies.md) |
+| Geometry | [Core guide](../reactor/core/geometry/docs/reactor-core.md) · [Builder](../reactor/core/geometry/build_reactor_core.py) · [Interfaces](../reactor/core/geometry/core_interface.py) · [Comparison](../reactor/core/geometry/check_reactor_core.py) · [Sector caps](../reactor/vessel/sector-caps/geometry/docs/sector-caps.md) · [Layout](../geometry/models/wistr_reactor.py) · [Tubes](../geometry/src/textual_graphics/reactor_tubing.py) |
 | Build stages | `reactor-core`, `reactor` |
 | Review after a change | [Reactor vessel](#reactor-vessel), [Absorber system](#absorber), [Fuel maintenance](#fuel-maintenance), [Coolant circuit](#coolant), [Coolant preparation and storage](#coolant-storage) |
 | Open findings | [INC-013](inconsistencies.md#inc-013) · [INC-014](inconsistencies.md#inc-014) · [INC-018](inconsistencies.md#inc-018) · [INC-020](inconsistencies.md#inc-020) · [INC-024](inconsistencies.md#inc-024) |
@@ -59,8 +59,8 @@ The vessel structure includes the shell, spider, nozzles, supports and concrete 
 | Record | Where to look |
 | --- | --- |
 | FirstLook guides | [vessel-well](../reactor/vessel/README.md) · [sector-caps](../reactor/vessel/sector-caps/README.md) · [insulated-covers](../reactor/vessel/insulated-covers/README.md) |
-| Engineering | [Covers](../design/reactor-insulation-cover.md) · [Insulation](../design/engineering/insulation.toml) · [Lift check](../calculations/geometry-reconciliation.md#removable-vessel-covers) |
-| Geometry | [Sector caps](../geometry/docs/sector-caps.md) · [Cap builder](../geometry/scripts/build_sector_caps.py) · [Cap check](../geometry/scripts/check_sector_caps.py) · [Vessel and well](../geometry/docs/vessel-well.md) · [Builder](../geometry/scripts/build_vessel_well.py) · [Crossings](../geometry/models/vessel-crossings.json) · [Geometry check](../geometry/scripts/check_vessel_well.py) · [Vessel](../geometry/src/textual_graphics/reactor_geometry.py) · [Lifting](../geometry/src/textual_graphics/reactor_lifting.py) · [Fit](../geometry/docs/insulation-fit.md) · [Cover builder](../geometry/scripts/build_removable_covers.py) · [Cover check](../geometry/scripts/check_insulated_covers.py) |
+| Engineering | [Subsystem](../reactor/vessel/README.md) · [Verification](../reactor/vessel/verification/README.md) · [Covers](../reactor/vessel/insulated-covers/design/reactor-insulation-cover.md) · [Insulation](../design/engineering/insulation.toml) · [Lift check](../calculations/geometry-reconciliation.md#removable-vessel-covers) |
+| Geometry | [Sector caps](../reactor/vessel/sector-caps/geometry/docs/sector-caps.md) · [Cap builder](../reactor/vessel/sector-caps/geometry/build_sector_caps.py) · [Cap check](../reactor/vessel/sector-caps/geometry/check_sector_caps.py) · [Vessel and well](../reactor/vessel/geometry/docs/vessel-well.md) · [Builder](../reactor/vessel/geometry/build_vessel_well.py) · [Crossings](../reactor/vessel/geometry/vessel-crossings.json) · [Geometry check](../reactor/vessel/geometry/check_vessel_well.py) · [Vessel](../geometry/src/textual_graphics/reactor_geometry.py) · [Lifting](../geometry/src/textual_graphics/reactor_lifting.py) · [Fit](../reactor/vessel/insulated-covers/geometry/docs/insulation-fit.md) · [Cover builder](../reactor/vessel/insulated-covers/geometry/build_removable_covers.py) · [Cover check](../reactor/vessel/insulated-covers/geometry/check_insulated_covers.py) |
 | Build stages | `vessel-well`, `sector-caps`, `cover`, `cassette`, `covers`, `insulated-covers` |
 | Review after a change | [Reactor core](#reactor-core), [Absorber system](#absorber), [Fuel maintenance](#fuel-maintenance), [Vessel cooling](#vessel-cooling), [Coolant circuit](#coolant), [Reactor building](#reactor-building) |
 | Open findings | [INC-012](inconsistencies.md#inc-012) · [INC-024](inconsistencies.md#inc-024) |
@@ -74,8 +74,8 @@ The absorber-system target builds six internal tank envelopes, twelve hot-plenum
 | Record | Where to look |
 | --- | --- |
 | FirstLook guides | [absorber-system](../reactor/absorber/README.md) |
-| Engineering | [Inputs](../design/engineering/absorber-system.toml) · [P&ID](../design/pids/absorber-system/README.md) · [Capacity](../calculations/reactor/Absorber%20capacity%20and%20gas%20modules%20-%20Hurmet.md) |
-| Geometry | [Standalone guide](../geometry/docs/absorber-system.md) · [Builder](../geometry/scripts/build_absorber_system.py) · [Comparison](../geometry/scripts/check_absorber_system.py) · [Reservoirs](../geometry/docs/plenum-reservoirs.md) · [Services](../geometry/docs/absorber-gas.md) |
+| Engineering | [Subsystem](../reactor/absorber/README.md) · [Verification](../reactor/absorber/verification/README.md) · [Inputs](../reactor/absorber/parameters.toml) · [P&ID](../reactor/absorber/design/pid/README.md) · [Capacity](../reactor/absorber/calculations/Absorber%20capacity%20and%20gas%20modules%20-%20Hurmet.md) |
+| Geometry | [Standalone guide](../reactor/absorber/geometry/docs/absorber-system.md) · [Builder](../reactor/absorber/geometry/build_absorber_system.py) · [Comparison](../reactor/absorber/geometry/check_absorber_system.py) · [Reservoirs](../reactor/absorber/geometry/docs/plenum-reservoirs.md) · [Services](../reactor/absorber/geometry/docs/absorber-gas.md) |
 | Build stages | `absorber-system`, `absorber-layout`, `absorbers`, `absorber-gas` |
 | Review after a change | [Reactor core](#reactor-core), [Reactor vessel](#reactor-vessel), [Gas services](#gas-services), [Reactor building](#reactor-building) |
 | Open findings | [INC-018](inconsistencies.md#inc-018) · [INC-020](inconsistencies.md#inc-020) |
@@ -89,8 +89,8 @@ The fuel-maintenance target builds six vessel-mounted tanks, 18 transfer circuit
 | Record | Where to look |
 | --- | --- |
 | FirstLook guides | [fuel-maintenance](../reactor/fuel-maintenance/README.md) |
-| Engineering | [P&ID](../design/pids/fuel-maintenance/README.md) · [Storage](../calculations/reactor/Curved%20maintenance%20tank%20capacity%20-%20Hurmet.md) · [Fit review](../calculations/geometry-reconciliation.md#fuel-maintenance) |
-| Geometry | [Standalone guide](../geometry/docs/fuel-maintenance.md) · [Builder](../geometry/scripts/build_fuel_system.py) · [Comparison](../geometry/scripts/check_fuel_system.py) · [Tank layout](../geometry/docs/tank-air.md) · [Connections](../geometry/docs/fuel-pairs.md) · [Pressure units](../geometry/docs/catwalk-pressure.md) |
+| Engineering | [Subsystem](../reactor/fuel-maintenance/README.md) · [Verification](../reactor/fuel-maintenance/verification/README.md) · [P&ID](../reactor/fuel-maintenance/design/pid/README.md) · [Storage](../reactor/fuel-maintenance/calculations/Curved%20maintenance%20tank%20capacity%20-%20Hurmet.md) · [Fit review](../calculations/geometry-reconciliation.md#fuel-maintenance) |
+| Geometry | [Standalone guide](../reactor/fuel-maintenance/geometry/docs/fuel-maintenance.md) · [Builder](../reactor/fuel-maintenance/geometry/build_fuel_system.py) · [Comparison](../reactor/fuel-maintenance/geometry/check_fuel_system.py) · [Tank layout](../reactor/fuel-maintenance/geometry/docs/tank-air.md) · [Connections](../reactor/fuel-maintenance/geometry/docs/fuel-pairs.md) · [Pressure units](../reactor/fuel-maintenance/geometry/docs/catwalk-pressure.md) |
 | Build stages | `fuel-maintenance`, `fuel`, `storage`, `pressure`, `fuel-pairs`, `tanks` |
 | Review after a change | [Reactor core](#reactor-core), [Reactor vessel](#reactor-vessel), [Vessel cooling](#vessel-cooling), [Gas services](#gas-services), [Fuel refining and recycling](#fuel-recycling) |
 | Open findings | [INC-017](inconsistencies.md#inc-017) · [INC-024](inconsistencies.md#inc-024) |
@@ -104,8 +104,8 @@ Vessel cooling owns the upper and lower fin banks, both baffles, bottom divider,
 | Record | Where to look |
 | --- | --- |
 | FirstLook guides | [vessel-cooling](../reactor/vessel-cooling/README.md) |
-| Engineering | [Air study](../calculations/reactor/vessel-air-check.md) · [Options](../calculations/reactor/vessel-air-options.md) |
-| Geometry | [Cooling guide](../geometry/docs/vessel-cooling.md) · [Builder](../geometry/scripts/build_vessel_cooling.py) · [Interfaces](../geometry/scripts/cooling_interface.py) · [Geometry check](../geometry/scripts/check_vessel_cooling.py) · [Installed structure](../geometry/docs/vessel-well.md) · [Baffles](../geometry/scripts/well_geometry.py) · [Fins](../geometry/scripts/fin_geometry.py) · [Clearance study](../geometry/scripts/build_vessel_fins.py) |
+| Engineering | [Subsystem](../reactor/vessel-cooling/README.md) · [Verification](../reactor/vessel-cooling/verification/README.md) · [Air study](../reactor/vessel-cooling/calculations/vessel-air-check.md) · [Options](../reactor/vessel-cooling/calculations/vessel-air-options.md) |
+| Geometry | [Cooling guide](../reactor/vessel-cooling/geometry/docs/vessel-cooling.md) · [Builder](../reactor/vessel-cooling/geometry/build_vessel_cooling.py) · [Interfaces](../reactor/vessel-cooling/geometry/cooling_interface.py) · [Geometry check](../reactor/vessel-cooling/geometry/check_vessel_cooling.py) · [Installed structure](../reactor/vessel/geometry/docs/vessel-well.md) · [Baffles](../reactor/vessel-cooling/geometry/well_geometry.py) · [Fins](../reactor/vessel-cooling/geometry/fin_geometry.py) · [Clearance study](../reactor/vessel-cooling/geometry/build_vessel_fins.py) |
 | Build stages | `vessel-cooling`, `well`, `baffle`, `air-path`, `collector`, `compact-well`, `passages`, `fins` |
 | Review after a change | [Reactor vessel](#reactor-vessel), [Fuel maintenance](#fuel-maintenance), [Reactor building](#reactor-building), [Site and service buildings](#site) |
 | Open findings | [INC-017](inconsistencies.md#inc-017) |
@@ -134,7 +134,7 @@ TK-401, transfer connections, preparation space and inventory. The tank-bay stag
 | Record | Where to look |
 | --- | --- |
 | FirstLook guides | [coolant-storage](../heat-transport/coolant-storage/README.md) |
-| Engineering | [Subsystem](../heat-transport/coolant-storage/README.md) · [Verification](../heat-transport/coolant-storage/verification/README.md) · [Parameter register](../systems/coolant-parameters.md) · [Inventory source](../heat-transport/coolant-storage/calculations/coolant_inventory.py) · [Core channels](../calculations/reactor/core-coolant-loss-results.json) · [Tank inputs](../heat-transport/coolant-storage/parameters.toml) · [Installed inventory](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) · [Inventory](../heat-transport/coolant-storage/calculations/coolant-inventory-check.md) · [P&ID](../design/pids/coolant-system/README.md) |
+| Engineering | [Subsystem](../heat-transport/coolant-storage/README.md) · [Verification](../heat-transport/coolant-storage/verification/README.md) · [Parameter register](../systems/coolant-parameters.md) · [Inventory source](../heat-transport/coolant-storage/calculations/coolant_inventory.py) · [Core channels](../reactor/core/calculations/core-coolant-loss-results.json) · [Tank inputs](../heat-transport/coolant-storage/parameters.toml) · [Installed inventory](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) · [Inventory](../heat-transport/coolant-storage/calculations/coolant-inventory-check.md) · [P&ID](../design/pids/coolant-system/README.md) |
 | Geometry | [Tank and silo](../heat-transport/coolant-storage/geometry/docs/coolant-storage-fit.md) · [Builder](../heat-transport/coolant-storage/geometry/build_coolant_storage.py) · [Installation](../heat-transport/coolant-storage/geometry/storage_installation.py) · [Storage comparison](../heat-transport/coolant-storage/geometry/check_coolant_storage.py) |
 | Build stages | `tank-bay`, `coolant-storage` |
 | Review after a change | [Coolant circuit](#coolant), [Gas services](#gas-services), [Reactor building](#reactor-building), [Site and service buildings](#site) |
@@ -194,8 +194,8 @@ The gas-services target builds the nitrogen tank, vaporizer, distribution to gas
 | Record | Where to look |
 | --- | --- |
 | FirstLook guides | [gas-services](../site/gas-services/README.md) |
-| Engineering | [Installed branches](../heat-transport/coolant-pump/geometry/docs/gallery-pumps.md) · [Interfaces](../design/interfaces.md) · [Coolant](../design/pids/coolant-system/README.md) · [Absorber](../design/pids/absorber-system/README.md) · [Fuel](../design/pids/fuel-maintenance/README.md) |
-| Geometry | [Gas Services](../geometry/docs/gas-services.md) · [Builder](../geometry/scripts/build_gas_services.py) · [Interfaces](../geometry/scripts/gas_interface.py) · [Comparison](../geometry/scripts/check_gas_services.py) · [Earlier channel](../geometry/docs/catwalk-gas.md) · [Earlier coolant return](../geometry/scripts/build_coolant_gas_return.py) · [Absorber services](../geometry/docs/absorber-gas.md) |
+| Engineering | [Installed branches](../heat-transport/coolant-pump/geometry/docs/gallery-pumps.md) · [Interfaces](../design/interfaces.md) · [Coolant](../design/pids/coolant-system/README.md) · [Absorber](../reactor/absorber/design/pid/README.md) · [Fuel](../reactor/fuel-maintenance/design/pid/README.md) · [Absorber services](../reactor/absorber/geometry/docs/absorber-gas.md) |
+| Geometry | [Gas Services](../geometry/docs/gas-services.md) · [Builder](../geometry/scripts/build_gas_services.py) · [Interfaces](../geometry/scripts/gas_interface.py) · [Comparison](../geometry/scripts/check_gas_services.py) · [Earlier channel](../geometry/docs/catwalk-gas.md) · [Earlier coolant return](../geometry/scripts/build_coolant_gas_return.py) |
 | Build stages | `gas-services`, `coolant-gas`, `catwalk` |
 | Review after a change | [Absorber system](#absorber), [Fuel maintenance](#fuel-maintenance), [Coolant circuit](#coolant), [Coolant preparation and storage](#coolant-storage), [Coolant pumps](#coolant-pump), [Reactor building](#reactor-building), [Site and service buildings](#site) |
 | Open findings | [INC-011](inconsistencies.md#inc-011) |

@@ -25,8 +25,8 @@ Compares the saved steam, nitrogen, open-air and supercritical CO₂ auxiliary c
 | System | Read the drawing | Revision and scope | Editable source |
 | --- | --- | --- | --- |
 | Coolant | [Six-sheet PDF](2026-10-15/coolant-system/WISTR-coolant-PID.pdf) · [individual sheets](2026-10-15/README.md#coolant) | B-working, 14 October; coolant circulation, storage, gas and nitrogen interfaces | [TOML and builder](../design/pids/coolant-system/README.md) |
-| Absorber | [Four-sheet PDF](2026-10-15/absorber-system/WISTR-absorber-PID.pdf) · [individual sheets](2026-10-15/README.md#absorber) | Existing 15 October draft; separate gas charging and treatment-return connections | [TOML and builder](../design/pids/absorber-system/README.md) |
-| Fuel maintenance | [Three-sheet PDF](2026-10-15/fuel-maintenance/WISTR-fuel-maintenance-PID.pdf) · [individual sheets](2026-10-15/README.md#fuel-maintenance) | B3-draft; shared gas units, region-pair transfer and operator-selected storage venting | [TOML and builder](../design/pids/fuel-maintenance/README.md) |
+| Absorber | [Four-sheet PDF](2026-10-15/absorber-system/WISTR-absorber-PID.pdf) · [individual sheets](2026-10-15/README.md#absorber) | Existing 15 October draft; separate gas charging and treatment-return connections | [TOML and builder](../reactor/absorber/design/pid/README.md) |
+| Fuel maintenance | [Three-sheet PDF](2026-10-15/fuel-maintenance/WISTR-fuel-maintenance-PID.pdf) · [individual sheets](2026-10-15/README.md#fuel-maintenance) | B3-draft; shared gas units, region-pair transfer and operator-selected storage venting | [TOML and builder](../reactor/fuel-maintenance/design/pid/README.md) |
 
 ![Fuel-maintenance P&ID: representative sector with paired core and storage circuits](2026-10-15/fuel-maintenance/FS-FM-001.svg)
 
@@ -42,7 +42,7 @@ The motor-driven boiler-feed-pump alternative, with temperatures, pressures and 
 
 The [December register](2026-12-30/worksheets.md) links to the editable Hurmet Markdown. Use Hurmet to recalculate the studies. Selected source worksheets follow.
 
-- [Core coolant pressure loss](../calculations/reactor/Core%20coolant%20pressure%20loss%20-%20Hurmet.md)
+- [Core coolant pressure loss](../reactor/core/calculations/Core%20coolant%20pressure%20loss%20-%20Hurmet.md)
 - [Itemized coolant pump estimate](../heat-transport/coolant-pump/calculations/Itemized%20coolant%20pump%20estimate%20-%20Hurmet.md)
 - [Normal coolant pressure profile](../heat-transport/coolant-circuit/calculations/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md)
 - [Boiler-feed-pump drive comparison](../calculations/power-cycle/BFP%20drive%20comparison%20-%20Hurmet.md)

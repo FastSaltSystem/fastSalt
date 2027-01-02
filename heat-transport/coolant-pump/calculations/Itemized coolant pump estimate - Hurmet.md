@@ -365,7 +365,7 @@ roughness/efficiency sensitivities are saved in
 `coolant-pump-itemized-results.json`; Hurmet results are verified independently
 in SI arithmetic. Generated HTML is ignored output.
 
-[1]: ../../../calculations/reactor/Core%20coolant%20pressure%20loss%20-%20Hurmet.md
+[1]: ../../../reactor/core/calculations/Core%20coolant%20pressure%20loss%20-%20Hurmet.md
 
 [2]: ../../steam-generator/calculations/sources/counterSG.xlsx
 

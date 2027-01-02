@@ -24,8 +24,8 @@ WORK.mkdir(exist_ok=True, parents=True)
 CF = SG.parents[1] / 'steam-generator/calculations/counterflow'
 CIRCUIT = SG.parents[1] / 'coolant-circuit/calculations'
 STORAGE = SG.parents[1] / 'coolant-storage/calculations'
-R = SG.parents[2] / 'calculations/reactor'
-PUMP = R.parents[1] / 'heat-transport/coolant-pump/calculations/modular-pump'
+COVERS = SG.parents[2] / 'reactor/vessel/insulated-covers/calculations'
+PUMP = SG.parents[2] / 'heat-transport/coolant-pump/calculations/modular-pump'
 load = lambda p: json.loads(p.read_text())
 inventory = load(STORAGE / 'coolant-inventory-results.json')
 routes = load(PUMP / 'routes.json')
@@ -214,7 +214,7 @@ def panels():
 
 
 def covers():
-    shapes=load(R/'cover-envelopes.json')
+    shapes=load(COVERS/'cover-envelopes.json')
     moving=[v for k,v in shapes.items() if k.startswith('Insulation ')]
     fixed=[v for k,v in shapes.items() if k.startswith('Exhaust ')]
     assert len(moving)==6 and len(fixed)==1

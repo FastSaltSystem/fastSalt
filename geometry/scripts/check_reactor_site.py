@@ -6,6 +6,9 @@ import sys
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parents[2] / folder) for folder in (
+    "reactor/absorber/geometry",
+)]
 from geometry_signature import digest, signature
 from site_collections import SITE
 

@@ -1,6 +1,6 @@
 # Reactor building coolant pumps
 
-The [insulation revision](../../../../geometry/docs/insulation-fit.md) builds on this installation and preserves the pump routes.
+The [insulation revision](../../../../reactor/vessel/insulated-covers/geometry/docs/insulation-fit.md) builds on this installation and preserves the pump routes.
 
 [Blender model](../../../../geometry/outputs/gallery-pumps/WISTR-gallery-pumps.blend) · [Ten views](../../../../geometry/outputs/gallery-pumps/index.html) · [Geometry checks](../../../../geometry/outputs/gallery-pumps/checks.json)
 

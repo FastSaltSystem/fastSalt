@@ -1,5 +1,7 @@
 # Calculations
 
+The [Reactor index](../reactor/README.md) links the core, vessel, cooling, absorber and fuel maintenance studies. The [earlier pressure profile](reactor/revisions/pressure-before-itemized-2026-10-14/README.md) remains in the historical archive.
+
 The [Heat transport index](../heat-transport/README.md) links the five subsystems to their studies. See [circuit pressure and piping](../heat-transport/coolant-circuit/calculations/README.md), [TK-401 capacity](../heat-transport/coolant-storage/calculations/README.md) and [pump power](../heat-transport/coolant-pump/calculations/README.md). Shared worksheet tools remain here.
 
 [WISTR v0.1 worksheet register](../results/2026-12-30/worksheets.md) · [Offline review ZIP](../results/WISTR-review-v0.1.zip)
@@ -132,21 +134,21 @@ checks. The calculated 1.475 m bare OD fits inside the earlier 1.5 m thermal env
 
 See the [current recessed covers](geometry-reconciliation.md#removable-vessel-covers) before using the earlier mass or insulation results.
 
-[Reactor top insulation — Hurmet](reactor/Reactor%20top%20insulation%20-%20Hurmet.md)
+[Reactor top insulation — Hurmet](../reactor/vessel/insulated-covers/calculations/Reactor%20top%20insulation%20-%20Hurmet.md)
 estimates a conditional 500 mm calcium-silicate top cover at a 602°C hot face
 and 40°C room: about 57°C exposed surface and 5 kW top heat leakage. It includes
 removable mass and environmental sensitivities, but does not establish vessel,
-well or decay-heat cooling. [Verification](reactor/reactor-top-insulation-check.md).
+well or decay-heat cooling. [Verification](../reactor/vessel/insulated-covers/calculations/reactor-top-insulation-check.md).
 
-- [Zirconia cover supports — Hurmet](reactor/Zirconia%20cover%20supports%20-%20Hurmet.md):
+- [Zirconia cover supports — Hurmet](../reactor/vessel/insulated-covers/calculations/Zirconia%20cover%20supports%20-%20Hurmet.md):
   provisional support contact stress and ceramic-only axial conduction; no material
   allowable, whole-cover heat leak or load rating is established.
 
-- [Rigid cover cassette — Hurmet](reactor/Rigid%20cover%20cassette%20-%20Hurmet.md):
+- [Rigid cover cassette — Hurmet](../reactor/vessel/insulated-covers/calculations/Rigid%20cover%20cassette%20-%20Hurmet.md):
   block pressure, bottom channel/liner and rod screening, plus explicitly imported
   Python upper-frame deflections for the rigid-block alternative.
 
-- [T-grid cover — Hurmet](reactor/T-grid%20cover%20-%20Hurmet.md): earlier five-level recessed-grid
+- [T-grid cover — Hurmet](../reactor/vessel/insulated-covers/calculations/T-grid%20cover%20-%20Hurmet.md): earlier five-level recessed-grid
   per-layer runner/collar and accumulated hanger/ceramic-bearing screening, direct-seating average pressure,
   and explicitly imported lifted-only upper-frame result. Supersedes the tray/post
   assumptions of the previous rigid-cover sheet for this revision.
@@ -196,7 +198,7 @@ Earlier steam-drive schedules remain historical references. Fifty Hurmet numeric
 comparisons, two sensitivities and four-case pipe-velocity checks passed.
 
 
-[Curved maintenance tank capacity — Hurmet](reactor/Curved%20maintenance%20tank%20capacity%20-%20Hurmet.md) gives 3.859 m³ per tank after deducting the air tubes and divider plates against 3.087 m³ assigned. The [compartment comparison](geometry-reconciliation.md#fuel-maintenance) replaces the [October rectangular tank estimate](reactor/Maintenance%20fuel%20tank%20capacity%20-%20Hurmet.md) for the vessel-mounted layout.
+[Curved maintenance tank capacity — Hurmet](../reactor/fuel-maintenance/calculations/Curved%20maintenance%20tank%20capacity%20-%20Hurmet.md) gives 3.859 m³ per tank after deducting the air tubes and divider plates against 3.087 m³ assigned. The [compartment comparison](geometry-reconciliation.md#fuel-maintenance) replaces the [October rectangular tank estimate](../reactor/fuel-maintenance/calculations/Maintenance%20fuel%20tank%20capacity%20-%20Hurmet.md) for the vessel-mounted layout.
 
 
 [Steam Brayton cooler — Hurmet](power-cycle/Steam%20Brayton%20cooler%20-%20Hurmet.md) screens a non-condensing auxiliary heat-removal loop at the existing generator temperature endpoints. Real-steam states are explicitly imported from Python; Hurmet checks duty scaling, shaft-power margin and an illustrative air-fan load. It does not revise the main power cycle or establish a qualified cooling system.
@@ -219,7 +221,7 @@ comparisons, two sensitivities and four-case pipe-velocity checks passed.
 [Normal coolant pressure profile — Hurmet](../heat-transport/coolant-circuit/calculations/Normal%20coolant%20pressure%20profile%20-%20Hurmet.md) follows the three modular gallery circuits from the 1 bar(g) crossover reference. Estimated mean pressures are 2.28 bar(g) suction, 4.23 bar(g) discharge and 4.90 bar(g) at the bottom-plenum midpoint. [Results, assumptions and 47 Hurmet checks](../heat-transport/coolant-circuit/calculations/coolant-pressure-check.md).
 
 
-[Core coolant pressure loss — Hurmet](reactor/Core%20coolant%20pressure%20loss%20-%20Hurmet.md) uses owner-selected UM flow and corrected 3.4 m height: approximately 44.5 kPa active-core friction or 62.7 kPa including reflector extensions and provisional end losses. It distinguishes 2.993 m/s mean velocity from 3.035 m/s hot-outlet velocity and documents the report's count/area mismatch. [Checks](reactor/core-coolant-loss-check.md).
+[Core coolant pressure loss — Hurmet](../reactor/core/calculations/Core%20coolant%20pressure%20loss%20-%20Hurmet.md) uses owner-selected UM flow and corrected 3.4 m height: approximately 44.5 kPa active-core friction or 62.7 kPa including reflector extensions and provisional end losses. It distinguishes 2.993 m/s mean velocity from 3.035 m/s hot-outlet velocity and documents the report's count/area mismatch. [Checks](../reactor/core/calculations/core-coolant-loss-check.md).
 
 
 ## Modular coolant pumps
@@ -232,4 +234,4 @@ Use the [modular pump studies](../heat-transport/coolant-pump/calculations/modul
 
 ## Absorber system
 
-[Absorber capacity and gas modules — Hurmet](reactor/Absorber%20capacity%20and%20gas%20modules%20-%20Hurmet.md) compares the source charges with current 3D envelopes and gas-space balances. See the [P&ID and assessment](../design/pids/absorber-system/README.md). Bottom-reflector volume is excluded; updated injection time remains unresolved.
+[Absorber capacity and gas modules — Hurmet](../reactor/absorber/calculations/Absorber%20capacity%20and%20gas%20modules%20-%20Hurmet.md) compares the source charges with current 3D envelopes and gas-space balances. See the [P&ID and assessment](../reactor/absorber/design/pid/README.md). Bottom-reflector volume is excluded; updated injection time remains unresolved.

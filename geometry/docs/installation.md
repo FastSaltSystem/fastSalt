@@ -282,7 +282,7 @@ Build with `--draft --output outputs/installation-absorber-reservoirs --views ca
 [Paired-station cutaway](../outputs/installation-absorber-reservoirs/wistr-absorber-detail.png)
 shows the drain routes with the walkway and common covers removed, and one tank
 jacket removed to expose its heater bands. Reproduce with
-`blender --background --python scripts/render_absorber_detail.py`; this also sets
+`blender --background --python ../reactor/absorber/geometry/render_absorber_detail.py`; this also sets
 the complete installation scene to open on the catwalk overview.
 
 Earlier installation and site snapshots are preserved; the site composition is
@@ -797,7 +797,7 @@ normal/transient temperatures, ambient conditions, allowable surface temperature
 insulation material properties, heat loss and natural-draft performance are still
 needed before selecting a thickness. No new thermal result is claimed.
 
-Build the reactor with `scripts/build_reactor.py` and the installation with
+Build the reactor with `../reactor/core/geometry/build_reactor.py` and the installation with
 `scripts/build_wistr.py`. To add this allowance once to a pre-existing working
 reactor, `scripts/refresh_reactor_air_insulation.py` preserves its other geometry,
 checks the air system and refreshes the source manifest. Subsequent allowance
