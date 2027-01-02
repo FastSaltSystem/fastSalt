@@ -42,13 +42,13 @@ step("installation", "build_wistr", "installation-under-cover-bundles/wistr-inst
 step("turbine", "build_site", "site-45-bends/fast-salt-site-full.blend",
      "installation", "--build-only --with-piping --output outputs/site-45-bends --detail full",
      "site-report.json turbine-piping.json")
-step("tank-bay", "build_tank_bay_draft", "site-tank-bay-draft/fast-salt-tank-bay.blend",
+step("tank-bay", "heat-transport/coolant-storage/geometry/build_tank_bay_draft", "site-tank-bay-draft/fast-salt-tank-bay.blend",
      "turbine", "--build-only", "tank-bay-report.json")
 step("services", "build_attached_services_draft", "site-attached-services/fast-salt-attached-services.blend",
      "tank-bay", "--build-only")
 step("compact-services", "build_compact_services_draft", "site-compact-services/fast-salt-compact-services.blend",
      "services", "--build-only")
-step("coolant-layout", "build_coolant_pid_draft", "site-coolant-pid/fast-salt-coolant-pid.blend",
+step("coolant-layout", "heat-transport/coolant-circuit/geometry/build_coolant_pid_draft", "site-coolant-pid/fast-salt-coolant-pid.blend",
      "compact-services", "--build-only")
 step("site", "build_control_annex", "site-control-annex/fast-salt-control-annex.blend",
      "coolant-layout", "--build-only")
@@ -114,20 +114,20 @@ step("reactor-site", "build_reactor_site", "reactor-site/WISTR-reactor-site-full
      "reactor-building site-buildings vessel-well vessel-cooling insulated-covers absorber-system fuel-maintenance sector-caps reactor-core", "--build-only", "checks.json")
 
 group = "Earlier gallery and connections"
-step("gallery", "build_sg_gallery", "sg-gallery/WISTR-gallery.blend", "clearances site", reports="fit.json")
-step("routes", "build_gallery_routes", "sg-gallery-annex-services/WISTR-gallery-annex-services.blend",
+step("gallery", "heat-transport/steam-generator-gallery/geometry/build_sg_gallery", "sg-gallery/WISTR-gallery.blend", "clearances site", reports="fit.json")
+step("routes", "heat-transport/coolant-circuit/geometry/build_gallery_routes", "sg-gallery-annex-services/WISTR-gallery-annex-services.blend",
      "gallery", "--annex", "routes.json index.html")
-step("air", "build_gallery_air", "sg-gallery-annex/WISTR-gallery-annex.blend",
+step("air", "heat-transport/steam-generator-gallery/geometry/build_gallery_air", "sg-gallery-annex/WISTR-gallery-annex.blend",
      "routes gallery", "--annex", "index.html")
-step("fans", "build_gallery_fans", "sg-gallery-fans/WISTR-gallery-fans.blend", "air", reports="index.html")
-step("branches", "build_gallery_branches", "sg-gallery-branches/WISTR-gallery-branches.blend",
+step("fans", "heat-transport/steam-generator-gallery/geometry/build_gallery_fans", "sg-gallery-fans/WISTR-gallery-fans.blend", "air", reports="index.html")
+step("branches", "heat-transport/coolant-circuit/geometry/build_gallery_branches", "sg-gallery-branches/WISTR-gallery-branches.blend",
      "fans routes", reports="routes.json")
 step("counterflow", "heat-transport/steam-generator/geometry/build_gallery_counterflow", "sg-gallery-counterflow/WISTR-gallery-counterflow.blend",
      "branches bundles tube-layout", reports="checks.json")
 step("casing", "heat-transport/steam-generator/geometry/build_counterflow_casing", "sg-counterflow-casing/WISTR-counterflow-casing.blend",
      "counterflow", reports="checks.json")
 step("inlet", "heat-transport/steam-generator/geometry/build_counterflow_bottom", "sg-counterflow-bottom/WISTR-counterflow-bottom.blend", "casing")
-step("exhaust", "build_square_exhaust", "sg-square-exhaust/WISTR-square-exhaust.blend", "inlet counterflow")
+step("exhaust", "heat-transport/steam-generator-gallery/geometry/build_square_exhaust", "sg-square-exhaust/WISTR-square-exhaust.blend", "inlet counterflow")
 step("base", "heat-transport/steam-generator/geometry/build_sg_bracing", "sg-braced-base/WISTR-braced-base.blend", "exhaust")
 step("seats", "heat-transport/steam-generator/geometry/build_sg_salt_seats", "sg-salt-seats/WISTR-salt-seats.blend", "base")
 step("panels", "heat-transport/steam-generator/geometry/build_sg_wool_panels", "sg-wool-panels/WISTR-wool-panels.blend", "seats")
@@ -146,10 +146,10 @@ step("bank", "heat-transport/steam-generator/geometry/build_sg_bank", "sg-bank-d
      "module", "--build-only", "checks.json")
 
 group = "Independent gallery"
-step("gallery-d096", "build_sg_gallery_standalone", "sg-gallery-standalone/WISTR-standalone-gallery-full.blend",
+step("gallery-d096", "heat-transport/steam-generator-gallery/geometry/build_sg_gallery_standalone", "sg-gallery-standalone/WISTR-standalone-gallery-full.blend",
      "bank bundles", "--build-only", "checks.json frame-checks.json")
 group = "Coolant preparation and storage"
-step("coolant-storage", "build_coolant_storage", "coolant-storage-standalone/WISTR-coolant-storage-full.blend",
+step("coolant-storage", "heat-transport/coolant-storage/geometry/build_coolant_storage", "coolant-storage-standalone/WISTR-coolant-storage-full.blend",
      args="--build-only", reports="layout.json")
 
 group = "Independent turbine plant"
@@ -157,23 +157,23 @@ step("turbine-d096", "build_turbine_plant", "turbine-d096/WISTR-turbine-D096-ful
      args="--build-only", reports="checks.json")
 
 group = "Coolant circulation"
-step("pump", "build_salt_pump", "salt-pump/WISTR-mixed-flow-pump.blend", args="--build-only")
-step("circulation", "build_coolant_circulation", "coolant-circulation/WISTR-coolant-circulation-full.blend",
+step("pump", "heat-transport/coolant-pump/geometry/build_salt_pump", "salt-pump/WISTR-mixed-flow-pump.blend", args="--build-only")
+step("circulation", "heat-transport/coolant-circuit/geometry/build_coolant_circulation", "coolant-circulation/WISTR-coolant-circulation-full.blend",
      "pump", "--build-only", "checks.json")
 
 group = "Gallery installation"
-step("install-gallery", "install_sg_gallery", "sg-installed/WISTR-installed-gallery.blend",
+step("install-gallery", "heat-transport/steam-generator-gallery/geometry/install_sg_gallery", "sg-installed/WISTR-installed-gallery.blend",
      "gallery-d096 coolant-storage turbine-d096 circulation reactor-site")
 
 group = "Earlier gallery studies"
-step("banks", "build_sg_modular_gallery", "sg-modular-gallery/WISTR-modular-gallery.blend",
+step("banks", "heat-transport/steam-generator-gallery/geometry/build_sg_modular_gallery", "sg-modular-gallery/WISTR-modular-gallery.blend",
      "coolant-storage panels counterflow ten upper-tees", reports="checks.json")
-step("plenum", "build_sg_open_plenum", "sg-open-plenum/WISTR-open-plenum.blend", "banks", reports="checks.json")
-step("bracing", "build_sg_braced_plenum", "sg-braced-plenum/WISTR-braced-plenum.blend",
+step("plenum", "heat-transport/steam-generator-gallery/geometry/build_sg_open_plenum", "sg-open-plenum/WISTR-open-plenum.blend", "banks", reports="checks.json")
+step("bracing", "heat-transport/steam-generator-gallery/geometry/build_sg_braced_plenum", "sg-braced-plenum/WISTR-braced-plenum.blend",
      "plenum", reports="checks.json")
-step("cross-bracing", "build_sg_cross_braced_plenum", "sg-cross-braced-plenum/WISTR-cross-braced-plenum.blend",
+step("cross-bracing", "heat-transport/steam-generator-gallery/geometry/build_sg_cross_braced_plenum", "sg-cross-braced-plenum/WISTR-cross-braced-plenum.blend",
      "bracing", reports="checks.json")
-step("frame", "build_sg_transverse_plenum", "sg-transverse-plenum/WISTR-transverse-plenum.blend",
+step("frame", "heat-transport/steam-generator-gallery/geometry/build_sg_transverse_plenum", "sg-transverse-plenum/WISTR-transverse-plenum.blend",
      "cross-bracing")
 
 group = "Gas services"
@@ -181,7 +181,7 @@ step("gas-services", "build_gas_services", "gas-services/WISTR-gas-services-full
      args="--build-only", reports="checks.json")
 
 group = "Pump gas services"
-step("pumps", "build_gallery_pumps", "gallery-pumps/WISTR-gallery-pumps.blend", "install-gallery gas-services", "--build-only", "checks.json")
+step("pumps", "heat-transport/coolant-pump/geometry/build_gallery_pumps", "gallery-pumps/WISTR-gallery-pumps.blend", "install-gallery gas-services", "--build-only", "checks.json")
 
 group = "Plant assembly"
 step("insulation", "build_insulation_fit", "insulation-fit/WISTR-insulation-fit.blend", "pumps reactor-site", "--build-only")

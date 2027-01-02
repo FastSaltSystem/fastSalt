@@ -14,7 +14,7 @@ class SteamGeneratorTests(unittest.TestCase):
     def setUp(self):
         self.doc, self.coolant, self.insulation = [
             tomllib.loads(path.read_text())
-            for path in (sg.DEFAULT_MODEL, ENGINEERING / "coolant-system.toml", ENGINEERING / "insulation.toml")
+            for path in (sg.DEFAULT_MODEL, ENGINEERING.parents[1] / "heat-transport/coolant-circuit/parameters.toml", ENGINEERING / "insulation.toml")
         ]
 
     def resolve(self):

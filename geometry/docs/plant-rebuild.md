@@ -2,9 +2,9 @@
 
 The gallery reads [parameters.toml](../../heat-transport/steam-generator/parameters.toml) through [sg_dimensions.py](../../heat-transport/steam-generator/geometry/sg_dimensions.py). Keep the three [engineering records](../../design/engineering/README.md) together. The loader reads them without opening calculated results. Use the [change tracker](../../systems/tracking.md#steam-generator-inputs) to find the first affected build stage. A complete check starts at `tube-layout` and ends at `gallery-d096`.
 
-The pump, circulation and gallery stages use schema 3 of `fastSalt/design/engineering/coolant-system.toml` and its `fast_salt_engineering/circulation.py` reader. Run the commands below from `geometry/`. See the [clean-build verification](consolidation.md). These stages read shared dimensions through [pump_row.py](../scripts/pump_row.py). The circulation view also verifies adopted result hashes. See [circulation checks](coolant-circulation.md).
+The pump, circulation and gallery stages use schema 3 of [the circuit record](../../heat-transport/coolant-circuit/parameters.toml) and its `fast_salt_engineering/circulation.py` reader. Run the commands below from `geometry/`. See the [clean-build verification](consolidation.md). These stages read shared dimensions through [pump_row.py](../../heat-transport/coolant-pump/geometry/pump_row.py). The circulation view also verifies adopted result hashes. See [circulation checks](../../heat-transport/coolant-circuit/geometry/docs/coolant-circulation.md).
 
-The current plant is scene **11 | Full installation** in the [D-096 gallery](sg-gallery-d096.md). The `site` and `reactor` targets produce earlier construction stages. Use `plant` to see all later revisions together.
+The current plant is scene **11 | Full installation** in the [D-096 gallery](../../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md). The `site` and `reactor` targets produce earlier construction stages. Use `plant` to see all later revisions together.
 
 The [checkpoint policy](../CONTRIBUTING.md#blender-checkpoint-policy) keeps routine working scenes local. Python, engineering inputs and reference drawings belong in source control. Local Blender files carry geometry between processes. A clean build must be able to replace every one of them.
 
@@ -51,13 +51,13 @@ The [Python build map](../models/plant_build.py) groups the current construction
 | [Reactor building and site](reactor-site.md) | `reactor-site` | Combines the building, vessel, fixed services, covers and air ducts using [Python site services](../scripts/site_services.py), the coolant P&ID, `reactor-building`, `site-buildings`, `vessel-well`, `vessel-cooling`, `reactor-core`, `sector-caps`, `absorber-system`, `fuel-maintenance` and `insulated-covers`. |
 | Steam generator modules | `five`, `upper`, `lower`, `module`, `bank` | Independent D-096 module and ten-module bank. The earlier `ten` is retained for comparison. |
 | Independent gallery | `gallery-d096` | Six preferred banks, gallery equipment and building. No site input. |
-| Coolant preparation and storage | `coolant-storage` | Builds TK-401, local services, silo and preparation room from the [storage record](../../design/engineering/coolant-storage.toml) and [tank deductions](../../calculations/reactor/coolant-inventory-results.json). The [installed inventory](../../heat-transport/steam-generator/calculations/installed-hydraulics/results.json) drives the charge, target and surplus. Refresh both balances before rebuilding. |
+| Coolant preparation and storage | `coolant-storage` | Builds TK-401, local services, silo and preparation room from the [storage record](../../heat-transport/coolant-storage/parameters.toml) and [tank deductions](../../heat-transport/coolant-storage/calculations/coolant-inventory-results.json). The [installed inventory](../../heat-transport/steam-generator/calculations/installed-hydraulics/results.json) drives the charge, target and surplus. Refresh both balances before rebuilding. |
 | Independent turbine plant | `turbine-d096` | Hall, equipment, piping and two runs to the gallery cross headers. No Blender inputs. |
 | Gallery installation | `install-gallery` | Joins the gallery, storage, turbine, circulation and reactor site models. |
 | Earlier studies | `gallery`, `routes`, `air`, `fans`, `branches`, `counterflow`, `casing`, `inlet`, `exhaust`, `base`, `seats`, `panels`, `ten`, `tees`, `upper-tees`, `banks`, `plenum`, `bracing`, `cross-bracing`, `frame` | Retained for historical comparisons outside the current plant build. |
 | Coolant circulation | `pump`, `circulation` | Three loops and pump frames. Only the pump stage supplies Blender geometry. |
 | [Gas Services](gas-services.md) | `gas-services` | One stage from Python and the shared coolant P&ID. Includes the bulk source, room header, coolant return and pump headers. |
-| [Pump installation](gallery-pumps.md) | `pumps` | Joins `install-gallery` and `gas-services` with six pump branches and three regulators. |
+| [Pump installation](../../heat-transport/coolant-pump/geometry/docs/gallery-pumps.md) | `pumps` | Joins `install-gallery` and `gas-services` with six pump branches and three regulators. |
 | Plant assembly | `insulation`, `plant` | Combines the installed equipment, revised covers and preferred modules. |
 
 ## Standalone Gas Services
@@ -66,7 +66,7 @@ Run `python3 scripts/rebuild_plant.py gas-services --run` with empty outputs. Th
 
 ## Standalone coolant circulation
 
-Run `python3 scripts/rebuild_plant.py circulation --run` to build the pump and [three loops](coolant-circulation.md) with empty outputs. The shared coolant model supplies tags, main dimensions and elevations. The gallery and circulation builds share the collector and branch geometry. A local main routing change rebuilds five stages with `python3 scripts/rebuild_plant.py plant --from circulation --run`. Starting at `pump` also rebuilds the pump itself.
+Run `python3 scripts/rebuild_plant.py circulation --run` to build the pump and [three loops](../../heat-transport/coolant-circuit/geometry/docs/coolant-circulation.md) with empty outputs. The shared coolant model supplies tags, main dimensions and elevations. The gallery and circulation builds share the collector and branch geometry. A local main routing change rebuilds five stages with `python3 scripts/rebuild_plant.py plant --from circulation --run`. Starting at `pump` also rebuilds the pump itself.
 
 ## Standalone turbine plant
 
@@ -76,7 +76,7 @@ For an edit confined to the turbine model, `python3 scripts/rebuild_plant.py pla
 
 ## Coolant storage and the tank-bay stage
 
-Build [the current tank, preparation room and silo](coolant-storage-fit.md) in one stage with `python3 scripts/rebuild_plant.py coolant-storage --run`. This works with empty outputs and the shared tank specification and inventory results. To update a previously built plant after a local storage edit, use `python3 scripts/rebuild_plant.py plant --from coolant-storage --run`. The five affected stages include storage, gallery installation, pumps, insulation and the final plant. Rebuild other upstream stages first if their inputs changed.
+Build [the current tank, preparation room and silo](../../heat-transport/coolant-storage/geometry/docs/coolant-storage-fit.md) in one stage with `python3 scripts/rebuild_plant.py coolant-storage --run`. This works with empty outputs and the shared tank specification and inventory results. To update a previously built plant after a local storage edit, use `python3 scripts/rebuild_plant.py plant --from coolant-storage --run`. The five affected stages include storage, gallery installation, pumps, insulation and the final plant. Rebuild other upstream stages first if their inputs changed.
 
 The historical `tank-bay` target builds the first enclosure for coolant salt storage tank TK-401 beside coolant preparation. It also checks the maintenance laydown area. Later stages reshape the enclosure and `install-gallery` imports the current TK-401. The absorber reservoirs are inside the reactor hot plenum. The absorber tanks are in the core.
 
@@ -94,7 +94,7 @@ python3 scripts/rebuild_plant.py module --run
 
 Open [the D-096 working model](../outputs/sg-secondary-access/WISTR-secondary-access.blend). The first four builders generate the tube layout, bends, top headers and repeating bundle. The next four build the five-section base, upper covers, lower covers and inspection ports. Use `module --from five --run` to reuse a current bundle. The `five` target alone stops before the preferred covers and ports.
 
-[Dimensions](../../heat-transport/steam-generator/geometry/sg_dimensions.py), [tube and support geometry](../../heat-transport/steam-generator/geometry/sg_components.py) and [header geometry](../../heat-transport/steam-generator/geometry/sg_headers.py) are shared Python inputs. The module cuts the original crown stock locally and generates short header samples at one station. The gallery owns the installed support frame and the [tool approach check](sg-gallery-d096.md#scope-of-checks). Working files remain local in `outputs/`.
+[Dimensions](../../heat-transport/steam-generator/geometry/sg_dimensions.py), [tube and support geometry](../../heat-transport/steam-generator/geometry/sg_components.py) and [header geometry](../../heat-transport/steam-generator/geometry/sg_headers.py) are shared Python inputs. The module cuts the original crown stock locally and generates short header samples at one station. The gallery owns the installed support frame and the [tool approach check](../../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md#scope-of-checks). Working files remain local in `outputs/`.
 
 ## Standalone ten-module generator
 
@@ -109,19 +109,19 @@ python3 scripts/rebuild_plant.py gallery-d096 --check
 python3 scripts/rebuild_plant.py gallery-d096 --run
 ```
 
-Open [WISTR-standalone-gallery.blend](../outputs/sg-gallery-standalone/WISTR-standalone-gallery.blend). Scene 10 opens the building to show the generators. Scene 11 includes the shell, crane and stack. Scenes 16–18 isolate the six bare generators, service piping and air path. Scenes 01–09 and 12–15 show framing, access and bracing. Run the [gallery builder](../scripts/build_sg_gallery_standalone.py) directly in Blender without `--build-only` for stills.
+Open [WISTR-standalone-gallery.blend](../outputs/sg-gallery-standalone/WISTR-standalone-gallery.blend). Scene 10 opens the building to show the generators. Scene 11 includes the shell, crane and stack. Scenes 16–18 isolate the six bare generators, service piping and air path. Scenes 01–09 and 12–15 show framing, access and bracing. Run the [gallery builder](../../heat-transport/steam-generator-gallery/geometry/build_sg_gallery_standalone.py) directly in Blender without `--build-only` for stills.
 
-The tenth stage reads the full `bank` and two gas receiver collections from `bundles`. This stage uses the shared coolant record and requires no site scene or checkpoint. After a gallery-only edit, `python3 scripts/rebuild_plant.py gallery-d096 --from gallery-d096 --run` reuses these two local inputs. The [frame and panels](../scripts/sg_gallery_frame.py), [air systems and shell](../scripts/sg_gallery_air.py), [pipe connections](../scripts/sg_gallery_services.py) and [cutaways](../scripts/sg_gallery_views.py) are local Python geometry. The six instances share one ten-module source.
+The tenth stage reads the full `bank` and two gas receiver collections from `bundles`. This stage uses the shared coolant record and requires no site scene or checkpoint. After a gallery-only edit, `python3 scripts/rebuild_plant.py gallery-d096 --from gallery-d096 --run` reuses these two local inputs. The [frame and panels](../../heat-transport/steam-generator-gallery/geometry/sg_gallery_frame.py), [air systems and shell](../../heat-transport/steam-generator-gallery/geometry/sg_gallery_air.py), [pipe connections](../../heat-transport/steam-generator-gallery/geometry/sg_gallery_services.py) and [cutaways](../../heat-transport/steam-generator-gallery/geometry/sg_gallery_views.py) are local Python geometry. The six instances share one ten-module source.
 
-The [installation step](../scripts/install_sg_gallery.py) keeps the site runs to the reactor and turbine and joins them at the gallery collectors and cross headers. It uses the full gallery, including its fitted end insulation. The later insulation step verifies the end panels against the shared basis before completing the plant. Both gallery and plant run [the same checks](../scripts/sg_gallery_checks.py) for plug travel, tool approach and installed interfaces. The [maintenance access check](sg-gallery-d096.md#maintenance-access) includes the angled approach at the end modules.
+The [installation step](../../heat-transport/steam-generator-gallery/geometry/install_sg_gallery.py) keeps the site runs to the reactor and turbine and joins them at the gallery collectors and cross headers. It uses the full gallery, including its fitted end insulation. The later insulation step verifies the end panels against the shared basis before completing the plant. Both gallery and plant run [the same checks](../../heat-transport/steam-generator-gallery/geometry/sg_gallery_checks.py) for plug travel, tool approach and installed interfaces. The [maintenance access check](../../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md#maintenance-access) includes the angled approach at the end modules.
 
 An optional comparison uses an existing D-096 installation as evidence after the build. From `geometry/`, after retrieving that historical checkpoint, run
 
 ```sh
-blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/check_sg_gallery.py -- baselines/sg-gallery-d096-2026-12-31/WISTR-gallery-D096.blend
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P ../heat-transport/steam-generator-gallery/geometry/check_sg_gallery.py -- baselines/sg-gallery-d096-2026-12-31/WISTR-gallery-D096.blend
 ```
 
-The [comparison](../scripts/check_sg_gallery.py) checks bank meshes and placements, gas jumpers, collection membership in views 10 and 11, counts, active mesh colors and vertex coordinates of gallery equipment. It omits site equipment and external pipe runs. Read the [comparison report](../outputs/sg-gallery-standalone/WISTR-standalone-gallery-full.comparison.json), [interfaces](../outputs/sg-gallery-standalone/checks.json) and [tool approaches](../outputs/sg-gallery-standalone/frame-checks.json) together. These are geometry checks only.
+The [comparison](../../heat-transport/steam-generator-gallery/geometry/check_sg_gallery.py) checks bank meshes and placements, gas jumpers, collection membership in views 10 and 11, counts, active mesh colors and vertex coordinates of gallery equipment. It omits site equipment and external pipe runs. Read the [comparison report](../outputs/sg-gallery-standalone/WISTR-standalone-gallery-full.comparison.json), [interfaces](../outputs/sg-gallery-standalone/checks.json) and [tool approaches](../outputs/sg-gallery-standalone/frame-checks.json) together. These are geometry checks only.
 
 ## Planning and running
 
@@ -162,7 +162,7 @@ This example rebuilds both sets of covers, the D-096 module, its bank and the in
 
 ## Verification and remaining work
 
-On 1 January 2027 Blender 5.2.2 built all ten gallery stages with empty outputs and no sibling hub. The six banks matched D-096 at 33,170 mesh placements each. The largest coordinate difference across the 39 gallery collections was 0.00763 mm. All 54 checked connection faces agreed within 0.003 mm. The same eight end ports per bank require the [angled approach](sg-gallery-d096.md#maintenance-access) in the current check.
+On 1 January 2027 Blender 5.2.2 built all ten gallery stages with empty outputs and no sibling hub. The six banks matched D-096 at 33,170 mesh placements each. The largest coordinate difference across the 39 gallery collections was 0.00763 mm. All 54 checked connection faces agreed within 0.003 mm. The same eight end ports per bank require the [angled approach](../../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md#maintenance-access) in the current check.
 
 ### Reactor building and site verification
 
@@ -184,7 +184,7 @@ Before restoring the internal tanks, with four component inputs, the [standalone
 
 ### Independent circulation verification
 
-A source-only build reproduced all 99 circulation objects and 725 shared pump parts in the prior clean D-096 plant. All 42 interface checks passed. Rebuilding the affected installation stages reproduced both `clean-build-compact` and `clean-build-full` exactly. The pump, gallery and frame reports were byte-identical. The vertical access result is retained for comparison with D-108. See [comparison commands and tolerances](coolant-circulation.md#verification).
+A source-only build reproduced all 99 circulation objects and 725 shared pump parts in the prior clean D-096 plant. All 42 interface checks passed. Rebuilding the affected installation stages reproduced both `clean-build-compact` and `clean-build-full` exactly. The pump, gallery and frame reports were byte-identical. The vertical access result is retained for comparison with D-108. See [comparison commands and tolerances](../../heat-transport/coolant-circuit/geometry/docs/coolant-circulation.md#verification).
 
 ### Independent turbine verification
 
@@ -209,7 +209,7 @@ The current reactor source already supplies the final absorber tank height. The 
 The circulation builder sums the pipe ring coordinates in double precision before tapering. Rounding previously produced a 0.0019 mm overlap at each discharge face. The three pipe ends now coincide with their nozzle planes and the original interference check passes. To verify the geometry-only pump stage without requiring separate preview images, run
 
 ```sh
-blender -b --factory-startup --disable-autoexec outputs/gallery-pumps/WISTR-gallery-pumps.blend --python-exit-code 1 -P scripts/check_gallery_pumps.py -- --build-only
+blender -b --factory-startup --disable-autoexec outputs/gallery-pumps/WISTR-gallery-pumps.blend --python-exit-code 1 -P ../heat-transport/coolant-pump/geometry/check_gallery_pumps.py -- --build-only
 ```
 
 The model tests cover eight suites. The optional motion test ran separately with saved motion data. Run `test_plant_build.py` with system Python. The shared coolant tests read reactor dimensions directly from Python and require ReportLab.

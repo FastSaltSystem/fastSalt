@@ -1,6 +1,6 @@
 # Steam generator transverse supports
 
-The [square exhaust study](../../../../geometry/docs/sg-square-exhaust.md) supplies the gallery, six generators and underfloor inlets. This separate Blender draft retains the original sheet heights, duct sizes and gallery footprint. Open `outputs/sg-braced-base/WISTR-braced-base.blend` or the adjoining `index.html`.
+The [square exhaust study](../../../steam-generator-gallery/geometry/docs/sg-square-exhaust.md) supplies the gallery, six generators and underfloor inlets. This separate Blender draft retains the original sheet heights, duct sizes and gallery footprint. Open `outputs/sg-braced-base/WISTR-braced-base.blend` or the adjoining `index.html`.
 
 1. Cross section through the base, feedwater left and steam right.
 2. Four frames with the manifolds hidden.

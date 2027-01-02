@@ -16,7 +16,7 @@ import absorber_interface as absorber
 import fuel_interface as fuel
 import sector_interface as sectors
 import core_interface as core
-from storage_installation import SITE, append_groups
+from site_collections import SITE, append_groups
 from vessel_interface import GROUPS as VESSEL, crossings, check_crossings
 from building_interface import STRUCTURE
 import site_buildings_interface as buildings

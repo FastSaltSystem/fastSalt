@@ -1,6 +1,6 @@
 # D-096 installed modular counterflow generator. One bank = one steam generator.
 # Geometry is nominal, in mm unless the key names another unit. See heat-transport/steam-generator/design/parameter-audit.md.
-# coolant-system.toml owns the circuit pairs, duty, flow, density, temperatures and branch bore.
+# ../coolant-circuit/parameters.toml owns the circuit pairs, duty, flow, density, temperatures and branch bore.
 # insulation.toml owns the jacket. Keep calculated results out of this file.
 schema_version = 1
 revision = "D-096"

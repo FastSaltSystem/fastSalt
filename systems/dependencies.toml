@@ -13,40 +13,40 @@ files = ["hub:heat-transport/steam-generator/geometry/build_sg_secondary_access.
 
 [examples.inventory]
 title = "Updated coolant inventory results"
-files = ["hub:calculations/reactor/coolant-inventory-results.json"]
+files = ["hub:heat-transport/coolant-storage/calculations/coolant-inventory-results.json"]
 
 [examples.pump]
 title = "Pump geometry"
-files = ["models:scripts/build_salt_pump.py"]
+files = ["hub:heat-transport/coolant-pump/geometry/build_salt_pump.py"]
 
 [examples.circulation]
 title = "Coolant routing"
-files = ["models:scripts/coolant_routes.py"]
+files = ["hub:heat-transport/coolant-circuit/geometry/coolant_routes.py"]
 
 [examples.seals]
 title = "Pump seal connections"
-files = ["models:scripts/build_gallery_pumps.py"]
+files = ["hub:heat-transport/coolant-pump/geometry/build_gallery_pumps.py"]
 
 [examples.storage]
 title = "TK-401 bare diameter"
-files = ["hub:design/engineering/coolant-storage.toml#equipment.TK-401.bare_diameter_m"]
+files = ["hub:heat-transport/coolant-storage/parameters.toml#equipment.TK-401.bare_diameter_m"]
 
 [examples.shaft]
 title = "Pump shaft outside diameter"
-files = ["hub:design/engineering/coolant-system.toml#pump_geometry.shaft_od_mm"]
+files = ["hub:heat-transport/coolant-circuit/parameters.toml#pump_geometry.shaft_od_mm"]
 
 [examples.bore]
 title = "Main coolant pipe bore"
-files = ["hub:design/engineering/coolant-system.toml#specifications.common.bore.value"]
+files = ["hub:heat-transport/coolant-circuit/parameters.toml#specifications.common.bore.value"]
 
 [examples.allowance]
 title = "TK-401 freeboard allowance"
-files = ["hub:design/engineering/coolant-storage.toml#capacity_screen.freeboard_fraction"]
+files = ["hub:heat-transport/coolant-storage/parameters.toml#capacity_screen.freeboard_fraction"]
 
 # Additional inputs shared by builders. A builder itself is always detected.
 [build]
-install-gallery = ["models:scripts/storage_installation.py"]
-vessel-cooling = ["models:scripts/storage_installation.py", "models:models/wistr_reactor.py"]
+install-gallery = ["hub:heat-transport/coolant-storage/geometry/storage_installation.py", "models:scripts/site_collections.py"]
+vessel-cooling = ["models:scripts/site_collections.py", "models:models/wistr_reactor.py"]
 vessel-well = ["models:models/wistr_reactor.py"]
 absorber-system = ["models:models/wistr_reactor.py"]
 sector-caps = ["models:models/wistr_reactor.py"]
@@ -54,28 +54,29 @@ reactor-core = ["models:models/wistr_reactor.py"]
 tube-layout = ["hub:heat-transport/steam-generator/parameters.toml", "hub:design/engineering/fast_salt_engineering/steam_generator.py",
  "hub:heat-transport/steam-generator/geometry/sg_dimensions.py", "hub:heat-transport/steam-generator/geometry/sg_detail_review.py"]
 five = ["hub:heat-transport/steam-generator/geometry/sg_components.py"]
-lower = ["hub:heat-transport/steam-generator/geometry/sg_headers.py", "hub:design/engineering/coolant-system.toml"]
+lower = ["hub:heat-transport/steam-generator/geometry/sg_headers.py", "hub:heat-transport/coolant-circuit/parameters.toml"]
 bank = ["hub:heat-transport/steam-generator/geometry/sg_row.py"]
-pump = ["models:scripts/pump_row.py", "hub:design/engineering/coolant-system.toml", "hub:design/engineering/fast_salt_engineering/circulation.py"]
+pump = ["hub:heat-transport/coolant-pump/geometry/pump_row.py", "hub:heat-transport/coolant-circuit/parameters.toml", "hub:design/engineering/fast_salt_engineering/circulation.py"]
+plant = ["hub:heat-transport/steam-generator-gallery/geometry/sg_gallery_checks.py"]
 gallery-d096 = ["models:scripts/turbine_interface.py", "hub:design/engineering/insulation.toml",
- "models:scripts/pump_row.py", "hub:design/engineering/coolant-system.toml", "hub:design/engineering/fast_salt_engineering/circulation.py",
- "models:scripts/sg_gallery_frame.py", "models:scripts/sg_gallery_air.py",
- "models:scripts/sg_gallery_services.py", "models:scripts/sg_gallery_views.py",
- "models:scripts/sg_gallery_checks.py", "hub:heat-transport/steam-generator/geometry/sg_bank_geometry.py", "models:scripts/coolant_headers.py"]
-circulation = ["hub:heat-transport/steam-generator/parameters.toml", "hub:design/engineering/fast_salt_engineering/steam_generator.py", "models:scripts/coolant_headers.py", "models:scripts/coolant_routes.py",
- "models:scripts/coolant_interface.py", "models:scripts/coolant_pump_fit.py", "models:scripts/pump_row.py",
+ "hub:heat-transport/coolant-pump/geometry/pump_row.py", "hub:heat-transport/coolant-circuit/parameters.toml", "hub:design/engineering/fast_salt_engineering/circulation.py",
+ "hub:heat-transport/steam-generator-gallery/geometry/sg_gallery_frame.py", "hub:heat-transport/steam-generator-gallery/geometry/sg_gallery_air.py",
+ "hub:heat-transport/steam-generator-gallery/geometry/sg_gallery_services.py", "hub:heat-transport/steam-generator-gallery/geometry/sg_gallery_views.py",
+ "hub:heat-transport/steam-generator-gallery/geometry/sg_gallery_checks.py", "hub:heat-transport/steam-generator/geometry/sg_bank_geometry.py", "hub:heat-transport/coolant-circuit/geometry/coolant_headers.py"]
+circulation = ["hub:heat-transport/steam-generator/parameters.toml", "hub:design/engineering/fast_salt_engineering/steam_generator.py", "hub:heat-transport/coolant-circuit/geometry/coolant_headers.py", "hub:heat-transport/coolant-circuit/geometry/coolant_routes.py",
+ "hub:heat-transport/coolant-circuit/geometry/coolant_interface.py", "hub:heat-transport/coolant-pump/geometry/coolant_pump_fit.py", "hub:heat-transport/coolant-pump/geometry/pump_row.py",
  "models:models/wistr_site.py", "models:src/textual_graphics/shared_coolant.py",
- "hub:design/engineering/fast_salt_engineering/coolant.py", "hub:design/engineering/coolant-system.toml", "hub:design/engineering/fast_salt_engineering/circulation.py"]
+ "hub:design/engineering/fast_salt_engineering/coolant.py", "hub:heat-transport/coolant-circuit/parameters.toml", "hub:design/engineering/fast_salt_engineering/circulation.py"]
 turbine-d096 = ["models:models/wistr_site.py", "models:scripts/turbine_interface.py"]
 site-buildings = ["models:models/wistr_site.py"]
 fuel-maintenance = ["models:models/wistr_reactor.py", "models:models/wistr_site.py"]
-pumps = ["models:scripts/storage_installation.py", "models:scripts/gas_interface.py", "models:scripts/coolant_pump_fit.py", "models:scripts/pump_row.py"]
-coolant-storage = ["hub:design/engineering/coolant-storage.toml", "hub:calculations/reactor/coolant-inventory-results.json",
+pumps = ["models:scripts/site_collections.py", "models:scripts/gas_interface.py", "hub:heat-transport/coolant-pump/geometry/coolant_pump_fit.py", "hub:heat-transport/coolant-pump/geometry/pump_row.py"]
+coolant-storage = ["hub:heat-transport/coolant-storage/parameters.toml", "hub:heat-transport/coolant-storage/calculations/coolant-inventory-results.json",
  "hub:heat-transport/steam-generator/calculations/installed-hydraulics/results.json"]
 insulated-covers = ["models:models/wistr_reactor.py", "hub:design/engineering/insulation.toml"]
 insulation = ["hub:design/engineering/insulation.toml"]
-reactor-site = ["models:scripts/storage_installation.py", "hub:design/pids/coolant-system/coolant-gallery.toml", "models:scripts/coolant_symbols.py"]
-gas-services = ["hub:design/pids/coolant-system/coolant-gallery.toml", "models:scripts/pump_row.py",
+reactor-site = ["models:scripts/site_collections.py", "hub:design/pids/coolant-system/coolant-gallery.toml", "models:scripts/coolant_symbols.py"]
+gas-services = ["hub:design/pids/coolant-system/coolant-gallery.toml", "hub:heat-transport/coolant-pump/geometry/pump_row.py",
  "models:scripts/gas_interface.py", "models:scripts/nitrogen_draft.py", "models:scripts/coolant_symbols.py",
  "models:models/wistr_coolant_pid_draft.py"]
 
@@ -85,8 +86,8 @@ gas-services = ["hub:design/pids/coolant-system/coolant-gallery.toml", "models:s
 owner = "coolant"
 action = "Check inputs"
 title = "Shared coolant values and source hashes"
-record = "design/engineering/coolant-system.toml"
-inputs = ["hub:design/engineering/coolant-system.toml", "hub:design/engineering/fast_salt_engineering/circulation.py",
+record = "heat-transport/coolant-circuit/parameters.toml"
+inputs = ["hub:heat-transport/coolant-circuit/parameters.toml", "hub:design/engineering/fast_salt_engineering/circulation.py",
  "hub:design/engineering/fast_salt_engineering/coolant.py",
  "models:src/textual_graphics/shared_coolant.py"]
 why = "Compare the saved inputs and source hashes. Even a shaft change requires reviewing the pressure result fingerprint before publication. Resolve differences before refreshing a hash."
@@ -95,10 +96,10 @@ why = "Compare the saved inputs and source hashes. Even a shaft change requires 
 owner = "coolant"
 action = "Check inputs"
 title = "Pump dimensions and circulation routes"
-record = "calculations/steam-generator/modular-pump/routes.json"
+record = "heat-transport/coolant-pump/calculations/modular-pump/routes.json"
 stages = ["pump", "circulation", "install-gallery"]
-inputs = ["hub:calculations/steam-generator/modular-pump/extract.py",
- "hub:calculations/steam-generator/modular-pump/routes.json"]
+inputs = ["hub:heat-transport/coolant-pump/calculations/modular-pump/extract.py",
+ "hub:heat-transport/coolant-pump/calculations/modular-pump/routes.json"]
 why = "Compare pump volume assumptions, port offsets and the 27 saved route lengths and endpoints with the installed model. Check bore and jacket separately. Use extract.py with --verify for a compatible Blender file."
 
 [work.fit]
@@ -107,8 +108,8 @@ action = "Review"
 title = "Pump fit and vessel connections"
 record = "systems/coolant-parameters.md"
 after = ["routes"]
-inputs = ["models:scripts/check_coolant_circulation.py", "models:scripts/check_salt_pump.py",
- "models:scripts/check_gallery_pumps.py"]
+inputs = ["hub:heat-transport/coolant-circuit/geometry/check_coolant_circulation.py", "hub:heat-transport/coolant-pump/geometry/check_salt_pump.py",
+ "hub:heat-transport/coolant-pump/geometry/check_gallery_pumps.py"]
 why = "Check the cartridge, frame, jacket and nozzle clearances on all three loops. Compare the standalone and installed connections, including the six vessel ends."
 
 
@@ -126,7 +127,7 @@ action = "Recalculate"
 title = "Counterflow sizing and heat transfer"
 record = "heat-transport/steam-generator/calculations/counterflow/counterflow-sizing/study.py"
 after = ["profiles"]
-inputs = ["hub:design/engineering/coolant-system.toml", "hub:design/engineering/fast_salt_engineering/circulation.py",
+inputs = ["hub:heat-transport/coolant-circuit/parameters.toml", "hub:design/engineering/fast_salt_engineering/circulation.py",
  "hub:heat-transport/steam-generator/parameters.toml", "hub:design/engineering/fast_salt_engineering/steam_generator.py",
  "hub:heat-transport/steam-generator/calculations/counterflow/straight-support-stability/inputs.json",
  "hub:heat-transport/steam-generator/calculations/counterflow/counterflow-sizing/thermal.py",
@@ -140,9 +141,9 @@ why = "Recheck the flow areas and heat transfer using the revised profiles. Carr
 owner = "steam-generator-gallery"
 action = "Check inputs"
 title = "Installed geometry and pipe routes"
-record = "heat-transport/steam-generator/calculations/modular-generator/installed-geometry.json"
+record = "heat-transport/steam-generator-gallery/calculations/modular-generator/installed-geometry.json"
 stages = ["upper", "lower", "bank", "gallery-d096"]
-inputs = ["hub:heat-transport/steam-generator/calculations/modular-generator/installed-geometry.json"]
+inputs = ["hub:heat-transport/steam-generator-gallery/calculations/modular-generator/installed-geometry.json"]
 after = ["profiles"]
 why = "Check the module pitch, headers, branch lengths and openings against the installed bank before reusing the saved geometry and routes."
 
@@ -150,12 +151,12 @@ why = "Check the module pitch, headers, branch lengths and openings against the 
 owner = "coolant-storage"
 action = "Recalculate"
 title = "Coolant inventory and storage allowance"
-record = "calculations/reactor/coolant_inventory.py"
+record = "heat-transport/coolant-storage/calculations/coolant_inventory.py"
 after = ["takeoff", "routes"]
-inputs = ["hub:calculations/steam-generator/modular-pump/routes.json",
- "hub:heat-transport/steam-generator/calculations/modular-generator/sg-open-plenum/expected.json",
+inputs = ["hub:heat-transport/coolant-pump/calculations/modular-pump/routes.json",
+ "hub:heat-transport/steam-generator-gallery/calculations/modular-generator/sg-open-plenum/expected.json",
  "hub:heat-transport/steam-generator/calculations/counterflow/straight-support-stability/inputs.json",
- "hub:design/engineering/coolant-storage.toml", "models:models/wistr_reactor.py",
+ "hub:heat-transport/coolant-storage/parameters.toml", "models:models/wistr_reactor.py",
  "hub:calculations/reactor/core-coolant-loss-results.json",
  "hub:calculations/reactor/core_coolant_loss.py"]
 why = "Check the reactor plenums, core tube count and bore, pump cavities, routes and six generators against the inventory inputs. Recalculate the charge if the wetted geometry changes."
@@ -166,7 +167,7 @@ action = "Review"
 title = "TK-401 installation and service connections"
 record = "systems/coolant-parameters.md"
 stages = ["coolant-storage"]
-inputs = ["models:scripts/check_coolant_storage.py", "models:scripts/storage_installation.py"]
+inputs = ["hub:heat-transport/coolant-storage/geometry/check_coolant_storage.py", "hub:heat-transport/coolant-storage/geometry/storage_installation.py", "models:scripts/site_collections.py"]
 why = "Check the clad envelope against the silo and shared walls. Verify the preparation lines, bottom tee and gas connections after installation."
 
 [work.tank]
@@ -174,35 +175,35 @@ owner = "coolant-storage"
 action = "Review"
 title = "TK-401 capacity"
 stages = ["coolant-storage"]
-record = "calculations/reactor/coolant-inventory-check.md"
+record = "heat-transport/coolant-storage/calculations/coolant-inventory-check.md"
 after = ["inventory"]
-inputs = ["hub:calculations/reactor/coolant-inventory-results.json",
- "hub:calculations/reactor/check_coolant_inventory.cjs",
- "hub:calculations/reactor/Coolant inventory and storage capacity - Hurmet.md"]
+inputs = ["hub:heat-transport/coolant-storage/calculations/coolant-inventory-results.json",
+ "hub:heat-transport/coolant-storage/calculations/check_coolant_inventory.cjs",
+ "hub:heat-transport/coolant-storage/calculations/Coolant inventory and storage capacity - Hurmet.md"]
 why = "Rerun the storage section of coolant_inventory.py for revised inputs. Compare required and working volumes, then refresh the tank model if its dimensions or displayed volumes change."
 
 [work.pump]
 owner = "coolant-pump"
 action = "Recalculate"
 title = "Pump head and electrical power"
-record = "calculations/steam-generator/modular-pump/study.py"
+record = "heat-transport/coolant-pump/calculations/modular-pump/study.py"
 after = ["inventory", "sizing"]
-inputs = ["hub:calculations/reactor/coolant-inventory-results.json",
- "hub:calculations/steam-generator/modular-pump/routes.json",
- "hub:calculations/steam-generator/gallery_reflow.py", "hub:calculations/steam-generator/gallery_pumped.py",
- "hub:calculations/steam-generator/gallery_branches.py", "hub:calculations/steam-generator/gallery_coupled.py",
- "hub:calculations/steam-generator/gallery_annex_flow.py", "hub:calculations/steam-generator/gallery_air.py",
- "hub:calculations/steam-generator/gallery_louvres.py", "hub:calculations/steam-generator/gallery_fans.py",
- "hub:calculations/steam-generator/gallery_50mw.py"]
+inputs = ["hub:heat-transport/coolant-storage/calculations/coolant-inventory-results.json",
+ "hub:heat-transport/coolant-pump/calculations/modular-pump/routes.json",
+ "hub:heat-transport/steam-generator-gallery/calculations/gallery_reflow.py", "hub:heat-transport/steam-generator-gallery/calculations/gallery_pumped.py",
+ "hub:heat-transport/steam-generator-gallery/calculations/gallery_branches.py", "hub:heat-transport/steam-generator-gallery/calculations/gallery_coupled.py",
+ "hub:heat-transport/steam-generator-gallery/calculations/gallery_annex_flow.py", "hub:heat-transport/steam-generator-gallery/calculations/gallery_air.py",
+ "hub:heat-transport/steam-generator-gallery/calculations/gallery_louvres.py", "hub:heat-transport/steam-generator-gallery/calculations/gallery_fans.py",
+ "hub:heat-transport/steam-generator-gallery/calculations/gallery_50mw.py"]
 why = "The pump study combines the counterflow model with the routes and inventory. Reconcile its saved pump worksheet before calculating station pressures."
 
 [work.pressure]
 owner = "coolant"
 action = "Recalculate"
 title = "Coolant pressure profile"
-record = "calculations/reactor/coolant_pressure_profile.py"
+record = "heat-transport/coolant-circuit/calculations/coolant_pressure_profile.py"
 after = ["pump"]
-inputs = ["hub:calculations/steam-generator/Modular coolant pumps - Hurmet.md",
+inputs = ["hub:heat-transport/coolant-pump/calculations/Modular coolant pumps - Hurmet.md",
  "hub:heat-transport/steam-generator/calculations/installed-hydraulics/results.json",
  "hub:design/pids/coolant-system/coolant-gallery.toml"]
 why = "Check the tee reference first. Use the published installed losses for D-103 and verify all three circuits against the installed study."
@@ -211,10 +212,10 @@ why = "Check the tee reference first. Use the published installed losses for D-1
 owner = "coolant-pump"
 action = "Recalculate"
 title = "Pump coastdown"
-record = "calculations/steam-generator/modular-pump/coastdown.py"
+record = "heat-transport/coolant-pump/calculations/modular-pump/coastdown.py"
 after = ["pressure"]
-inputs = ["hub:calculations/reactor/coolant-pressure-results.json",
- "hub:calculations/steam-generator/modular-pump/routes.json",
+inputs = ["hub:heat-transport/coolant-circuit/calculations/coolant-pressure-results.json",
+ "hub:heat-transport/coolant-pump/calculations/modular-pump/routes.json",
  "hub:heat-transport/steam-generator/calculations/counterflow/straight-support-stability/inputs.json"]
 stages = ["pump"]
 why = "Compare the rotor profile, shaft, speed and path inertance with the pump and routes before using the nominal pressure and flow results."
@@ -223,25 +224,25 @@ why = "Compare the rotor profile, shaft, speed and path inertance with the pump 
 owner = "coolant-pump"
 action = "Recalculate"
 title = "Bearing cooling and pedestal loads"
-record = "calculations/steam-generator/modular-pump/support.py"
+record = "heat-transport/coolant-pump/calculations/modular-pump/support.py"
 stages = ["pump"]
-inputs = ["hub:calculations/steam-generator/modular-pump/cooling.py",
- "models:scripts/coolant_pump_fit.py"]
+inputs = ["hub:heat-transport/coolant-pump/calculations/modular-pump/cooling.py",
+ "hub:heat-transport/coolant-pump/geometry/coolant_pump_fit.py"]
 why = "Check the spacer and guide dimensions, shaft heat path and loads. The support study calls the bearing cooling solver."
 
 [work.pump_sheets]
 owner = "coolant-pump"
 action = "Recalculate"
 title = "Impeller, shaft, gas cushion and pump worksheets"
-record = "calculations/steam-generator/modular-pump/design.py"
+record = "heat-transport/coolant-pump/calculations/modular-pump/design.py"
 after = ["pump", "pedestal", "coastdown"]
-inputs = ["hub:calculations/steam-generator/modular-pump/check.cjs",
- "hub:calculations/steam-generator/modular-pump/Coolant pump shaft - Hurmet.md",
- "hub:calculations/steam-generator/modular-pump/Coolant pump gas cushion - Hurmet.md",
- "hub:calculations/steam-generator/modular-pump/Coolant pump impellers - Hurmet.md",
- "hub:calculations/steam-generator/modular-pump/Coolant pump pedestal - Hurmet.md",
- "hub:calculations/steam-generator/modular-pump/Coolant pump bearing cooling - Hurmet.md",
- "hub:calculations/steam-generator/modular-pump/Coolant pump coastdown - Hurmet.md"]
+inputs = ["hub:heat-transport/coolant-pump/calculations/modular-pump/check.cjs",
+ "hub:heat-transport/coolant-pump/calculations/modular-pump/Coolant pump shaft - Hurmet.md",
+ "hub:heat-transport/coolant-pump/calculations/modular-pump/Coolant pump gas cushion - Hurmet.md",
+ "hub:heat-transport/coolant-pump/calculations/modular-pump/Coolant pump impellers - Hurmet.md",
+ "hub:heat-transport/coolant-pump/calculations/modular-pump/Coolant pump pedestal - Hurmet.md",
+ "hub:heat-transport/coolant-pump/calculations/modular-pump/Coolant pump bearing cooling - Hurmet.md",
+ "hub:heat-transport/coolant-pump/calculations/modular-pump/Coolant pump coastdown - Hurmet.md"]
 why = "Compare the calculated duty and rotor assumptions with the standalone pump. The worksheet generator runs the underlying studies together. Review the generated copies before refreshing the seven published sheets."
 
 [work.seals]
@@ -251,38 +252,38 @@ title = "Pump seal supply, return and regulators"
 record = "design/pids/coolant-system/README.md"
 stages = ["pump", "pumps", "gas-services"]
 after = ["pressure"]
-inputs = ["models:scripts/check_gallery_pumps.py", "hub:calculations/steam-generator/modular-pump/Coolant pump gas cushion - Hurmet.md"]
+inputs = ["hub:heat-transport/coolant-pump/geometry/check_gallery_pumps.py", "hub:heat-transport/coolant-pump/calculations/modular-pump/Coolant pump gas cushion - Hurmet.md"]
 why = "Trace the seal supply, return and sensing connections at P-101 through P-103 to the shared headers. Compare PDCV-604A through C and the gas cushion assumptions with the P&ID."
 
 [work.balance]
 owner = "coolant-pump"
 action = "Review"
 title = "Shared coolant inputs and Julia pump report"
-record = "calculations/steam-generator/modular-pump/julia-trial/README.md"
+record = "heat-transport/coolant-pump/calculations/modular-pump/julia-trial/README.md"
 after = ["pressure"]
-inputs = ["hub:calculations/reactor/coolant-pressure-results.json", "hub:design/engineering/coolant-system.toml",
- "hub:calculations/steam-generator/modular-pump/julia-trial/PumpPower.jl",
- "hub:calculations/steam-generator/modular-pump/julia-trial/Pump power.jl",
- "hub:calculations/steam-generator/modular-pump/julia-trial/report.jl",
- "hub:calculations/steam-generator/modular-pump/julia-trial/report.qmd",
- "hub:calculations/steam-generator/modular-pump/julia-trial/Project.toml",
- "hub:calculations/steam-generator/modular-pump/julia-trial/Manifest.toml",
- "hub:calculations/steam-generator/modular-pump/julia-trial/test.jl"]
-why = "Check the adopted values and source hashes in coolant-system.toml before refreshing the Unitful, Quarto and Pluto comparison."
+inputs = ["hub:heat-transport/coolant-circuit/calculations/coolant-pressure-results.json", "hub:heat-transport/coolant-circuit/parameters.toml",
+ "hub:heat-transport/coolant-pump/calculations/modular-pump/julia-trial/PumpPower.jl",
+ "hub:heat-transport/coolant-pump/calculations/modular-pump/julia-trial/Pump power.jl",
+ "hub:heat-transport/coolant-pump/calculations/modular-pump/julia-trial/report.jl",
+ "hub:heat-transport/coolant-pump/calculations/modular-pump/julia-trial/report.qmd",
+ "hub:heat-transport/coolant-pump/calculations/modular-pump/julia-trial/Project.toml",
+ "hub:heat-transport/coolant-pump/calculations/modular-pump/julia-trial/Manifest.toml",
+ "hub:heat-transport/coolant-pump/calculations/modular-pump/julia-trial/test.jl"]
+why = "Check the adopted values and source hashes in heat-transport/coolant-circuit/parameters.toml before refreshing the Unitful, Quarto and Pluto comparison."
 
 [work.gallery]
 owner = "steam-generator-gallery"
 action = "Recalculate"
 title = "Natural circulation, heat removal and support loads"
-record = "heat-transport/steam-generator/calculations/modular-generator/gallery_check.py"
+record = "heat-transport/steam-generator-gallery/calculations/modular-generator/gallery_check.py"
 after = ["pressure", "takeoff"]
-inputs = ["hub:calculations/reactor/coolant-inventory-results.json", "hub:calculations/reactor/coolant-pressure-results.json",
- "hub:calculations/steam-generator/modular-pump/routes.json",
- "hub:heat-transport/steam-generator/calculations/modular-generator/installed-geometry.json",
- "hub:heat-transport/steam-generator/calculations/modular-generator/bundle_check.py",
+inputs = ["hub:heat-transport/coolant-storage/calculations/coolant-inventory-results.json", "hub:heat-transport/coolant-circuit/calculations/coolant-pressure-results.json",
+ "hub:heat-transport/coolant-pump/calculations/modular-pump/routes.json",
+ "hub:heat-transport/steam-generator-gallery/calculations/modular-generator/installed-geometry.json",
+ "hub:heat-transport/steam-generator-gallery/calculations/modular-generator/bundle_check.py",
  "hub:heat-transport/steam-generator/calculations/counterflow/counterflow-natural/circulation.py",
  "hub:heat-transport/steam-generator/calculations/counterflow/air-inlet-resistance/resistance.py",
- "hub:heat-transport/steam-generator/calculations/modular-generator/sg-open-plenum/study.py", "hub:design/engineering/insulation.toml"]
+ "hub:heat-transport/steam-generator-gallery/calculations/modular-generator/sg-open-plenum/study.py", "hub:design/engineering/insulation.toml"]
 why = "Use the installed gallery review for the air and salt paths, flooded weight and supports. Keep the earlier studies as historical comparisons."
 
 [work.manifold_mass]
@@ -317,8 +318,8 @@ action = "Review"
 title = "Coolant P&ID"
 record = "design/pids/coolant-system/README.md"
 after = ["pressure", "takeoff", "seals", "adoption"]
-inputs = ["hub:calculations/reactor/coolant-pressure-results.json", "hub:design/engineering/coolant-system.toml",
- "hub:design/engineering/coolant-storage.toml", "hub:design/pids/coolant-system/build.py", "hub:design/pids/coolant-system/gallery-layout.toml"]
+inputs = ["hub:heat-transport/coolant-circuit/calculations/coolant-pressure-results.json", "hub:heat-transport/coolant-circuit/parameters.toml",
+ "hub:heat-transport/coolant-storage/parameters.toml", "hub:design/pids/coolant-system/build.py", "hub:design/pids/coolant-system/gallery-layout.toml"]
 why = "Check the affected tags, pump duty, branches, TK-401 insulation and sensing points against the drawing."
 
 [work.gas]
@@ -344,7 +345,7 @@ action = "Recalculate"
 title = "D-096 salt covers, inventory and hydraulic duty"
 record = "heat-transport/steam-generator/calculations/installed-hydraulics/Study.jl"
 after = ["gallery", "coastdown", "tank"]
-inputs = ["hub:calculations/reactor/coolant-pressure-tee-reference.json",
+inputs = ["hub:heat-transport/coolant-circuit/calculations/coolant-pressure-tee-reference.json",
  "hub:heat-transport/steam-generator/calculations/installed-hydraulics/profile.py",
  "hub:heat-transport/steam-generator/calculations/installed-hydraulics/normal.py",
  "hub:heat-transport/steam-generator/calculations/installed-hydraulics/coupled.py",
@@ -352,7 +353,7 @@ inputs = ["hub:calculations/reactor/coolant-pressure-tee-reference.json",
  "hub:heat-transport/steam-generator/calculations/installed-hydraulics/report.jl",
  "hub:heat-transport/steam-generator/calculations/installed-hydraulics/report.qmd",
  "hub:heat-transport/steam-generator/calculations/installed-hydraulics/results.json",
- "hub:calculations/steam-generator/modular-pump/julia-trial/PumpPower.jl",
+ "hub:heat-transport/coolant-pump/calculations/modular-pump/julia-trial/PumpPower.jl",
  "hub:heat-transport/steam-generator/geometry/sg_components.py", "hub:heat-transport/steam-generator/geometry/sg_headers.py",
  "hub:heat-transport/steam-generator/geometry/build_sg_removable.py", "hub:heat-transport/steam-generator/geometry/build_sg_lower_covers.py"]
 why = "Recalculate the installed cavities and flow paths. Compare TK-401 margin, pressure profile, pump duty, coastdown and natural circulation with the earlier tee case."
@@ -363,7 +364,7 @@ action = "Review"
 title = "Design basis and published results"
 record = "calculations/geometry-reconciliation.md"
 after = ["passages", "storage_fit", "fit", "pump_sheets", "gallery", "access", "manifold_mass", "balance", "tank", "coastdown", "turbine", "gas", "pid"]
-inputs = ["hub:heat-transport/steam-generator/calculations/modular-generator/gallery-check.json"]
+inputs = ["hub:heat-transport/steam-generator-gallery/calculations/modular-generator/gallery-check.json"]
 why = "Compare the current summary with the reviewed results. Preserve dated releases and record any new design decision separately."
 
 
@@ -371,80 +372,80 @@ why = "Compare the current summary with the reviewed results. Preserve dated rel
 # Downstream stages and tasks still follow the two graphs above.
 
 [[parameters]]
-file = "hub:design/engineering/coolant-storage.toml"
+file = "hub:heat-transport/coolant-storage/parameters.toml"
 keys = ["equipment.TK-401.bare_diameter_m", "equipment.TK-401.bare_height_m"]
 stages = ["coolant-storage"]
 tasks = ["tank", "storage_fit", "pid"]
 
 [[parameters]]
-file = "hub:design/engineering/coolant-storage.toml"
+file = "hub:heat-transport/coolant-storage/parameters.toml"
 keys = ["equipment.TK-401.radial_insulation_m", "equipment.TK-401.cladding_m"]
 stages = ["coolant-storage"]
 tasks = ["tank", "storage_fit", "pid"]
 
 [[parameters]]
-file = "hub:design/engineering/coolant-storage.toml"
+file = "hub:heat-transport/coolant-storage/parameters.toml"
 keys = ["capacity_screen.radial_wall_allowance_m", "capacity_screen.total_end_height_allowance_m", "capacity_screen.freeboard_fraction", "capacity_screen.heel_fraction", "capacity_screen.inventory_uncertainty_fraction"]
 tasks = ["tank", "pid"]
 
 [[parameters]]
-file = "hub:design/engineering/coolant-storage.toml"
+file = "hub:heat-transport/coolant-storage/parameters.toml"
 keys = ["temperatures.fill_and_storage_K"]
 tasks = ["tank"]
 
 [[parameters]]
-file = "hub:design/engineering/coolant-system.toml"
+file = "hub:heat-transport/coolant-circuit/parameters.toml"
 keys = ["pump_geometry.shaft_od_mm", "pump_geometry.shaft_id_mm"]
 stages = ["pump"]
 tasks = ["adoption", "fit", "pedestal", "coastdown", "seals"]
 
 [[parameters]]
-file = "hub:design/engineering/coolant-system.toml"
+file = "hub:heat-transport/coolant-circuit/parameters.toml"
 keys = ["pump_geometry.spacer_count", "pump_geometry.spacer_height_mm", "pump_geometry.spacer_od_mm", "pump_geometry.spacer_id_mm", "pump_geometry.spacer_pitch_radius_mm", "pump_geometry.stud_mm"]
 stages = ["pump"]
 tasks = ["adoption", "fit", "pedestal"]
 
 [[parameters]]
-file = "hub:design/engineering/coolant-system.toml"
+file = "hub:heat-transport/coolant-circuit/parameters.toml"
 keys = ["pump_geometry.inlet_length_m", "pump_geometry.outlet_reach_m", "gallery.suction_z_m", "gallery.discharge_z_m"]
 stages = ["pump", "circulation", "gallery-d096"]
 tasks = ["adoption", "routes", "seals"]
 
 [[parameters]]
-file = "hub:design/engineering/coolant-system.toml"
+file = "hub:heat-transport/coolant-circuit/parameters.toml"
 keys = ["specifications.common.bore.value"]
 stages = ["pump", "circulation", "gallery-d096"]
 tasks = ["adoption", "routes", "pedestal", "seals"]
 
 [[parameters]]
-file = "hub:design/engineering/coolant-system.toml"
+file = "hub:heat-transport/coolant-circuit/parameters.toml"
 keys = ["gallery.branch_bore_mm"]
 stages = ["lower", "circulation", "gallery-d096"]
 tasks = ["adoption", "routes", "takeoff"]
 
 [[parameters]]
-file = "hub:design/engineering/coolant-system.toml"
+file = "hub:heat-transport/coolant-circuit/parameters.toml"
 keys = ["specifications.common.wall.value", "specifications.hot.insulation.value", "specifications.cold.insulation.value"]
 stages = ["pump", "circulation", "gallery-d096"]
 tasks = ["adoption", "fit", "access", "gallery"]
 
 [[parameters]]
-file = "hub:design/engineering/coolant-system.toml"
+file = "hub:heat-transport/coolant-circuit/parameters.toml"
 keys = ["cases.normal.total_mass_flow.value"]
 tasks = ["adoption", "sizing", "pedestal"]
 
 [[parameters]]
-file = "hub:design/engineering/coolant-system.toml"
+file = "hub:heat-transport/coolant-circuit/parameters.toml"
 keys = ["cases.normal.hot_temperature.value", "cases.normal.cold_temperature.value", "hydraulics.density_intercept", "hydraulics.density_slope"]
 tasks = ["adoption", "sizing", "inventory", "pedestal"]
 
 [[parameters]]
-file = "hub:design/engineering/coolant-system.toml"
+file = "hub:heat-transport/coolant-circuit/parameters.toml"
 keys = ["cases.normal.pump_efficiency.value", "cases.normal.motor_efficiency.value", "hydraulics.main_k", "hydraulics.branch_k", "gallery.gravity_m_s2"]
 tasks = ["adoption", "pump"]
 
 [[parameters]]
-file = "hub:design/engineering/coolant-system.toml"
+file = "hub:heat-transport/coolant-circuit/parameters.toml"
 keys = ["pump_geometry.speed_rpm"]
 tasks = ["adoption", "pedestal", "coastdown", "seals"]
 

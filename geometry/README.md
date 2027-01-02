@@ -2,9 +2,9 @@
 
 Open `FirstLook.blend` beside each subsystem README after a [local build](docs/plant-rebuild.md#first-look). The [register](../systems/README.md) links to the guides.
 
-The [steam generator](../heat-transport/steam-generator/README.md) owns its module and bank builders. Continue to run the shared build commands from this directory. Gallery integration and local Blender outputs remain here.
+The five [Heat transport subsystems](../heat-transport/README.md) own their model builders and checks. Run shared build commands from this directory. The site collection helper, plant assembly and generated models stay here.
 
-[Six installed steam generators with D-096 manifolds](docs/sg-gallery-d096.md) · [D-093 insulation and lifting views](docs/insulation-fit.md)
+[Six installed steam generators with D-096 manifolds](../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md) · [D-093 insulation and lifting views](docs/insulation-fit.md)
 
 Build and review the plant from the [fastSalt project](../README.md). Start with the [clean build and D-096 comparison](docs/consolidation.md) or use the [subsystem register](../systems/README.md) to select a smaller build. Run the commands on this page from `geometry/`.
 
@@ -30,7 +30,7 @@ The gallery can be read without installing software. To rotate or inspect the ge
 
 | Saved checkpoint | What it contains |
 | --- | --- |
-| [Six installed steam generators — 31 December](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-gallery-d096-2026-12-31/README.md) | [D-096 gallery](docs/sg-gallery-d096.md) with all 60 modules, removable salt covers and inspection ports. Scene 11 includes the full plant. |
+| [Six installed steam generators — 31 December](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-gallery-d096-2026-12-31/README.md) | [D-096 gallery](../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md) with all 60 modules, removable salt covers and inspection ports. Scene 11 includes the full plant. |
 | [Preferred five-section steam generator — 31 December](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-secondary-access-2026-12-31/README.md) | D-096 retains welded water and steam manifolds and adds [two inspection ports per manifold](../heat-transport/steam-generator/geometry/docs/sg-secondary-access.md). Both sets of removable salt covers remain. |
 | [Lower cover checkpoint — 31 December](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-lower-covers-2026-12-31/README.md) | D-095 combines the [lower covers with integral elbows and removable bolts](../heat-transport/steam-generator/geometry/docs/sg-lower-covers.md) with the D-094 upper covers. [Assembly movie](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-lower-covers-2026-12-31/assembly.mp4). |
 | [Upper cover checkpoint — 31 December](https://github.com/FastSaltSystem/fastSaltModels/blob/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/sg-tapped-2026-12-31/WISTR-tapped.blend) | D-094 introduced [removable upper covers and retained studs](../heat-transport/steam-generator/geometry/docs/sg-removable.md). This earlier file retains the lower inspection tees. |
@@ -73,7 +73,7 @@ Build the [fuel maintenance system](docs/fuel-maintenance.md) with `python3 scri
 
 Build the [reactor building and site](docs/reactor-site.md) with `python3 scripts/rebuild_plant.py reactor-site --run`. Open scene 01 for the building interior or scene 04 for the vessel and catwalk.
 
-Build the [three coolant loops and pump row](docs/coolant-circulation.md) with `python3 scripts/rebuild_plant.py circulation --run`. This builds the pump and the six-view circulation model from source without the reactor building or gallery.
+Build the [three coolant loops and pump row](../heat-transport/coolant-circuit/geometry/docs/coolant-circulation.md) with `python3 scripts/rebuild_plant.py circulation --run`. This builds the pump and the six-view circulation model from source without the reactor building or gallery.
 
 Build [Gas Services](docs/gas-services.md) with `python3 scripts/rebuild_plant.py gas-services --run`. Scene 03 labels the shared nitrogen supply, separate return lines and six pump connections. Scene 04 shows all three installed room feeds from H-601.
 
@@ -89,7 +89,7 @@ The current plant starts from source. Historical workflows may require earlier o
 | Current five-level insulation cassette | [T-grid insulation](docs/tgrid-insulation-cover.md) | [Parameters](models/wistr_tgrid_cover.py) / [builder](scripts/build_tgrid_cover.py) |
 | Reactor-building installation | [Installation](docs/installation.md) | [Parameters](models/wistr_installation.py) / [builder](scripts/build_wistr.py) |
 | Site and turbine equipment | [Site study](docs/site-study.md), [turbine detail](docs/turbine-equipment.md) | [Site definition](models/wistr_site.py) / [builder](scripts/build_site.py) |
-| Coolant P&ID tags and nitrogen routing | [Coolant coverage](docs/coolant-pid-3d.md) | [Parameters](models/wistr_coolant_pid_draft.py) / [builder](scripts/build_coolant_pid_draft.py) |
+| Coolant P&ID tags and nitrogen routing | [Coolant coverage](docs/coolant-pid-3d.md) | [Parameters](models/wistr_coolant_pid_draft.py) / [builder](../heat-transport/coolant-circuit/geometry/build_coolant_pid_draft.py) |
 | Attached control annex | [Annex guide](docs/control-annex.md) | [Parameters](models/wistr_control_annex.py) / [builder](scripts/build_control_annex.py) |
 | Python assemblies and TOML exchange | [Assembly models](docs/assembly-models.md) | [Coolant authoring](models/coolant_assembly.py) / [resolver](scripts/resolve_coolant.py) |
 | PMS examples and motion | [PMS adapter](docs/pms-adapter.md) | [Python package](src/textual_graphics/) |

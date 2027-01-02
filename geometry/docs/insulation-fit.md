@@ -2,7 +2,7 @@
 
 [Installed Blender model](../outputs/insulation-fit/WISTR-insulation-fit.blend) · [Cover lifting model](../outputs/insulated-covers/WISTR-removable-covers.blend) · [Calculation review](https://github.com/FastSaltSystem/fastSalt/blob/main/calculations/geometry-reconciliation.md#generator-end-insulation)
 
-D-096 retains the D-093 insulation geometry. The installed checks use the [reactor site](reactor-site.md) and [installed pumps](gallery-pumps.md). Use scene 11 for the complete installation and scene 20 for the open building.
+D-096 retains the D-093 insulation geometry. The installed checks use the [reactor site](reactor-site.md) and [installed pumps](../../heat-transport/coolant-pump/geometry/docs/gallery-pumps.md). Use scene 11 for the complete installation and scene 20 for the open building.
 
 | View | What to inspect |
 | --- | --- |

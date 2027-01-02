@@ -20,7 +20,7 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P ../heat-
 
 ## Boundary with the gallery
 
-The bank is centered on local Y = 0. Local +Y points west in the installation. The generator includes nine collector jumpers, the closed end and the tail to the inlet elbow. The [gallery](../../../../geometry/docs/sg-gallery-d096.md) supplies the elbow and receiver, steam and feedwater mains, cross-row bracing, floor, insulation and ductwork. The [standalone gallery](../../../../geometry/docs/plant-rebuild.md#standalone-six-generator-gallery) owns the intermediate support and panel views.
+The bank is centered on local Y = 0. Local +Y points west in the installation. The generator includes nine collector jumpers, the closed end and the tail to the inlet elbow. The [gallery](../../../steam-generator-gallery/geometry/docs/sg-gallery-d096.md) supplies the elbow and receiver, steam and feedwater mains, cross-row bracing, floor, insulation and ductwork. The [standalone gallery](../../../../geometry/docs/plant-rebuild.md#standalone-six-generator-gallery) owns the intermediate support and panel views.
 
 The gallery places the preferred bank directly. The plant imports the full gallery and compares the installed generators with the standalone bank. Both stages stop if the placements or gas connections differ.
 
@@ -36,4 +36,4 @@ The [comparison](../sg_bank_geometry.py) checks mesh coordinates, face indexing,
 
 The clean build in Blender 5.2.2 matched all 33,170 mesh placements per generator exactly. The maximum gas coordinate difference was 0.00477 mm. Reusing the insulated site for the final plant step reproduced both tracked geometry fingerprints and both installation reports. The older row and gallery studies also reproduced their check reports.
 
-These checks establish geometric agreement. The installed gallery uses an [angled approach](../../../../geometry/docs/sg-gallery-d096.md#maintenance-access) at four inspection ports at each end to clear the braces. The standalone model excludes those gallery braces.
+These checks establish geometric agreement. The installed gallery uses an [angled approach](../../../steam-generator-gallery/geometry/docs/sg-gallery-d096.md#maintenance-access) at four inspection ports at each end to clear the braces. The standalone model excludes those gallery braces.

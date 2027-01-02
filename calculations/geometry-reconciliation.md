@@ -27,7 +27,7 @@ The D-092 estimate left 11.6 m³ of working volume. [D-093](../decisions/index.m
 
 ## Coolant circuit and storage
 
-The [inventory](reactor/coolant-inventory-check.md), [pump duty and coastdown](steam-generator/modular-pump/README.md) and [station pressures](reactor/coolant-pressure-check.md) use the same 27 physical pipe runs. The installed Blender model matches every saved length and endpoint within 0.1 mm. This tolerance checks data transfer. The nozzle bore, pump displacement and local losses are estimates. The [coolant P&ID](../design/pids/coolant-system/README.md#normal-pump-duty) uses the revised pressure data.
+The [inventory](../heat-transport/coolant-storage/calculations/coolant-inventory-check.md), [pump duty and coastdown](../heat-transport/coolant-pump/calculations/modular-pump/README.md) and [station pressures](../heat-transport/coolant-circuit/calculations/coolant-pressure-check.md) use the same 27 physical pipe runs. The installed Blender model matches every saved length and endpoint within 0.1 mm. This tolerance checks data transfer. The nozzle bore, pump displacement and local losses are estimates. The [coolant P&ID](../design/pids/coolant-system/README.md#normal-pump-duty) uses the revised pressure data.
 
 The six generator inventories account for 19.78 m³ of the 23.30 m³ increase. Each generator has ten five-section modules. The 22.14 m active chamber length, 23.30 m stepped headers and 23.60 m enclosure sides measure different parts. Inspection pockets add inventory outside the flowing path. The independent gravity calculation agrees on salt volume using the same geometric assumptions.
 
@@ -35,7 +35,7 @@ The 11.5 m × 16 m storage tank provides 1,227.9 m³ after wall, heel and freebo
 
 ## Steam generator gallery
 
-[Hurmet review](../heat-transport/steam-generator/calculations/modular-generator/Modular%20gallery%20review%20-%20Hurmet.md) · [Installed dimensions](../heat-transport/steam-generator/calculations/modular-generator/installed-geometry.json) · [Solver results](../heat-transport/steam-generator/calculations/modular-generator/gallery-check.json) · [Recalculation](../heat-transport/steam-generator/calculations/modular-generator/gallery_check.py)
+[Hurmet review](../heat-transport/steam-generator-gallery/calculations/modular-generator/Modular%20gallery%20review%20-%20Hurmet.md) · [Installed dimensions](../heat-transport/steam-generator-gallery/calculations/modular-generator/installed-geometry.json) · [Solver results](../heat-transport/steam-generator-gallery/calculations/modular-generator/gallery-check.json) · [Recalculation](../heat-transport/steam-generator-gallery/calculations/modular-generator/gallery_check.py)
 
 ### Air and salt circulation
 
@@ -49,7 +49,7 @@ The [vessel air study](reactor/vessel-air-check.md) gives 2.43 MW for hot walls 
 
 **[Updated D-096 takeoff and gravity checks](../heat-transport/steam-generator/calculations/installed-mass/README.md)** give 67.91 t per framed module and 1,034.43 t per flooded generator. The following comparison retains the earlier tees and 1.578 t upper load.
 
-The [updated bundle calculation](../heat-transport/steam-generator/calculations/modular-generator/bundle_check.py) extends only the straight portions of the historical 7 m paths by 3 m, following the Blender transform. Each full section contains 126 water U-tubes, 144 salt legs and 64 air tubes. Seven bands at 1.5 m spacing react against a 193 × 414.6 × 8 mm box post. The calculation applies the 1.578 t wet upper assembly per five-section module to the salt legs and includes air-tube and band weight. The two columns give the first linear buckling load divided by the applied gravity load.
+The [updated bundle calculation](../heat-transport/steam-generator-gallery/calculations/modular-generator/bundle_check.py) extends only the straight portions of the historical 7 m paths by 3 m, following the Blender transform. Each full section contains 126 water U-tubes, 144 salt legs and 64 air tubes. Seven bands at 1.5 m spacing react against a 193 × 414.6 × 8 mm box post. The calculation applies the 1.578 t wet upper assembly per five-section module to the salt legs and includes air-tube and band weight. The two columns give the first linear buckling load divided by the applied gravity load.
 
 | Assumed contact with post | In plane | Transverse |
 |---|---:|---:|
@@ -70,7 +70,7 @@ The frame calculation removes 6.11 t of old damper allowance per bank and retain
 
 [D-104](../decisions/index.md#d-104--steam-generator-insulation-thickness) retains the existing thicknesses. The owner accepted the 0.12 °C difference on the sides and shoulders for this sizing decision. The comparison below keeps the 60 °C target.
 
-The [insulation dimensions](../design/engineering/insulation.toml) and [gallery worksheet](../heat-transport/steam-generator/calculations/modular-generator/Modular%20gallery%20review%20-%20Hurmet.md) now use **450 mm mineral wool at both ends** plus 6 mm total facing allowance. With the inner faces 23.60 m apart, each enclosure is 24.512 m long. The new [Blender assembly](https://github.com/FastSaltSystem/fastSaltModels/blob/main/docs/insulation-fit.md) retains the original pipe centerlines, header locations and gas openings. The salt jacket transitions start 9 mm beyond the panel. The guardrail moved 65 mm on the same deck, leaving 34 mm nominal clearance.
+The [insulation dimensions](../design/engineering/insulation.toml) and [gallery worksheet](../heat-transport/steam-generator-gallery/calculations/modular-generator/Modular%20gallery%20review%20-%20Hurmet.md) now use **450 mm mineral wool at both ends** plus 6 mm total facing allowance. With the inner faces 23.60 m apart, each enclosure is 24.512 m long. The new [Blender assembly](https://github.com/FastSaltSystem/fastSaltModels/blob/main/docs/insulation-fit.md) retains the original pipe centerlines, header locations and gas openings. The salt jacket transitions start 9 mm beyond the panel. The guardrail moved 65 mm on the same deck, leaving 34 mm nominal clearance.
 
 With an 890 K hot face, a 40 °C room and surroundings, external convection of 4 W/(m² K) and emissivity 0.20, dry wool at 0.080 W/(m K) needs 402.6 mm for a 60 °C surface. The new ends give **58.0 °C**. The unchanged 400 mm sides and shoulders give **60.12 °C**, slightly above target. Their 788.24 m² plus 93.74 m² of ends give **97.1 kW per generator**. Treating the old 130 mm end envelope as solid wool would have given 95.3 °C there and 117.9 kW total. Both comparisons exclude penetrations, deck, joints, metal bridges and radiation between neighboring generators.
 
@@ -105,16 +105,16 @@ The [university register](../research/studies.md) and [MSU project brief](../hea
 
 ## Reproduce
 
-Install the [P&ID dependencies](../design/pids/coolant-system/requirements.txt) for drawing checks. Use the [pump study environment](steam-generator/modular-pump/README.md#reproduction-and-checks) with HURMET_RUNTIME set, NumPy and SciPy installed. From the fastSalt root run the following commands. The gallery and tank checks compare the published worksheets by default. Use their `--refresh` option for intentional updates.
+Install the [P&ID dependencies](../design/pids/coolant-system/requirements.txt) for drawing checks. Use the [pump study environment](../heat-transport/coolant-pump/calculations/modular-pump/README.md#reproduction-and-checks) with HURMET_RUNTIME set, NumPy and SciPy installed. From the fastSalt root run the following commands. The gallery and tank checks compare the published worksheets by default. Use their `--refresh` option for intentional updates.
 
 ```sh
-python3 -B calculations/reactor/coolant_inventory.py
-node calculations/reactor/check_coolant_inventory.cjs
-python3 -B calculations/steam-generator/modular-pump/design.py
-python3 -B calculations/reactor/coolant_pressure_profile.py
-node calculations/reactor/check_coolant_pressure.cjs
+python3 -B heat-transport/coolant-storage/calculations/coolant_inventory.py
+node heat-transport/coolant-storage/calculations/check_coolant_inventory.cjs
+python3 -B heat-transport/coolant-pump/calculations/modular-pump/design.py
+python3 -B heat-transport/coolant-circuit/calculations/coolant_pressure_profile.py
+node heat-transport/coolant-circuit/calculations/check_coolant_pressure.cjs
 python3 -B calculations/reactor/curved_tanks.py
-python3 -B heat-transport/steam-generator/calculations/modular-generator/gallery_check.py
+python3 -B heat-transport/steam-generator-gallery/calculations/modular-generator/gallery_check.py
 python3 -B -m unittest discover -s design/pids/coolant-system -p test_build.py
 ```
 
@@ -124,6 +124,6 @@ After [building the D-093 models](https://github.com/FastSaltSystem/fastSaltMode
 
 ```sh
 python3 -B calculations/check_geometry.py
-blender --background --factory-startup --disable-autoexec geometry/outputs/insulation-fit/WISTR-insulation-fit.blend --python-exit-code 1 -P calculations/steam-generator/modular-pump/extract.py -- --verify
+blender --background --factory-startup --disable-autoexec geometry/outputs/insulation-fit/WISTR-insulation-fit.blend --python-exit-code 1 -P heat-transport/coolant-pump/calculations/modular-pump/extract.py -- --verify
 blender --background --factory-startup --disable-autoexec geometry/outputs/insulated-covers/WISTR-removable-covers.blend --python-exit-code 1 -P calculations/reactor/cover_geometry.py
 ```

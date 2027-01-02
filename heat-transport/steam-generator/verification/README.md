@@ -31,7 +31,7 @@ The first build plan checks the current plant. The second also checks paths in t
 
 ```sh
 sg=heat-transport/steam-generator
-envdir=calculations/steam-generator/modular-pump/julia-trial
+envdir=heat-transport/coolant-pump/calculations/modular-pump/julia-trial
 for study in installed-hydraulics installed-mass
 do
     julia --startup-file=no --project="$envdir" "$sg/calculations/$study/report.jl" || exit 1
@@ -44,7 +44,7 @@ Run the [plant rebuild and comparison](../../../geometry/docs/consolidation.md#r
 ```sh
 plant=geometry/outputs/sg-gallery-d096/WISTR-gallery-D096-full.blend
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P heat-transport/steam-generator/geometry/check_sg_bank.py -- "$plant" geometry/outputs/sg-bank-d096/WISTR-bank-D096-full.blend
-blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P geometry/scripts/check_sg_gallery.py -- "$plant"
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P heat-transport/steam-generator-gallery/geometry/check_sg_gallery.py -- "$plant"
 ```
 
 For measurements, follow the [mass export procedure](../calculations/installed-mass/README.md#reproduce). For earlier options see the [counterflow](../calculations/counterflow/README.md), [module](../calculations/modular-generator/README.md) and [access](../calculations/secondary-access/README.md) rebuild instructions.

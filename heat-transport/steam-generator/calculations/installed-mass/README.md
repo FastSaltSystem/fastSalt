@@ -2,7 +2,7 @@
 
 [Offline comparison](outputs/index.html) · [Results](results.json) · [Geometry](../../geometry/docs/sg-bank-d096.md) · [Open checks](../../../../systems/inconsistencies.md#inc-003)
 
-**1 January 2027 · D-096**. A flooded generator gains 10.77 t (1.05%). The increase comprises 5.98 t of modeled hardware, 0.30 t of detail allowance and 4.49 t of salt. The comparison uses the [earlier gallery](../modular-generator/gallery-check.json) and [installed salt inventory](../installed-hydraulics/results.json).
+**1 January 2027 · D-096**. A flooded generator gains 10.77 t (1.05%). The increase comprises 5.98 t of modeled hardware, 0.30 t of detail allowance and 4.49 t of salt. The comparison uses the [earlier gallery](../../../steam-generator-gallery/calculations/modular-generator/gallery-check.json) and [installed salt inventory](../installed-hydraulics/results.json).
 
 | Scope | Earlier (t) | Current (t) |
 |---|---:|---:|
@@ -25,14 +25,14 @@ The separate upper load case at 890 K increases from 1.578 to 2.002 t per module
 
 ## Reproduce
 
-From this folder use the [shared Julia environment](../../../../calculations/steam-generator/modular-pump/julia-trial/README.md#reproduce), Python with NumPy and SciPy, and Quarto. Tested with Julia 1.12.6, Quarto 1.11.10 and Blender 5.2.2. The first command uses saved measurements. The second reproduces the original weights and gravity checks, reruns them at the new loads, and creates the offline report.
+From this folder use the [shared Julia environment](../../../coolant-pump/calculations/modular-pump/julia-trial/README.md#reproduce), Python with NumPy and SciPy, and Quarto. Tested with Julia 1.12.6, Quarto 1.11.10 and Blender 5.2.2. The first command uses saved measurements. The second reproduces the original weights and gravity checks, reruns them at the new loads, and creates the offline report.
 
 ```sh
-julia --startup-file=no --project=../../../../calculations/steam-generator/modular-pump/julia-trial -e 'include("Study.jl"); println(Mass.weights())'
-julia --startup-file=no --project=../../../../calculations/steam-generator/modular-pump/julia-trial report.jl
+julia --startup-file=no --project=../../../coolant-pump/calculations/modular-pump/julia-trial -e 'include("Study.jl"); println(Mass.weights())'
+julia --startup-file=no --project=../../../coolant-pump/calculations/modular-pump/julia-trial report.jl
 ```
 
-After a geometry change, rebuild the [standalone bank](../../geometry/docs/sg-bank-d096.md#build-and-open), then refresh the measurements. Compare the output before adopting changed values. The export follows the [earlier mesh method](../modular-generator/sg-open-plenum/export.py). Check the grouping and shipping boundary if the assembly changes.
+After a geometry change, rebuild the [standalone bank](../../geometry/docs/sg-bank-d096.md#build-and-open), then refresh the measurements. Compare the output before adopting changed values. The export follows the [earlier mesh method](../../../steam-generator-gallery/calculations/modular-generator/sg-open-plenum/export.py). Check the grouping and shipping boundary if the assembly changes.
 
 ```sh
 blender -b --factory-startup --disable-autoexec ../../../../geometry/outputs/sg-bank-d096/WISTR-bank-D096-full.blend --python-exit-code 1 -P export.py

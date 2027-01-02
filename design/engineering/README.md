@@ -1,5 +1,7 @@
 # Shared engineering inputs
 
+The [Heat transport index](../../heat-transport/README.md) identifies the owning folder for each parameter record. Shared Python readers remain here. Use the [circuit](../../heat-transport/coolant-circuit/parameters.toml) for the main loops and [storage](../../heat-transport/coolant-storage/parameters.toml) for TK-401.
+
 ## Steam generator
 
 Use [parameters.toml](../../heat-transport/steam-generator/parameters.toml) for D-096. The [parameter audit](../../heat-transport/steam-generator/design/parameter-audit.md) identifies earlier copies and the remaining differences between installed hardware and study assumptions.
@@ -7,7 +9,7 @@ Use [parameters.toml](../../heat-transport/steam-generator/parameters.toml) for 
 | Change | Input owner |
 |---|---|
 | Repetition, tube profiles, manifolds, covers, crossovers, supports, gallery placement and counterflow assumptions | [Steam generator](../../heat-transport/steam-generator/parameters.toml) |
-| Circuit pairing, generator duty, coolant conditions, density and branch bore | [Coolant system](coolant-system.toml) |
+| Circuit pairing, generator duty, coolant conditions, density and branch bore | [Coolant system](../../heat-transport/coolant-circuit/parameters.toml) |
 | Jacket wool, facings and material data | [Insulation](insulation.toml) |
 
 The [Python reader](fast_salt_engineering/steam_generator.py) loads the three files together. The field names specify units. Counts, header steps, module stations, formed area and crossover elevations follow from the inputs. The D-096 tube pattern and module count are fixed by the builders. A different layout requires changes to the builders and their tests.
@@ -26,13 +28,13 @@ The `reference` table retains the source profile and earlier tee assumptions for
 
 **Schema 3.** See the [parameter register](../../systems/coolant-parameters.md) for the editable circulation inputs. The [input reader](fast_salt_engineering/circulation.py) supplies the existing Python studies and Blender without loading published results. The full view reader also checks source hashes and expands the common specification and per-circuit flow for consumers. Julia reads the normal case, gallery and pinned pressure result directly.
 
-**D-102 · Gallery storage.** TK-401 has a bare diameter of 12 m, a height of 16 m and a working capacity of 1,337.47 m³. The [installed inventory](../../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) and [storage record](../../design/engineering/coolant-storage.toml) supersede the D-088 tank dimensions.
+**D-102 · Gallery storage.** TK-401 has a bare diameter of 12 m, a height of 16 m and a working capacity of 1,337.47 m³. The [installed inventory](../../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) and [storage record](../../heat-transport/coolant-storage/parameters.toml) supersede the D-088 tank dimensions.
 
-**Gallery view, 1 January 2027.** [D-103](../../decisions/index.md#d-103--nominal-coolant-pump-power) applies the [installed duty](../../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) and [normal pressures](../../calculations/reactor/coolant-pressure-check.md) to the six-generator P&ID. The shared gallery record pins the original tee comparison separately from the current pressure worksheet and results. Each circuit supplies its own rise and port pressures. The adapter checks the 0.90 m lift, calculates head and powers, and retains the 2 MW motor envelope.
+**Gallery view, 1 January 2027.** [D-103](../../decisions/index.md#d-103--nominal-coolant-pump-power) applies the [installed duty](../../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) and [normal pressures](../../heat-transport/coolant-circuit/calculations/coolant-pressure-check.md) to the six-generator P&ID. The shared gallery record pins the original tee comparison separately from the current pressure worksheet and results. Each circuit supplies its own rise and port pressures. The adapter checks the 0.90 m lift, calculates head and powers, and retains the 2 MW motor envelope.
 
 ## Modular gallery
 
-[The shared model](coolant-system.toml) defines three circulation pairs. SG-101, SG-102 and SG-103 are group identifiers for the site builder. Each group expands into two 250 MWth units and their hot and cold headers. The resolved main circulation P&ID contains six generators, six headers, three pumps and one reactor, with 18 salt lines. Each pump receives its own circuit duty. The three preliminary site footprints only locate the pairs during assembly.
+[The shared model](../../heat-transport/coolant-circuit/parameters.toml) defines three circulation pairs. SG-101, SG-102 and SG-103 are group identifiers for the site builder. Each group expands into two 250 MWth units and their hot and cold headers. The resolved main circulation P&ID contains six generators, six headers, three pumps and one reactor, with 18 salt lines. Each pump receives its own circuit duty. The three preliminary site footprints only locate the pairs during assembly.
 
 ```mermaid
 flowchart TD

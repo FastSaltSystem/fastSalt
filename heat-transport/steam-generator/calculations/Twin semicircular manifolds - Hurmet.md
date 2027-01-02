@@ -397,7 +397,7 @@ SG_DETAIL_CHECKS to the absolute path of outputs/sg-detail/checks.json in
 fastSaltModels to compare inputs with the Blender model. Use --save to refresh
 the displayed results.
 
-[1]: ../../../geometry/docs/sg-gallery-detail.md
+[1]: ../../steam-generator-gallery/geometry/docs/sg-gallery-detail.md
 
 [2]: ../geometry/docs/sg-detail.md
 

@@ -25,9 +25,9 @@ def _numbers(table):
 
 
 def load(path=DEFAULT_MODEL):
-    root = Path(path).resolve().parents[2] / 'design/engineering'
+    root = Path(path).resolve().parents[2]
     return from_records(*(tomllib.loads(p.read_text()) for p in
-                          (Path(path), root/'coolant-system.toml', root/'insulation.toml')))
+                          (Path(path), root/'heat-transport/coolant-circuit/parameters.toml', root/'design/engineering/insulation.toml')))
 
 
 def from_records(doc, coolant, insulation):

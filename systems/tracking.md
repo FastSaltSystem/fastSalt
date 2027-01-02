@@ -62,7 +62,7 @@ python3 systems/register.py impact pump
 python3 systems/register.py impact circulation
 python3 systems/register.py impact seals
 python3 systems/register.py impact --file heat-transport/steam-generator/geometry/build_sg_secondary_access.py
-python3 systems/register.py impact --file heat-transport/steam-generator/geometry/sg_dimensions.py --file calculations/reactor/coolant-inventory-results.json --json
+python3 systems/register.py impact --file heat-transport/steam-generator/geometry/sg_dimensions.py --file heat-transport/coolant-storage/calculations/coolant-inventory-results.json --json
 ```
 
 The tracker compares the working tree with `HEAD`, including staged, unstaged and untracked nonignored files. To include branch commits use `--base origin/main`. The build graph comes from the working copy of [plant_build.py](../geometry/models/plant_build.py).
@@ -74,10 +74,10 @@ Pass repository-relative paths to `--file`. Use repeated arguments to combine ed
 Choose a field by appending its TOML path after `#`. The first command isolates the shaft. The second combines two tank changes.
 
 ```sh
-python3 systems/register.py impact --file 'hub:design/engineering/coolant-system.toml#pump_geometry.shaft_od_mm'
+python3 systems/register.py impact --file 'hub:heat-transport/coolant-circuit/parameters.toml#pump_geometry.shaft_od_mm'
 python3 systems/register.py impact \
-  --file 'hub:design/engineering/coolant-storage.toml#equipment.TK-401.bare_diameter_m' \
-  --file 'hub:design/engineering/coolant-storage.toml#capacity_screen.freeboard_fraction'
+  --file 'hub:heat-transport/coolant-storage/parameters.toml#equipment.TK-401.bare_diameter_m' \
+  --file 'hub:heat-transport/coolant-storage/parameters.toml#capacity_screen.freeboard_fraction'
 ```
 
 **Working changes** compares parsed TOML values with the selected Git revision. When all changed values in a file are recognized numeric fields, their build and review lists are combined. A shaft edit reaches bearings and coastdown. A main bore edit also reaches the charge, pump duty and pressure calculations. Both require reviewing the saved pressure fingerprint because it covers the full circulation input set.

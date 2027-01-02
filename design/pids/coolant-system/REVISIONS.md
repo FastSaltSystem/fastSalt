@@ -11,7 +11,7 @@ A named revision is a review milestone, not a construction release. Future entri
 
 ## A-working / shared main-coolant source — 13 October 2026
 
-D-053 moves main-circulation equipment, topology and numerical inputs into `design/engineering/coolant-system.toml`. The view imports shared identities and rejects local engineering overrides. Storage/transfer and proposals remain local; layout is unchanged. Source and adapter hashes are recorded. PDF, SVGs and registers compare byte-identically with the preceding TOML draft. Preserved Revision A remains untouched.
+D-053 moves main-circulation equipment, topology and numerical inputs into `heat-transport/coolant-circuit/parameters.toml`. The view imports shared identities and rejects local engineering overrides. Storage/transfer and proposals remain local; layout is unchanged. Source and adapter hashes are recorded. PDF, SVGs and registers compare byte-identically with the preceding TOML draft. Preserved Revision A remains untouched.
 
 
 ## B-working / reversible transfer pump — 13 October 2026
@@ -93,4 +93,4 @@ D-091 updates the pump duties and normal port pressures on Sheet 1 and adds head
 
 ## I-working / installed pump duty — 1 January 2027
 
-Sheet 1 uses the [D-103 pressure schedule](../../../calculations/reactor/coolant-pressure-check.md) for all three circuits. Combined electrical input is 3.05 MW at 18,500 kg/s. The mean rise is 209.5 kPa, equivalent to 12.90 m of cold salt. The pressure labels and equipment register use the individual circuit results. Sheet 2 shows the D-102 tank. The control and protection functions are unchanged.
+Sheet 1 uses the [D-103 pressure schedule](../../../heat-transport/coolant-circuit/calculations/coolant-pressure-check.md) for all three circuits. Combined electrical input is 3.05 MW at 18,500 kg/s. The mean rise is 209.5 kPa, equivalent to 12.90 m of cold salt. The pressure labels and equipment register use the individual circuit results. Sheet 2 shows the D-102 tank. The control and protection functions are unchanged.

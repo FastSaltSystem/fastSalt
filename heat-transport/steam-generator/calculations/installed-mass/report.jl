@@ -1,6 +1,6 @@
 using Printf
 include("test.jl")
-old=Mass.readjson("../modular-generator/gallery-check.json")
+old=Mass.readjson("../../../steam-generator-gallery/calculations/modular-generator/gallery-check.json")
 fmt(v,n=2) = @sprintf("%.*f",n,v)
 row(v...) = "| "*join(v," | ")*" |"
 pair(label,a,b) = row(label,fmt(a/1000),fmt(b/1000),fmt((b-a)/1000))

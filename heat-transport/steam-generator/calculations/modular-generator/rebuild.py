@@ -39,16 +39,18 @@ def check_links(page):
 
 
 def build(key, title, scripts, note):
+    # Keep the three-study report together while reading the frame from the gallery.
+    owner = HERE.parents[2] / 'steam-generator-gallery/calculations/modular-generator' if key == 'sg-open-plenum' else HERE
     work = OUT / key
     work.mkdir(parents=True, exist_ok=True)
-    for src in (HERE / key).iterdir():
+    for src in (owner / key).iterdir():
         if src.suffix in ('.png', '.json', '.py') and src.name != 'expected.json':
             shutil.copyfile(src, work / src.name)
     for script in scripts:
         with (work / (script + '.log')).open('w') as log:
             subprocess.run([sys.executable, '-B', script], cwd=work, stdout=log, check=True)
 
-    expected = json.loads((HERE / key / 'expected.json').read_text())
+    expected = json.loads((owner / key / 'expected.json').read_text())
     values = json.loads((work / 'refs.json').read_text())
     if expected.keys() != values.keys():
         raise ValueError(f'Result names changed for {key}')
@@ -69,22 +71,21 @@ def build(key, title, scripts, note):
     # The opening study has a hand-authored illustrated report and frozen table.
     # Only publish that table after comparing all of its reference results.
     page = work / 'index.html'
-    template = HERE / key / 'report.html'
-    if template.exists() and not all((HERE / key / pic).is_file() for pic in ('01.png', '03.png')):
+    template = owner / key / 'report.html'
+    if template.exists() and not all((owner / key / pic).is_file() for pic in ('01.png', '03.png')):
         raise FileNotFoundError('Both archived side-opening views are required.')
     html = (template if template.exists() else page).read_text()
     banner = ('<p><a href="../index.html">Module studies</a> · '
               '<b>30 December 2026</b></p><p>' + escape(note) + '</p>')
     page.write_text(html.replace('<h1>', banner + '<h1>', 1))
-    if (HERE / key / 'verify.cjs').exists():
-        subprocess.run(['node', str(HERE / key / 'verify.cjs')], cwd=work, check=True)
+    if (owner / key / 'verify.cjs').exists():
+        subprocess.run(['node', str(owner / key / 'verify.cjs')], cwd=work, check=True)
 
-    # The standalone worksheet lives beside this script, one level below the
-    # steam-generator directory. Keep the local report and pressure links usable.
+    report = os.path.relpath(work / 'index.html', owner)
     saved = (work / sheet).read_text().replace(
-        '[1]: index.html', f'[1]: ../outputs/{HERE.name}/{key}/index.html'
+        '[1]: index.html', f'[1]: {report}'
     ).replace('[2]: ../../../Twin%', '[2]: ../Twin%')
-    return HERE / sheet, saved
+    return owner / sheet, saved
 
 
 def main():

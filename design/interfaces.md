@@ -2,7 +2,7 @@
 
 Use the [subsystem register](../systems/README.md) to find the relevant engineering and model sources before changing an interface.
 
-**D-102 · Gallery storage.** TK-401 has a bare diameter of 12 m, a height of 16 m and a working capacity of 1,337.47 m³. The [installed inventory](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) and [storage record](../design/engineering/coolant-storage.toml) supersede the D-088 tank dimensions.
+**D-102 · Gallery storage.** TK-401 has a bare diameter of 12 m, a height of 16 m and a working capacity of 1,337.47 m³. The [installed inventory](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) and [storage record](../heat-transport/coolant-storage/parameters.toml) supersede the D-088 tank dimensions.
 
 Interface definitions are initial coordination records. No cross-solver exporter or coupled simulation is implemented here.
 
@@ -16,7 +16,7 @@ Outputs expected from the component study: calculation basis, performance estima
 
 **28 December 2026.** [D-087](../decisions/index.md#d-087--paired-steam-generator-gallery) keeps the three reactor legs and places two steam generators in parallel on each. Each pair connects to its own 1,425 mm ID headers by four 1,000 mm ID branches. A single pump receives both returns. The 250 MWth per unit is a target under an equal split. See the [gallery tag map](pids/coolant-system/README.md#six-steam-generators-in-three-circuits).
 
-[D-103](../decisions/index.md#d-103--nominal-coolant-pump-power) applies the modular gallery [normal pressure profile](../calculations/reactor/coolant-pressure-check.md). [D-092](../calculations/geometry-reconciliation.md) updates the nozzle lengths. Three drives draw 3.05 MW at a mean rise of 209.47 kPa. With the crossover reference at 1 bar(g), suction averages 2.278 bar(g) and discharge 4.226 bar(g). The 0.90 m port lift accounts for the difference between static pressure change and pump rise.
+[D-103](../decisions/index.md#d-103--nominal-coolant-pump-power) applies the modular gallery [normal pressure profile](../heat-transport/coolant-circuit/calculations/coolant-pressure-check.md). [D-092](../calculations/geometry-reconciliation.md) updates the nozzle lengths. Three drives draw 3.05 MW at a mean rise of 209.47 kPa. With the crossover reference at 1 bar(g), suction averages 2.278 bar(g) and discharge 4.226 bar(g). The 0.90 m port lift accounts for the difference between static pressure change and pump rise.
 
 ### Historical interfaces for the retired compact layout
 
@@ -26,7 +26,7 @@ building wall. Generator bottoms now rest on the sub-floor at Z=−9.1 m.
 Cold manifolds and level suction runs are at Z=−7.9 m; two bends lead to the
 pump bottom inlet at Z=−6.7 m. Pump side outlets remain at Z=−5.8 m and return
 salt to the reactor. This supersedes the earlier manifold/discharge alignment.
-Pumps retain the [preliminary allowance](../calculations/steam-generator/Coolant%20pump%20estimate%20-%20Hurmet.md).
+Pumps retain the [preliminary allowance](../heat-transport/coolant-pump/calculations/Coolant%20pump%20estimate%20-%20Hurmet.md).
 The 17 m casing, nozzle positions, internal distribution and pressure losses
 still need agreement with the generator team.
 
@@ -570,7 +570,7 @@ Approximate normal coolant pressure is 1 bar(g) at the SG tops; lower operation 
 
 ## Normal coolant pressure screen — 14 October 2026
 
-The [pressure screen](../calculations/reactor/coolant-pressure-check.md) reads current assembly port elevations and shared duty inputs, retaining 1 bar(g) at a provisional casing-top reference. The actual accumulator salt level and SG-top pressure connection must be reconciled. Unknown loss allocation gives pressure ranges; neither these nor the older 1 MPa(g) pipe-wall screen establish design/relief pressure. Tank pressure is separate while isolated. The owner defers SG failure assessment; no failure protection, geometry change or relocation is added.
+The [pressure screen](../heat-transport/coolant-circuit/calculations/coolant-pressure-check.md) reads current assembly port elevations and shared duty inputs, retaining 1 bar(g) at a provisional casing-top reference. The actual accumulator salt level and SG-top pressure connection must be reconciled. Unknown loss allocation gives pressure ranges; neither these nor the older 1 MPa(g) pipe-wall screen establish design/relief pressure. Tank pressure is separate while isolated. The owner defers SG failure assessment; no failure protection, geometry change or relocation is added.
 
 
 ## Core loss and SG flow reconciliation — D-060, 14 October 2026
@@ -580,12 +580,12 @@ The owner-selected UM case is 18,500 kg/s total through the core at 810–890 K,
 
 ## Itemized coolant pump duty — 14 October 2026
 
-The [itemized hydraulic estimate](../calculations/steam-generator/coolant-pump-itemized-check.md) reconciles pump-power arithmetic to the D-060 UM case without a blanket 50% multiplier: 18,500 kg/s total, 810–890 K, approximately 230.7 kPa per circulation path and 3.355 MW total electrical at assumed efficiencies. SG internal tube geometry is retained; its thermal performance at this case remains unresolved. The shared engineering normal case and graphics/P&ID adapter now adopt these values under D-061 below. No new motor rating or pressure rating is adopted.
+The [itemized hydraulic estimate](../heat-transport/coolant-pump/calculations/coolant-pump-itemized-check.md) reconciles pump-power arithmetic to the D-060 UM case without a blanket 50% multiplier: 18,500 kg/s total, 810–890 K, approximately 230.7 kPa per circulation path and 3.355 MW total electrical at assumed efficiencies. SG internal tube geometry is retained; its thermal performance at this case remains unresolved. The shared engineering normal case and graphics/P&ID adapter now adopt these values under D-061 below. No new motor rating or pressure rating is adopted.
 
 
 ## Itemized normal pressure profile — 14 October 2026
 
-The [current pressure calculation](../calculations/reactor/coolant-pressure-check.md) now imports the UM-flow itemized loss budget and assigns each loss once around the loop, with three case closures checked. At the 1 bar(g) SG-top reference, base pump suction/discharge are 1.66/3.82 bar(g) and reactor bottom-plenum midpoint is 4.25 bar(g). Mean-density hydrostatics and unresolved reference-level/collector geometry remain explicit. Previous broad loss-allocation pressure bounds are archived. Shared P&ID/graphics numerical duty has not been updated; no pressure rating or protection function is adopted.
+The [current pressure calculation](../heat-transport/coolant-circuit/calculations/coolant-pressure-check.md) now imports the UM-flow itemized loss budget and assigns each loss once around the loop, with three case closures checked. At the 1 bar(g) SG-top reference, base pump suction/discharge are 1.66/3.82 bar(g) and reactor bottom-plenum midpoint is 4.25 bar(g). Mean-density hydrostatics and unresolved reference-level/collector geometry remain explicit. Previous broad loss-allocation pressure bounds are archived. Shared P&ID/graphics numerical duty has not been updated; no pressure rating or protection function is adopted.
 
 ## Adopted normal coolant hydraulics — 14 October 2026
 

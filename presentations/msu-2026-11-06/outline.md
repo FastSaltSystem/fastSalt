@@ -266,4 +266,4 @@ Which part of this system could become a student or research project in your are
 - [Michigan safety case presentation](../Summary_SafetyAnalysisWISTR_MSRWorkshop_20261028_rev.pptx). Source of the protected station-blackout plot on slide 26.
 - [Current P&ID and Rankine cycle graphics](../../results/README.md). Slides 17 and 23.
 - [MSU capstone brief](../../collaboration/steam-generator-project.md). Slide 27.
-- [Itemized coolant pump worksheet](<../../calculations/steam-generator/Itemized coolant pump estimate - Hurmet.md>). Source of the comparison on slide 30.
+- [Itemized coolant pump worksheet](<../../heat-transport/coolant-pump/calculations/Itemized coolant pump estimate - Hurmet.md>). Source of the comparison on slide 30.

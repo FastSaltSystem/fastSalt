@@ -87,7 +87,7 @@ for key in ('Net','Charge','Space'):
 sheet.append('The agreement checks the model arithmetic. The inventory source and target allowance are shared with the layout. Small fittings, internal pickups, connected lines, changes of density and operating reserves remain outside the calculation. The modeled stored level is above the core base. Capacity alone does not establish retention, cooling or criticality margins.')
 (output/'refs.json').write_text(json.dumps(refs,indent=2)+'\n')
 (output/'source.txt').write_text('\n\n'.join(sheet)+'\n')
-subprocess.run(['node',str(HERE.parent/'steam-generator/modular-pump/check.cjs'),name,
+subprocess.run(['node',str(HERE.parents[1]/'heat-transport/coolant-pump/calculations/modular-pump/check.cjs'),name,
                 '../../../../heat-transport/steam-generator/calculations/outputs/geometry-review/worksheet.html'],cwd=output,check=True)
 if '--refresh' in sys.argv:
     shutil.copyfile(output/name,HERE/name)

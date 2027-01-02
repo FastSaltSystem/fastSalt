@@ -18,7 +18,8 @@ WORK.mkdir(exist_ok=True)
 # Reject stale upstream studies before using their unchanged balances.
 for name, file in [('inventory', 'coolant-inventory-results.json'),
                    ('tee pressure', 'coolant-pressure-tee-reference.json')]:
-    src = SG.parents[2]/'calculations/reactor'/file
+    owner = 'coolant-storage' if name == 'inventory' else 'coolant-circuit'
+    src = SG.parents[1] / owner / 'calculations' / file
     hashes = json.loads(src.read_text())['sources']
     if isinstance(hashes, list):
         hashes = {item['path']:item['sha256'] for item in hashes}

@@ -23,7 +23,7 @@ The natural circulation comparison uses 890 K entering salt, 25 °C intake air, 
 
 [Enclosure insulation — Hurmet](Enclosure%20insulation%20-%20Hurmet.md) · [Independent heat balance](enclosure-insulation/insulation.py) · [Panel model](https://github.com/FastSaltSystem/fastSaltModels/blob/145d7ba0f14697bd8bf2f8e032f2c956744e58e7/docs/sg-wool-panels.md)
 
-The [earlier pipe study](../../../../calculations/steam-generator/molten-salt-insulation-check.md) supplies the room assumptions and the 60 °C comparison target. The new calculation uses a flat mineral wool panel with a uniform 890 K inner face. The air and surroundings are at 40 °C, the convection coefficient is 4 W/(m² K) and the metal jacket emissivity is 0.20. The outer face radiates to the room. Nearby hot panels can reduce that exchange.
+The [earlier pipe study](../../../coolant-circuit/calculations/molten-salt-insulation-check.md) supplies the room assumptions and the 60 °C comparison target. The new calculation uses a flat mineral wool panel with a uniform 890 K inner face. The air and surroundings are at 40 °C, the convection coefficient is 4 W/(m² K) and the metal jacket emissivity is 0.20. The outer face radiates to the room. Nearby hot panels can reduce that exchange.
 
 | Dry panel assumption | Thickness for 60 °C | Surface at 400 mm |
 | --- | ---: | ---: |
@@ -62,4 +62,4 @@ The [worksheet check](worksheet.cjs) evaluates each sheet twice at high precisio
 - Base calculations came from [fastSalt 0fbdb0c](https://github.com/FastSaltSystem/fastSalt/tree/0fbdb0c7c4684d4cfbcc8e9496fadea2060b64c9/calculations/steam-generator). The model revision above contains the successive Blender builders.
 - The first two export scripts sample sg-top. The straight support export samples sg-repeat. The runner shares the resulting [tube paths](straight-support-stability/inputs.json) with sizing and circulation. Sizing uses its own earlier gallery snapshot. Circulation uses the 50-section snapshot and the bottom-entry air geometry. The inputs allow a rebuild without Blender.
 - The [water property table](counterflow-sizing/water.csv) preserves the cached numerical values from Michigan State University ME 481 Team 10, November PR5.xlsx, sheet 9, B5:G1385. The header records the workbook hash. [Extraction code](counterflow-sizing/extract.py) and [earlier equations](../WISTR%20Steam%20Generator%20%20Best-Estimate%20Equations.md) retain the source trail.
-- The [prior pump and air study](../../../../calculations/steam-generator/gallery-reflow.md) supplies comparison flows. The inlet and circulation cases share the bottom openings, air profile and loss model. The exhaust comparison reruns the circulation baseline.
+- The [prior pump and air study](../../../steam-generator-gallery/calculations/gallery-reflow.md) supplies comparison flows. The inlet and circulation cases share the bottom openings, air profile and loss model. The exhaust comparison reruns the circulation baseline.

@@ -5,13 +5,13 @@ Local geometry · D-096 · Review plan only
 
 ## Inputs covered by rules
 
-- `hub:design/engineering/coolant-storage.toml#equipment.TK-401.bare_diameter_m`
+- `hub:heat-transport/coolant-storage/parameters.toml#equipment.TK-401.bare_diameter_m`
 
 ## Rebuild · 5 stages
 
 | Stage | Subsystem | Trigger |
 |---|---|---|
-| `coolant-storage` | Coolant preparation and storage | hub:design/engineering/coolant-storage.toml#equipment.TK-401.bare_diameter_m |
+| `coolant-storage` | Coolant preparation and storage | hub:heat-transport/coolant-storage/parameters.toml#equipment.TK-401.bare_diameter_m |
 | `install-gallery` | Steam generator gallery | coolant-storage |
 | `pumps` | Coolant pumps | install-gallery |
 | `insulation` | Integrated plant | pumps |
@@ -25,9 +25,9 @@ Preview in `geometry/` after checking reused inputs.
 
 | Action | Study or record | Trigger | Reason |
 |---|---|---|---|
-| Review | [TK-401 installation and service connections](../systems/coolant-parameters.md) | hub:design/engineering/coolant-storage.toml#equipment.TK-401.bare_diameter_m | Check the clad envelope against the silo and shared walls. Verify the preparation lines, bottom tee and gas connections after installation. |
-| Review | [TK-401 capacity](../calculations/reactor/coolant-inventory-check.md) | hub:design/engineering/coolant-storage.toml#equipment.TK-401.bare_diameter_m | Rerun the storage section of coolant_inventory.py for revised inputs. Compare required and working volumes, then refresh the tank model if its dimensions or displayed volumes change. |
-| Review | [Coolant P&ID](../design/pids/coolant-system/README.md) | hub:design/engineering/coolant-storage.toml#equipment.TK-401.bare_diameter_m | Check the affected tags, pump duty, branches, TK-401 insulation and sensing points against the drawing. |
+| Review | [TK-401 installation and service connections](../systems/coolant-parameters.md) | hub:heat-transport/coolant-storage/parameters.toml#equipment.TK-401.bare_diameter_m | Check the clad envelope against the silo and shared walls. Verify the preparation lines, bottom tee and gas connections after installation. |
+| Review | [TK-401 capacity](../heat-transport/coolant-storage/calculations/coolant-inventory-check.md) | hub:heat-transport/coolant-storage/parameters.toml#equipment.TK-401.bare_diameter_m | Rerun the storage section of coolant_inventory.py for revised inputs. Compare required and working volumes, then refresh the tank model if its dimensions or displayed volumes change. |
+| Review | [Coolant P&ID](../design/pids/coolant-system/README.md) | hub:heat-transport/coolant-storage/parameters.toml#equipment.TK-401.bare_diameter_m | Check the affected tags, pump duty, branches, TK-401 insulation and sensing points against the drawing. |
 | Recalculate | [D-096 salt covers, inventory and hydraulic duty](../heat-transport/steam-generator/calculations/installed-hydraulics/Study.jl) | TK-401 capacity | Recalculate the installed cavities and flow paths. Compare TK-401 margin, pressure profile, pump duty, coastdown and natural circulation with the earlier tee case. |
 | Review | [Design basis and published results](../calculations/geometry-reconciliation.md) | D-096 salt covers, inventory and hydraulic duty, TK-401 installation and service connections, TK-401 capacity, Coolant P&ID | Compare the current summary with the reviewed results. Preserve dated releases and record any new design decision separately. |
 

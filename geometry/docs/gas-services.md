@@ -22,7 +22,7 @@ The shared nitrogen source, distribution piping and two separate return routes b
 | `Pump service \| nitrogen source and coolant receiver` | 71 parts including B-601, the run through J-600 to H-601, supports, all three room feeds and their terminals and the G-403 return to the top of B-404. |
 | `Gas services \| pump headers` | Two continuous routes for N-604 / H-604 from J-600 and H-404 / G-404 to the side of B-404. |
 
-The [interface definitions](../scripts/gas_interface.py) check P&ID endpoints and pump assignments. [Pump installation](gallery-pumps.md) joins the headers to P-101 through P-103. It owns the six local branches, three PDCV-604 regulators and sensing hardware. The fuel maintenance and absorber systems retain their dedicated lines. The pump installation cuts the two new openings through the north wall at the branch centerlines.
+The [interface definitions](../scripts/gas_interface.py) check P&ID endpoints and pump assignments. [Pump installation](../../heat-transport/coolant-pump/geometry/docs/gallery-pumps.md) joins the headers to P-101 through P-103. It owns the six local branches, three PDCV-604 regulators and sensing hardware. The fuel maintenance and absorber systems retain their dedicated lines. The pump installation cuts the two new openings through the north wall at the branch centerlines.
 
 The model preserves the installed B-401 position, 2.60 m north of the earlier study. It also retains the inactive, tool-free Boolean modifier on the nitrogen pad and the original tank-head face order for comparison with the D-096 records.
 
@@ -36,7 +36,7 @@ python3 scripts/rebuild_plant.py gas-services --run
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/build_gas_services.py
 ```
 
-To refresh an existing installation after a Gas Services edit, run `python3 scripts/rebuild_plant.py plant --from gas-services --run`. This rebuilds Gas Services, the pump installation, insulation and the plant. A change to the shared [pump row location](../scripts/pump_row.py) also affects circulation. Use a complete [plant rebuild](plant-rebuild.md) in that case.
+To refresh an existing installation after a Gas Services edit, run `python3 scripts/rebuild_plant.py plant --from gas-services --run`. This rebuilds Gas Services, the pump installation, insulation and the plant. A change to the shared [pump row location](../../heat-transport/coolant-pump/geometry/pump_row.py) also affects circulation. Use a complete [plant rebuild](plant-rebuild.md) in that case.
 
 ## Verification
 
@@ -50,4 +50,4 @@ Both Compact and Full matched all 73 shared objects in scenes 10 and 11. The com
 
 The [installation report](../outputs/gallery-pumps/checks.json) records the two north wall openings. Each has a 45 mm modeled radius and is centered 1.60 m above the floor. The builder checked the evaluated wall for a clear path along each pipe with solid wall 70 mm to the side. The interference check found no unintended contacts for either feed. All 28 service building objects and all 3,370 site objects matched the installation after accounting for the service openings.
 
-Before D-106, a clean 27-stage build matched the original Compact and Full plant records with 37 scenes, 9,412 objects and 7,643 meshes. The pump, insulation, gallery and frame reports matched the previous installation byte for byte. The frame report flagged eight straight approaches at the end modules. See the later [angled approach](sg-gallery-d096.md#maintenance-access). These are geometry and interface checks only. Gas flow, pressure regulation and support adequacy require separate engineering analysis.
+Before D-106, a clean 27-stage build matched the original Compact and Full plant records with 37 scenes, 9,412 objects and 7,643 meshes. The pump, insulation, gallery and frame reports matched the previous installation byte for byte. The frame report flagged eight straight approaches at the end modules. See the later [angled approach](../../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md#maintenance-access). These are geometry and interface checks only. Gas flow, pressure regulation and support adequacy require separate engineering analysis.

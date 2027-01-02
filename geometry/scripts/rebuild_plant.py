@@ -52,25 +52,31 @@ def check_sources(names, root):
     hub = Path(os.environ.get("FAST_SALT_HUB", root.parent)).resolve()
     files = []
     scripts = {STEPS[name].script for name in names}
+    circuit = "heat-transport/coolant-circuit/geometry/"
+    storage = "heat-transport/coolant-storage/geometry/"
+    pump = "heat-transport/coolant-pump/geometry/"
+    gallery = "heat-transport/steam-generator-gallery/geometry/"
     sg = "heat-transport/steam-generator/geometry/"
     for stages, helpers in (
+        ({"services", "compact-services", "coolant-layout", "site"}, {storage + "build_tank_bay_draft.py"}),
         ({"turbine", "turbine-d096"}, {"site_envelope.py", "turbine_equipment.py", "turbine_pipe_geometry.py"}),
         ({"turbine-d096", "gallery-d096", "install-gallery"}, {"turbine_interface.py", "plant_geometry.py"}),
-        ({"gallery-d096", "circulation", "install-gallery"}, {"coolant_headers.py", "plant_geometry.py"}),
-        ({"circulation", "pumps", "install-gallery"}, {"coolant_pump_fit.py", "plant_geometry.py"}),
-        ({"circulation", "install-gallery"}, {"coolant_interface.py", "coolant_routes.py"}),
+        ({"gallery-d096", "circulation", "install-gallery"}, {circuit + "coolant_headers.py", "plant_geometry.py"}),
+        ({"circulation", "pumps", "install-gallery"}, {pump + "coolant_pump_fit.py", "plant_geometry.py"}),
+        ({"circulation", "install-gallery"}, {circuit + "coolant_interface.py", circuit + "coolant_routes.py"}),
         ({"reactor-site"}, {"site_services.py", "fuel_gas.py"}),
         ({"gas-services", "pumps"}, {"gas_interface.py", "plant_geometry.py"}),
         ({"gas-services", "coolant-layout"}, {"nitrogen_draft.py"}),
-        ({"gas-services", "pumps", "circulation", "install-gallery"}, {"pump_row.py"}),
+        ({"gas-services", "pump", "pumps", "circulation", "gallery-d096", "install-gallery"}, {pump + "pump_row.py"}),
         ({"reactor-site", "coolant-layout", "gas-services"}, {"coolant_symbols.py"}),
-        ({"install-gallery", "banks", "reactor-site", "pumps"}, {"storage_installation.py"}),
+        ({"install-gallery", "banks"}, {storage + "storage_installation.py"}),
+        ({"install-gallery", "banks", "reactor-site", "pumps"}, {"site_collections.py"}),
         ({"reactor-site", "site-buildings"}, {"plant_geometry.py", "site_buildings_interface.py"}),
         ({"reactor-site", "reactor-building"}, {"plant_geometry.py", "building_interface.py"}),
         ({"vessel-well", "reactor-site"}, {"plant_geometry.py", "vessel_interface.py", "well_geometry.py", "contoured_baffle.py"}),
         ({"vessel-cooling", "fins"}, {"fin_geometry.py"}),
         ({"vessel-cooling", "reactor-site"}, {"cooling_interface.py"}),
-        ({"vessel-cooling"}, {"cover_envelopes.py", "storage_installation.py", "building_interface.py",
+        ({"vessel-cooling"}, {"cover_envelopes.py", "site_collections.py", "building_interface.py",
                               "plant_geometry.py", "vessel_interface.py", "well_geometry.py", "well_passages.py",
                               "contoured_baffle.py"}),
         ({"vessel-well", "passages"}, {"well_geometry.py", "well_passages.py", "contoured_baffle.py"}),
@@ -89,10 +95,10 @@ def check_sources(names, root):
         ({"fuel-maintenance", "tanks"}, {"fuel_tank_air.py", "compact_tanks.py", "tall_tanks.py"}),
         ({"baffle"}, {"contoured_baffle.py"}),
         ({"reactor-building", "clearances"}, {"support_geometry.py"}),
-        ({"plant", "gallery-d096"}, {sg + "sg_bank_geometry.py", "sg_gallery_checks.py"}),
-        ({"gallery-d096"}, {"sg_gallery_frame.py", "sg_gallery_air.py", "sg_gallery_services.py",
-                            "sg_gallery_views.py", sg + "sg_row.py", sg + "sg_components.py", sg + "sg_dimensions.py"}),
-        ({"routes", "air"}, {"gallery_annex.py", sg + "sg_dimensions.py"}),
+        ({"plant", "gallery-d096"}, {sg + "sg_bank_geometry.py", gallery + "sg_gallery_checks.py"}),
+        ({"gallery-d096"}, {gallery + "sg_gallery_frame.py", gallery + "sg_gallery_air.py", gallery + "sg_gallery_services.py",
+                            gallery + "sg_gallery_views.py", sg + "sg_row.py", sg + "sg_components.py", sg + "sg_dimensions.py"}),
+        ({"routes", "air"}, {gallery + "gallery_annex.py", sg + "sg_dimensions.py"}),
         ({"tube-layout"}, {sg + "sg_detail_review.py", sg + "sg_dimensions.py"}),
         ({"five", "counterflow", "base", "seats", "lower", "tees"},
          {sg + "sg_components.py", sg + "sg_dimensions.py"}),
@@ -104,9 +110,9 @@ def check_sources(names, root):
     if {"tube-layout", "tube-bends", "top-headers", "bundles", "five", "upper", "lower",
         "module", "bank", "gallery-d096", "install-gallery", "circulation"}.intersection(names) or sg + "sg_dimensions.py" in scripts:
         scripts.add(sg + "sg_dimensions.py")
-        files.append(hub/"heat-transport/steam-generator/parameters.toml")
+        files.extend([hub/"heat-transport/steam-generator/parameters.toml", hub/"heat-transport/coolant-circuit/parameters.toml"])
         files.extend(hub/"design/engineering"/file for file in (
-            "coolant-system.toml", "insulation.toml",
+            "insulation.toml",
             "fast_salt_engineering/steam_generator.py"))
     if {"installation", "services", "reactor-building", "site-buildings"}.intersection(names):
         files.extend(root / "models" / f for f in ("reactor_building_layout.py", "wistr_air_insulation.py"))
@@ -191,8 +197,7 @@ def check_sources(names, root):
         "coolant-layout", "site"}.intersection(names):
         files.extend([root / "references/reactor-building-v1.svg", root / "models/turbine-layout.json"])
     if {"pump", "pumps", "gallery-d096", "install-gallery", "circulation"}.intersection(names):
-        files.append(root/"scripts/pump_row.py")
-        files.append(hub/"design/engineering/coolant-system.toml")
+        files.append(hub/"heat-transport/coolant-circuit/parameters.toml")
         files.append(hub/"design/engineering/fast_salt_engineering/circulation.py")
     if "circulation" in names:
         files.extend([root / "models/wistr_site.py", root / "src/textual_graphics/shared_coolant.py"])
@@ -200,7 +205,7 @@ def check_sources(names, root):
         "coolant-layout", "site", "circulation"}.intersection(names):
         files.append(hub / "design/engineering/fast_salt_engineering/coolant.py")
         files.append(hub / "design/engineering/fast_salt_engineering/circulation.py")
-        basis = hub / "design/engineering/coolant-system.toml"
+        basis = hub / "heat-transport/coolant-circuit/parameters.toml"
         for item in tomllib.loads(basis.read_text())["sources"].values():
             source = hub / item["path"]
             if hashlib.sha256(source.read_bytes()).hexdigest() != item["sha256"]:
@@ -210,8 +215,8 @@ def check_sources(names, root):
         ({"absorbers", "absorber-gas", "absorber-system"}, ["design/pids/absorber-system/absorber-system.toml"]),
         ({"fuel", "fuel-maintenance"}, ["design/pids/fuel-maintenance/pid.toml"]),
         ({"insulation", "insulated-covers"}, ["design/engineering/insulation.toml"]),
-        ({"coolant-storage"}, ["design/engineering/coolant-storage.toml",
-                               "calculations/reactor/coolant-inventory-results.json",
+        ({"coolant-storage"}, ["heat-transport/coolant-storage/parameters.toml",
+                               "heat-transport/coolant-storage/calculations/coolant-inventory-results.json",
                                "heat-transport/steam-generator/calculations/installed-hydraulics/results.json"]),
     ):
         if stages.intersection(names):

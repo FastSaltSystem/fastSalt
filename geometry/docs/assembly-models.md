@@ -1,6 +1,6 @@
 # Python authoring, resolved documents and Blender
 
-**Current design.** Use the [six modular generators](gallery-pumps.md) and the [gallery P&ID](../../design/pids/coolant-system/README.md). The site builder uses one temporary footprint per pair before the gallery and pump stages install the individual units and seal connections. The [site mapping](../models/wistr_coolant_pid_draft.py) derives these markers from the same P&ID. Its intermediate tag counts describe only this construction step.
+**Current design.** Use the [six modular generators](../../heat-transport/coolant-pump/geometry/docs/gallery-pumps.md) and the [gallery P&ID](../../design/pids/coolant-system/README.md). The site builder uses one temporary footprint per pair before the gallery and pump stages install the individual units and seal connections. The [site mapping](../models/wistr_coolant_pid_draft.py) derives these markers from the same P&ID. Its intermediate tag counts describe only this construction step.
 
 13 October 2026. The first migrated assembly is the three main coolant legs: reactor connection interface, three steam generators, three pumps and nine pipe segments. This follows the PMS authoring pattern while using a separate static-graphics schema.
 

@@ -129,7 +129,7 @@ The [checks](../../../../geometry/outputs/rectangular-tubes/checks.json) cover p
 Run from `geometry/` after building the support-clearance study with Blender 5.2.
 
 ```sh
-/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 --python scripts/build_sg_fit.py
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 --python ../heat-transport/steam-generator-gallery/geometry/build_sg_fit.py
 ```
 
 [Open the Blender comparison](../../../../geometry/outputs/sg-building-fit/WISTR-generator-fit.blend) or [compare the views](../../../../geometry/outputs/sg-building-fit/index.html). The input is scene 04 of `outputs/support-clearances/WISTR-support-clearances.blend`. The original installation stays unchanged.
@@ -147,7 +147,7 @@ The [screen](../../../../geometry/outputs/sg-building-fit/fit.json) clips mesh t
 Run from `geometry/` with the current support clearance and control annex Blender files in their original output folders.
 
 ```sh
-/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 --python scripts/build_sg_gallery.py
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 --python ../heat-transport/steam-generator-gallery/geometry/build_sg_gallery.py
 ```
 
 Scene 01 shows the gallery cutaway. Scenes 02 and 03 show the site and gallery in plan. Scene 04 isolates the three pairs and the pump ends. Scene 05 adds a bridge crane reservation. Scene 06 shows the exterior. Scene 07 projects the old west air duct above the pumps in orange and marks the former wall in red. Scene 08 shows the turbine and reactor equipment together.
@@ -164,7 +164,7 @@ The retained mesh check uses axis-aligned boxes for the six bundles and three pu
 Build the west gallery first. Run the following command from `geometry/` to create a separate study in `outputs/sg-gallery-routes/`. Open `WISTR-gallery-routes.blend` or use `index.html` to compare the rendered views.
 
 ```sh
-/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec --python-exit-code 1 outputs/sg-gallery/WISTR-gallery.blend --python scripts/build_gallery_routes.py
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec --python-exit-code 1 outputs/sg-gallery/WISTR-gallery.blend --python ../heat-transport/coolant-circuit/geometry/build_gallery_routes.py
 ```
 
 Scenes 01–03 show the building, overhead plan and isolated piping. Scene 04 shows the center pump. Scene 05 isolates the air path. Scenes 06–08 isolate circuits A, B and C. Scenes 09–11 show the site cutaway, exterior and gallery crane.
@@ -217,7 +217,7 @@ The length basis is the same as above. Scene 13 shows the piping in plan. Scene 
 Build the gallery first, then run from `geometry/`.
 
 ```sh
-/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec --python-exit-code 1 outputs/sg-gallery/WISTR-gallery.blend --python scripts/build_gallery_routes.py -- --services
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec --python-exit-code 1 outputs/sg-gallery/WISTR-gallery.blend --python ../heat-transport/coolant-circuit/geometry/build_gallery_routes.py -- --services
 ```
 
 Open `outputs/sg-gallery-services/WISTR-gallery-services.blend` or the adjacent `index.html`. The earlier layouts remain separate. The well layout's coolant routes and direct air inlet stay fixed.
@@ -235,7 +235,7 @@ The route report checks intersections and intended joins, including the existing
 Build the connected gallery above first. Keep its original fit.json in outputs/sg-gallery as the bundle reference. Run from `geometry/`.
 
 ```sh
-/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec --python-exit-code 1 outputs/sg-gallery-services/WISTR-gallery-services.blend --python scripts/build_gallery_air.py
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec --python-exit-code 1 outputs/sg-gallery-services/WISTR-gallery-services.blend --python ../heat-transport/steam-generator-gallery/geometry/build_gallery_air.py
 ```
 
 Open `outputs/sg-gallery-air/WISTR-gallery-air.blend` or the adjacent `index.html`. Scene 17 shows the full gallery. Scenes 18–21 isolate the plenum, overhead routing, exposed flues and inlet section. Scene 22 shows the bridge and scene 23 shows both stacks. The section hides the pumps and cuts through the supply plenum. It projects the three separate overhead runs onto one another. Use scene 19 to distinguish them.
@@ -257,8 +257,8 @@ The nominal roof top is 22.35 m above grade. The highest duct detail is at 13.00
 The elevated alternative starts with the same base gallery and uses the raised roof and crane. Run both builders from `geometry/`.
 
 ```sh
-/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec --python-exit-code 1 outputs/sg-gallery/WISTR-gallery.blend --python scripts/build_gallery_routes.py -- --lift
-/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec --python-exit-code 1 outputs/sg-gallery-lift-services/WISTR-gallery-lift-services.blend --python scripts/build_gallery_air.py -- --lift
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec --python-exit-code 1 outputs/sg-gallery/WISTR-gallery.blend --python ../heat-transport/coolant-circuit/geometry/build_gallery_routes.py -- --lift
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec --python-exit-code 1 outputs/sg-gallery-lift-services/WISTR-gallery-lift-services.blend --python ../heat-transport/steam-generator-gallery/geometry/build_gallery_air.py -- --lift
 ```
 
 Open `outputs/sg-gallery-lift/WISTR-gallery-lift.blend` or its adjacent `index.html`. Scene 26 isolates the center pair. Scene 27 shows the steel supports and teal inlet extensions. Scene 28 shows the six generators and connected services. Scene 24 gives the vertical dimensions. Scenes 04, 14 and 21 show pump connections, secondary headers and the air section respectively.
@@ -269,11 +269,11 @@ The intermediate `routes.json` checks pipe intersections and expected joins. The
 
 ### Longer generators on a raised annex floor
 
-Run the two builders from `geometry/` with the original gallery as input. The dimensions for this alternative are in `scripts/gallery_annex.py`. The 1 m support study remains available separately.
+Run the two builders from `geometry/` with the original gallery as input. The dimensions for this alternative are in `../heat-transport/steam-generator-gallery/geometry/gallery_annex.py`. The 1 m support study remains available separately.
 
 ```sh
-/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec --python-exit-code 1 outputs/sg-gallery/WISTR-gallery.blend --python scripts/build_gallery_routes.py -- --annex
-/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec --python-exit-code 1 outputs/sg-gallery-annex-services/WISTR-gallery-annex-services.blend --python scripts/build_gallery_air.py -- --annex
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec --python-exit-code 1 outputs/sg-gallery/WISTR-gallery.blend --python ../heat-transport/coolant-circuit/geometry/build_gallery_routes.py -- --annex
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec --python-exit-code 1 outputs/sg-gallery-annex-services/WISTR-gallery-annex-services.blend --python ../heat-transport/steam-generator-gallery/geometry/build_gallery_air.py -- --annex
 ```
 
 Open `outputs/sg-gallery-annex/WISTR-gallery-annex.blend` or the adjacent `index.html`. Scene 28 shows the six units, scene 30 dimensions the center pair, scene 26 cuts through the plenum and scene 27 shows the stair and lower pump aisle. Scene 04 isolates the pump connections. Scene 29 shows the three flues extending 45 m above original grade. Scene 24 shows the 3.994 m vertical gap from exhaust to hoist. Scene 09 includes both power buildings.
@@ -287,7 +287,7 @@ The intermediate `outputs/sg-gallery-annex-services/routes.json` records the scr
 Build this alternative from the raised annex above. The input model stays available for comparison.
 
 ```sh
-/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec --python-exit-code 1 outputs/sg-gallery-annex/WISTR-gallery-annex.blend --python scripts/build_gallery_fans.py
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec --python-exit-code 1 outputs/sg-gallery-annex/WISTR-gallery-annex.blend --python ../heat-transport/steam-generator-gallery/geometry/build_gallery_fans.py
 ```
 
 Open `outputs/sg-gallery-fans/WISTR-gallery-fans.blend` or the adjacent `index.html`. Scene 31 opens on the fan bank. Scenes 32 and 33 isolate the drive and inlet, 34 shows the common plenum, 35 looks down between the buildings and 36 shows the six generators. The site views include the bank.
@@ -301,12 +301,12 @@ The generated `check.json` records a 5.6524 m pitch, 1.6224 m between assemblies
 Build from the saved three-fan layout and the initial annex route coordinates. The earlier studies remain available separately.
 
 ```sh
-/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec --python-exit-code 1 outputs/sg-gallery-fans/WISTR-gallery-fans.blend --python scripts/build_gallery_branches.py
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec --python-exit-code 1 outputs/sg-gallery-fans/WISTR-gallery-fans.blend --python ../heat-transport/coolant-circuit/geometry/build_gallery_branches.py
 ```
 
 Open `outputs/sg-gallery-branches/WISTR-gallery-branches.blend` or the adjacent `index.html`. Scene 37 shows the center pair, 38 the gallery, 39 all three circuits and 40 the four cut ends with the generator bodies hidden. The dark centers show the bores, grey rings mark the walls and cream rings show insulation.
 
-The [branch calculation](../../../../calculations/steam-generator/gallery-branches.md) uses 1.000 m bores for twelve branches and 1.425 m for the common piping and headers. The 25 mm wall allowance and 400/350 mm hot/cold insulation yield 1.850/1.750 m jacket diameters at the generators and 2.275/2.175 m on the common lines. Scene 40 alone shows the wall and bore in section. The main model uses outer envelopes.
+The [branch calculation](../../../steam-generator-gallery/calculations/gallery-branches.md) uses 1.000 m bores for twelve branches and 1.425 m for the common piping and headers. The 25 mm wall allowance and 400/350 mm hot/cold insulation yield 1.850/1.750 m jacket diameters at the generators and 2.275/2.175 m on the common lines. Scene 40 alone shows the wall and bore in section. The main model uses outer envelopes.
 
 The pump centers shift 1.75 m toward the reactor and rise 0.26 m. The generator faces remain at X = −20.7192 m. The hot and cold header centerlines are at X = −19.34 m and elevations 6.19 m and 3.49 m above grade. The outer support posts move another 0.18 m, the discharge-side cross ties drop 0.48 m relative to the frame and the deck rail gaps widen. The fan bank and building envelope remain unchanged.
 

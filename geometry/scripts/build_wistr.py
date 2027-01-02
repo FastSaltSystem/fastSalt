@@ -276,11 +276,13 @@ def report(b,output,integration,services):
         'assemblies':{name:{'category':obj['category'],'position':list(obj.location),
                             'rotation_z_deg':math.degrees(obj.rotation_euler.z)} for name,obj in b.assemblies.items()},
         'building':layout.BUILDING,'steam_generators':layout.STEAM_GENERATORS,
-        'calculation_sources':{name: {'path':str(Path('../calculations/steam-generator')/name),
-            'sha256':hashlib.sha256((ROOT.parent/'calculations/steam-generator'/name).read_bytes()).hexdigest()
-            if (ROOT.parent/'calculations/steam-generator'/name).exists() else None}
-            for name in ('Steam and feedwater pipe sizing - Hurmet.md','Steam and feedwater insulation - Hurmet.md',
-                         'Molten-salt coolant pipe wall - Hurmet.md','Molten-salt coolant insulation - Hurmet.md')},
+        'calculation_sources':{
+            name: {'path':str(Path('..')/directory/name),
+                   'sha256':hashlib.sha256((ROOT.parent/directory/name).read_bytes()).hexdigest()}
+            for directory, names in (
+                ('calculations/steam-generator', ('Steam and feedwater pipe sizing - Hurmet.md','Steam and feedwater insulation - Hurmet.md')),
+                ('heat-transport/coolant-circuit/calculations', ('Molten-salt coolant pipe wall - Hurmet.md','Molten-salt coolant insulation - Hurmet.md')))
+            for name in names},
         'piping':layout.PIPING,'stacks':layout.STACKS,'crane':layout.CRANE,
         'generator_top_z':layout.GENERATOR_TOP_Z,'reactor_integration':integration,
         'services':services,'air_parameters':layout.AIR,'pump_estimate':layout.PUMPS,'assumptions':layout.ASSUMPTIONS,

@@ -41,7 +41,7 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P scripts/
 python3 scripts/rebuild_plant.py plant --from fuel-maintenance --run
 ```
 
-Blender 5.2.2 reproduced all 1,093 Full meshes from D-096 at `0786af8`, including the stored transforms, topology, material appearance, modifiers and visibility. The [checker](../scripts/check_fuel_system.py) also verifies the installed finish names. The [site comparison](reactor-site.md#verification) matched 3,370 objects across six collections. Both Compact and Full installations matched the existing `absorber-interiors` geometry fingerprints, with 9,412 objects and 7,643 meshes each. The pump, insulation, gallery and frame check reports were unchanged, including the [existing inspection access finding](sg-gallery-d096.md#scope-of-checks).
+Blender 5.2.2 reproduced all 1,093 Full meshes from D-096 at `0786af8`, including the stored transforms, topology, material appearance, modifiers and visibility. The [checker](../scripts/check_fuel_system.py) also verifies the installed finish names. The [site comparison](reactor-site.md#verification) matched 3,370 objects across six collections. Both Compact and Full installations matched the existing `absorber-interiors` geometry fingerprints, with 9,412 objects and 7,643 meshes each. The pump, insulation, gallery and frame check reports were unchanged, including the [existing inspection access finding](../../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md#scope-of-checks).
 
 The P&ID review, curved storage study, heated pair routes, tall tank comparison and tank fit JSON files matched their earlier versions byte for byte.
 

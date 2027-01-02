@@ -31,9 +31,9 @@ The [publication index](publications/index.md) is the editable source for the cu
 
 Give each independently modeled subsystem a [FirstLook.blend overview](geometry/docs/plant-rebuild.md#first-look) beside its README. Commit the guide and generation code. Keep generated files local.
 
-For the [steam generator](heat-transport/steam-generator/README.md), edit the working files in the subsystem folder. Put new generator studies there and register their inputs and downstream checks in [the tracker](systems/tracking.md). Use the existing shared tools and refer to inputs owned by other subsystems at their source.
+For [Heat transport](heat-transport/README.md), edit each subsystem’s working files in its own folder. Use the shared records at their source and update the [change tracker](systems/tracking.md) for new dependencies.
 
-Follow the [calculation conventions](calculations/README.md). For new engineering work, write and test the calculation in Julia with Unitful. Generate a self-contained Quarto HTML report. When readers benefit from exploring inputs, add a Pluto notebook that calls the same functions. See the [pump power example](calculations/steam-generator/modular-pump/julia-trial/README.md).
+Follow the [calculation conventions](calculations/README.md). For new engineering work, write and test the calculation in Julia with Unitful. Generate a self-contained Quarto HTML report. When readers benefit from exploring inputs, add a Pluto notebook that calls the same functions. See the [pump power example](heat-transport/coolant-pump/calculations/modular-pump/julia-trial/README.md).
 
 Record units, input sources, software versions, scope, run instructions, checks and review status. Keep component identities and reference frames explicit when exchanging data. Check engineering assumptions separately from visual fit. For an existing Hurmet study, recalculate any edited worksheet before saving. If migrating a study, compare results with the original and explain differences.
 

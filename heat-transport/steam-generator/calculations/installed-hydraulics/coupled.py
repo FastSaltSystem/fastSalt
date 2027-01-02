@@ -8,8 +8,9 @@ import numpy as np
 
 here = Path(__file__).resolve().parent
 sg = here.parent
-gallery_studies = sg.parents[2] / 'calculations/steam-generator'
-sys.path[:0] = [str(sg/'modular-generator'), str(gallery_studies/'modular-pump'), str(gallery_studies)]
+gallery_studies = sg.parents[1] / 'steam-generator-gallery/calculations'
+pump = sg.parents[2] / 'heat-transport/coolant-pump/calculations/modular-pump'
+sys.path[:0] = [str(gallery_studies/'modular-generator'), str(pump), str(gallery_studies)]
 import gallery_check as gallery
 import normal
 
@@ -25,7 +26,7 @@ def circulation(geom):
             assert abs(gas-q['loop'][i]*model.cp((q['hot']+t)/2)*(q['hot']-t)) < 1
         return {k:q[k] for k in ('salt','air','heat')}
     old = solve(geom['base'])
-    ref = gallery.load(sg/'modular-generator/gallery-check.json')['circulation']['modular']
+    ref = gallery.load(gallery.HERE/'gallery-check.json')['circulation']['modular']
     new = solve(geom['installed'])
     fine = solve(geom['installed'],512)
     for k in old:
@@ -64,7 +65,7 @@ if __name__ == '__main__':
         sys.exit('Run with assertions enabled')
     out = here/'outputs'
     data = gallery.load(out/'data.json')
-    normal.check(data, gallery.load(gallery.R/'coolant-pressure-tee-reference.json'), gallery.GEN, gallery.CIRC)
+    normal.check(data, gallery.load(gallery.CIRCUIT/'coolant-pressure-tee-reference.json'), gallery.GEN, gallery.CIRC)
     with (out/'checks.log').open('w') as log, contextlib.redirect_stdout(log):
         data['circulation'] = circulation(data['geometry'])
         data['coastdown'] = coastdown(data['geometry'],data['hydraulic']['current'])

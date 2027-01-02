@@ -1,10 +1,12 @@
 module Installed
 using Unitful, TOML, JSON3
 const root = normpath(joinpath(@__DIR__, "../../../.."))
-include(joinpath(root, "calculations/steam-generator/modular-pump/julia-trial/PumpPower.jl"))
+include(joinpath(root, "heat-transport/coolant-pump/calculations/modular-pump/julia-trial/PumpPower.jl"))
 function record(name)
-    path = name == "steam-generator" ? joinpath(@__DIR__, "../../parameters.toml") :
-                                      joinpath(root, "design/engineering", name * ".toml")
+    folder = name == "coolant-system" ? "coolant-circuit" : name
+    path = folder in ("coolant-circuit", "coolant-storage", "steam-generator") ?
+        joinpath(root, "heat-transport", folder, "parameters.toml") :
+        joinpath(root, "design/engineering", name * ".toml")
     TOML.parsefile(path)
 end
 mm(v) = v/1000 * u"m"
@@ -100,7 +102,7 @@ function density(sys,T)
 end
 
 function inventory(s, sys, store, geom)
-    old = JSON3.read(read(joinpath(root,"calculations/reactor/coolant-inventory-results.json")))
+    old = JSON3.read(read(joinpath(root,"heat-transport/coolant-storage/calculations/coolant-inventory-results.json")))
     a = old.hurmet_checks
     p = geom.parts
     @assert p.tubes ≈ a.TubeBank && p.shells ≈ a.Chambers && p.headers ≈ old.inputs.HeaderPair.value

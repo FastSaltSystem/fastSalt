@@ -1,6 +1,6 @@
 # Reactor top insulation verification
 
-The [six removable covers](../geometry-reconciliation.md#removable-vessel-covers) have service recesses and separate exhaust insulation. Use the [D-093 worksheet](../../heat-transport/steam-generator/calculations/modular-generator/Modular%20gallery%20review%20-%20Hurmet.md) for the revised 890 K cover comparison. The uniform flat area and mass below apply to the original study.
+The [six removable covers](../geometry-reconciliation.md#removable-vessel-covers) have service recesses and separate exhaust insulation. Use the [D-093 worksheet](../../heat-transport/steam-generator-gallery/calculations/modular-generator/Modular%20gallery%20review%20-%20Hurmet.md) for the revised 890 K cover comparison. The uniform flat area and mass below apply to the original study.
 
 Calculated 11 October 2026. Conditional allowance: **500 mm calcium silicate**
 with no hood airflow credited. The graphics and air-system arrangement are

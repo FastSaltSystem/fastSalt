@@ -5,13 +5,13 @@ Local geometry · D-096 · Review plan only
 
 ## Inputs covered by rules
 
-- `hub:design/engineering/coolant-system.toml#pump_geometry.shaft_od_mm`
+- `hub:heat-transport/coolant-circuit/parameters.toml#pump_geometry.shaft_od_mm`
 
 ## Rebuild · 6 stages
 
 | Stage | Subsystem | Trigger |
 |---|---|---|
-| `pump` | Coolant pumps | hub:design/engineering/coolant-system.toml#pump_geometry.shaft_od_mm |
+| `pump` | Coolant pumps | hub:heat-transport/coolant-circuit/parameters.toml#pump_geometry.shaft_od_mm |
 | `circulation` | Coolant circuit | pump |
 | `install-gallery` | Steam generator gallery | circulation |
 | `pumps` | Coolant pumps | install-gallery |
@@ -26,12 +26,12 @@ Preview in `geometry/` after checking reused inputs.
 
 | Action | Study or record | Trigger | Reason |
 |---|---|---|---|
-| Check inputs | [Shared coolant values and source hashes](../design/engineering/coolant-system.toml) | hub:design/engineering/coolant-system.toml#pump_geometry.shaft_od_mm | Compare the saved inputs and source hashes. Even a shaft change requires reviewing the pressure result fingerprint before publication. Resolve differences before refreshing a hash. |
-| Review | [Pump fit and vessel connections](../systems/coolant-parameters.md) | hub:design/engineering/coolant-system.toml#pump_geometry.shaft_od_mm | Check the cartridge, frame, jacket and nozzle clearances on all three loops. Compare the standalone and installed connections, including the six vessel ends. |
-| Recalculate | [Pump coastdown](../calculations/steam-generator/modular-pump/coastdown.py) | hub:design/engineering/coolant-system.toml#pump_geometry.shaft_od_mm | Compare the rotor profile, shaft, speed and path inertance with the pump and routes before using the nominal pressure and flow results. |
-| Recalculate | [Bearing cooling and pedestal loads](../calculations/steam-generator/modular-pump/support.py) | hub:design/engineering/coolant-system.toml#pump_geometry.shaft_od_mm | Check the spacer and guide dimensions, shaft heat path and loads. The support study calls the bearing cooling solver. |
-| Recalculate | [Impeller, shaft, gas cushion and pump worksheets](../calculations/steam-generator/modular-pump/design.py) | Bearing cooling and pedestal loads, Pump coastdown | Compare the calculated duty and rotor assumptions with the standalone pump. The worksheet generator runs the underlying studies together. Review the generated copies before refreshing the seven published sheets. |
-| Review | [Pump seal supply, return and regulators](../design/pids/coolant-system/README.md) | hub:design/engineering/coolant-system.toml#pump_geometry.shaft_od_mm | Trace the seal supply, return and sensing connections at P-101 through P-103 to the shared headers. Compare PDCV-604A through C and the gas cushion assumptions with the P&ID. |
+| Check inputs | [Shared coolant values and source hashes](../heat-transport/coolant-circuit/parameters.toml) | hub:heat-transport/coolant-circuit/parameters.toml#pump_geometry.shaft_od_mm | Compare the saved inputs and source hashes. Even a shaft change requires reviewing the pressure result fingerprint before publication. Resolve differences before refreshing a hash. |
+| Review | [Pump fit and vessel connections](../systems/coolant-parameters.md) | hub:heat-transport/coolant-circuit/parameters.toml#pump_geometry.shaft_od_mm | Check the cartridge, frame, jacket and nozzle clearances on all three loops. Compare the standalone and installed connections, including the six vessel ends. |
+| Recalculate | [Pump coastdown](../heat-transport/coolant-pump/calculations/modular-pump/coastdown.py) | hub:heat-transport/coolant-circuit/parameters.toml#pump_geometry.shaft_od_mm | Compare the rotor profile, shaft, speed and path inertance with the pump and routes before using the nominal pressure and flow results. |
+| Recalculate | [Bearing cooling and pedestal loads](../heat-transport/coolant-pump/calculations/modular-pump/support.py) | hub:heat-transport/coolant-circuit/parameters.toml#pump_geometry.shaft_od_mm | Check the spacer and guide dimensions, shaft heat path and loads. The support study calls the bearing cooling solver. |
+| Recalculate | [Impeller, shaft, gas cushion and pump worksheets](../heat-transport/coolant-pump/calculations/modular-pump/design.py) | Bearing cooling and pedestal loads, Pump coastdown | Compare the calculated duty and rotor assumptions with the standalone pump. The worksheet generator runs the underlying studies together. Review the generated copies before refreshing the seven published sheets. |
+| Review | [Pump seal supply, return and regulators](../design/pids/coolant-system/README.md) | hub:heat-transport/coolant-circuit/parameters.toml#pump_geometry.shaft_od_mm | Trace the seal supply, return and sensing connections at P-101 through P-103 to the shared headers. Compare PDCV-604A through C and the gas cushion assumptions with the P&ID. |
 | Review | [Coolant P&ID](../design/pids/coolant-system/README.md) | Pump seal supply, return and regulators, Shared coolant values and source hashes | Check the affected tags, pump duty, branches, TK-401 insulation and sensing points against the drawing. |
 | Recalculate | [D-096 salt covers, inventory and hydraulic duty](../heat-transport/steam-generator/calculations/installed-hydraulics/Study.jl) | Pump coastdown | Recalculate the installed cavities and flow paths. Compare TK-401 margin, pressure profile, pump duty, coastdown and natural circulation with the earlier tee case. |
 | Review | [Design basis and published results](../calculations/geometry-reconciliation.md) | D-096 salt covers, inventory and hydraulic duty, Pump fit and vessel connections, Impeller, shaft, gas cushion and pump worksheets, Pump coastdown, Coolant P&ID | Compare the current summary with the reviewed results. Preserve dated releases and record any new design decision separately. |

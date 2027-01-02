@@ -232,7 +232,7 @@ six-generator case.
 
 [3]: ../../../calculations/steam-generator/Steam%20and%20feedwater%20pipe%20sizing%20-%20Hurmet.md
 
-[4]: ../../../calculations/steam-generator/gallery-reflow.md
+[4]: ../../steam-generator-gallery/calculations/gallery-reflow.md
 
 [5]: https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/mass-flow-rate/
 

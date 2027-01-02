@@ -7,7 +7,7 @@ import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from geometry_signature import digest, signature
-from storage_installation import SITE
+from site_collections import SITE
 
 # Station service cutters belong to the pump gas installation, not the site.
 SHELL_OPENINGS = {('Lower drum', 'Clean supply sleeve'), ('Lower drum', 'Leakage sleeve')}

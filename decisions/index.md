@@ -75,7 +75,7 @@ Provisional implementation: raise the building, crane and stacks 7 m; use the
 original generator pressure-loss duty plus 50% at unchanged flow, then assume 80%
 pump and 96% motor efficiencies. Reserve a 2 MW motor per leg. Physical equipment
 envelopes, header diameters and storage relocations remain draft choices for review.
-See the [pump estimate](../calculations/steam-generator/Coolant%20pump%20estimate%20-%20Hurmet.md)
+See the [pump estimate](../heat-transport/coolant-pump/calculations/Coolant%20pump%20estimate%20-%20Hurmet.md)
 and [installation guide](../geometry/docs/installation.md#earlier-layout-revisions).
 
 ## D-006 — Use a single-floor equipment layout
@@ -1016,7 +1016,7 @@ Consolidate a four-sheet working P&ID: circulation, storage/transfer, gas schema
 
 14 October 2026. Following the inventory screen, the owner selects **8.2 m bare diameter × 16 m bare height** for the next storage layout, acknowledging that SG internals and inventory may change. Retain 350 mm insulation and 1 mm cladding provisionally: 8.902 m overall diameter. With assumed 25 mm radial wall, 100 mm end allowance, 20% freeboard and 5% heel, the estimate is 829.5 m³ internal and 622.1 m³ working acceptance, versus 588.9 m³ required including the current 10% inventory allowance.
 
-The [draft size](../design/engineering/coolant-storage.toml) is accepted for planning, not a finalized pressure vessel. A check against the saved current site finds that height and bare building envelope are sufficient, but the existing tank location conflicts with the laydown platform, fresh-air header/SG branch, hot coolant pipe and local transfer-pump envelope. Placement remains unresolved; the current 4 × 8 m Blender tank is not silently enlarged into those clashes. See [fit study](../geometry/docs/coolant-storage-fit.md). No building enlargement or alternate location is selected. Responsible: project owner.
+The [draft size](../heat-transport/coolant-storage/parameters.toml) is accepted for planning, not a finalized pressure vessel. A check against the saved current site finds that height and bare building envelope are sufficient, but the existing tank location conflicts with the laydown platform, fresh-air header/SG branch, hot coolant pipe and local transfer-pump envelope. Placement remains unresolved; the current 4 × 8 m Blender tank is not silently enlarged into those clashes. See [fit study](../heat-transport/coolant-storage/geometry/docs/coolant-storage-fit.md). No building enlargement or alternate location is selected. Responsible: project owner.
 
 ## D-059 — Coolant normal pressure, level control and intended SG leak path
 
@@ -1044,7 +1044,7 @@ Normal station pressures retain the checked mean-density screen: SG tops 1 bar(g
 
 The **2 MW motor reservations**, casing dimensions, pipe dimensions/insulation and building layout remain unchanged. Existing saved Blender scenes remain snapshots; the resolved coolant document is updated without a full Blender rebuild. SG tube geometry is retained and its 500 MW per-generator duty remains a target; SG thermal rerating, fitting losses, roughness, supplier pump curves/efficiency and NPSH remain provisional. Insulation/wall worksheets retain their earlier screening cases and need review against 890 K; adoption does not requalify them. Tank relocation and SG-failure/relief assessment remain deferred.
 
-Sources: checked core, itemized pump and normal-pressure Hurmet worksheets; SHA-256 revisions pinned in `design/engineering/coolant-system.toml`. Responsible: project owner. Original higher-flow worksheets remain historical calculations. No new equipment selection or geometry change is authorized by this adoption.
+Sources: checked core, itemized pump and normal-pressure Hurmet worksheets; SHA-256 revisions pinned in `heat-transport/coolant-circuit/parameters.toml`. Responsible: project owner. Original higher-flow worksheets remain historical calculations. No new equipment selection or geometry change is authorized by this adoption.
 
 ## D-062 — Dedicated high-level steam-generator relief
 
@@ -1248,7 +1248,7 @@ Use a stable ID, date, context, decision, responsible participants, source, affe
 
 ## D-087 — Paired steam generator gallery
 
-28 December 2026. The owner requested the coolant P&ID follow the six-generator gallery in fastSaltModels commit `5cae7a8`. Each of three circuits has two parallel units, one pump and its own hot and cold headers. [Sheet 1 and the tag map](../design/pids/coolant-system/README.md#six-steam-generators-in-three-circuits) use 1,425 mm ID mains and 1,000 mm ID branches. The [gallery calculation](../calculations/steam-generator/gallery-reflow.md) supplies normal pump estimates.
+28 December 2026. The owner requested the coolant P&ID follow the six-generator gallery in fastSaltModels commit `5cae7a8`. Each of three circuits has two parallel units, one pump and its own hot and cold headers. [Sheet 1 and the tag map](../design/pids/coolant-system/README.md#six-steam-generators-in-three-circuits) use 1,425 mm ID mains and 1,000 mm ID branches. The [gallery calculation](../heat-transport/steam-generator-gallery/calculations/gallery-reflow.md) supplies normal pump estimates.
 
 The draft assumes equal duty and repeats the existing gas and relief concepts for each unit. It retains circuit-level measurement and isolation. Individual branch flow, local pressures, inventory, receiver arrangements and relief capacity remain open.
 
@@ -1256,7 +1256,7 @@ On 28 December the owner retained one common flowmeter per circuit and added a t
 
 ## D-088 — TK-401 for six counterflow generators
 
-The owner chose an 11.5 m bare diameter and retained the 16 m height. This supersedes the D-058 size and D-063 inventory for the gallery. The [mass balance](../calculations/reactor/coolant-inventory-check.md) uses 20% freeboard, 5% heel and a 10% allowance on the hot charge. The [storage record](../design/engineering/coolant-storage.toml) governs the revised Blender layout. Pressure wall, supports and installed capacity remain subject to review.
+The owner chose an 11.5 m bare diameter and retained the 16 m height. This supersedes the D-058 size and D-063 inventory for the gallery. The [mass balance](../heat-transport/coolant-storage/calculations/coolant-inventory-check.md) uses 20% freeboard, 5% heel and a 10% allowance on the hot charge. The [storage record](../heat-transport/coolant-storage/parameters.toml) governs the revised Blender layout. Pressure wall, supports and installed capacity remain subject to review.
 
 ## D-089 — Coolant pump seal gas
 
@@ -1268,7 +1268,7 @@ The owner chose an 11.5 m bare diameter and retained the 16 m height. This super
 
 ## D-091 — Modular gallery pump duty and pressures
 
-30 December 2026. Use the [checked modular duty](../calculations/steam-generator/modular-pump/README.md) and [station pressures](../calculations/reactor/coolant-pressure-check.md) for the working gallery [P&ID](../design/pids/coolant-system/README.md#normal-pump-duty). At 18,500 kg/s the mean pump rise is 214.32 kPa or 13.20 m of return salt. Three drives draw 3.117 MW. Retain 1 bar(g) at the generator tops, represented by the crossovers pending liquid levels. Retire the compact D-063 generator layout. Maintain one pressure profile and one seven-sheet P&ID for the six modular generators. [Git history](https://github.com/FastSaltSystem/fastSalt/tree/df7c564/design/pids/coolant-system) preserves the earlier files. The D-087 topology, motor envelopes, protection functions and unresolved D-090 setpoints are unchanged.
+30 December 2026. Use the [checked modular duty](../heat-transport/coolant-pump/calculations/modular-pump/README.md) and [station pressures](../heat-transport/coolant-circuit/calculations/coolant-pressure-check.md) for the working gallery [P&ID](../design/pids/coolant-system/README.md#normal-pump-duty). At 18,500 kg/s the mean pump rise is 214.32 kPa or 13.20 m of return salt. Three drives draw 3.117 MW. Retain 1 bar(g) at the generator tops, represented by the crossovers pending liquid levels. Retire the compact D-063 generator layout. Maintain one pressure profile and one seven-sheet P&ID for the six modular generators. [Git history](https://github.com/FastSaltSystem/fastSalt/tree/df7c564/design/pids/coolant-system) preserves the earlier files. The D-087 topology, motor envelopes, protection functions and unresolved D-090 setpoints are unchanged.
 
 ## D-092 — Installed geometry and calculation basis
 
@@ -1302,17 +1302,17 @@ The [access and mass studies](../heat-transport/steam-generator/calculations/sec
 
 This supersedes [D-003](#d-003--prefer-hurmet-for-official-calculation-results) for new work. Retain existing studies in their original formats until a deliberate migration includes a comparison against the original results. Python remains in use for geometry, P&IDs and automation. Preserve specialist solver inputs and results in their native formats.
 
-See the [calculation conventions](../calculations/README.md) and [pump power example](../calculations/steam-generator/modular-pump/julia-trial/README.md). The example uses the existing D-091 pressure losses and checks the power balance. It leaves the design basis unchanged.
+See the [calculation conventions](../calculations/README.md) and [pump power example](../heat-transport/coolant-pump/calculations/modular-pump/julia-trial/README.md). The example uses the existing D-091 pressure losses and checks the power balance. It leaves the design basis unchanged.
 
 ## D-098 — Shared coolant circulation inputs
 
-Use [coolant-system.toml](../design/engineering/coolant-system.toml) for the current pump and circulation inputs across both repositories. Define the common main bore and wall once. Derive circuit flow, port rise and jacket dimensions. Retain individual pressure results, the P&ID gas-bias setting and historical comparisons in their original roles. The [parameter register](../systems/coolant-parameters.md) maps the owners and checks.
+Use [coolant circuit parameters](../heat-transport/coolant-circuit/parameters.toml) for the current pump and circulation inputs across both repositories. Define the common main bore and wall once. Derive circuit flow, port rise and jacket dimensions. Retain individual pressure results, the P&ID gas-bias setting and historical comparisons in their original roles. The [parameter register](../systems/coolant-parameters.md) maps the owners and checks.
 
 The migration preserved the numerical pressure and inventory results and the seven pump worksheets. The Blender comparison matched 99 circulation objects and 725 pump parts. All 39 gallery collections passed the D-096 comparison within 0.01 mm.
 
 ## D-099 — Coolant inventory inputs and parameter tracking
 
-The [storage record](../design/engineering/coolant-storage.toml) owns the tank dimensions, insulation, capacity allowances and common fill and storage temperature. The P&ID derives TK-401 insulation from this record. The inventory reads the engineering channel count and bore from the saved core loss study and vessel dimensions from the model. Preserve the original inventory snapshot and its provenance until a revised result is adopted.
+The [storage record](../heat-transport/coolant-storage/parameters.toml) owns the tank dimensions, insulation, capacity allowances and common fill and storage temperature. The P&ID derives TK-401 insulation from this record. The inventory reads the engineering channel count and bore from the saved core loss study and vessel dimensions from the model. Preserve the original inventory snapshot and its provenance until a revised result is adopted.
 
 Use [parameter rules](../systems/tracking.md#check-a-single-parameter) for recognized numeric edits. Retain file-level review for other changes. A proposed geometry edit and adoption of revised calculation results are separate review steps.
 
@@ -1335,17 +1335,17 @@ Use the [change tracker](../systems/tracking.md) to identify related work. A rep
 
 ## D-102 — TK-401 storage diameter
 
-1 January 2027. The owner selected a **12 m bare diameter** for TK-401. Keep the 16 m height, tank center, bottom elevation, silo, shared walls and service interfaces. The [storage record](../design/engineering/coolant-storage.toml) retains 25 mm radial and 100 mm total end deductions, 20% freeboard, 5% heel and a separate 10% inventory allowance.
+1 January 2027. The owner selected a **12 m bare diameter** for TK-401. Keep the 16 m height, tank center, bottom elevation, silo, shared walls and service interfaces. The [storage record](../heat-transport/coolant-storage/parameters.toml) retains 25 mm radial and 100 mm total end deductions, 20% freeboard, 5% heel and a separate 10% inventory allowance.
 
 The [D-096 installed balance](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) gives a 1,122.47 m³ hot charge and a 1,234.72 m³ target. Working capacity rises from 1,227.89 to 1,337.47 m³, leaving **102.75 m³** beyond the target. The previous 11.5 m diameter left a 6.83 m³ deficit. The D-092 comparison in the worksheet uses the same enlarged tank. The dated v0.1 review retains the previous dimensions.
 
-The [storage model](../geometry/docs/coolant-storage-fit.md) and [P&ID Sheet 2](../design/pids/coolant-system/README.md) use the shared tank record. Both plant exports match the standalone assembly. This resolves [INC-001](../systems/inconsistencies.md#inc-001) for the adopted inventory assumptions. Check [V-402 access](../systems/inconsistencies.md#inc-023) separately.
+The [storage model](../heat-transport/coolant-storage/geometry/docs/coolant-storage-fit.md) and [P&ID Sheet 2](../design/pids/coolant-system/README.md) use the shared tank record. Both plant exports match the standalone assembly. This resolves [INC-001](../systems/inconsistencies.md#inc-001) for the adopted inventory assumptions. Check [V-402 access](../systems/inconsistencies.md#inc-023) separately.
 
 ## D-103 — Nominal coolant pump power
 
-1 January 2027. Adopt **3.05 MW total electrical input** for P-101 through P-103 at 18,500 kg/s. The [installed generator study](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) uses the full chamber area, removable covers and curved elbows. With pump and motor efficiencies of 80% and 96%, the calculated input is 3.046614 MW. Retain the unrounded circuit results in the [engineering record](../design/engineering/coolant-system.toml).
+1 January 2027. Adopt **3.05 MW total electrical input** for P-101 through P-103 at 18,500 kg/s. The [installed generator study](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md) uses the full chamber area, removable covers and curved elbows. With pump and motor efficiencies of 80% and 96%, the calculated input is 3.046614 MW. Retain the unrounded circuit results in the [engineering record](../heat-transport/coolant-circuit/parameters.toml).
 
-The [pressure profile](../calculations/reactor/coolant-pressure-check.md) and [P&ID Sheet 1](../design/pids/coolant-system/README.md#normal-pump-duty) replace the D-091 tee duty with a mean rise of 209.47 kPa and 12.90 m of cold salt. Keep the 1 bar(g) reference at the installed crossover axis, 17.016 m above the building floor. Motor allowances and protection settings stay unchanged. [INC-002](../systems/inconsistencies.md#inc-002) tracks verification of the liquid level, effective flow area and local losses.
+The [pressure profile](../heat-transport/coolant-circuit/calculations/coolant-pressure-check.md) and [P&ID Sheet 1](../design/pids/coolant-system/README.md#normal-pump-duty) replace the D-091 tee duty with a mean rise of 209.47 kPa and 12.90 m of cold salt. Keep the 1 bar(g) reference at the installed crossover axis, 17.016 m above the building floor. Motor allowances and protection settings stay unchanged. [INC-002](../systems/inconsistencies.md#inc-002) tracks verification of the liquid level, effective flow area and local losses.
 
 ## D-104 — Steam generator insulation thickness
 
@@ -1377,7 +1377,7 @@ The installation check covers the parked geometry. [INC-012](../systems/inconsis
 
 1 January 2027. Retain the end support rows, transverse X-braces, floor shoes and inspection ports. Maintenance can approach the end ports at a slight angle and work around the shoes. A straight path from the floor is unnecessary.
 
-The [installed geometry check](../geometry/docs/sg-gallery-d096.md#maintenance-access) uses a 2.5° tilt as an example. It closes the frame layout question in [INC-004](../systems/inconsistencies.md#inc-004). Tool selection, handling and reach inside the manifold remain part of maintenance planning.
+The [installed geometry check](../heat-transport/steam-generator-gallery/geometry/docs/sg-gallery-d096.md#maintenance-access) uses a 2.5° tilt as an example. It closes the frame layout question in [INC-004](../systems/inconsistencies.md#inc-004). Tool selection, handling and reach inside the manifold remain part of maintenance planning.
 
 ## D-109 — Steam generator subsystem folder
 
@@ -1390,3 +1390,21 @@ The [migration checks](../heat-transport/steam-generator/verification/README.md)
 Place a self-contained `FirstLook.blend` beside the README for each independently modeled subsystem and at the project root for the integrated plant. Open on the complete assembly, with named scenes for key details. The [subsystem register](../systems/subsystems.toml) identifies each viewing stage and folder. Shared geometry can point to its owner's overview. These guides establish entry points while working files move separately under [D-109](#d-109--steam-generator-subsystem-folder).
 
 The [Compact build](../geometry/docs/plant-rebuild.md#first-look) refreshes local copies. Keep the generators, register and guides in Git. The existing checkpoint policy still applies.
+
+## D-111 — Steam generator gallery subsystem folder
+
+Keep the [gallery working files](../heat-transport/steam-generator-gallery/README.md) together under `heat-transport/steam-generator-gallery/`. The gallery owns the six-bank assembly, its installation, frame and air paths, and the associated studies and comparisons. The [generator](../heat-transport/steam-generator/README.md) continues to own the module, bank and common generator parameters. The shared build plan and final plant assembly stay in `geometry/`.
+
+This extends [D-109](#d-109--steam-generator-subsystem-folder) without changing D-096 geometry or engineering assumptions. The [verification record](../heat-transport/steam-generator-gallery/verification/README.md) describes the checks. Follow [D-110](#d-110--firstlook-overviews) for local Blender overviews.
+
+## D-112 — Coolant pump subsystem folder
+
+Keep the [pump working files](../heat-transport/coolant-pump/README.md) under `heat-transport/coolant-pump/`. The subsystem owns the pump builders, row layout, connection checks, power calculation and supporting studies. The circuit retains the shared pressure profile, the generator retains installed hydraulics and the plant build still coordinates installation.
+
+This continues [D-111](#d-111--steam-generator-gallery-subsystem-folder). The [verification record](../heat-transport/coolant-pump/verification/README.md) covers the move. D-096 geometry and D-103 duty remain unchanged.
+
+## D-113 — Heat transport subsystem ownership
+
+The [Heat transport index](../heat-transport/README.md) covers the circuit, pumps, generation equipment, gallery and storage. Each subsystem owns its design guide, calculations, geometry and verification. The [circuit](../heat-transport/coolant-circuit/parameters.toml) supplies common operating inputs and connections. The [storage record](../heat-transport/coolant-storage/parameters.toml) supplies the tank geometry and allowances. The [generator](../heat-transport/steam-generator/parameters.toml) continues to supply bank and module inputs.
+
+Keep one [coolant P&ID](../design/pids/coolant-system/README.md) across these systems and one [installed hydraulic balance](../heat-transport/steam-generator/calculations/installed-hydraulics/README.md). The core retains its passage loss calculation. Common site collection names and loading code stay with the shared Blender tools. The [circuit](../heat-transport/coolant-circuit/verification/README.md) and [storage](../heat-transport/coolant-storage/verification/README.md) checks document the migration without a design change.

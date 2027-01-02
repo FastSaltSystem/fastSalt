@@ -2,7 +2,7 @@
 
 [View all 35 scenes](../../../../geometry/outputs/sg-detail/index.html) · [Blender file](../../../../geometry/outputs/sg-detail/sg-detail.blend) · [Stepped pair](../../../../geometry/outputs/sg-detail/stepped-pair.svg) · [Earlier pair spacing](../../../../geometry/outputs/sg-detail/pair.svg) · [Hole coordinates](../../../../geometry/outputs/sg-detail/layout.csv) · [Checks](../../../../geometry/outputs/sg-detail/checks.json)
 
-Run from `geometry/` with Blender 5.2. The script writes ignored working outputs. Build this file before the [six-generator gallery](../../../../geometry/docs/sg-gallery-detail.md).
+Run from `geometry/` with Blender 5.2. The script writes ignored working outputs. Build this file before the [six-generator gallery](../../../steam-generator-gallery/geometry/docs/sg-gallery-detail.md).
 
 ```sh
 /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python ../heat-transport/steam-generator/geometry/build_sg_detail.py
@@ -41,7 +41,7 @@ Use the [stepped header comparison](../../calculations/Stepped%20salt%20headers%
 
 One gas collector per generator sits on the 1,000 mm cold salt outlet header (X = −1,600 mm) between taps one and two. Its 600 × 1,000 mm envelope follows the [coolant draft](../../../../geometry/models/wistr_coolant_pid_draft.py). The top stub is illustrative. Gas removal from the higher U-bends remains unresolved.
 
-The widest bare section is 4,250 mm. Allowing 400 mm hot and 350 mm cold leaves 500 mm between facing jackets at the trial 5,500 mm pitch. The pair view shows insulation rings at the inlet only. Supports, full insulation, thermal movement and maintenance space remain open. See the [gallery study](../../../../geometry/docs/sg-gallery-detail.md) for the installed layout.
+The widest bare section is 4,250 mm. Allowing 400 mm hot and 350 mm cold leaves 500 mm between facing jackets at the trial 5,500 mm pitch. The pair view shows insulation rings at the inlet only. Supports, full insulation, thermal movement and maintenance space remain open. See the [gallery study](../../../steam-generator-gallery/geometry/docs/sg-gallery-detail.md) for the installed layout.
 
 The builder cuts the openings, fits the connector ends to both shells, checks closed wall meshes, and checks three sampled paths per drop plus the main centerlines. It samples three paths through the cold gas neck and checks for an intact hot header wall at the previous port. The cut is 1.5 mm off center to avoid coincident mesh edges. These are geometry checks. The full-length tube sheets are envelopes. The trial wall and sheet thicknesses, collector performance, drainage, joint details and actual flow distribution remain unverified.
 

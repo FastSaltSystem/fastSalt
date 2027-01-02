@@ -1,6 +1,6 @@
 # Coolant P&ID coverage in the 3D model
 
-**Current design.** Use the [six modular generators](gallery-pumps.md) and the [gallery P&ID](../../design/pids/coolant-system/README.md). The site builder uses one temporary footprint per pair before the gallery and pump stages install the individual units and seal connections. The [site mapping](../models/wistr_coolant_pid_draft.py) derives these markers from the same P&ID. Its intermediate tag counts describe only this construction step.
+**Current design.** Use the [six modular generators](../../heat-transport/coolant-pump/geometry/docs/gallery-pumps.md) and the [gallery P&ID](../../design/pids/coolant-system/README.md). The site builder uses one temporary footprint per pair before the gallery and pump stages install the individual units and seal connections. The [site mapping](../models/wistr_coolant_pid_draft.py) derives these markers from the same P&ID. Its intermediate tag counts describe only this construction step.
 
 ## Coolant gas return
 
@@ -86,12 +86,12 @@ The builder rejects missing/duplicate tags, checks all 26 line endpoint/via iden
 
 In Blender, new items are grouped into Coolant gas piping, Coolant gas vessels, Coolant PID reservations, Coolant pressure-control station, and Unresolved coolant interfaces. Inspect an object's custom properties for its P&ID tag, status and representation. The small valves and instruments are easiest to see in the detail cameras or by selecting their tag in the Outliner. The main scene opens in the overview cutaway; hidden walls/roofs remain available.
 
-[Parameters](../models/wistr_coolant_pid_draft.py) and [builder](../scripts/build_coolant_pid_draft.py) overlay the preceding compact-services scene. Generate that source first if absent.
+[Parameters](../models/wistr_coolant_pid_draft.py) and [builder](../../heat-transport/coolant-circuit/geometry/build_coolant_pid_draft.py) overlay the preceding compact-services scene. Generate that source first if absent.
 
 ```sh
 /Applications/Blender.app/Contents/MacOS/Blender \
   --background --python-exit-code 1 \
-  --python scripts/build_coolant_pid_draft.py
+  --python ../heat-transport/coolant-circuit/geometry/build_coolant_pid_draft.py
 ```
 
 `-- --build-only` skips rendering. `-- --resume` reuses a geometry checkpoint for check/presentation changes; rebuild after geometric/parameter edits. Resume rejects a changed P&ID. `--views sg-detail tank-detail` selects renders. Output models, CSV and reports remain ignored; the new draft is not committed automatically.

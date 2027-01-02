@@ -4,7 +4,7 @@ cd(@__DIR__)
 mkpath("outputs")
 run(`python3 -B loads.py`)
 for (key,v) in pairs(Mass.readjson("reference.json"))
-    @test Mass.readjson("../outputs/geometry-review/gravity/results.json").parts[key] ≈ v
+    @test Mass.readjson("../../../steam-generator-gallery/calculations/outputs/geometry-review/gravity/results.json").parts[key] ≈ v
 end
 w = Mass.weights()
 @testset "Module, bank and gallery" begin

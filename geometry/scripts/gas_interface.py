@@ -1,7 +1,10 @@
 """Gas Services handoffs to the gallery and the local pump seal branches."""
 from math import sin, cos, tan
+from pathlib import Path
+import sys
 import bpy
 from mathutils import Vector
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "heat-transport/coolant-pump/geometry"))
 from pump_row import PUMP_PITCH
 
 STATIONS = 'Pump service | nitrogen source and coolant receiver'
