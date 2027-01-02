@@ -56,7 +56,8 @@ class Gallery:
     trunks = 22.85 + geo['stack_move_m'] - np.array([
         (centres[k+'1']+centres[k+'2'])/2 for k in 'ABC'])
 
-    def __init__(self, entry_k=2.):
+    def __init__(self, entry_k=2., *, passages=None):
+        self.passages = passages
         self.entry_k = entry_k
 
     def entry(self, flow, rho):
@@ -64,10 +65,10 @@ class Gallery:
         areas = slot_length * widths
         return self.entry_k * (flow / areas)**2 / (2*rho)
 
-    @staticmethod
-    def distribution(loop, hot, cold, cross, scale, dp):
+    def distribution(self, loop, hot, cold, cross, scale, dp):
         m = loop/GEN.per_loop
         tm = (hot+cold)/2
+        paths = self.passages
         headers = np.zeros(3)
         mains = dp(loop, tm, 1.33, nozzles, 1.5) + dp(loop, tm, CIRC.main, 0, CIRC.main_k)
         for side, t in [('hot', hot), ('cold', cold)]:
@@ -90,14 +91,25 @@ class Gallery:
                 if prev is not None:
                     headers += f*(dp(m*f,t,prev,h.land_m,0.)+dp(m*f,t,(prev+d)/2,h.reducer_m,.15))
                 headers += f*dp(m*f,t,d,length,.10)
-            headers += dp(m/GEN.bundle.modules,t,h.drop_m,ref.drop_m,ref.drop_k)
-            for d,n in [(GEN.salt.lower_m,GEN.bundle.modules),(GEN.salt.upper_m,crossovers.count)]:
-                headers += dp(m/(2*n),t,pi*d/(pi+2),GEN.bundle.active_m/(6*n),1.,pi*d*d/8)
+            # Default reproduces the published tee case. The D-096 study
+            # supplies wall-to-wall lengths and the two enlarged sections.
+            length = paths['drop_m'] if paths else ref.drop_m
+            headers += dp(m/GEN.bundle.modules,t,h.drop_m,length,ref.drop_k)
+            for key,d,n in [('lower',GEN.salt.lower_m,GEN.bundle.modules),
+                            ('upper',GEN.salt.upper_m,crossovers.count)]:
+                if paths:
+                    q = paths[key]
+                    assert q['n'] == n
+                    dh, area = q['dh_m'], q['area_m2']
+                else:
+                    dh, area = pi*d/(pi+2), pi*d*d/8
+                headers += dp(m/(2*n),t,dh,GEN.bundle.active_m/(6*n),1.,area)
+        bridge = paths['cross_m'] if paths else ref.cross_m
         return dict(mains=mains, headers=scale*headers,
-                    crossover=scale*dp(m/crossovers.count,cross,crossovers.bore_m,ref.cross_m,ref.crossover_k))
+                    crossover=scale*dp(m/crossovers.count,cross,crossovers.bore_m,bridge,ref.crossover_k))
 
 
-def circulation():
+def circulation_model():
     for folder, names in [('counterflow-natural',['circulation.py','gallery.json','prior.json']),
                           ('air-inlet-resistance',['resistance.py','geometry.json','bottom.json','flows.json']),
                           ('straight-support-stability',['inputs.json'])]:
@@ -108,6 +120,11 @@ def circulation():
     for k in ('air_tubes','salt_tubes','water_U','sections'):
         assert c.gal[k]==bank['counts_per_generator'][k]==bank['modules']*geo['module'][k]
     assert abs(c.z0+geo['module']['base_drop_m']-Gallery.active_base)<.0001
+    return c
+
+
+def circulation():
+    c = circulation_model()
     cases = {}
     for name, opts in [('historical',dict(gallery=None)), ('modular',{}), ('refined',dict(n=512)),
                        ('open entry K=0.5',dict(gallery=Gallery(.5))),

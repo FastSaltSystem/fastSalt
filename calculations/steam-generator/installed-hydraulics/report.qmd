@@ -1,0 +1,110 @@
+---
+pagetitle: "Salt inventory and pump duty · D-096"
+format:
+  html:
+    theme: none
+    embed-resources: true
+    html-math-method: mathml
+    toc: false
+    anchor-sections: false
+    include-in-header:
+      text: |
+        <style>
+        body{color:#173244;max-width:860px;margin:3rem auto;padding:0 5%;font:17px/1.53 system-ui}
+        h1,h2,h3{line-height:1.14;letter-spacing:-.02em}h1{font-size:clamp(32px,5vw,48px);margin:18px 0}
+        h2{margin:2em 0 .55em;border-top:1px solid #c6d5d9;padding-top:.75em}
+        small,a{color:#066965}small{font-weight:bold;letter-spacing:.07em}
+        blockquote{border-left:4px solid #ac4a16;padding:1px 16px;background:#fff5eb;margin:1em 0}
+        table{width:100%;font-size:.93em;font-variant-numeric:tabular-nums;border-collapse:collapse}
+        td,th{padding:.43em;border-bottom:1px solid #d6e2e4;text-align:right}
+        td:first-child,th:first-child{text-align:left}th{color:#085e60;background:#eaf4f3}
+        @media(max-width:600px){table{display:block;overflow:auto;font-size:.79em}}
+        @media print{body{font-size:10pt;margin:0}table,blockquote{break-inside:avoid}h2,h3{break-after:avoid}}
+        </style>
+---
+
+<small>FAST SALT SYSTEM &nbsp; / &nbsp; D-096 &nbsp; / &nbsp; ENGINEERING REVIEW</small>
+
+# Salt inventory and pump duty
+
+Six modular steam generators share three coolant pumps. Each generator has ten modules, each with two upper and two lower removable salt covers.
+
+> **TK-401 working margin is @@margin@@ m³.** The entire hot charge fits. The tank provides @@allow@@% above the hot charge, short of the 10% inventory allowance.
+
+At @@massflux@@ kg/s, the three drives draw **@@power@@ MW** if the full chamber section carries flow. Retaining the earlier effective area gives **@@restricted@@ MW**. Keep the existing duty for equipment selection pending review of the chamber flow and local losses.
+
+## Where the salt goes
+
+| Per generator | Tee case (m³) | D-096 (m³) | Change (m³) |
+|:---|---:|---:|---:|
+@@volume@@
+
+Each cover adds a 120 mm deep opening measuring 362 × 2,214 mm with 4 mm corner radii. The lower rim uses the same opening above a 358 mm bore. The curved passages remove the old blind pockets. The net increase adds @@increment@@ t of salt per generator at fill. Metal and support weights need a separate takeoff.
+
+| Storage balance | D-092 (m³) | D-096 (m³) | Change (m³) |
+|:---|---:|---:|---:|
+@@tank@@
+
+A 723.15 K fill gives @@charge@@ t. The full hot drain uses the same mass at 890 K. The tank measures 11.5 m × 16 m before wall deductions. Its @@working@@ m³ working volume excludes 20% freeboard and 5% heel. The reference includes 2 m³ for small services. Gas spaces, tap lines and seal grooves have no separate salt allowance.
+
+### Sensitivity to fill temperature
+
+| Fill (K) | Charge (t) | Hot drain (m³) | Margin after 10% (m³) |
+|---:|---:|---:|---:|
+@@temperatures@@
+
+Each row fills the same geometric volume at a different density. The mass then remains fixed during heatup. These cases illustrate the sensitivity of the storage check to the initial charge.
+
+## Pump duty at normal flow
+
+| Quantity | D-091 | D-096 | Change |
+|:---|---:|---:|---:|
+@@loss@@
+
+The largest reduction comes from spreading flow across the enlarged chamber. The upper and lower sections are @@upperarea@@ and @@lowerarea@@ m². We use the wetted perimeter including the lower shoulders and retain the earlier half-bay flow split. Mixing and local recirculation could reduce the usable area.
+
+| Circuit | Rise (kPa) | Head (m) | Shaft (kW) | Electrical (kW) |
+|:---|---:|---:|---:|---:|
+@@pump@@
+
+Each pump serves two parallel generators. The assumed pump and motor efficiencies remain 80% and 96%. Normal salt temperatures are 890 K entering and 810 K leaving the generator. The external piping, core, tube profiles, headers and buoyancy contribution are unchanged.
+
+### Uncertainty in the local losses
+
+| K per bridge | K per lower bend and junction | Generator (kPa) | Mean rise (kPa) | Drives (MW) |
+|---:|---:|---:|---:|---:|
+@@sensitivity@@
+
+The middle row retains the earlier combined coefficients. These include turns and junctions. No additional elbow loss or reduction was assumed. Only those two coefficients vary in this table. The range illustrates sensitivity and has no statistical interpretation.
+
+### Station pressures in bar gauge
+
+| Station | Circuit A | Circuit B | Circuit C |
+|:---|---:|---:|---:|
+@@stations@@
+
+The 1 bar gauge reference follows the crossover axis up 120 mm to @@top@@ m above grade. The resulting static shift of @@static@@ kPa cancels around the loop. Confirm the actual gas and liquid interface elevation before changing pressure settings.
+
+## Natural circulation and pump run-down
+
+| Quantity | Tee case | D-096 | Change |
+|:---|---:|---:|---:|
+@@natural@@
+
+Natural circulation uses all six units, the existing air path and a fixed hot inlet. Run-down is a separate loss-of-torque calculation with the same rotor inertia and pump curves. It uses the new normal duty and parallel-path fluid inertance. Neither calculation establishes transient safety performance.
+
+## How the passages were counted
+
+The 30 upper crossovers have two quarter-circle bends each. Between the chamber walls, each path measures @@cross@@ m. Its salt volume equals a straight bore @@wet@@ m long because of the curved intersections. The 20 lower connections have one quarter bend each. Their average friction length is @@lower@@ m. Four lower connections terminate at each header size.
+
+| Header bore (m) | Flow length (m) | Volume-equivalent length (m) |
+|---:|---:|---:|
+@@path@@
+
+For each radial port, subtract the overlap with the chamber or header once. The mean intrusion is the average cylindrical surface height across the circular port. A separate Cartesian quadrature checks the volume. For friction, use centerline distances between the two fluid boundaries and assign junction effects to K. The earlier lower path extended to the header axis.
+
+Pressure loss follows $\Delta p=(K+fL/D_h)\,\rho v^2/2$, with $D_h=4A/P$. See the [DOE fluid flow handbook, head losses](https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1012-92_VOL3.pdf#page=56). The coefficient assumptions come from the project.
+
+### Sources and checks
+
+The [engineering inputs](https://github.com/FastSaltSystem/fastSalt/tree/798d02e/design/engineering) and [geometry builders](https://github.com/FastSaltSystem/fastSalt/tree/798d02e/geometry/scripts) define the D-096 dimensions. The [D-091 and D-092 balances](https://github.com/FastSaltSystem/fastSalt/tree/798d02e/calculations/reactor) supply unchanged losses and volumes. Julia and Unitful reproduce the reference pump balance. Python checks the station pressures and the coupled solvers with finer meshes and time steps. The dated worksheets and operating records retain their original cases.

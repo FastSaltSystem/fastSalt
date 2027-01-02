@@ -329,12 +329,30 @@ record = "calculations/steam-generator/steam-water-pipe-check.md"
 after = ["sizing", "takeoff"]
 why = "Check the boundary conditions and header connections before deciding whether the turbine model needs changes."
 
+[work.passages]
+owner = "steam-generator"
+action = "Recalculate"
+title = "D-096 salt covers, inventory and hydraulic duty"
+record = "calculations/steam-generator/installed-hydraulics/Study.jl"
+after = ["gallery", "coastdown", "tank"]
+inputs = ["hub:calculations/steam-generator/installed-hydraulics/profile.py",
+ "hub:calculations/steam-generator/installed-hydraulics/normal.py",
+ "hub:calculations/steam-generator/installed-hydraulics/coupled.py",
+ "hub:calculations/steam-generator/installed-hydraulics/test.jl",
+ "hub:calculations/steam-generator/installed-hydraulics/report.jl",
+ "hub:calculations/steam-generator/installed-hydraulics/report.qmd",
+ "hub:calculations/steam-generator/installed-hydraulics/results.json",
+ "hub:calculations/steam-generator/modular-pump/julia-trial/PumpPower.jl",
+ "models:scripts/sg_components.py", "models:scripts/sg_headers.py",
+ "models:scripts/build_sg_removable.py", "models:scripts/build_sg_lower_covers.py"]
+why = "Recalculate the installed cavities and flow paths. Compare TK-401 margin, pressure profile, pump duty, coastdown and natural circulation with the earlier tee case."
+
 [work.summary]
 owner = "plant"
 action = "Review"
 title = "Design basis and published results"
 record = "calculations/geometry-reconciliation.md"
-after = ["storage_fit", "fit", "pump_sheets", "gallery", "access", "manifold_mass", "balance", "tank", "coastdown", "turbine", "gas", "pid"]
+after = ["passages", "storage_fit", "fit", "pump_sheets", "gallery", "access", "manifold_mass", "balance", "tank", "coastdown", "turbine", "gas", "pid"]
 inputs = ["hub:calculations/steam-generator/modular-generator/gallery-check.json"]
 why = "Compare the current summary with the reviewed results. Preserve dated releases and record any new design decision separately."
 

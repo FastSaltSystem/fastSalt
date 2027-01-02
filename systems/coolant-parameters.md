@@ -1,5 +1,7 @@
 # Coolant circulation and storage · shared parameters
 
+See the [D-096 generator study](../calculations/steam-generator/installed-hydraulics/README.md) for revised pump and tank estimates. The records below preserve the adopted D-091 and D-092 values.
+
 [Shared coolant record](../design/engineering/coolant-system.toml) · [Input reader](../design/engineering/fast_salt_engineering/circulation.py) · [Pump change](pump-impact.md) · [Routing change](circulation-impact.md) · [Tracker guide](tracking.md)
 
 Edit the three D-096 circulation pumps P-101 through P-103 and their common pipe specifications in the shared coolant record. The gas bias remains in the coolant P&ID. P-401 transfers stored coolant and has a separate duty.

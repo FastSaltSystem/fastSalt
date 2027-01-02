@@ -1,5 +1,9 @@
 # Coolant inventory and TK-401 storage
 
+**[D-096 with removable covers](../steam-generator/installed-hydraulics/README.md)** gives 1,060.58 m³ of coolant and a **6.83 m³ shortfall** against the storage target. The full hot charge fits with 9.39% to spare.
+
+## D-092 reference with inspection tees
+
 [Hurmet worksheet](Coolant%20inventory%20and%20storage%20capacity%20-%20Hurmet.md) · [Equipment record](../../design/engineering/coolant-storage.toml) · [Geometry review](../geometry-reconciliation.md)
 
 The modular installation holds **1,044.8 m³**. The 11.5 m × 16 m bare tank provides **1,227.9 m³** of working capacity. A full charge at 890 K plus 10% uncertainty requires **1,216.3 m³**, leaving **11.6 m³** or 0.94% of working capacity. An additional 9.9 m³ of uncounted cold-fill volume would consume this surplus. Confirm displacements and service inventories before relying on the fit.

@@ -2,7 +2,7 @@
 
 ## Subsystem register and D-096 rebuild
 
-The [steam generator record](design/engineering/steam-generator.toml) now supplies the gallery builders and engineering studies. The [audit](systems/steam-generator-parameters.md) separates the installed D-096 covers and elbows from the earlier tee assumptions retained for reproducing the saved calculations. Reconcile the pressure reference, volume, losses and weight before revising the published results.
+The [D-096 salt balance](calculations/steam-generator/installed-hydraulics/README.md) uses [the shared dimensions](design/engineering/steam-generator.toml) for the removable covers and curved elbows. TK-401 holds the hot charge but falls **6.83 m³ short** of the 10% allowance. The three pumps draw an estimated **3.047 MW** with full chamber flow or **3.114 MW** with the old effective flow area. Review actual displacements, local losses and the pressure datum before changing the adopted values. [Hardware weights and support loads](systems/steam-generator-parameters.md) remain open.
 
 The [register](systems/README.md) maps the engineering sources and model build stages in this repository. Follow the [steam generator](systems/README.md#steam-generator) and [gallery](systems/README.md#steam-generator-gallery) entries together for D-096. The independent ten-module bank matches D-096 in both installation views. The register covers 29 current plant stages and 49 earlier stages in [geometry](geometry/README.md). A [clean rebuild](geometry/docs/consolidation.md) reproduced the Compact and Full D-096 geometry records. The `gallery-d096` target builds all six generators independently in ten stages. Its 39 gallery collections agree with D-096 within 0.008 mm. The `install-gallery` stage connects the result to the site. The straight inspection approach remains open at the two end modules.
 
@@ -52,7 +52,7 @@ The package follows the D-093 geometry, with six model views, 16 drawing sheets 
 
 ## Geometry reconciliation — 30 December 2026
 
-[Current comparison and open items](calculations/geometry-reconciliation.md) · D-092. TK-401 has 11.6 m³ left after the hot charge and allowance. Check actual cavities before changing storage capacity. The six-bank natural draft estimate is 20.57 MW. Each curved maintenance tank has 3.859 m³ net for 3.087 m³ assigned. The stored level exceeds the earlier elevation objective.
+[December comparison](calculations/geometry-reconciliation.md) · D-092. The earlier tee case left 11.6 m³ after the hot charge and allowance. The D-096 calculation above replaces that inventory estimate. The six-bank natural draft estimate is 20.57 MW. Each curved maintenance tank has 3.859 m³ net for 3.087 m³ assigned. The stored level exceeds the earlier elevation objective.
 
 ## Modular steam generator studies — 30 December 2026
 

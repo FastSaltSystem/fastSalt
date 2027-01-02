@@ -1,5 +1,7 @@
 # Coolant pump studies for the modular gallery
 
+The [D-096 calculation](../installed-hydraulics/README.md) updates normal pump duty, station pressures and coastdown for the removable covers and elbows. The drive estimate ranges from 3.047 to 3.114 MW across the two chamber area assumptions.
+
 [Pump power in Julia, Quarto and Pluto](julia-trial/README.md) reproduces the D-091 power balance using the published pressure losses. The seven original studies remain below.
 
 [Local review page with all seven worksheets](../outputs/modular-pump/index.html) · [Installed pump model](https://github.com/FastSaltSystem/fastSaltModels/blob/c2833be/docs/gallery-pumps.md) · [Coolant P&ID](../../../design/pids/coolant-system/README.md#coolant-pump-seal-gas)

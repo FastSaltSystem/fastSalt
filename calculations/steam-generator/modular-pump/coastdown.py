@@ -118,7 +118,7 @@ b=31.25*w/(rises*Q/eta)
 out=sg/'outputs'/'pump-coastdown'
 out.mkdir(parents=True,exist_ok=True)
 summary=[]
-def run(J,c=.9,bias=B,scale=1,exp=2.,step=.05,label=''):
+def run(J,c=.9,bias=B,scale=1,exp=2.,step=.05,label='',*,rises=rises,M=M,b=b):
     assert eta==.8
 
     def rhs(t,y):
