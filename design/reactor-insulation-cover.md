@@ -1,7 +1,7 @@
 # Removable reactor insulation-cover assembly
 
 Date: 11 October 2026. Owner direction: Thomas Wielenga. Status: independent
-mechanical concept for review. [Model and review views](../../fastSaltModels/docs/insulation-cover.md).
+mechanical concept for review. [Model and review views](../geometry/docs/insulation-cover.md).
 
 ## Scope and place in the project
 
@@ -58,7 +58,7 @@ sector, excluding all steel and hardware. Final cassette mass is not yet known.
 
 ## Preliminary modeled balance
 
-The [support/CM review](../../fastSaltModels/docs/insulation-cover.md)
+The [support/CM review](../geometry/docs/insulation-cover.md)
 now estimates 1.46 t per cassette, with the CM at radius
 2.617 m. The four-hook footprint surrounds it; the common
 head axis remains approximately 7 mm outward
@@ -85,7 +85,7 @@ See [D-016](../decisions/index.md#d-016--zirconia-seating-with-an-upper-frame-an
 ## Rigid-block alternative — preliminary comparison
 
 The owner requested a separate calcium-silicate cassette study after questioning
-the wool frame's apex stiffness. [Model, weight and screening](../../fastSaltModels/docs/rigid-insulation-cover.md)
+the wool frame's apex stiffness. [Model, weight and screening](../geometry/docs/rigid-insulation-cover.md)
 show stacked rigid layers, one suspended bottom tray and a deep upper frame.
 The wool candidate remains available. Neither candidate is yet selected for
 reactor integration. The rigid alternative is heavier and 240 mm taller; its
@@ -95,7 +95,7 @@ simplified frame deflection estimate is explicitly provisional. See the
 ## Recessed T-grid, direct seating and bonded facing — initial revision
 
 The owner authorized proceeding on the assumption that the protective coating
-works. The [new model](../../fastSaltModels/docs/tgrid-insulation-cover.md) removes
+works. The [new model](../geometry/docs/tgrid-insulation-cover.md) removes
 posts and the bottom tray. Recessed T-sections support grooved bottom blocks;
 ceramic washers and sleeves isolate each upper hanger attachment. The coated
 underside rests on a flat sector-cap reference, and broad upper-frame shoes bear
@@ -115,7 +115,7 @@ shared rods. Rod and upper ceramic loads accumulate from all five grids; lower
 grooves are no longer assigned the full stack load during lifting. Crimp capacity,
 groove strength and actual load sharing remain unqualified. Blocks contact at rest; collar setting, rod stretch and thermal expansion
 require checking actual lifting load distribution. The model now opens with actual block layers visible.
-[Updated model and estimates](../../fastSaltModels/docs/tgrid-insulation-cover.md).
+[Updated model and estimates](../geometry/docs/tgrid-insulation-cover.md).
 
 
 ### Upper layers on flat T-bar flanges — D-020
@@ -127,7 +127,7 @@ ceramic attachments, shell and hooks rise 12 mm; exterior top is now 0.711 m.
 At rest the flange strips transfer load into blocks below, so local strip-bearing
 compression needs checking. Collar adjustment and cumulative rod loads still
 apply. The previous all-grooved study is preserved; installed reactor geometry
-is unchanged. [Current guide](../../fastSaltModels/docs/tgrid-insulation-cover.md).
+is unchanged. [Current guide](../geometry/docs/tgrid-insulation-cover.md).
 
 
 ## Reactor hood replaced by fitted insulation covers — D-021
@@ -143,4 +143,4 @@ passage; neither air connection penetrates the reactor pressure vessel.
 The installation uses the revised working reactor and side ducts. Absorber pairs
 move outward while keeping vessel-top platform elevation. Historical baselines
 are preserved. Airflow, well-opening structure, fitted cover strength and thermal
-bridges remain unqualified. [Geometry and checks](../../fastSaltModels/docs/reactor-study.md#insulation-covers-and-side-air-connections--11-october-2026).
+bridges remain unqualified. [Geometry and checks](../geometry/docs/reactor-study.md#insulation-covers-and-side-air-connections--11-october-2026).

@@ -38,5 +38,5 @@ The 25 mm radial wall and 100 mm total end deductions give 11.45 m inside diamet
 ## Reproduce
 
 1. Use the saved modular routes or [verify the installed Blender model](../geometry-reconciliation.md#reproduce).
-2. With fastSaltModels beside fastSalt, run `python3 -B coolant_inventory.py` here. The generator integrates 18 end profiles with the straights extended from 7 m to 10 m.
+2. Run `python3 -B coolant_inventory.py` here. The generator integrates 18 end profiles with the straights extended from 7 m to 10 m.
 3. Set `HURMET_RUNTIME` to the directory containing hurmet.cjs and temml.mjs and run `node check_coolant_inventory.cjs`. This checks 56 results on save and reopen, the generator subtotal, tank diameter and temperature sensitivities. See the [local preview](outputs/coolant-inventory/coolant-inventory.html).

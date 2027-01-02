@@ -7,7 +7,7 @@ const h = require('../hurmet_display.cjs').checkingEngine(require(process.env.HU
 const file=path.join(__dirname,'Salt manifold check - Hurmet.md')
 const out=path.join(__dirname,'outputs','salt-manifolds')
 const pi=Math.PI,area=(124*535+(124+624)*1250/2+624*1050)/1e6
-const model=path.resolve(__dirname,'../../../fastSaltModels/outputs/sg-detail/checks.json')
+const model=path.resolve(__dirname,'../../geometry/outputs/sg-detail/checks.json')
 const half=pi*.396**2/8
 if(fs.existsSync(model)){
   const m=JSON.parse(fs.readFileSync(model))

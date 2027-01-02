@@ -1,7 +1,6 @@
-# Physical responsibilities in the paired repositories. Paths are repository-relative.
+# Physical responsibilities in fastSalt. Hub paths start at the root, model paths at geometry/.
 # "review" names direct review recipients after a change. These links may be reciprocal.
 # "stages" partitions the Blender build map. Shared geometry is linked in "models".
-model_revision = "33c0391f6c5c0a8967b4a03ec2ecf3886482042d"
 
 [reactor-core]
 name = "Reactor core"

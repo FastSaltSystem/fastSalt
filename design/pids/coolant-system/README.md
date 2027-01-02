@@ -10,7 +10,7 @@ The [modular study](../../../calculations/steam-generator/modular-pump/README.md
 
 ## Coolant pump seal gas
 
-**Revision G-working, 30 December 2026.** [Sheet 1](outputs/current/FS-CS-001.svg) identifies both ports at each circulation pump. [Sheet 6](outputs/current/FS-CS-006.svg) traces the paths from the nitrogen vaporizer to the [three installed pumps](../../../../fastSaltModels/docs/gallery-pumps.md) and back to gas treatment. [Seven-sheet PDF](outputs/current/WISTR-coolant-PID.pdf) · [Line register](outputs/current/lines.csv) · [D-089](../../../decisions/index.md#d-089--coolant-pump-seal-gas)
+**Revision G-working, 30 December 2026.** [Sheet 1](outputs/current/FS-CS-001.svg) identifies both ports at each circulation pump. [Sheet 6](outputs/current/FS-CS-006.svg) traces the paths from the nitrogen vaporizer to the [three installed pumps](../../../geometry/docs/gallery-pumps.md) and back to gas treatment. [Seven-sheet PDF](outputs/current/WISTR-coolant-PID.pdf) · [Line register](outputs/current/lines.csv) · [D-089](../../../decisions/index.md#d-089--coolant-pump-seal-gas)
 
 J-600 tees off N-600 downstream of the vaporizer. N-600A continues to the existing room header H-601. N-604 feeds the pump header H-604.
 
@@ -43,8 +43,8 @@ Each generator retains its own top gas vessel, isolation valve, level and pressu
 The modular gallery is the sole working design. The build uses [coolant-gallery.toml](coolant-gallery.toml) and [gallery-layout.toml](gallery-layout.toml). The layout contains all seven sheets, including the storage and transfer drawing. For a comparison against an existing Blender export, run the following from this directory.
 
 ```sh
-python3 build.py --check --gallery-routes ../../../../fastSaltModels/outputs/sg-gallery-branches/routes.json \
-  --pump-routes ../../../../fastSaltModels/outputs/gallery-pumps/checks.json
+python3 build.py --check --gallery-routes ../../../geometry/outputs/sg-gallery-branches/routes.json \
+  --pump-routes ../../../geometry/outputs/gallery-pumps/checks.json
 ```
 
 ## Previous revisions
@@ -53,7 +53,7 @@ python3 build.py --check --gallery-routes ../../../../fastSaltModels/outputs/sg-
 
 **Revision D-working, 26 December 2026.** [Sheet 3](outputs/current/FS-CS-003.svg) shows G-403 in purple from B-401 in coolant preparation to B-404 in the Gas Management and Treatment Building. G-400 still carries coolant gas in either direction. [Sheet 6](outputs/current/FS-CS-006.svg) shows the separate clean nitrogen supply. [Sheet 7](outputs/current/FS-CS-007.svg) identifies each connection.
 
-B-404 marks the end of the modeled return. Treatment equipment, recovery, line sizing and insulation remain open. Fuel off-gas, absorber discharge and emergency relief have separate paths. See the [seven-sheet PDF](outputs/current/WISTR-coolant-PID.pdf), [D-083](../../../decisions/index.md#d-083--coolant-gas-return) and [Blender review](../../../../fastSaltModels/docs/coolant-pid-3d.md#coolant-gas-return). The model now covers 92 tags.
+B-404 marks the end of the modeled return. Treatment equipment, recovery, line sizing and insulation remain open. Fuel off-gas, absorber discharge and emergency relief have separate paths. See the [seven-sheet PDF](outputs/current/WISTR-coolant-PID.pdf), [D-083](../../../decisions/index.md#d-083--coolant-gas-return) and [Blender review](../../../geometry/docs/coolant-pid-3d.md#coolant-gas-return). The model now covers 92 tags.
 
 ## Control and protection functions
 
@@ -65,9 +65,9 @@ The `[control_review]` table stores the purpose of each state and the protection
 
 ## Earlier revisions
 
-**Nitrogen update, 14 October 2026 — D-068:** Sheet 6 adds the shared exterior nitrogen header and independent branches to off-gas treatment, fuel refining/recycling and coolant preparation. N-603 enters the makeup side of B-401; returning coolant gas is separate from clean nitrogen supply. Exterior branch isolation and regulation/backflow-protection functions remain provisional hardware reservations. [Current PDF](outputs/current/WISTR-coolant-PID.pdf), [nitrogen sheet SVG](outputs/current/FS-CS-006.svg), and [3D draft guide](../../../../fastSaltModels/docs/coolant-pid-3d.md). The D-068 draft covered 90 tags; the 79-tag count below records the preceding D-067 draft.
+**Nitrogen update, 14 October 2026 — D-068:** Sheet 6 adds the shared exterior nitrogen header and independent branches to off-gas treatment, fuel refining/recycling and coolant preparation. N-603 enters the makeup side of B-401; returning coolant gas is separate from clean nitrogen supply. Exterior branch isolation and regulation/backflow-protection functions remain provisional hardware reservations. [Current PDF](outputs/current/WISTR-coolant-PID.pdf), [nitrogen sheet SVG](outputs/current/FS-CS-006.svg), and [3D draft guide](../../../geometry/docs/coolant-pid-3d.md). The D-068 draft covered 90 tags; the 79-tag count below records the preceding D-067 draft.
 
-**3D update, 14 October 2026 — D-067:** [Current coverage audit and Blender views](../../../../fastSaltModels/docs/coolant-pid-3d.md) now represent all 79 tagged items, including coolant-gas vessels/header/valves and measurement reservations. This supersedes the historical “Blender pending” notes below. Relief destinations remain explicitly unresolved interface stubs. The lowered transfer route has its common tee beneath TK-401; full gravity drainage is not established. P&ID topology and operating-state definitions are unchanged.
+**3D update, 14 October 2026 — D-067:** [Current coverage audit and Blender views](../../../geometry/docs/coolant-pid-3d.md) now represent all 79 tagged items, including coolant-gas vessels/header/valves and measurement reservations. This supersedes the historical “Blender pending” notes below. Relief destinations remain explicitly unresolved interface stubs. The lowered transfer route has its common tee beneath TK-401; full gravity drainage is not established. P&ID topology and operating-state definitions are unchanged.
 
 Revision B, 14 October 2026 (original Revision A preserved). This is a discussion drawing based on the current coolant arrangement, with proposed measurement and isolation locations added for review. It is not an issued piping specification or an operating procedure.
 
@@ -199,7 +199,7 @@ For the next discussion, walk through normal circulation, filling, draining, los
 - [Coolant pipe-wall estimate](../../../calculations/steam-generator/Molten-salt%20coolant%20pipe%20wall%20-%20Hurmet.md).
 - [Coolant insulation estimate](../../../calculations/steam-generator/Molten-salt%20coolant%20insulation%20-%20Hurmet.md).
 - [Current interface history](../../interfaces.md), including D-014 main piping, D-041 transfer/storage and D-046 preparation supply.
-- [Model configuration](../../../../fastSaltModels/models/wistr_installation.py), [utility piping](../../../../fastSaltModels/src/textual_graphics/installation_utilities.py), and [preparation supply](../../../../fastSaltModels/src/textual_graphics/site_salt_distribution.py).
+- [Model configuration](../../../geometry/models/wistr_installation.py), [utility piping](../../../geometry/src/textual_graphics/installation_utilities.py), and [preparation supply](../../../geometry/src/textual_graphics/site_salt_distribution.py).
 
 Revision A verification: both PDF pages rendered and visually inspected; flow traced from reactor through each SG and pump back to reactor, and through the common low-point tee and the single storage-bottom branch. Registers checked against drawing tags. These checks establish document consistency, not component performance or system qualification.
 

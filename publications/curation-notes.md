@@ -6,7 +6,7 @@ The first-pass inventory covered 388 filesystem entries in the existing Papers a
 
 This was a bibliographic inventory, not a full scientific review. Original files were not moved, renamed, or deleted.
 
-The [original detailed inventory](../../fastSaltModels/outputs/publication-library/inventory.json) is a generated local aid, not the editable bibliography. It resides in ignored graphics outputs and is not required to use this Markdown index.
+The [original detailed inventory](../geometry/outputs/publication-library/inventory.json) is a generated local aid, not the editable bibliography. It resides in ignored graphics outputs and is not required to use this Markdown index.
 
 ## Questions to resolve
 

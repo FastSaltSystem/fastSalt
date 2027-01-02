@@ -18,7 +18,7 @@ For an offline copy, download **WISTR-review-v0.1.zip** from the [v0.1 release](
 | Understand the system | [System overview](design/system-overview.md) and [design basis](design/design-basis.md) |
 | Read the coolant, absorber or fuel-maintenance P&IDs | [December PDFs and revision notes](results/2026-12-30/README.md#drawings-in-this-review) |
 | See the power cycle | [Motor-driven feed-pump cycle diagram](results/README.md#steam-power-cycle--11-october-2026) |
-| See or rotate the mechanical models | [Six current views](results/2026-12-30/README.md#views-of-the-installed-model), [installed model guide](https://github.com/FastSaltSystem/fastSaltModels/blob/1560906bcaea5153a8f9470f7dd45b8f07b7514b/docs/insulation-fit.md) and [Blender downloads](https://github.com/FastSaltSystem/fastSaltModels/blob/1560906bcaea5153a8f9470f7dd45b8f07b7514b/README.md#open-a-model) |
+| See or rotate the mechanical models | [Model gallery](geometry/results/README.md) · [Build the plant](geometry/docs/plant-rebuild.md) · [Earlier checkpoints](geometry/README.md#open-a-model) |
 | Inspect calculation assumptions | [Calculation conventions](calculations/README.md) and [worksheet register](results/2026-12-30/worksheets.md) |
 | Find research and project history | [Research studies](research/studies.md), [publication index](publications/index.md), [decision record](decisions/index.md) |
 | Follow review comments and resolutions | [WISTR v0.1 review log](collaboration/review-log-v0.1.md) |
@@ -34,21 +34,20 @@ The 15 October collection preserves six coolant P&ID sheets, four absorber sheet
 
 The University of Michigan team provides neutronics and related reactor analyses; accident-scenario work is ongoing as reported by the project owner. Michigan State University students are developing the steam-generator concept. See [project status](STATUS.md) for the detailed work record and [shared interfaces](design/interfaces.md) for component relationships.
 
-## Two repositories, one project
+## Working from one checkout
 
-| Repository | Owns |
-| --- | --- |
-| **[fastSalt](https://github.com/FastSaltSystem/fastSalt)** — this repository | Project documentation, calculation sources, P&IDs, research references, shared interfaces and decisions |
-| **[fastSaltModels](https://github.com/FastSaltSystem/fastSaltModels)** | Python geometry, Blender generation, model guides and preserved visual checkpoints |
-
-University solver repositories and the student team's repository remain separate workstreams whose sharing arrangements are to be recorded. PMS remains a separate mechanical-simulation tool.
-
-For local development, clone both repositories into the same parent directory:
+This repository includes [geometry](geometry/README.md), [engineering inputs](design/engineering/README.md), [calculations](calculations/README.md) and [P&IDs](design/pids/coolant-system/README.md). A design change can be reviewed in one pull request.
 
 ```sh
 git clone https://github.com/FastSaltSystem/fastSalt.git
-git clone https://github.com/FastSaltSystem/fastSaltModels.git
+cd fastSalt
+python3 systems/register.py --check
+python3 geometry/scripts/rebuild_plant.py plant --check
 ```
+
+To build the current plant, follow the [D-096 rebuild and verification guide](geometry/docs/consolidation.md). The [original models repository](https://github.com/FastSaltSystem/fastSaltModels) preserves earlier history, releases and Blender checkpoints. The current build needs only this checkout.
+
+University solver and student projects remain separate. PMS remains a separate mechanical simulation tool.
 
 ## Formats and contributions
 

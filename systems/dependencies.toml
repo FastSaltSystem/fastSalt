@@ -1,7 +1,7 @@
-# Engineering relationships for D-096. The model pin and stage owners live in
+# Engineering relationships for D-096. The stage owners live in
 # subsystems.toml. Build order and builder filenames come from plant_build.py.
 # "after" means a change upstream calls for this check. "inputs" can start
-# a plan directly. Use repository-relative paths prefixed with hub: or models:.
+# a plan directly. Use hub: for root paths and models: for paths relative to geometry/.
 
 [examples.steam-generator]
 title = "Steam generator tube dimensions"

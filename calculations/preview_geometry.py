@@ -34,7 +34,7 @@ class Links(HTMLParser):
         page=page.replace('href="'+href+'"','href="../../'+path.replace(' ','%20')+'"')
 Links().feed(page)
 # Local renders are optional so a calculations-only checkout remains usable.
-models=here.parents[1]/'fastSaltModels/outputs'
+models=here.parent/'geometry/outputs'
 def gallery(section, pictures):
     global page
     cards=[]

@@ -176,4 +176,4 @@ Run `python calculations/reactor/core_coolant_loss.py`, followed by `node calcul
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--hub',type=Path,default=HERE.parents[1]);p.add_argument('--models',type=Path);p.add_argument('--output',type=Path,default=HERE)
-    a=p.parse_args();publish(a.hub.resolve(),(a.models or a.hub.parent/'fastSaltModels').resolve(),a.output.resolve())
+    a=p.parse_args();publish(a.hub.resolve(),(a.models or a.hub/'geometry').resolve(),a.output.resolve())

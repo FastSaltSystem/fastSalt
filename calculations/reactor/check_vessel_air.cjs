@@ -28,12 +28,12 @@ async function check(){
   fs.writeFileSync(path.join(out,'worksheet.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><style>${css}</style><body><nav><a href="index.html">View the report</a></nav>${worksheet}</body></html>`)
   console.log('Hurmet verified twice',Object.keys(refs).length,'quantities')
   const md=fs.readFileSync(path.join(__dirname,'vessel-air-check.md'),'utf8')
-  const models=process.env.MODELS_ROOT || path.resolve(__dirname,'../../../fastSaltModels')
+  const models=process.env.MODELS_ROOT || path.resolve(__dirname,'../../geometry')
   if(require("child_process").spawnSync("pandoc",["--version"]).status!==0)return
   let html=require('child_process').execFileSync('pandoc',['-f','gfm','-t','html5','--wrap=none'],{input:md,encoding:'utf8'})
   html=html.replace(/href="(?!https:)/g,'href="../../')
   // Keep the report portable when the local renders are available.
-  html=html.replace(/<img [^>]*src="(\.\.\/\.\.\/\.\.\/fastSaltModels\/outputs\/([^"]+\.png))"[^>]*>/g,
+  html=html.replace(/<img [^>]*src="(\.\.\/\.\.\/geometry\/outputs\/([^"]+\.png))"[^>]*>/g,
     (tag,src,file)=>{
       const picture=path.join(models,'outputs',file)
       return fs.existsSync(picture) ? tag.replace(src,'data:image/png;base64,'+fs.readFileSync(picture).toString('base64')) : ''

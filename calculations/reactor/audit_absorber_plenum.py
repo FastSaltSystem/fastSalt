@@ -4,7 +4,7 @@ import bpy, hashlib, json
 from mathutils import Vector
 
 project = Path(__file__).resolve().parents[2]
-relative = '../fastSaltModels/outputs/absorber-bottom-feed/WISTR-bottom-feed.blend'
+relative = 'geometry/outputs/absorber-bottom-feed/WISTR-bottom-feed.blend'
 source = (project / relative).resolve()
 bpy.ops.wm.open_mainfile(filepath=str(source))
 site = bpy.data.scenes['04   Complete installation']

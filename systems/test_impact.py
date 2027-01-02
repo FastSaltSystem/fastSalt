@@ -21,9 +21,8 @@ class ImpactTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = tomllib.loads(register.SOURCE.read_text())
-        cls.rev = cls.data.pop("model_revision")
         cls.models = register.MODELS
-        cls.current, cls.old, cls.graph, cls.builders, cls.rules = register.check(cls.data, cls.rev, cls.models)
+        cls.current, cls.old, cls.graph, cls.builders, cls.rules = register.check(cls.data, cls.models)
 
     def plan(self, *paths):
         return impact.plan(paths, self.current, self.graph, self.builders, self.rules)
@@ -212,7 +211,7 @@ class ImpactTests(unittest.TestCase):
         # Copy just the selected files under test. The originals stay untouched.
         with tempfile.TemporaryDirectory() as tmp:
             hub = Path(tmp) / "fastSalt"
-            models = Path(tmp) / "fastSaltModels"
+            models = hub / "geometry"
             def change(root, file, old, new):
                 target = (hub if root == register.HUB else models) / file
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -267,7 +266,7 @@ class ImpactTests(unittest.TestCase):
         self.assertEqual(p["roots"], ["tube-layout", "circulation"])
         self.assertEqual(p["build"]["install-gallery"], ["gallery-d096", "circulation"])
         self.assertEqual(len(p["build"]), 15)
-        text = impact.report(p, self.data, self.rev, "Mixed inputs")
+        text = impact.report(p, self.data, "Mixed inputs")
         self.assertIn("plant --check", text)
         self.assertNotIn("--from", text)
 
@@ -282,7 +281,7 @@ class ImpactTests(unittest.TestCase):
         for graph in ({"a": ["a"]}, {"a": ["b"]}, {"a": ["b"], "b": ["a"]}):
             with self.assertRaises(ValueError):
                 impact.ordered(graph, ["a"])
-        files = set(register.git(self.models, "ls-tree", "-r", "--name-only", self.rev).splitlines())
+        files = register.model_files(self.models)
         for attr, value in [("owner", "absent"), ("inputs", ["hub:missing"]), ("after", ["summary"]),
                             ("stages", ["ten"]), ("inputs", ["models:missing.py"])]:
             rules = deepcopy(self.rules)
@@ -315,10 +314,14 @@ class ImpactTests(unittest.TestCase):
             self.assertEqual(impact.changed(root, "HEAD"),
                              {"old", "new name", "removed", "edited", "staged", "other"})
 
-    def test_matches_pinned_model_planner(self):
-        # Use the checkout's own CLI only for this integration test, at the exact pin.
-        if register.git(self.models, "rev-parse", "HEAD").strip() != self.rev:
-            self.skipTest("Check out the pinned model for a runner comparison")
+    def test_repository_paths(self):
+        self.assertEqual(register.MODELS, register.HUB / "geometry")
+        self.assertEqual(impact.selector("geometry/scripts/sg_dimensions.py"),
+                         "models:scripts/sg_dimensions.py")
+        self.assertEqual(impact.selector("design/file.toml#value"), "hub:design/file.toml#value")
+        self.assertEqual(impact.selector("models:scripts/pump_row.py"), "models:scripts/pump_row.py")
+
+    def test_matches_local_model_planner(self):
         for stage in self.current:
             text = subprocess.check_output([sys.executable, "-B", "scripts/rebuild_plant.py",
                                             "plant", "--from", stage], cwd=self.models, text=True)

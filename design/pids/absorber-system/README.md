@@ -11,7 +11,7 @@ Revision E, 26 December 2026. D-081 adds one proposed high-temperature switch pe
 - [Hurmet worksheet](../../../calculations/reactor/Absorber%20capacity%20and%20gas%20modules%20-%20Hurmet.md) and [browser preview](../../../calculations/reactor/outputs/absorber-capacity/absorber-capacity.html)
 - [Calculation results](../../../calculations/reactor/absorber-capacity-results.json) and [Hurmet checks](../../../calculations/reactor/absorber-capacity-hurmet-checks.json)
 - [Expanded register](outputs/current/register.csv) and [topology checks](outputs/current/checks.json)
-- [Blender bottom-feed scene](../../../../fastSaltModels/outputs/absorber-bottom-feed/WISTR-bottom-feed.blend) and [measured dimensions](../../../calculations/reactor/absorber-plenum-audit.json)
+- [Blender bottom-feed scene](../../../geometry/outputs/absorber-bottom-feed/WISTR-bottom-feed.blend) and [measured dimensions](../../../calculations/reactor/absorber-plenum-audit.json)
 
 ## Confirmed arrangement
 
@@ -33,7 +33,7 @@ The `[controls]` section of [the circuit definition](absorber-system.toml) recor
 
 Sheet 1 shows a second connection at the bottom of reservoir RS-701A. Line L-M-701A passes through the spider plug to external isolation valve V-701AM and terminates at MP-701A for filling or draining during major maintenance. The existing 50 mm reservoir line remains separate. Sheet 2 lists all twelve sets of tags, one for each primary and secondary chamber. Each of the six plugs therefore carries four gas tubes and two dedicated maintenance lines. There is no common salt manifold or permanent transfer line to another building.
 
-The drawing assumes normally closed isolation valves. Line size, heat tracing, plug details and remote connection hardware are open. The [Revision D Blender variant](../../../../fastSaltModels/outputs/absorber-reservoir-maintenance/WISTR-reservoir-maintenance.blend) shows these connections with a provisional 25 mm OD and illustrative capped ports. Inner A and outer B are provisional tag positions. The Revision B worksheet excludes the additional inventory in these lines. The schematic does not establish complete drainage.
+The drawing assumes normally closed isolation valves. Line size, heat tracing, plug details and remote connection hardware are open. The [Revision D Blender variant](../../../geometry/outputs/absorber-reservoir-maintenance/WISTR-reservoir-maintenance.blend) shows these connections with a provisional 25 mm OD and illustrative capped ports. Inner A and outer B are provisional tag positions. The Revision B worksheet excludes the additional inventory in these lines. The schematic does not establish complete drainage.
 
 ## Capacity findings
 

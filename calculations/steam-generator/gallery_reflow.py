@@ -224,4 +224,4 @@ dateFormat: yyyy-mm-dd
     (OUT/'checks.json').write_text(json.dumps(refs,indent=2)+'\n')
 
 if __name__=='__main__':
-    worksheet(study(HERE.parents[2]/'fastSaltModels/outputs/sg-gallery-branches/routes.json'))
+    worksheet(study(HERE.parents[1]/'geometry/outputs/sg-gallery-branches/routes.json'))

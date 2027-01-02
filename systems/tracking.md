@@ -2,7 +2,7 @@
 
 [Steam generator](steam-generator-impact.md) · [Pump](pump-impact.md) · [Circulation](circulation-impact.md) · [Coolant parameters](coolant-parameters.md) · [Subsystem register](README.md) · [Rules](dependencies.toml)
 
-Run these commands from fastSalt with Python 3.11 or later and fastSaltModels alongside it. The tracker reads files and Git history. It needs neither Blender nor a calculation environment.
+Run these commands from fastSalt with Python 3.11 or later. The tracker reads files and Git history. It needs neither Blender nor a calculation environment.
 
 ## Start with the local report
 
@@ -43,13 +43,13 @@ python3 systems/register.py impact steam-generator
 python3 systems/register.py impact pump
 python3 systems/register.py impact circulation
 python3 systems/register.py impact seals
-python3 systems/register.py impact --file models:scripts/build_sg_secondary_access.py
-python3 systems/register.py impact --file models:scripts/sg_dimensions.py --file hub:calculations/reactor/coolant-inventory-results.json --json
+python3 systems/register.py impact --file geometry/scripts/build_sg_secondary_access.py
+python3 systems/register.py impact --file geometry/scripts/sg_dimensions.py --file calculations/reactor/coolant-inventory-results.json --json
 ```
 
-`changes` compares fastSalt against its HEAD and fastSaltModels against the register pin. This includes staged, unstaged and untracked, nonignored files. To check a branch including its commits, supply `--hub-base origin/main` and/or `--models-base origin/main` as appropriate. These options change the comparison only. The dependency graph always comes from the model pin. Use `--models /path/to/fastSaltModels` for a different checkout.
+The tracker compares the working tree with `HEAD`, including staged, unstaged and untracked nonignored files. To include branch commits use `--base origin/main`. The build graph comes from the working copy of [plant_build.py](../geometry/models/plant_build.py).
 
-For a proposal, prefix each repository-relative path with `models:` for fastSaltModels or `hub:` for fastSalt. Use repeated `--file` arguments for a combined plan. Include all applicable inputs when editing several aspects together. `--json` returns the ordered build and engineering tasks for other tools.
+Pass repository-relative paths to `--file`. Use repeated arguments to combine edits. The rules and reports retain `models:` for paths under `geometry/` and `hub:` for project-root paths. Both forms work as inputs. Use `--json` for the ordered plan.
 
 ## Check a single parameter
 
@@ -77,7 +77,7 @@ Other sources use file-level tracking. A port edit that also changes fluid volum
 
 ## Extend the rules
 
-1. Assign stages to subsystems in [subsystems.toml](subsystems.toml). Every current stage builder is identified from the pinned Python build map. Add shared helpers and cross-repository files under `[build]` in [dependencies.toml](dependencies.toml) at their first affected stages.
+1. Assign stages to subsystems in [subsystems.toml](subsystems.toml). Every current stage builder is identified from the local Python build map. Add shared helpers and shared project files under `[build]` in [dependencies.toml](dependencies.toml) at their first affected stages.
 2. Add a work record with an owner, action, title, linked record and reason. Use `stages` for direct geometry edits, `inputs` for individual source files and `after` for upstream engineering actions. The linked script of each recalculation is itself a trigger. The shared coolant record supplies the adoption review with its current list of pinned sources. Review links between subsystems can be reciprocal. Work dependencies must be acyclic.
 3. For a numeric input, add a `[[parameters]]` entry giving its hub TOML file, dotted keys, direct tasks and optional starting stages. Include every direct engineering check for these keys. The tracker follows downstream dependencies and skips general builder triggers for an isolated field.
 4. Add examples and tests for both expected and unexpected effects. Refresh the generated guide and example, then run the checks.
@@ -88,4 +88,4 @@ python3 systems/register.py --check
 python3 -B -m unittest discover -s systems
 ```
 
-The planner comparison test runs the model checkout's Python build planner without Blender when the checkout is at the pinned commit. The normal register commands parse the pinned build map without importing or executing it.
+The planner comparison test runs the local geometry planner for all current stages without Blender. The register itself parses the build map without executing it.

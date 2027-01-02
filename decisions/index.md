@@ -76,7 +76,7 @@ original generator pressure-loss duty plus 50% at unchanged flow, then assume 80
 pump and 96% motor efficiencies. Reserve a 2 MW motor per leg. Physical equipment
 envelopes, header diameters and storage relocations remain draft choices for review.
 See the [pump estimate](../calculations/steam-generator/Coolant%20pump%20estimate%20-%20Hurmet.md)
-and [installation guide](../../fastSaltModels/docs/installation.md#earlier-layout-revisions).
+and [installation guide](../geometry/docs/installation.md#earlier-layout-revisions).
 
 ## D-006 — Use a single-floor equipment layout
 
@@ -98,7 +98,7 @@ the vessel-top datum. Storage rests on the floor. The existing building envelope
 
 Consequences: updated draft views supersede the previous intermediate-floor
 layout. Support member sizing and piping pressure losses remain to develop.
-See the [current installation guide](../../fastSaltModels/docs/installation.md).
+See the [current installation guide](../geometry/docs/installation.md).
 
 ## D-007 — Lower generators, stacks and crane
 
@@ -253,7 +253,7 @@ preserved; adapt nozzle sleeves only in its installation copy.
 The build records worksheet hashes and selective interference/connection/access
 checks. It does not establish approved pressures/materials, structural span or
 supports, thermal performance, complete lifting paths or pipework fabrication.
-[Dimensions and checks](../../fastSaltModels/docs/installation.md#insulated-process-piping--11-october-2026).
+[Dimensions and checks](../geometry/docs/installation.md#insulated-process-piping--11-october-2026).
 
 ## D-015 — Develop a separate six-sector insulation cover with sliding pickups
 
@@ -271,7 +271,7 @@ as load confirmation. Reactor service penetrations, final seating and replacemen
 of the hood cooling circuit remain to be designed. No new repository is created.
 
 [Assembly brief](../design/reactor-insulation-cover.md) and
-[model/checks](../../fastSaltModels/docs/insulation-cover.md).
+[model/checks](../geometry/docs/insulation-cover.md).
 
 ## D-016 — Zirconia seating with an upper frame and tension hangers
 
@@ -303,7 +303,7 @@ with blocks stacked in compression, one bottom retaining tray, distributed ties
 to an upper lifting frame, and the existing common-hook interface. Compare mass,
 envelope and approximate seated/lifted deflection. Do not credit block joints
 with composite bending strength or treat published compression at 5% strain as
-an allowable. [Comparison](../../fastSaltModels/docs/rigid-insulation-cover.md)
+an allowable. [Comparison](../geometry/docs/rigid-insulation-cover.md)
 and [Hurmet](../calculations/reactor/Rigid%20cover%20cassette%20-%20Hurmet.md).
 
 ## D-018 — Develop the recessed T-grid cover with assumed bonded facing
@@ -324,7 +324,7 @@ no block/coating composite structural capacity is credited. Keep prior models
 as historical comparisons; their four-post seated solution no longer applies.
 Actual cap hardware reliefs, grid connection details and material qualification
 remain outside this geometry revision.
-[Current model](../../fastSaltModels/docs/tgrid-insulation-cover.md) and
+[Current model](../geometry/docs/tgrid-insulation-cover.md) and
 [Hurmet worksheet](../calculations/reactor/T-grid%20cover%20-%20Hurmet.md).
 
 ## D-019 — Suspend each rigid insulation layer on its own recessed T-grid
@@ -346,7 +346,7 @@ lifting loads by layer. Recalculate added steel mass and cumulative hanger loads
 Rod stretch and thermal expansion require load-sharing assessment; crimp slip, groove breakout and weld capacities
 are unresolved. Open Blender with actual insulation visible to distinguish the
 T-grids from the upper frame and gray sector-cap reference.
-[Model](../../fastSaltModels/docs/tgrid-insulation-cover.md) and
+[Model](../geometry/docs/tgrid-insulation-cover.md) and
 [Hurmet](../calculations/reactor/T-grid%20cover%20-%20Hurmet.md).
 
 ## D-020 — Retain five grids and use plain upper blocks on T-bar flanges
@@ -362,7 +362,7 @@ in block joints. Preserve 500 mm total nominal block thickness; four intervening
 by 12 mm. Recalculate mass and load screening. Removal of upper groove lips does
 not establish a quantified strength increase: flat-block spanning, strip-bearing
 compression, crimp capacity and hot properties remain to check.
-[Model](../../fastSaltModels/docs/tgrid-insulation-cover.md).
+[Model](../geometry/docs/tgrid-insulation-cover.md).
 
 ## D-021 — Replace the reactor hood with six insulation covers and side air plenums
 
@@ -382,7 +382,7 @@ Preserve earlier approved baselines. Operating service extensions, fitted frame
 and insulation strength, local bearing, thermal bridges, draft/pressure drop and
 structural well openings require further design. Do not carry the standalone
 cassette's grillage results or mass into the fitted assembly without recalculation.
-[Reactor guide](../../fastSaltModels/docs/reactor-study.md#insulation-covers-and-side-air-connections--11-october-2026).
+[Reactor guide](../geometry/docs/reactor-study.md#insulation-covers-and-side-air-connections--11-october-2026).
 
 ### D-021 refinement — Direct floor route for reactor fresh air
 
@@ -397,7 +397,7 @@ of 1.5 m above the slab. Support and airflow design remain provisional.
 route and requested a commit. `fastSaltModels` commit `a99002f` preserves the
 current reactor, standalone cover and installation, plus draft images, geometry
 reports and a hash manifest in
-[the dated checkpoint](../../fastSaltModels/baselines/wistr-insulated-installation-2026-10-11/).
+[the dated checkpoint](https://github.com/FastSaltSystem/fastSaltModels/tree/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/wistr-insulated-installation-2026-10-11/).
 Earlier baselines remain unchanged. This records acceptance of the visual draft,
 not engineering qualification. The model checkpoint and this documentation
 checkpoint are separate local Git commits.
@@ -430,7 +430,7 @@ inside the turbine building. Keep fuel preparation at envelope level.
 Use a common visual access pad at the existing −9.1 m equipment-floor datum;
 actual site grading remains open. No containment, shielding, transport qualification
 or fuel-processing capacity is implied. See the
-[site guide](../../fastSaltModels/docs/site-study.md). Earlier checkpoints remain unchanged.
+[site guide](../geometry/docs/site-study.md). Earlier checkpoints remain unchanged.
 
 ## D-024 — Start the Rankine cycle from the supplied system diagram
 
@@ -569,7 +569,7 @@ Verification: all bores pass the retained velocity screens in four cases; Hurmet
 save/reopen passes 50 comparisons and two sensitivities; 29 equipment boxes and
 16 service reservations pass selected 3D overlap/containment checks. Source,
 model and scope are recorded in the [worksheet](../calculations/power-cycle/Motor-BFP%20equipment%20sizing%20-%20Hurmet.md)
-and [site guide](../../fastSaltModels/docs/site-study.md). Full piping, structure,
+and [site guide](../geometry/docs/site-study.md). Full piping, structure,
 installation access, egress, rotor handling and crane adequacy remain open.
 
 ## D-030 — Arrange turbine equipment around the steam-entry side
@@ -591,7 +591,7 @@ wall/vertical clearance, external pull-apron coverage and arrangement checks.
 No cycle, equipment capacity or piping size changes. Shorter steam/electrical
 connections are a layout intent, not a calculated pressure-loss or cabling result.
 Internal piping, structural support, full access and crane coverage remain open.
-See the [current plan and model](../../fastSaltModels/docs/site-study.md).
+See the [current plan and model](../geometry/docs/site-study.md).
 
 D-030 follow-up: the owner requested checking space for condensate pumps along
 the west wall, before the LP heaters. Move the three existing pump envelopes
@@ -637,7 +637,7 @@ Check building/air-ring separation, pipe envelopes around the reactor, bend radi
 wall opening, exact internal/site endpoint and tangent continuity, plus existing
 internal route/stage checks. The 4.70 m feedwater clearance issue and pressure-loss,
 thermal-expansion, support and maintenance-review limitations remain open. Earlier
-site/piping outputs are preserved. See the [site guide](../../fastSaltModels/docs/site-study.md).
+site/piping outputs are preserved. See the [site guide](../geometry/docs/site-study.md).
 
 ## D-033 — Gentler interbuilding pipe offsets
 
@@ -653,7 +653,7 @@ pipe sizes and elevations remain unchanged. Move the illustrative support frames
 under the final straight section. The source installation and prior site drafts
 remain preserved. Geometry checks cover bend angles, endpoints/tangents and
 selected clearances; pressure loss, flexibility and support design remain open.
-See the [site guide](../../fastSaltModels/docs/site-study.md).
+See the [site guide](../geometry/docs/site-study.md).
 
 ## D-034 — Shared reactor catwalk and distributed absorber modules
 
@@ -669,7 +669,7 @@ spider-side jumpers and under-deck tubing. Add passages to the absorber insulati
 inserts in the installation copy. Original reactor source and prior site snapshots
 remain preserved. Deck/frame sizing, tube thermal treatment, remote connectors,
 access stairs and maintenance qualification remain open. See the
-[installation guide](../../fastSaltModels/docs/installation.md).
+[installation guide](../geometry/docs/installation.md).
 
 ## D-035 — Connect sector service plugs to maintenance tanks
 
@@ -687,7 +687,7 @@ tank nozzles, wall thickness, unions and routing elevations are provisional.
 This adds visual connectivity, not a fuel-transfer sequence, hydraulic/thermal
 result, tank-internal design or handling qualification. Tube heating/insulation,
 valves, supports and maintenance sweeps remain open. See the
-[installation guide](../../fastSaltModels/docs/installation.md).
+[installation guide](../geometry/docs/installation.md).
 
 ## D-036 — Double the absorber-module tank volumes
 
@@ -699,7 +699,7 @@ connections; raise the unchanged control boxes and panels by 259.9 mm. Existing
 module seats accommodate the wider tanks. These are geometric envelope volumes;
 usable salt capacity and increased equipment/support loads remain to establish.
 Earlier installation snapshots remain preserved. See the
-[installation guide](../../fastSaltModels/docs/installation.md).
+[installation guide](../geometry/docs/installation.md).
 
 
 ## D-037 — Add paired absorber reservoirs and raise the catwalk
@@ -721,7 +721,7 @@ retain D-036 dimensions. New reservoir insulation is a provisional 100 mm with
 is provisionally 50 mm, with a removable common enclosure around close-pitch
 spider tubing. These values reserve space, not thermal performance. Structural
 ratings, access stairs, supports, heater duty, controls and handling sweeps remain
-open. See the [installation guide](../../fastSaltModels/docs/installation.md).
+open. See the [installation guide](../geometry/docs/installation.md).
 
 ## D-038 — Compact heated bundles beneath liftable insulation
 
@@ -744,7 +744,7 @@ Pressure parts are unchanged. Selective tube, envelope and sampled cover-lift
 checks do not qualify the full maintenance/operating sequence. Isolated reactor,
 cover study and site snapshots are not automatically refreshed. D-037 remains
 historical; its boxes and elevations are superseded by this decision.
-See the [installation guide](../../fastSaltModels/docs/installation.md).
+See the [installation guide](../geometry/docs/installation.md).
 
 The accepted D-038 checkpoint is fastSaltModels `8ec6833`, with the saved installation under `baselines/wistr-service-bundles-2026-10-12/`. The owner retained spider penetrations after considering the less accessible vessel-side alternative. Stair access will be developed separately.
 
@@ -762,7 +762,7 @@ and are screened against existing equipment and services with all collections
 evaluated. Side trusses indicate the provisional bridge support arrangement. Complete egress, strength, foundations, handrail
 detail and operational access remain unresolved. The earlier D-038 checkpoint
 is preserved; the site composition is not automatically refreshed.
-See the [installation guide](../../fastSaltModels/docs/installation.md#catwalk-stairway--12-october-2026).
+See the [installation guide](../geometry/docs/installation.md#catwalk-stairway--12-october-2026).
 
 ## D-040 — Internal hot-air header and direct reactor-to-stack exhaust
 
@@ -784,7 +784,7 @@ ring remains. Dimensions are provisional geometry, not calculated heat-removal
 capacity; maximum duties, airflow, losses, buoyancy, insulation and supports
 require assessment. Existing named baselines remain unchanged; site composition
 is not automatically refreshed. See the
-[installation guide](../../fastSaltModels/docs/installation.md#internal-hot-air-header-and-direct-reactor-exhaust--12-october-2026).
+[installation guide](../geometry/docs/installation.md#internal-hot-air-header-and-direct-reactor-exhaust--12-october-2026).
 
 ## D-041 — Larger centred generator exhausts and auxiliary supplies
 
@@ -804,7 +804,7 @@ at radius 28.5 m, 330°, with ambient vaporizer, regulator panel and 50 mm gas
 header with three capped future takeoffs. Final tank capacity, equipment duties,
 thermal performance, pressure boundaries, supports and cryogenic system design
 remain open. These are visual layout choices, not selected equipment ratings.
-See the [installation guide](../../fastSaltModels/docs/installation.md#generator-exhausts-coolant-transfer-and-nitrogen-supply--12-october-2026).
+See the [installation guide](../geometry/docs/installation.md#generator-exhausts-coolant-transfer-and-nitrogen-supply--12-october-2026).
 
 ## D-042 — Catwalk-level laydown and mobile sector removal
 
@@ -822,11 +822,11 @@ leaves 0.17 m beneath the present door; reserve is tight and must be revisited
 with shielding, cooling, load capacity and restraints. The envelope accommodates
 the modeled core with attached tubes, not an established transport package.
 Selected geometry checks and inspection-only cover/cap placement are documented
-in the [installation guide](../../fastSaltModels/docs/installation.md#maintenance-laydown-and-mobile-sector-canister--12-october-2026).
+in the [installation guide](../geometry/docs/installation.md#maintenance-laydown-and-mobile-sector-canister--12-october-2026).
 
 The accepted D-039–D-042 checkpoint is fastSaltModels `06a13ef`. The saved scene,
 selected review views, geometry report and hash manifest are preserved in
-[the maintenance baseline](../../fastSaltModels/baselines/wistr-maintenance-2026-10-12/).
+[the maintenance baseline](https://github.com/FastSaltSystem/fastSaltModels/tree/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/wistr-maintenance-2026-10-12/).
 Earlier baselines and the site snapshot remain unchanged.
 
 ## D-043 — Attached off-gas and fuel/coolant salt-preparation buildings
@@ -857,7 +857,7 @@ reactor-side tie-ins. It does not select purification chemistry or qualify gas
 treatment performance. Detailed reactor-side collection/distribution, process
 duties, supports, confinement and handling remain to design. The turbine hall
 and its existing cycle/piping definition are retained. See the
-[site guide](../../fastSaltModels/docs/site-study.md#attached-off-gas-and-salt-preparation-buildings--12-october-2026).
+[site guide](../geometry/docs/site-study.md#attached-off-gas-and-salt-preparation-buildings--12-october-2026).
 
 ## D-044 — Horseshoe fuel handling and radioactive fuel return
 
@@ -879,7 +879,7 @@ process operations are not selected.
 
 The existing D-043 Blender geometry remains current until this plan is
 reviewed and integrated. The reference values, drawings, checks and limitations
-are in the [fuel-handling study](../../fastSaltModels/docs/fuel-handling-study.md).
+are in the [fuel-handling study](../geometry/docs/fuel-handling-study.md).
 
 ### D-044 clarification — conversion separate from liquid-salt refining
 
@@ -912,7 +912,7 @@ The converter is an empty building envelope at (11.5, 55) m, beyond the refiner
 and its receiving apron. No converter/refiner process connection or equipment
 train is added. The existing coolant preparation placeholders remain in the
 refiner building pending later allocation. The refiner and off-gas retain their
-previous footprints. See the [site guide](../../fastSaltModels/docs/site-study.md).
+previous footprints. See the [site guide](../geometry/docs/site-study.md).
 
 ## D-046 — Low insulated storage distribution
 
@@ -922,7 +922,7 @@ The visual draft places the box north of the vessel, with fuel branch centreline
 
 The 50 mm tube and 50 mm radial insulation (150 mm jacket envelope) are inherited visual allowances, not newly calculated sizes. The insulated 1.6 × 3.0 × 1.14 m valve box reserves space only. Valve internals, transfer sequences, process duty, pressure/shielding requirements and heat-trace design are unspecified. Selected pipe/equipment/support/stair clearance checks and terminal continuity are recorded by the model builder; full access and support qualification remain open.
 
-Affected: composed site model, storage interfaces and [site guide](../../fastSaltModels/docs/site-study.md#low-insulated-salt-distribution--d-046). The isolated installation and named maintenance baseline are preserved.
+Affected: composed site model, storage interfaces and [site guide](../geometry/docs/site-study.md#low-insulated-salt-distribution--d-046). The isolated installation and named maintenance baseline are preserved.
 
 ## D-047 — Fuel pressure servers and nitrogen supply through off-gas building
 
@@ -932,7 +932,7 @@ The draft adopts 25 mm as bare tube OD. New gas tubing has a provisional 25 mm r
 
 Move the nitrogen tank and its vaporizer together beside the off-gas building, at (−10, 30) m in the site frame. Retain the 50 mm gas-outlet allowance but route it into the off-gas building. Remove the old direct reactor feed, unused capped gas header and its wall sleeve from the composed site. The isolated installation and named baselines are preserved.
 
-The model checks all twelve tank tubes, six common-header tee connections, selected route/equipment clearances and the skid's location. See the [model guide and previews](../../fastSaltModels/docs/site-study.md#fuel-pressure-servers-and-nitrogen-relocation--d-047). These remain visual interfaces rather than a qualified gas-control or radioactive-off-gas system.
+The model checks all twelve tank tubes, six common-header tee connections, selected route/equipment clearances and the skid's location. See the [model guide and previews](../geometry/docs/site-study.md#fuel-pressure-servers-and-nitrogen-relocation--d-047). These remain visual interfaces rather than a qualified gas-control or radioactive-off-gas system.
 
 ## D-048 — Common insulation and heat tracing for each fuel pair
 
@@ -940,7 +940,7 @@ The model checks all twelve tank tubes, six common-header tee connections, selec
 
 The visual model now uses seven continuous common clad jackets, each containing two 50 mm OD tubes at 80 mm centre spacing with electrical tracing. The existing provisional 50 mm minimum insulation allowance plus 1 mm cladding gives a 236 mm overall envelope. Fuel floor centrelines are lowered 20 mm to 0.18 m for clearance at existing coolant crossings; coolant remains at 0.40 m. The refiner end is a paired reserved interface beside its supply station; internal process connections remain unspecified.
 
-This supersedes the separate colored outer-envelope representation in D-045/D-046. The fourteen fuel members, seven jackets, duct fit and selected clashes are checked by the site builder. Heater duty, thermal sizing, pressure/support design and full access qualification remain open. Gas services from D-047 are unchanged. Affected: composed site geometry, [site guide](../../fastSaltModels/docs/site-study.md#common-heated-fuel-bundles--d-048), and fuel-storage interface records.
+This supersedes the separate colored outer-envelope representation in D-045/D-046. The fourteen fuel members, seven jackets, duct fit and selected clashes are checked by the site builder. Heater duty, thermal sizing, pressure/support design and full access qualification remain open. Gas services from D-047 are unchanged. Affected: composed site geometry, [site guide](../geometry/docs/site-study.md#common-heated-fuel-bundles--d-048), and fuel-storage interface records.
 
 ## D-049 — Move fresh-air distribution inside the reactor building
 
@@ -948,19 +948,19 @@ This supersedes the separate colored outer-envelope representation in D-045/D-04
 
 The provisional clear section is 2.45 × 2.551 m (6.25 m² nominal, retained from the previous plenum), with 6 mm steel and a 60 mm support allowance. The duct top is 2.623 m above floor. Its normal outer radius is 20.30 m; the entire section shifts inward at existing wall columns. Local effective area, airflow/pressure loss, steel/support sizing and full access remain unresolved. Equipment and fuel/gas routes retain their positions; the coolant-storage supply drop shifts 0.5 m inward to clear a column recess. This is a visual layout revision, not airflow or structural qualification.
 
-Affected: [site model and guide](../../fastSaltModels/docs/site-study.md#internal-fresh-air-duct--d-049), shared site interface records. The historical source installation remains a retained input, with the revision applied by the site builder.
+Affected: [site model and guide](../geometry/docs/site-study.md#internal-fresh-air-duct--d-049), shared site interface records. The historical source installation remains a retained input, with the revision applied by the site builder.
 
 ## D-050 — Complete columns and revise generator fresh-air connections
 
 12 October 2026. The owner requests columns on both sides, three outdoor air intakes near the generators, centered generator-side butterfly-valve boxes, and inlet area equal to 75% of exhaust area. D-050 completes all 18 column positions (20° spacing) while retaining the cutaway wall, and replaces the single south inlet with short inlets at 190°, 70° and 310°. The initial valve centers were 8.5 m above floor. In the subsequent owner-requested revision, lower all three to **1.35 m above floor**, retaining horizontal centering and the bore-area ratio. The boxes have approximately 0.37 m floor clearance; short level branches replace the tall inlet risers.
 
-The area ratio uses clear bores: 1.794 m exhaust bore → 1.55365 m inlet bore (1.55965 m OD with provisional 3 mm wall). Outdoor intakes use the same diameter as a layout allowance. Air paths clear selected piping and stair envelopes; the coolant supply drop shifts to (3.8, 16.5) m. Both headers recess around columns. A local cold-header outer-wall pocket at 340° preserves coolant-tank clearance but reduces local passage below the 6.25 m² nominal section. Airflow, local losses, support/structural design and complete access remain unqualified. See [the current model guide](../../fastSaltModels/docs/site-study.md#generator-air-inlets-and-complete-column-layout--d-050).
+The area ratio uses clear bores: 1.794 m exhaust bore → 1.55365 m inlet bore (1.55965 m OD with provisional 3 mm wall). Outdoor intakes use the same diameter as a layout allowance. Air paths clear selected piping and stair envelopes; the coolant supply drop shifts to (3.8, 16.5) m. Both headers recess around columns. A local cold-header outer-wall pocket at 340° preserves coolant-tank clearance but reduces local passage below the 6.25 m² nominal section. Airflow, local losses, support/structural design and complete access remain unqualified. See [the current model guide](../geometry/docs/site-study.md#generator-air-inlets-and-complete-column-layout--d-050).
 
 ## D-051 — Add illustrative turbine-hall machinery detail
 
 12 October 2026. The owner requests more equipment detail in the steam power plant. Replace opaque reservation boxes with recognizable turbine and generator housings, pump/motor sets, condenser shells, reheaters, feedwater heaters and deaerator/storage drums. Retain the existing hall, equipment envelopes, cycle sizing and main pipe terminals. Add local casing connectors, shaft alignment at a provisional 15.2 m above floor, and guarded couplings in the five existing train gaps.
 
-The owner accepted this visual checkpoint and requested commits; fastSaltModels `094d4a3` preserves [the named snapshot](../../fastSaltModels/baselines/turbine-equipment-2026-10-12/). Generic casing profiles, bolt patterns, saddles and coupling dimensions do not qualify supplier equipment or structural/pressure design. The model guide records containment and connection checks, preserved routing limitations and omitted upper structures/auxiliary circuits. Source and affected model: [turbine equipment detail](../../fastSaltModels/docs/turbine-equipment.md). The previously accepted site baseline remains preserved separately.
+The owner accepted this visual checkpoint and requested commits; fastSaltModels `094d4a3` preserves [the named snapshot](https://github.com/FastSaltSystem/fastSaltModels/tree/44548ceb2e3e746eb6014bde1f9eafc1625df706/baselines/turbine-equipment-2026-10-12/). Generic casing profiles, bolt patterns, saddles and coupling dimensions do not qualify supplier equipment or structural/pressure design. The model guide records containment and connection checks, preserved routing limitations and omitted upper structures/auxiliary circuits. Source and affected model: [turbine equipment detail](../geometry/docs/turbine-equipment.md). The previously accepted site baseline remains preserved separately.
 
 ## D-052 — Python-authored assemblies with resolved TOML exchange
 
@@ -972,7 +972,7 @@ Shared P&ID aliases now map SG-101/P-101 to graphics generator/pump 1 at 180°, 
 
 Eight plain-Python checks and Blender direct-document/TOML comparisons pass. A comparison against the earlier builder preserves 117 mesh topology counts and all route controls within 0.00001 m. The complete installation build from exported TOML passes its existing equipment, route and selected clearance checks. These are software/geometry checks, not physical qualification.
 
-Scope remains incremental: reactor internals, coolant storage/transfer, fuel/absorber, air and turbine systems retain their existing builders. No new thermal, hydraulic, structural, neutronics or safety conclusions follow from this refactor. See [assembly authoring and exchange](../../fastSaltModels/docs/assembly-models.md) for API, limitations and reproducible commands. Working outputs remain ignored; accepted baseline files are preserved. Responsible: project owner; implementation in `fastSaltModels`, shared interface record here.
+Scope remains incremental: reactor internals, coolant storage/transfer, fuel/absorber, air and turbine systems retain their existing builders. No new thermal, hydraulic, structural, neutronics or safety conclusions follow from this refactor. See [assembly authoring and exchange](../geometry/docs/assembly-models.md) for API, limitations and reproducible commands. Working outputs remain ignored; accepted baseline files are preserved. Responsible: project owner; implementation in `fastSaltModels`, shared interface record here.
 
 ## D-053 — Shared coolant engineering source for multiple views
 
@@ -1016,7 +1016,7 @@ Consolidate a four-sheet working P&ID: circulation, storage/transfer, gas schema
 
 14 October 2026. Following the inventory screen, the owner selects **8.2 m bare diameter × 16 m bare height** for the next storage layout, acknowledging that SG internals and inventory may change. Retain 350 mm insulation and 1 mm cladding provisionally: 8.902 m overall diameter. With assumed 25 mm radial wall, 100 mm end allowance, 20% freeboard and 5% heel, the estimate is 829.5 m³ internal and 622.1 m³ working acceptance, versus 588.9 m³ required including the current 10% inventory allowance.
 
-The [draft size](../design/engineering/coolant-storage.toml) is accepted for planning, not a finalized pressure vessel. A check against the saved current site finds that height and bare building envelope are sufficient, but the existing tank location conflicts with the laydown platform, fresh-air header/SG branch, hot coolant pipe and local transfer-pump envelope. Placement remains unresolved; the current 4 × 8 m Blender tank is not silently enlarged into those clashes. See [fit study](../../fastSaltModels/docs/coolant-storage-fit.md). No building enlargement or alternate location is selected. Responsible: project owner.
+The [draft size](../design/engineering/coolant-storage.toml) is accepted for planning, not a finalized pressure vessel. A check against the saved current site finds that height and bare building envelope are sufficient, but the existing tank location conflicts with the laydown platform, fresh-air header/SG branch, hot coolant pipe and local transfer-pump envelope. Placement remains unresolved; the current 4 × 8 m Blender tank is not silently enlarged into those clashes. See [fit study](../geometry/docs/coolant-storage-fit.md). No building enlargement or alternate location is selected. Responsible: project owner.
 
 ## D-059 — Coolant normal pressure, level control and intended SG leak path
 
@@ -1080,7 +1080,7 @@ The models draft uses the already-selected 8.2 × 16 m bare TK-401 in a provisio
 
 The laydown platform must hold an insulation cover, sector cap and top reflector simultaneously. A wider shared tray accommodates the cap and top reflector with the reflector reversed 180° in plan; both stay upright. Actual projected mesh fit is checked, but lifting-tool clearance, load capacity and loaded crane movement are not qualified.
 
-See [layout, files and validation scope](../../fastSaltModels/docs/tank-bay-draft.md). This is a reproducible draft overlay; accepted scenes and historical calculation source files remain unchanged. No new baseline or commit is implied.
+See [layout, files and validation scope](../geometry/docs/tank-bay-draft.md). This is a reproducible draft overlay; accepted scenes and historical calculation source files remain unchanged. No new baseline or commit is implied.
 
 ## D-065 — Shared-wall annex, cylindrical coolant silo and separate preparation
 
@@ -1088,7 +1088,7 @@ See [layout, files and validation scope](../../fastSaltModels/docs/tank-bay-draf
 
 The draft retains 5 m heights for both low buildings, existing process placeholders and the selected insulated tank. It moves the nitrogen skid and separate release stack with the off-gas area, shortens fuel/gas connections, and routes coolant preparation directly to the existing bottom tee. The three-item laydown and main circulation paths are retained. The round silo is provisionally 12.5 m OD × 19.5 m high to contain TK-401 and P-401; this is not a thermal or structural selection.
 
-See [draft geometry, images and checks](../../fastSaltModels/docs/attached-services-draft.md). D-065 supersedes D-064's square tank bay and separate off-gas/fuel building arrangement for the current layout study. Shielding, ventilation/segregation, process capacity, heat loss, supports and complete operational access remain unqualified. Earlier scenes remain reproducible; no commit or new baseline is implied.
+See [draft geometry, images and checks](../geometry/docs/attached-services-draft.md). D-065 supersedes D-064's square tank bay and separate off-gas/fuel building arrangement for the current layout study. Shielding, ventilation/segregation, process capacity, heat loss, supports and complete operational access remain unqualified. Earlier scenes remain reproducible; no commit or new baseline is implied.
 
 ## D-066 — Compact tank enclosure sharing the reactor wall
 
@@ -1096,7 +1096,7 @@ See [draft geometry, images and checks](../../fastSaltModels/docs/attached-servi
 
 The draft moves TK-401 to (18.5, 18.5) m, retaining its selected size/insulation and a nominal 0.712 m jacket-to-reactor-wall gap. The enclosure retains 19.5 m height with a curved outer wall and radial tangent wall; the reactor wall forms its inner boundary. Coolant preparation shares the existing fuel building wall at X=13 m for about 9.53 m and remains 5 m high. P-401 moves to the southeast side with rerouted heated/insulated transfers. Intake 2 moves to 125° with its duct and opening tools. Main circulation, analytical basis and maintenance laydown remain unchanged.
 
-[Geometry and scope](../../fastSaltModels/docs/compact-services-draft.md). This supersedes D-065's separate cylindrical enclosure and intake position for visual review. No thermal/structural performance, intake/exhaust separation, complete access or new process design is established. The owner accepted this layout for versioning on 14 October 2026. Earlier scenes are preserved; generated outputs are not added as a new binary baseline.
+[Geometry and scope](../geometry/docs/compact-services-draft.md). This supersedes D-065's separate cylindrical enclosure and intake position for visual review. No thermal/structural performance, intake/exhaust separation, complete access or new process design is established. The owner accepted this layout for versioning on 14 October 2026. Earlier scenes are preserved; generated outputs are not added as a new binary baseline.
 
 ## D-067 — Coolant P&ID coverage in 3D and lower storage transfer route
 
@@ -1106,7 +1106,7 @@ The draft imports current P&ID identities/status, adds three nominal SG gas coll
 
 Fresh-air header removal spans approximately 27.19–76 degrees, retaining the SG-102 inlet near 81.09 degrees and all other branches. L-401 loses its raised crossing and runs at the existing 0.40 m under-vessel/pump level. The common bottom tee is at 0.20 m; L-402 and L-403 descend toward it. The level inner run and unresolved equipment internals prevent a claim of complete gravity drainage. Existing pressure-assisted sweep intent and operating states are retained.
 
-See [coverage, review files and checks](../../fastSaltModels/docs/coolant-pid-3d.md). Main circulation geometry and adopted hydraulic calculations remain unchanged. The owner accepted D-067 through D-069 for versioning on 14 October 2026.
+See [coverage, review files and checks](../geometry/docs/coolant-pid-3d.md). Main circulation geometry and adopted hydraulic calculations remain unchanged. The owner accepted D-067 through D-069 for versioning on 14 October 2026.
 
 ## D-068 — Exterior clean nitrogen header and separate service-room branches
 
@@ -1116,7 +1116,7 @@ Add H-601, supplied by N-600 from the existing nitrogen tank/vaporizer gas outle
 
 N-603 enters B-401.nitrogen_makeup. The bidirectional G-400/H-401 coolant-gas network and fuel off-gas returns do not join H-601. Internal gas-user distribution and coolant return disposition remain unresolved. Nitrogen supply pressure and demand are not selected. Visual 50/25 mm header/branch diameters do not establish capacity or pipe specification. Supports, access/radiation zoning and penetration seals require further design.
 
-Affected: P&ID TOML/layout, sheet 6 and sheet-3 cross-reference, Python/Blender draft and its coverage report. Main circulation geometry and hydraulic basis are unchanged. [Current review guide](../../fastSaltModels/docs/coolant-pid-3d.md).
+Affected: P&ID TOML/layout, sheet 6 and sheet-3 cross-reference, Python/Blender draft and its coverage report. Main circulation geometry and hydraulic basis are unchanged. [Current review guide](../geometry/docs/coolant-pid-3d.md).
 
 ## D-069 — Attached control annex at the turbine hall's reactor-facing end
 
@@ -1126,7 +1126,7 @@ Reserve a 500 m² footprint (20 × 25 m), 5.5 m wall height and 180 m² operator
 
 Selected geometry checks preserve all turbine maintenance reservations and existing plant piping. The closest reactor-shell gap is 1.627 m; it does not establish a vehicle route or full maintenance access. Detailed habitability, fire/seismic/missile/shielding provisions, HVAC, electrical separation, egress and a separate supplementary shutdown location remain open. No new control logic, P&ID topology or hydraulic basis is adopted.
 
-Affected: new Python annex parameters/builder, composed Blender draft, model guides and status. [Review package](../../fastSaltModels/docs/control-annex.md).
+Affected: new Python annex parameters/builder, composed Blender draft, model guides and status. [Review package](../geometry/docs/control-annex.md).
 
 ## D-070 — Absorber chambers and functional P&ID basis
 
@@ -1200,7 +1200,7 @@ D-080 supersedes the chamber-bottom location for maintenance.
 
 ## D-080 — Reservoir maintenance connections
 
-26 December 2026. The owner requested separate maintenance connections on the twelve hot-plenum reservoir bottoms in the [P&ID](../design/pids/absorber-system/README.md) and [Blender model](../../fastSaltModels/docs/plenum-reservoirs.md#individual-maintenance-ports). Each L-M line retains its individual external isolation valve and capped port through the same spider plug. The existing 50 mm lines still connect the reservoirs to the chamber undersides. Revision D removes the extra maintenance sockets at the chambers and their passages in the fixed supports. The capacity screen and operating states are unchanged. Complete drainage remains unverified.
+26 December 2026. The owner requested separate maintenance connections on the twelve hot-plenum reservoir bottoms in the [P&ID](../design/pids/absorber-system/README.md) and [Blender model](../geometry/docs/plenum-reservoirs.md#individual-maintenance-ports). Each L-M line retains its individual external isolation valve and capped port through the same spider plug. The existing 50 mm lines still connect the reservoirs to the chamber undersides. Revision D removes the extra maintenance sockets at the chambers and their passages in the fixed supports. The capacity screen and operating states are unchanged. Complete drainage remains unverified.
 
 ## D-081 — Absorber temperature switches and control functions
 
@@ -1212,7 +1212,7 @@ D-080 supersedes the chamber-bottom location for maintenance.
 
 ## D-083 — Coolant gas return
 
-26 December 2026. The owner requested a return from coolant preparation and renamed the Off-gas Treatment Building the **Gas Management and Treatment Building**. [P&ID Revision D](../design/pids/coolant-system/README.md#coolant-gas-return) and the [site model](../../fastSaltModels/docs/coolant-pid-3d.md#coolant-gas-return) show G-403 from B-401 to B-404. The new receiving point belongs to the coolant system. It shares a building with other gas services but has no modeled connection to nitrogen distribution, fuel off-gas, absorber discharge or emergency relief. The exterior route is a layout assumption. Treatment and recovery equipment remain open.
+26 December 2026. The owner requested a return from coolant preparation and renamed the Off-gas Treatment Building the **Gas Management and Treatment Building**. [P&ID Revision D](../design/pids/coolant-system/README.md#coolant-gas-return) and the [site model](../geometry/docs/coolant-pid-3d.md#coolant-gas-return) show G-403 from B-401 to B-404. The new receiving point belongs to the coolant system. It shares a building with other gas services but has no modeled connection to nitrogen distribution, fuel off-gas, absorber discharge or emergency relief. The exterior route is a layout assumption. Treatment and recovery equipment remain open.
 
 ## D-084 — Fuel maintenance operating modes
 
@@ -1226,7 +1226,7 @@ The owner consolidated bulk transfer to storage under Empty Core. Sheet 3 lists 
 
 ## D-085 — Vessel-mounted tank air connections
 
-27 December 2026. The project owner requested removal of separate tank cooling ducts following relocation of the six maintenance tanks inside the vessel air baffle. The [curved well model](../../fastSaltModels/docs/storage-well.md#tank-cooling-in-the-curved-layout) drops the twelve old branches and closes their header openings. The working [fuel maintenance Sheet 2](../design/pids/fuel-maintenance/README.md) and [IF-004](../design/interfaces.md#if-004-equipment-cooling-air-and-installation-headers) reflect this layout. Earlier rectangular-tank drawings remain historical references.
+27 December 2026. The project owner requested removal of separate tank cooling ducts following relocation of the six maintenance tanks inside the vessel air baffle. The [curved well model](../geometry/docs/storage-well.md#tank-cooling-in-the-curved-layout) drops the twelve old branches and closes their header openings. The working [fuel maintenance Sheet 2](../design/pids/fuel-maintenance/README.md) and [IF-004](../design/interfaces.md#if-004-equipment-cooling-air-and-installation-headers) reflect this layout. Earlier rectangular-tank drawings remain historical references.
 
 The [capacity worksheet](../calculations/reactor/Maintenance%20fuel%20tank%20capacity%20-%20Hurmet.md) reserved half of the rectangular tank volume for cooling pipes. That allowance provides no passage geometry or heat-transfer result. The project still needs to assess both heat removal and freeze protection. No airflow device or through-tank cooling arrangement has been selected.
 
@@ -1234,7 +1234,7 @@ The [capacity worksheet](../calculations/reactor/Maintenance%20fuel%20tank%20cap
 
 ## D-086 — Separate insulation at the collector outlet
 
-28 December 2026. The owner requested separate exhaust-side insulation and revised pickups without a thickness change. In the earlier building scene, cover 2 met the catwalk beam after about 206 mm of vertical lift. In the [working model](../../fastSaltModels/docs/tank-air.md#removable-covers), the projecting piece stays on the collector when cover 2 lifts. The change concerns the [cover interface](../design/interfaces.md#removable-cover-interface-with-the-rim-collector). Joint and seating details remain illustrative. Thermal and lifting calculations are unchanged.
+28 December 2026. The owner requested separate exhaust-side insulation and revised pickups without a thickness change. In the earlier building scene, cover 2 met the catwalk beam after about 206 mm of vertical lift. In the [working model](../geometry/docs/tank-air.md#removable-covers), the projecting piece stays on the collector when cover 2 lifts. The change concerns the [cover interface](../design/interfaces.md#removable-cover-interface-with-the-rim-collector). Joint and seating details remain illustrative. Thermal and lifting calculations are unchanged.
 
 ## Proposals not yet adopted
 
@@ -1315,3 +1315,9 @@ The migration preserved the numerical pressure and inventory results and the sev
 The [storage record](../design/engineering/coolant-storage.toml) owns the tank dimensions, insulation, capacity allowances and common fill and storage temperature. The P&ID derives TK-401 insulation from this record. The inventory reads the engineering channel count and bore from the saved core loss study and vessel dimensions from the model. Preserve the original inventory snapshot and its provenance until a revised result is adopted.
 
 Use [parameter rules](../systems/tracking.md#check-a-single-parameter) for recognized numeric edits. Retain file-level review for other changes. A proposed geometry edit and adoption of revised calculation results are separate review steps.
+
+## D-100 — Keep model sources and engineering together
+
+Maintain the Python builders, model guides, reference inputs and tests in [geometry](../geometry/README.md). Review related geometry and engineering changes in one pull request. The subsystem register reads the build map from the same revision. Use the [D-096 rebuild checks](../geometry/docs/consolidation.md) to verify the transition.
+
+Keep the earlier model history, review releases and Blender checkpoints in fastSaltModels. Routine working scenes remain local. D-100 changes the repository layout and leaves the D-096 geometry unchanged.

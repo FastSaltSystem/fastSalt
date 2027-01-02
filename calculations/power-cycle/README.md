@@ -75,7 +75,7 @@ revision is 775 mm cold reheat, 1,000 mm hot reheat, 500 mm heating return,
 325 mm HP2 and 725 mm IP-to-deaerator steam. Counts and unchanged bores are in
 the register; walls and insulation are additional and not yet resized.
 
-The [first dimensional arrangement](../../../fastSaltModels/docs/site-study.md)
+The [first dimensional arrangement](../../geometry/docs/site-study.md)
 uses a provisional 66 × 40 × 28 m main hall, 20 × 10 × 7 m electrical annex,
 +12 m turbine level and +14 m minimum deaerator water level. North/south tube
 withdrawal requires removable wall panels and external aprons. This is a

@@ -1,0 +1,98 @@
+{
+  "compact": {
+    "mesh_sha256": "71c67668fb642f7b63f5e54c27138236b3c33994ebb4a8650501783c29af9d7f",
+    "meshes": 7524,
+    "modules": {
+      "10 | Installed gallery": 60,
+      "11 | Full installation": 60
+    },
+    "object_sha256": "665ff78e1a2634faf7a9559efab57cd4133fdba8a545cbe8b302a41102ede7c7",
+    "objects": 9238,
+    "scenes": 37,
+    "vertices": 1936075
+  },
+  "full": {
+    "mesh_sha256": "6c77d236b72e4d130028727577e38ac6d7470aaa1973d7b7e5055073bb4cc21c",
+    "meshes": 7524,
+    "modules": {
+      "10 | Installed gallery": 60,
+      "11 | Full installation": 60
+    },
+    "object_sha256": "665ff78e1a2634faf7a9559efab57cd4133fdba8a545cbe8b302a41102ede7c7",
+    "objects": 9238,
+    "scenes": 37,
+    "vertices": 4516299
+  },
+  "independent-gallery-compact": {
+    "mesh_sha256": "499fde0b475ca32835590798464cbcff55be55b7f6e70be5bc254bd5c712ff4a",
+    "meshes": 7469,
+    "modules": {
+      "10 | Installed gallery": 60,
+      "11 | Full installation": 60
+    },
+    "object_sha256": "bc0b72f424986276bd800b7fc34e2bec5868671c7f6f1ac614f0affc78d022c7",
+    "objects": 9238,
+    "scenes": 37,
+    "vertices": 1932115
+  },
+  "independent-gallery-full": {
+    "mesh_sha256": "5727867762935f0b30b8591a332f0aa527bb9f469372fb92c534a2d9264006af",
+    "meshes": 7469,
+    "modules": {
+      "10 | Installed gallery": 60,
+      "11 | Full installation": 60
+    },
+    "object_sha256": "bc0b72f424986276bd800b7fc34e2bec5868671c7f6f1ac614f0affc78d022c7",
+    "objects": 9238,
+    "scenes": 37,
+    "vertices": 4512339
+  },
+  "clean-build-compact": {
+    "mesh_sha256": "30d844122d9fecb334b2d988a3db9b5011e2aeb38f0c0687e0235bd7a20030c9",
+    "meshes": 7469,
+    "modules": {
+      "10 | Installed gallery": 60,
+      "11 | Full installation": 60
+    },
+    "object_sha256": "a13189adfd9a7b108f03519a7d32393c6ee2088a19eb88ff96ec7bf50ac6e321",
+    "objects": 9238,
+    "scenes": 37,
+    "vertices": 1932115
+  },
+  "clean-build-full": {
+    "mesh_sha256": "b222e32fd2385e0cb20fac1040aabcb8fa2535d4b5779bdc17433e3bb71aa5f5",
+    "meshes": 7469,
+    "modules": {
+      "10 | Installed gallery": 60,
+      "11 | Full installation": 60
+    },
+    "object_sha256": "a13189adfd9a7b108f03519a7d32393c6ee2088a19eb88ff96ec7bf50ac6e321",
+    "objects": 9238,
+    "scenes": 37,
+    "vertices": 4512339
+  },
+  "absorber-interiors-compact": {
+    "mesh_sha256": "e99b90af2c258a4fa25f56d8051af32bf7939df0f86b74e98923632d88cb3662",
+    "meshes": 7643,
+    "modules": {
+      "10 | Installed gallery": 60,
+      "11 | Full installation": 60
+    },
+    "object_sha256": "721f2b74796ef7f8794534bf7b898030766e12c0ef338fea25cf0f0f56259b6e",
+    "objects": 9412,
+    "scenes": 37,
+    "vertices": 1983235
+  },
+  "absorber-interiors-full": {
+    "mesh_sha256": "72f2aa48d2bd9f5e1e4748f72ae1ac1932569ed959581a56d7ec55b01f863139",
+    "meshes": 7643,
+    "modules": {
+      "10 | Installed gallery": 60,
+      "11 | Full installation": 60
+    },
+    "object_sha256": "721f2b74796ef7f8794534bf7b898030766e12c0ef338fea25cf0f0f56259b6e",
+    "objects": 9412,
+    "scenes": 37,
+    "vertices": 4842099
+  }
+}

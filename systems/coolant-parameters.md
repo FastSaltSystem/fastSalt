@@ -25,7 +25,7 @@ Edit the three D-096 circulation pumps P-101 through P-103 and their common pipe
 | Input | Owner | Checks |
 |---|---|---|
 | Channel count and bore | [Core loss results](../calculations/reactor/core-coolant-loss-results.json) from the [core study](../calculations/reactor/core_coolant_loss.py) | Compare the calculated flow area with the saved inventory. |
-| Core and reflector heights, plenums, downcomer and nozzle diameter | `fastSaltModels/models/wistr_reactor.py` | The [inventory script](../calculations/reactor/coolant_inventory.py) reads the layout. Check the core and reflector heights against the core study. |
+| Core and reflector heights, plenums, downcomer and nozzle diameter | `geometry/models/wistr_reactor.py` | The [inventory script](../calculations/reactor/coolant_inventory.py) reads the layout. Check the core and reflector heights against the core study. |
 | Bare dimensions, radial insulation and cladding | [Storage record](../design/engineering/coolant-storage.toml), `equipment.TK-401` | Check the inventory envelope and silo fit. The P&ID reads radial insulation in metres and displays millimetres. |
 | Wall, ends, heel, freeboard and uncertainty | Storage record, `capacity_screen` | Compare the working volume with the hot drain including its allowance. Blender divides the total end allowance equally between the ends. |
 | Fill and storage temperature | Storage record, `temperatures.fill_and_storage_K` | Both use the same assumption. The earlier flooded-weight check retains its own reference temperature. |
@@ -36,7 +36,7 @@ For a [tank change](storage-impact.md), run `python3 calculations/reactor/coolan
 
 1. Run `python3 systems/register.py impact changes` to identify edited parameters. Compare the [shaft](shaft-impact.md) and [main bore](bore-impact.md) examples or [select a field](tracking.md#check-a-single-parameter).
 2. Review the [inventory](../calculations/reactor/coolant-inventory-check.md), [pump studies](../calculations/steam-generator/modular-pump/README.md), [pressure balance](../calculations/reactor/coolant-pressure-check.md), [Julia check](../calculations/steam-generator/modular-pump/julia-trial/README.md) and P&ID as indicated. The pressure result records a fingerprint of the shared inputs. It excludes result pins so the shared file can pin the pressure result in return.
-3. Run `python3 systems/register.py --check` to compare the inputs, archived route geometry, published values and source hashes. A changed input can invalidate a saved result. Review the difference before replacing a worksheet or adopting a new hash. Regenerate the pump, circulation and gallery in fastSaltModels when their geometry changes.
+3. Run `python3 systems/register.py --check` to compare the inputs, archived route geometry, published values and source hashes. A changed input can invalidate a saved result. Review the difference before replacing a worksheet or adopting a new hash. Regenerate the pump, circulation and gallery in `geometry/` when their geometry changes.
 4. Run `python3 systems/register.py --local` and open **Parameter checks**. When a standalone TK-401 export exists, check its diameter, height, insulated envelope and volumes. A local circulation export adds a check of its catalog hash, main pipe dimensions and endpoints of the nine main runs. The full Blender comparison checks meshes separately.
 
 ## Records kept for comparison

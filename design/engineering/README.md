@@ -32,7 +32,7 @@ flowchart TD
 | Calculation equations and published results | Referenced Hurmet worksheets in `calculations/steam-generator/` |
 | P&ID instrumentation, candidate valves, storage/transfer and review metadata | [P&ID view](../pids/coolant-system/coolant-gallery.toml) |
 | Drawing positions and schematic routes | [P&ID layout](../pids/coolant-system/gallery-layout.toml) |
-| Equipment shapes, placements and geometric routes | [Graphics Python](../../../fastSaltModels/models/coolant_assembly.py) and [installation layout](../../../fastSaltModels/models/wistr_installation.py) |
+| Equipment shapes, placements and geometric routes | [Graphics Python](../../geometry/models/coolant_assembly.py) and [installation layout](../../geometry/models/wistr_installation.py) |
 
 Each worksheet-backed quantity records `value`, `unit`, `status`, `source` and a worksheet `locator`. A compact example of its meaning is:
 
@@ -74,7 +74,7 @@ python3 design/engineering/fast_salt_engineering/coolant.py \
   --output outputs/engineering/coolant.json
 ```
 
-From `fastSaltModels`:
+From `geometry/`:
 
 ```sh
 python3 scripts/resolve_coolant.py \

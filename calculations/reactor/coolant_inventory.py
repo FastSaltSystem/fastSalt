@@ -1,6 +1,6 @@
 """Preliminary coolant inventory; publishes a live Hurmet volume/mass balance.
 
-Run from any directory. Defaults to sibling fastSaltModels; no Blender required.
+Run from any directory. Defaults to the project geometry directory; no Blender required.
 Geometry remains a layout estimate, not measured internal fluid volume.
 """
 
@@ -240,11 +240,11 @@ Reserve {100*inputs['FreeboardFraction'][0]:g}% of internal cylinder volume for 
     for temp in (698.15,values['FillTemperature'],773.15,values['ColdTemperature']):
         rho=values['DensityIntercept']-values['DensitySlope']*temp;mass=values['LoopVolume']*rho
         sensitivity.append(dict(fill_temperature_K=temp,normal_expansion_m3=(mass-values['NormalLoopMass'])/values['StoreDensity'],hot_drain_m3=mass/values['HotDensity']))
-    results={'status':'Modular six-generator gallery, gross cavity allowances','inputs':{n:{'value':v,'unit':u} for n,(v,u) in inputs.items()},'routes':routes,'geometry_notes':extra,'hurmet_checks':checks,'fill_temperature_sensitivity':sensitivity,'sources':[{ 'path':str(p.relative_to(hub)) if p.is_relative_to(hub) else '../fastSaltModels/'+str(p.relative_to(models)), 'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sources]}
+    results={'status':'Modular six-generator gallery, gross cavity allowances','inputs':{n:{'value':v,'unit':u} for n,(v,u) in inputs.items()},'routes':routes,'geometry_notes':extra,'hurmet_checks':checks,'fill_temperature_sensitivity':sensitivity,'sources':[{ 'path':str(p.relative_to(hub)) if p.is_relative_to(hub) else str(p), 'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sources]}
     write_worksheet(out/'Coolant inventory and storage capacity - Hurmet.md', '\n\n'.join(md)+'\n')
     (out/'coolant-inventory-results.json').write_text(json.dumps(results,indent=2)+'\n')
     for n in ['ReactorVolume','SGVolume','LoopVolume','NormalExpansionVolume','AllHotExpansionVolume','FullDrainHot','TankWorking','RequiredInternal','EquivalentOD','RequiredWorking','WorkingSurplus','SGVolumeEach','PipeVolume','ChargeMass']:print(f'{n}: {values[n]:.4f}')
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--models',type=Path,default=ROOT.parents[1].parent/'fastSaltModels');parser.add_argument('--hub',type=Path,default=ROOT.parents[1]);parser.add_argument('--output',type=Path,default=ROOT)
+    parser=argparse.ArgumentParser();parser.add_argument('--models',type=Path,default=ROOT.parents[1]/'geometry');parser.add_argument('--hub',type=Path,default=ROOT.parents[1]);parser.add_argument('--output',type=Path,default=ROOT)
     args=parser.parse_args();publish(args.models.resolve(),args.hub.resolve(),args.output.resolve())
